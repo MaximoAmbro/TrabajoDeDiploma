@@ -8,6 +8,7 @@ function estadoVacio(mensaje, accion, tipo) {
   if (accion) { const b = nodo("button", "accion", accion); b.type = "button"; b.addEventListener("click", () => enviar({ tipo })); v.append(b); }
   return v;
 }
+function cantidadEntradas(texto) { return texto + (Number(texto) === 1 ? " entrada" : " entradas"); }
 function dibujarHistorial(m) {
   app.replaceChildren();
   const compras = seccion("Compras recientes"); const lista = nodo("div", "grilla");
@@ -16,7 +17,7 @@ function dibujarHistorial(m) {
     const b = nodo("button", "principal", c.evento || "Evento"); b.type = "button";
     b.addEventListener("click", () => enviar({ tipo: "compra", id: c.id }));
     t.append(b, nodo("span", "secundario", "Pedido " + c.pedido + " · " + c.fecha + " · " + c.estado));
-    t.append(nodo("span", "dato", c.entradas + " entradas · " + c.total + " · devuelto " + c.devuelto)); lista.append(t);
+    t.append(nodo("span", "dato", cantidadEntradas(c.entradas) + " · " + c.total + " · devuelto " + c.devuelto)); lista.append(t);
   });
   if (!m.compras || !m.compras.length) lista.append(estadoVacio("Todavía no compraste entradas.", "Ver eventos", "eventos"));
   compras.append(lista);
@@ -27,7 +28,13 @@ function dibujarHistorial(m) {
     f.append(check, nodo("span", "", e.sector + " · " + e.precio + " · " + e.estado + " · seguro " + e.seguro), nodo("span", "codigo", e.codigo)); filas.append(f);
   });
   if (!m.entradas || !m.entradas.length) filas.append(nodo("div", "vacio secundario", "Elegí un pedido para ver sus entradas."));
-  detalle.append(filas); app.append(compras, detalle);
+  detalle.append(filas);
+  const acciones = nodo("div", "acciones-gestion acciones-historial");
+  const devolver = nodo("button", "accion", "Devolver entradas"); devolver.type = "button";
+  devolver.disabled = !m.puedeDevolver;
+  devolver.textContent = m.textoDevolver || "Devolver";
+  devolver.addEventListener("click", () => enviar({ tipo: "devolver" }));
+  acciones.append(devolver); detalle.append(acciones); app.append(compras, detalle);
 }
 function dibujarLocales(m) {
   app.replaceChildren(); const s = seccion("Mis locales"); const grilla = nodo("div", "grilla");

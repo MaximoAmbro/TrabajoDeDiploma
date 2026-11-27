@@ -201,6 +201,12 @@ namespace Pruebas
                         "(()=>{const compra=document.querySelector('#app .grilla .tarjeta');const filas=[...document.querySelectorAll('.entrada-ticket')];const alto=document.documentElement.clientHeight;return !!compra&&filas.length===2&&compra.getBoundingClientRect().bottom<=alto&&filas.every(f=>f.getBoundingClientRect().top>=0&&f.getBoundingClientRect().bottom<=alto&&f.querySelector('input').getBoundingClientRect().height>0)})()");
                     Assert.AreEqual("true", cabe,
                         "La compra y las dos casillas Devolver deben entrar en la ventana, sin que cada renglón mida una pantalla.");
+                    Assert.AreEqual("true", Ejecutar(panel,
+                        "(()=>{const a=document.querySelector('.acciones-historial button');return cantidadEntradas('1')==='1 entrada'&&document.body.innerText.includes('2 entradas ·')&&!!a&&a.textContent==='Devolver'&&a.disabled})()"),
+                        "El contador debe concordar en singular y plural; la acción web de devolución queda deshabilitada hasta seleccionar una entrada.");
+                    Ejecutar(panel, "document.querySelector('.entrada-ticket input:not(:disabled)').click();true");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('.acciones-historial button').disabled") == "true",
+                        "Al marcar una entrada con seguro, la acción de devolución web debe habilitarse.");
                 }
             });
         }

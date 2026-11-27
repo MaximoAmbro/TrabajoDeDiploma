@@ -208,9 +208,10 @@ namespace Visual
         private void AjustarHistorialWeb()
         {
             if (historialWeb == null || IsDisposed) return;
-            int abajo = lblAyuda.Top;
-            historialWeb.SetBounds(dgvCompras.Left, dgvCompras.Top,
-                Math.Max(1, ClientSize.Width - dgvCompras.Left * 2), Math.Max(1, abajo - dgvCompras.Top));
+            int arriba = NavegacionCliente.Activa ? Disposicion.Pixeles(this, Tema.Espacio.M) : dgvCompras.Top;
+            int abajo = NavegacionCliente.Activa ? btnVolver.Top - Disposicion.Pixeles(this, Tema.Espacio.M) : lblAyuda.Top;
+            historialWeb.SetBounds(dgvCompras.Left, arriba,
+                Math.Max(1, ClientSize.Width - dgvCompras.Left * 2), Math.Max(1, abajo - arriba));
             avisoWeb.Location = new Point(historialWeb.Left, Math.Max(0, historialWeb.Top - avisoWeb.Height));
         }
 
@@ -250,7 +251,8 @@ namespace Visual
                 codigo = Convert.ToString(r.Cells["Codigo"].Value), puedeDevolver = !r.Cells["Devolver"].ReadOnly,
                 devolver = Convert.ToBoolean(r.Cells["Devolver"].Value)
             }).ToArray();
-            historialWeb.Actualizar(new { vista = "historial", compras, seleccionada, detalle = lblDetalle.Text, entradas });
+            historialWeb.Actualizar(new { vista = "historial", compras, seleccionada, detalle = lblDetalle.Text, entradas,
+                puedeDevolver = btnDevolver.Enabled, textoDevolver = btnDevolver.Text });
         }
 
         private void RecibirMensajeHistorial(string texto)
@@ -258,6 +260,7 @@ namespace Visual
             var tipo = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"tipo\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
             if (!tipo.Success) return;
             if (tipo.Groups[1].Value == "eventos") { AbrirEventos(); return; }
+            if (tipo.Groups[1].Value == "devolver") { btnDevolver.PerformClick(); return; }
             var idMatch = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"id\\\"\\s*:\\s*(\\d+)");
             if (!idMatch.Success || !int.TryParse(idMatch.Groups[1].Value, out int id)) return;
             if (tipo.Groups[1].Value == "compra")
