@@ -384,7 +384,7 @@ namespace Pruebas
                         "document.querySelector('#cancelar').classList.remove('oculto'); " +
                         "document.querySelector('#cancelar').click(); " +
                         "({foco:document.activeElement.id, abierto:document.querySelector('#confirmacion').open})");
-                    Assert.AreEqual("volver-confirmacion", Ejecutar(panel, "document.activeElement.id"),
+                    Assert.AreEqual("volver-confirmacion", Newtonsoft.Json.JsonConvert.DeserializeObject<string>(Ejecutar(panel, "document.activeElement.id")),
                         "El foco inicial debe quedar en Volver.");
                     Ejecutar(panel,
                         "document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));true");
