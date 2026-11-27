@@ -243,6 +243,7 @@ namespace Pruebas
                 StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
                 StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
             }
+        }
 
         // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
         [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
@@ -425,7 +426,6 @@ namespace Pruebas
                 });
             }
             finally { SeleccionEnviadorCodigos.Actual = emisorAnterior; }
-        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.
