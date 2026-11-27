@@ -23,6 +23,11 @@
      después de cada compra confirmada (RN-22);
    - ingresos registrados en los eventos que ya pasaron, una lista de espera en el evento
      agotado y solicitudes de Organizador pendientes, aprobada y rechazada (RN-52).
+   - para mostrar en vivo (T-56, 27/11), con fechas relativas al momento de armarla: dos
+     eventos del Organizador de la demostración con el ingreso abierto (empezaron hace media
+     hora y hora y media; códigos EA-HOY-1-01 a 08 y EA-HOY-2-01 a 08, los pares sin usar) y
+     dos eventos «En revisión» de una organizadora nueva sin eventos aprobados (RN-54). Por
+     eso la base se arma el mismo día de la demostración.
 
    La contraseña de los organizadores nuevos es la misma de las cuentas de la semilla base.
    La batería de pruebas no usa esta semilla: corre sobre BddEventAura_Pruebas. Solo la usa
@@ -454,6 +459,100 @@ UPDATE en SET FechaIngreso = DATEADD(MINUTE, -45 + en.ID % 60, e.Fecha)
 FROM Entradas en JOIN Eventos e ON e.ID = en.ID_Evento JOIN @agenda a ON a.Evento = e.ID
 WHERE e.Fecha < @ahora AND en.ID % 10 <> 0;
 
+-- ═══════════════ Para mostrar en vivo (T-56, 27/11) ═══════════════
+-- Fechas relativas al momento en que se arma la base, para que las dos pantallas se puedan
+-- mostrar cualquier día: hay que armarla el mismo día de la demostración.
+DECLARE @horasAntes INT = (SELECT CAST(Valor AS INT) FROM Parametros WHERE Clave = 'INGRESO_HORAS_ANTES');
+DECLARE @horasDespues INT = (SELECT CAST(Valor AS INT) FROM Parametros WHERE Clave = 'INGRESO_HORAS_DESPUES');
+IF @horasAntes IS NULL OR @horasDespues IS NULL
+    THROW 51014, 'Faltan los parámetros de la ventana de ingreso (RN-18).', 1;
+
+-- Control de ingreso: dos eventos del Organizador de la demostración que empezaron hace media
+-- hora y hora y media. Su ingreso sigue abierto INGRESO_HORAS_DESPUES horas después del inicio
+-- (RN-18; con 12, hasta 11 h y media después de armar la base). No figuran en el catálogo,
+-- que muestra solo los que no empezaron. Códigos cortos para tipear en vivo: EA-HOY-1-01 a
+-- EA-HOY-1-08 y EA-HOY-2-01 a EA-HOY-2-08. Los de número impar ya ingresaron; los pares no.
+-- Cada compra es de dos entradas, de un cliente Oro distinto: siguen en Oro y con 12 compras
+-- o menos en el año.
+DECLARE @enCurso TABLE (Pos INT PRIMARY KEY, Nombre VARCHAR(100), Inicio DATETIME, Sede VARCHAR(100),
+                        Categoria VARCHAR(20), Sector VARCHAR(50), Precio DECIMAL(12,2), Capacidad INT,
+                        Evento INT NULL, IdSector INT NULL);
+INSERT @enCurso (Pos, Nombre, Inicio, Sede, Categoria, Sector, Precio, Capacidad) VALUES
+(1, 'Peña de los viernes', DATEADD(MINUTE, -30, @ahora), 'Galpón 11', 'Concierto', 'General', 14000, 150),
+(2, 'Cumbia en el andén',  DATEADD(MINUTE, -90, @ahora), 'Galpón 17', 'Concierto', 'Campo',   16000, 300);
+INSERT Eventos (Nombre, Fecha, LocalID, Categoria, Estado)
+SELECT c.Nombre, c.Inicio, l.ID, c.Categoria, 'Publicado'
+FROM @enCurso c JOIN Locales l ON l.Nombre = c.Sede AND l.PropietarioID = @organizador;
+UPDATE c SET Evento = e.ID FROM @enCurso c JOIN Eventos e ON e.Nombre = c.Nombre AND e.Fecha = c.Inicio;
+INSERT Sectores (EventoID, Nombre, Precio, Capacidad)
+SELECT Evento, Sector, Precio, Capacidad FROM @enCurso;
+UPDATE c SET IdSector = x.ID FROM @enCurso c JOIN Sectores x ON x.EventoID = c.Evento AND x.Nombre = c.Sector;
+IF EXISTS (SELECT 1 FROM @enCurso WHERE Evento IS NULL OR IdSector IS NULL)
+    THROW 51015, 'No se pudo ubicar un local del Organizador de la demostración.', 1;
+
+DECLARE @compradores TABLE (n INT IDENTITY PRIMARY KEY, ID INT);
+INSERT @compradores (ID)
+SELECT TOP (8) c.ID FROM @clientes c
+WHERE c.Nivel = 'Oro' AND c.ID <> @oro
+  AND (SELECT COUNT(*) FROM Compras x WHERE x.ID_Usuario = c.ID AND x.Estado = 'Confirmada'
+       AND x.FechaCompra >= DATEADD(MONTH, -@ventana, @ahora)) <= 11
+ORDER BY c.ID DESC;
+IF (SELECT COUNT(*) FROM @compradores) < 8
+    THROW 51016, 'No hay ocho clientes Oro con lugar para una compra más.', 1;
+
+DECLARE @hPos INT = 1, @hCompra INT, @hN INT, @hCliente INT, @hEvento INT, @hSector INT,
+        @hPrecio DECIMAL(12,2), @hVenta DATETIME, @hBase DECIMAL(12,2), @hDesc DECIMAL(12,2), @hInicio DATETIME;
+WHILE @hPos <= 2
+BEGIN
+    SELECT @hEvento = Evento, @hSector = IdSector, @hPrecio = Precio, @hInicio = Inicio FROM @enCurso WHERE Pos = @hPos;
+    SET @hN = 1;
+    WHILE @hN <= 4
+    BEGIN
+        SET @hCliente = (SELECT ID FROM @compradores WHERE n = (@hPos - 1) * 4 + @hN);
+        SET @hVenta = DATEADD(HOUR, -(30 * @hN + 7 * @hPos), @ahora);
+        SET @hBase = @hPrecio * 2;
+        SET @hDesc = ROUND(@hBase * @descuentoOro, 2);
+        INSERT Compras (ID_Usuario, FechaCompra, Estado, NivelAplicado, DescuentoAplicado,
+                        BaseEntradas, MontoDescuento, MontoServicios, CargoServicio, MontoSeguro, ConSeguro, TotalPagado)
+        VALUES (@hCliente, @hVenta, 'Confirmada', 'Oro', @descuentoOro, @hBase, @hDesc, 0,
+                ROUND((@hBase - @hDesc) * @cargo, 2), 0, 0, @hBase - @hDesc + ROUND((@hBase - @hDesc) * @cargo, 2));
+        SET @hCompra = SCOPE_IDENTITY();
+        INSERT Pagos (ID_Compra, FechaPago, Estado, Ultimos4, Token)
+        VALUES (@hCompra, @hVenta, 'Aprobado', '4242', 'demo-' + CONVERT(VARCHAR(36), NEWID()));
+        INSERT Entradas (ID_Evento, ID_Sector, ID_Usuario, Precio, CantidadVendida, FechaVenta, ID_Compra, Estado,
+                         CodigoQR, FechaIngreso)
+        SELECT @hEvento, @hSector, @hCliente, @hPrecio, 1, @hVenta, @hCompra, 'Confirmada',
+               'EA-HOY-' + CAST(@hPos AS VARCHAR(1)) + '-' + RIGHT('0' + CAST(2 * @hN - 2 + k AS VARCHAR(2)), 2),
+               IIF(k = 1, DATEADD(MINUTE, -20 + 3 * @hN, @hInicio), NULL)
+        FROM (VALUES (1), (2)) AS par(k);
+        SET @hN += 1;
+    END;
+    SET @hPos += 1;
+END;
+
+-- Revisión de eventos: una organizadora nueva, aprobada pero sin ningún evento aprobado todavía,
+-- con dos eventos «En revisión» (RN-54). El Administrador los aprueba o rechaza en vivo.
+INSERT Usuario (Nombre, Apellido, Mail, Contraseña, TipoUsuario, Nivel, FechaUltimaEvaluacion)
+VALUES ('Pilar', 'Navarro', 'pilar.navarro@demo.eventaura.example', @hash, 'Organizador', 'Bronce', @mes);
+DECLARE @nueva INT = SCOPE_IDENTITY();
+INSERT Propietario (ID, PrimerEventoAprobado) VALUES (@nueva, 0);
+INSERT Locales (Nombre, Direccion, Capacidad, PropietarioID)
+VALUES ('La Usina del Bajo', 'Av. Belgrano 1250, Rosario', 350, @nueva);
+DECLARE @usina INT = SCOPE_IDENTITY();
+DECLARE @revision TABLE (Pos INT PRIMARY KEY, Nombre VARCHAR(100), Dias INT, Hora INT, Categoria VARCHAR(20));
+INSERT @revision VALUES
+(1, 'Ciclo de cantautoras del río', 31, 21, 'Concierto'),
+(2, 'Feria de diseño independiente', 46, 17, 'Cultural');
+INSERT Eventos (Nombre, Fecha, LocalID, Categoria, Estado)
+SELECT Nombre, DATEADD(HOUR, Hora, CONVERT(DATETIME, DATEADD(DAY, Dias, @hoy))), @usina, Categoria, 'EnRevision'
+FROM @revision;
+INSERT Sectores (EventoID, Nombre, Precio, Capacidad)
+SELECT e.ID, x.Nombre, x.Precio, x.Capacidad
+FROM @revision r JOIN Eventos e ON e.LocalID = @usina AND e.Nombre = r.Nombre
+CROSS APPLY (VALUES ('Platea',  CAST(IIF(r.Pos = 1, 18000, 6000) AS DECIMAL(12,2)), IIF(r.Pos = 1, 120, 300)),
+                    ('General', CAST(12000 AS DECIMAL(12,2)), IIF(r.Pos = 1, 200, 0))) AS x(Nombre, Precio, Capacidad)
+WHERE x.Capacidad > 0;
+
 -- ═══════════════ Lista de espera ═══════════════
 -- «Clásico Rosarino», de la semilla base, es el único evento agotado. Se anotan tres clientes
 -- que no compraron para ese evento, después de la última venta. Ninguno tiene suscripción (RN-35).
@@ -511,5 +610,25 @@ IF EXISTS (SELECT 1 FROM @sectores a JOIN @sectores b ON b.Pos = a.Pos AND b.Ord
 IF EXISTS (SELECT 1 FROM Compras WHERE Estado = 'Confirmada' AND FechaCompra >= DATEADD(MONTH, -@ventana, @ahora)
            GROUP BY ID_Usuario HAVING COUNT(*) > 12)
     THROW 51013, 'Un cliente quedó con más de 12 compras en 12 meses: no es verosímil.', 1;
+
+-- T-56: las dos pantallas que se muestran en vivo.
+IF (SELECT COUNT(*) FROM Eventos e JOIN Locales l ON l.ID = e.LocalID JOIN Propietario p ON p.ID = l.PropietarioID
+    WHERE e.Estado = 'EnRevision' AND e.Fecha > @ahora AND p.PrimerEventoAprobado = 0
+      AND EXISTS (SELECT 1 FROM Sectores x WHERE x.EventoID = e.ID AND x.Capacidad > 0)) < 2
+    THROW 51017, 'No hay al menos dos eventos en revisión, con sectores, de un organizador sin eventos aprobados.', 1;
+IF (SELECT COUNT(*) FROM Eventos e JOIN Locales l ON l.ID = e.LocalID
+    WHERE l.PropietarioID = @organizador AND e.Estado = 'Publicado'
+      AND e.Fecha >= DATEADD(HOUR, -@horasDespues, @ahora) AND e.Fecha <= DATEADD(HOUR, @horasAntes, @ahora)
+      AND EXISTS (SELECT 1 FROM Entradas en WHERE en.ID_Evento = e.ID AND en.Estado = 'Confirmada'
+                  AND en.FechaIngreso IS NULL)) < 2
+    THROW 51018, 'No hay al menos dos eventos del Organizador con el ingreso abierto y entradas sin usar.', 1;
+IF EXISTS (SELECT 1 FROM Sectores x JOIN Eventos e ON e.ID = x.EventoID JOIN Locales l ON l.ID = e.LocalID
+           GROUP BY e.ID, l.Capacidad HAVING SUM(x.Capacidad) > l.Capacidad)
+    THROW 51019, 'Un evento supera la capacidad de su sede (RN-38).', 1;
+IF EXISTS (SELECT 1 FROM Usuario u JOIN @clientes c ON c.ID = u.ID
+           CROSS APPLY (SELECT COUNT(*) AS n FROM Compras x WHERE x.ID_Usuario = u.ID AND x.Estado = 'Confirmada'
+                        AND x.FechaCompra >= DATEADD(MONTH, -@ventana, @ahora)) h
+           WHERE u.Nivel <> CASE WHEN h.n >= @umbralOro THEN 'Oro' WHEN h.n >= @umbralPlata THEN 'Plata' ELSE 'Bronce' END)
+    THROW 51020, 'Con las compras de los eventos en curso, un cliente no tiene el nivel de su historial.', 1;
 
 COMMIT TRANSACTION;
