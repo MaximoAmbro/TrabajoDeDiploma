@@ -12,6 +12,35 @@ namespace Pruebas
     [TestClass]
     public class PruebasGrupoAPropietario
     {
+        // CP-394 — T-61: Mis locales ocupa el alto disponible y marca la tarjeta elegida.
+        [TestMethod("CP-394: Mis locales usa el alto libre y diferencia la selección")]
+        public void CP394_MisLocalesUsaAltoDisponible()
+        {
+            EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.Organizador();
+                Fake.ComoOrganizador(organizador);
+                foreach (string nombre in new[] { "Local Norte", "Local Sur" })
+                    Negocio.GestorLocales.Instance.Registrar(new Entidades.Local { Nombre = nombre, Direccion = "Rosario", Capacidad = 300, IdPropietario = organizador.Id });
+                using (var form = new Visual.frmMisLocales { IDUsuario = organizador.Id, ClientSize = new Size(1100, 720) })
+                {
+                    Mostrar(form);
+                    var web = ControlDe<Visual.Web.PanelWeb>(form, "localesWeb");
+                    var espera = System.Diagnostics.Stopwatch.StartNew();
+                    while (!web.InicializacionTerminada && espera.Elapsed < TimeSpan.FromSeconds(20)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+                    Assert.IsTrue(web.Preparado && web.Visible, "Mis locales debe usar la vista web.");
+                    Assert.IsTrue(web.Height >= 400, "La lista debe crecer hasta la fila de acciones inferior.");
+                    var script = web.EjecutarScriptAsync("!!document.querySelector('#app .tarjeta.activa')");
+                    var esperaScript = System.Diagnostics.Stopwatch.StartNew();
+                    while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+                    Assert.IsTrue(script.IsCompleted, "WebView2 debe responder la comprobación de selección.");
+                    Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'),
+                        "La tarjeta inicial elegida debe distinguirse en la grilla.");
+                }
+            });
+        }
+
         // CP-386 — T-52: cerrar una ventana secundaria devuelve al menú que la abrió.
         [TestMethod("CP-386: X en ventanas secundarias de Administrador y Organizador vuelve al origen")]
         public void CP386_CerrarSecundariaDevuelveAlMenuOrigen()

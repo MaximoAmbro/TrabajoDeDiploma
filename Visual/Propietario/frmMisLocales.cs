@@ -45,13 +45,24 @@ namespace Visual
             localesWeb.Mensaje += RecibirMensajeLocales;
             Shown += (s, e) =>
             {
-                ColocarTitulo(label2);
-                Disposicion.ExtenderGrilla(dgvLocales, btnVolver);
+                DistribuirContenido();
                 estadoSinLocales.AjustarA(dgvLocales);
                 AjustarWebLocales();
                 localesWeb.Cargar("gestion.html");
             };
-            SizeChanged += (s, e) => AjustarWebLocales();
+            SizeChanged += (s, e) => { DistribuirContenido(); AjustarWebLocales(); };
+        }
+
+        private void DistribuirContenido()
+        {
+            if (!IsHandleCreated || IsDisposed) return;
+            ColocarTitulo(label2);
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+            btnVolver.Top = btnEventosLocal.Top = Math.Max(label2.Bottom + margen,
+                ClientSize.Height - margen - btnVolver.Height);
+            Disposicion.AlinearGrupo(btnVolver, btnEventosLocal);
+            Disposicion.ExtenderGrilla(dgvLocales, btnVolver);
+            estadoSinLocales?.AjustarA(dgvLocales);
         }
 
         private void frmMisLocales_Load(object sender, EventArgs e)
