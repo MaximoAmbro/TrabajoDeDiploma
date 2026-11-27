@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>EventAura · Compra confirmada</title>
+<link rel="stylesheet" href="sistema.css">
+<link rel="stylesheet" href="confirmacion.css">
+<script defer src="entrada-puente.js"></script>
+<script defer src="confirmacion.js"></script>
+</head>
+<body>
+<main class="confirmacion" aria-label="Detalle de compra confirmada">
+  <section class="resumen-compra">
+    <div class="cabecera-exito">
+      <svg class="marca-exito" viewBox="0 0 48 48" role="img" aria-label="Compra confirmada"><circle cx="24" cy="24" r="21"/><path d="m13 24 7 7 15-16"/></svg>
+      <div class="pila pila-2">
+        <p class="n3">Tu compra quedó confirmada</p>
+        <p class="n5 secundario" id="pedido"></p>
+      </div>
+    </div>
+    <div class="detalle" id="detalle" aria-label="Desglose de la compra"></div>
+    <div class="total"><span class="n6 secundario">TOTAL PAGADO</span><strong class="n1 cifra" id="total"></strong></div>
+  </section>
+  <section class="tickets pila pila-5" aria-labelledby="titulo-tickets">
+    <div class="pila pila-2">
+      <h2 class="n3" id="titulo-tickets">Tus entradas</h2>
+      <p class="n5 secundario" id="aviso-ticket"></p>
+    </div>
+    <p class="ubicacion n5" id="carpeta"></p>
+    <p class="n5 secundario" id="tarjeta"></p>
+    <ul class="lista-tickets" id="tickets"></ul>
+    <div class="acciones">
+      <button class="boton boton-secundario oculto" type="button" id="abrir-carpeta">Abrir carpeta</button>
+      <button class="boton boton-primario" type="button" id="aceptar">Volver a eventos</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

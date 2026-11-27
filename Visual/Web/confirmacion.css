@@ -1,0 +1,22 @@
+html, body { width: 100%; height: 100%; overflow: auto; }
+body { min-height: 100%; padding: var(--e6); }
+.confirmacion { width: min(100%, 920px); min-height: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .82fr); align-content: center; gap: var(--e6); }
+.resumen-compra, .tickets { min-width: 0; padding: var(--e6); background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); }
+.resumen-compra { display: flex; flex-direction: column; gap: var(--e6); }
+.cabecera-exito { display: flex; align-items: center; gap: var(--e4); }
+.marca-exito { flex: none; width: 40px; height: 40px; fill: none; stroke: var(--exito-texto); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: exito 240ms ease-out both; }
+.detalle { display: grid; gap: var(--e3); }
+.grupo-detalle-titulo { grid-column: 1 / -1; padding-top: var(--e2); text-transform: uppercase; }
+.grupo-detalle-titulo:first-child { padding-top: 0; }
+.grupo-detalle { display: grid; grid-template-columns: 1fr auto; gap: var(--e4); align-items: baseline; }
+.grupo-detalle strong { font-weight: 600; }
+.grupo-detalle .importe { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total { display: flex; flex-direction: column; gap: var(--e2); padding-top: var(--e4); border-top: 2px solid var(--texto); }
+.total strong { font-variant-numeric: tabular-nums; }
+.ubicacion { padding: var(--e3) var(--e4); background: var(--fondo); border-left: 2px solid var(--borde-control); }
+.lista-tickets { display: grid; gap: var(--e2); }
+.lista-tickets li { padding: var(--e3); background: var(--fondo); overflow-wrap: anywhere; }
+.acciones { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--e3); margin-top: auto; }
+@keyframes exito { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 760px) { body { padding: var(--e4); } .confirmacion { grid-template-columns: 1fr; align-content: start; gap: var(--e4); } .resumen-compra, .tickets { padding: var(--e4); } }
+@media (prefers-reduced-motion: reduce) { .marca-exito { animation: none; } }

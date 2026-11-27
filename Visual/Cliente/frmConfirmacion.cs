@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using Newtonsoft.Json.Linq;
 using Entidades;
 using Negocio;
 
@@ -18,10 +19,17 @@ namespace Visual
         public string AvisoTicket;
 
         private static readonly System.Globalization.CultureInfo Pesos = new System.Globalization.CultureInfo("es-AR");
+        private readonly Web.PanelWeb vistaWeb = new Web.PanelWeb { Name = "confirmacionWeb", Dock = DockStyle.Fill, Visible = false };
 
         public frmConfirmacion()
         {
             InitializeComponent();
+            Controls.Add(vistaWeb);
+            vistaWeb.VistaLista += ActualizarVistaWeb;
+            vistaWeb.VistaNoDisponible += ActualizarVistaWeb;
+            vistaWeb.Mensaje += RecibirMensajeWeb;
+            SizeChanged += (s, e) => AjustarVistaWeb();
+            Shown += (s, e) => { AjustarVistaWeb(); vistaWeb.Cargar("confirmacion.html"); };
             Shown += (s, e) =>
             {
                 lblPedido.Top = lblTitulo.Bottom + Disposicion.Pixeles(this, Tema.Espacio.XS);
@@ -83,6 +91,63 @@ namespace Visual
                     lstArchivos.Items.Add("Código recuperable: " + entrada.CodigoQR);
             }
             ActiveControl = btnAceptar;
+            ActualizarModeloWeb();
+        }
+
+        private void ActualizarModeloWeb()
+        {
+            if (Compra == null) return;
+            Pago pago = GestorCompras.Instance.PagosDe(Compra).LastOrDefault(p => p.Estado == EstadoPago.Aprobado);
+            string PesosTexto(decimal monto) => monto.ToString("C2", Pesos);
+            vistaWeb.Actualizar(new
+            {
+                pedido = lblPedido.Text,
+                total = lblTotalConfirmado.Text.Replace("TOTAL ", string.Empty),
+                carpeta = txtCarpeta.Text,
+                aviso = AvisoTicket,
+                abrirCarpeta = AvisoTicket == null && !string.IsNullOrWhiteSpace(Carpeta) && System.IO.Directory.Exists(Carpeta),
+                tarjeta = pago == null ? null : "Tarjeta terminada en " + pago.Ultimos4,
+                tickets = lstArchivos.Items.Cast<object>().Select(x => Convert.ToString(x)).ToArray(),
+                detalle = new[]
+                {
+                    new { grupo = "Entradas", concepto = "Base entradas", importe = PesosTexto(Compra.BaseEntradas) },
+                    new { grupo = "Entradas", concepto = "Descuento " + Compra.NivelAplicado + " (" + Compra.DescuentoAplicado.ToString("P1", Pesos) + ")", importe = "−" + PesosTexto(Compra.MontoDescuento) },
+                    new { grupo = "Entradas", concepto = "Subtotal entradas", importe = PesosTexto(Compra.BaseEntradas - Compra.MontoDescuento) },
+                    new { grupo = "Servicios", concepto = "Servicios", importe = PesosTexto(Compra.MontoServicios) },
+                    new { grupo = "Servicios", concepto = "Cargo por servicio", importe = PesosTexto(Compra.CargoServicio) },
+                    new { grupo = "Servicios", concepto = "Seguro", importe = PesosTexto(Compra.MontoSeguro) }
+                }
+            });
+        }
+
+        private void AjustarVistaWeb()
+        {
+            if (vistaWeb == null || barraSuperior == null || IsDisposed) return;
+            int arriba = barraSuperior.Visible ? barraSuperior.Bottom : 0;
+            vistaWeb.SetBounds(0, arriba, ClientSize.Width, Math.Max(1, ClientSize.Height - arriba));
+        }
+
+        private void ActualizarVistaWeb()
+        {
+            if (vistaWeb == null || IsDisposed) return;
+            bool disponible = vistaWeb.Preparado;
+            foreach (Control control in Controls)
+                if (!ReferenceEquals(control, vistaWeb) && !ReferenceEquals(control, barraSuperior)) control.Visible = !disponible;
+            vistaWeb.Visible = disponible;
+            if (disponible)
+            {
+                vistaWeb.BringToFront();
+                if (barraSuperior.Visible) barraSuperior.BringToFront();
+            }
+        }
+
+        private void RecibirMensajeWeb(string json)
+        {
+            JObject mensaje;
+            try { mensaje = JObject.Parse(json ?? "{}"); }
+            catch (Newtonsoft.Json.JsonException) { return; }
+            if (mensaje["tipo"]?.ToString() == "abrirCarpeta") btnAbrirCarpeta.PerformClick();
+            else if (mensaje["tipo"]?.ToString() == "aceptar") btnAceptar.PerformClick();
         }
 
         private const int AnchoLinea = 36;
