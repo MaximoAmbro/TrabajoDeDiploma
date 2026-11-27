@@ -19,8 +19,6 @@ namespace Pruebas
             string raiz = RaizRepositorio();
             string exe = Path.Combine(raiz, "Visual", "bin", "Debug", "Visual.exe");
             Assert.IsTrue(File.Exists(exe), "No se encontró el ejecutable compilado: " + exe);
-            CerrarVisualesPrevios(exe);
-
             Process proceso = null;
             try
             {
@@ -44,6 +42,29 @@ namespace Pruebas
                     proceso.Dispose();
                 }
             }
+        }
+
+        // CP-381 — T-65: no matar procesos preexistentes por nombre.
+        [TestMethod("CP-381: Los runners no cierran procesos ajenos")]
+        public void CP381_NoCierraProcesosAjenos()
+        {
+            string raiz = RaizRepositorio();
+            foreach (string nombre in new[] { "EjecutarBateriaSegura.ps1", "CapturarAnexoSemilla.ps1", "CapturarReforma.ps1" })
+            {
+                string fuente = File.ReadAllText(Path.Combine(raiz, "Pruebas", nombre));
+                Assert.IsFalse(Regex.IsMatch(fuente, @"\b(?:Get-Process|Stop-Process|taskkill)\b", RegexOptions.IgnoreCase),
+                    nombre + " no debe buscar ni detener procesos globalmente.");
+            }
+
+            string arranque = File.ReadAllText(Path.Combine(raiz, "Pruebas", "PruebasArranqueYAlcance.cs"));
+            string sinDialogos = File.ReadAllText(Path.Combine(raiz, "Pruebas", "PruebasEjecucionSinDialogos.cs"));
+            string pantallas = File.ReadAllText(Path.Combine(raiz, "Pruebas", "PruebasInteraccionPantallas.cs"));
+            Assert.IsFalse(arranque.Contains("GetProcessesByName"), "CP-209 no debe cerrar una instancia previa de Visual.exe.");
+            StringAssert.Contains(arranque, "Process.Start(new ProcessStartInfo(exe)");
+            StringAssert.Contains(arranque, "proceso.Kill()");
+            Assert.IsFalse(sinDialogos.Contains("GetProcessesByName"), "CP-156 debe detener solo el proceso que inició.");
+            StringAssert.Contains(sinDialogos, "proceso.Kill()");
+            Assert.IsFalse(pantallas.Contains("GetProcessesByName"), "CP-359 y CP-360 no deben cerrar Visual.exe por nombre.");
         }
 
         // CP-210 — RF-01/RF-22, RNF-03: comprobar referencias de navegación y salida de formularios.
@@ -100,23 +121,5 @@ namespace Pruebas
             return directorio.FullName;
         }
 
-        private static void CerrarVisualesPrevios(string exe)
-        {
-            string esperado = Path.GetFullPath(exe);
-            foreach (var proceso in Process.GetProcessesByName("Visual"))
-            {
-                try
-                {
-                    if (string.Equals(Path.GetFullPath(proceso.MainModule.FileName), esperado, StringComparison.OrdinalIgnoreCase))
-                    {
-                        proceso.CloseMainWindow();
-                        if (!proceso.WaitForExit(1500)) proceso.Kill();
-                    }
-                }
-                catch (System.ComponentModel.Win32Exception) { }
-                catch (InvalidOperationException) { }
-                finally { proceso.Dispose(); }
-            }
-        }
     }
 }
