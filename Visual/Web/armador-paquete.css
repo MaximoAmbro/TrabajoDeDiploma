@@ -137,6 +137,9 @@ body { padding: 0; }
 .resumen #confirmar-seguro, .resumen #error { grid-column: 1; }
 .resumen .pila-3 { grid-row: 5; }
 @media (max-height: 760px) and (min-width: 761px) {
+    /* El host de Mi cuenta reserva 544 px a 1100×720; reducir el margen superior
+       mantiene el total y la acción dentro del área visible sin tocar el panel fijo. */
+    .area-web { padding-top: var(--e3); }
     .resumen { height: min(600px, calc(100vh - 184px)); min-height: 0; padding: var(--e4); }
     .resumen > .pila { gap: var(--e2); grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
     .desglose { min-height: 0; }
