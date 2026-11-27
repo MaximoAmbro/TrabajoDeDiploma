@@ -73,3 +73,12 @@ body.verificacion-sesion [data-vista="correo"] { gap: var(--e4); }
 body.verificacion-sesion [data-vista="correo"] .pila-2 { gap: var(--e2); }
 
 @media (max-width: 880px) { .opciones { grid-template-columns: 1fr; } }
+
+@media (max-height: 760px) and (min-width: 881px) {
+  .contenido { padding-top: var(--e5); padding-bottom: var(--e5); }
+  #formulario { gap: var(--e5); }
+  #formulario > fieldset { gap: var(--e3); }
+  #formulario .rejilla-2 { row-gap: var(--e3); }
+  #formulario .campo { gap: var(--e1); }
+  #formulario .fortaleza { gap: var(--e1); }
+}

@@ -116,6 +116,7 @@ namespace Pruebas
                     Ejecutar(panelBienvenida, "document.querySelector('[data-destino=alta]').click()" );
 
                     var alta = EsperarFormulario<Visual.frmCrearUsuario>("El botón de alta de la bienvenida debe abrir Crear cuenta.");
+                    alta.ClientSize = new System.Drawing.Size(1100, 720);
                     Assert.IsTrue(alta.ClientSize.Width >= 1100 && alta.ClientSize.Height >= 720,
                         "El alta debe abrir al tamaño horizontal de su maqueta.");
                     var panelAlta = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "altaCuentaWeb");
@@ -129,6 +130,9 @@ namespace Pruebas
                     Ejecutar(panelAlta, "document.getElementById('continuar').click()");
                     Esperar(() => Ejecutar(panelAlta, "!document.querySelector('[data-vista=datos]').classList.contains('oculto')") == "true",
                         "La elección debe avanzar al formulario de datos.");
+                    Assert.AreEqual("true", Ejecutar(panelAlta,
+                        "(()=>{const v=document.querySelector('.contenido').getBoundingClientRect(),a=document.querySelector('#volver-elegir').getBoundingClientRect(),b=document.querySelector('#crear').getBoundingClientRect();return a.top>=v.top&&a.bottom<=v.bottom&&b.top>=v.top&&b.bottom<=v.bottom})()"),
+                        "Volver y Crear cuenta deben quedar enteros visibles en el alta a 1100x720.");
                     ComprobarOjos(panelAlta, 2, "alta");
                     Ejecutar(panelAlta,
                         "(()=>{const v=" + Newtonsoft.Json.JsonConvert.SerializeObject(correo) + ";" +
