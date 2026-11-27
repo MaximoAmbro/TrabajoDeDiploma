@@ -398,6 +398,34 @@ namespace Pruebas
                 }
             });
         }
+
+        // CP-393 — T-64: la verificación en sesión ocupa todo el ancho y deja el código visible.
+        [TestMethod("CP-393: Verificar correo en sesión usa todo el área y muestra el campo")]
+        public void CP393_VerificacionSesionSinPanelVacio()
+        {
+            var emisorAnterior = SeleccionEnviadorCodigos.Actual;
+            SeleccionEnviadorCodigos.Actual = new Visual.EnviadorSimulado();
+            try
+            {
+                InterfazGrupoA.EnSta(() =>
+                {
+                    Fake.Limpiar();
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    Fake.ComoCliente(cliente);
+                    using (var form = new Visual.frmCrearUsuario { ClientSize = new Size(1200, 760) })
+                    {
+                        form.ConfigurarVerificacionSesion(cliente.Id, cliente.Mail, () => { });
+                        InterfazGrupoA.Mostrar(form);
+                        var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "altaCuentaWeb");
+                        Esperar(() => panel.Preparado && panel.Visible, "Verificar correo debe usar la vista web.");
+                        Assert.AreEqual("true", Ejecutar(panel,
+                            "(()=>{const e=document.querySelector('.entrada'),c=document.querySelector('.contenido').getBoundingClientRect(),i=document.querySelector('#codigo-correo').getBoundingClientRect(),b=document.querySelector('#confirmar-correo').getBoundingClientRect();return document.body.classList.contains('verificacion-sesion')&&c.width>innerWidth*.9&&i.top>=c.top&&i.bottom<=c.bottom&&b.bottom<=c.bottom})()"),
+                            "El correo, el campo y la acción deben ocupar el área ancha del shell sin una columna vacía.");
+                    }
+                });
+            }
+            finally { SeleccionEnviadorCodigos.Actual = emisorAnterior; }
+        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.
