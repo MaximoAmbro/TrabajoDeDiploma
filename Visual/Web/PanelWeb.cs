@@ -19,7 +19,7 @@ namespace Visual.Web
             Text = "Cargando vista…",
             TextAlign = ContentAlignment.MiddleCenter,
             ForeColor = Tema.TextoSecundario,
-            BackColor = Tema.Superficie
+            BackColor = Tema.Fondo
         };
 
         public bool Preparado { get; private set; }
@@ -58,7 +58,8 @@ namespace Visual.Web
         public PanelWeb()
         {
             Dock = DockStyle.Fill;
-            BackColor = Tema.Superficie;
+            BackColor = Tema.Fondo;
+            estadoCarga.BackColor = BackColor;
             TabStop = false;
             Controls.Add(estadoCarga);
         }
@@ -75,9 +76,11 @@ namespace Visual.Web
                 var tipo = Type.GetType("Visual.Web.PanelWebMotor, " + ensamblado, true);
                 motor = Activator.CreateInstance(tipo);
                 var control = (Control)motor;
+                control.BackColor = BackColor;
                 control.Dock = DockStyle.Fill;
                 Controls.Add(control);
                 control.BringToFront();
+                estadoCarga.BringToFront();
                 Vincular("VistaLista", _ =>
                 {
                     Preparado = true;

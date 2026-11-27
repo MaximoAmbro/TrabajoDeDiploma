@@ -108,6 +108,19 @@ namespace Visual
             catch (UnauthorizedAccessException) { System.Diagnostics.Trace.WriteLine("Sin permiso para escribir el registro de cierres de EventAura."); }
         }
 
+        public static void RegistrarCarga(string pantalla, int milisegundos)
+        {
+            try
+            {
+                string carpeta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura");
+                Directory.CreateDirectory(carpeta);
+                string linea = DateTime.Now.ToString("O") + " [carga] pantalla=" + pantalla + " ms=" + Math.Max(0, milisegundos) + Environment.NewLine;
+                lock (escritura) File.AppendAllText(Path.Combine(carpeta, "errores.log"), linea);
+            }
+            catch (IOException) { System.Diagnostics.Trace.WriteLine("No se pudo registrar la carga de la vista."); }
+            catch (UnauthorizedAccessException) { System.Diagnostics.Trace.WriteLine("Sin permiso para registrar la carga de la vista."); }
+        }
+
         public static string MensajeParaUsuario(Exception ex)
         {
             if (ex is Negocio.ReglaNegocioException regla) return regla.Message;

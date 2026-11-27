@@ -301,6 +301,46 @@ namespace Pruebas
                 }
             });
         }
+
+        // CP-390 — El motor WebView2 y el primer plano de carga se comparten entre pantallas.
+        [TestMethod("CP-390: Las vistas web comparten entorno y registran su carga")]
+        public void CP390_EntornoWebCompartidoYCargaRegistrada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                object entornoBienvenida;
+                using (var bienvenida = new Visual.frmBienvenida())
+                {
+                    InterfazGrupoA.Mostrar(bienvenida);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(bienvenida, "bienvenidaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Bienvenida debe mostrar el contenido después del primer pintado.");
+                    entornoBienvenida = EntornoDelPanel(panel);
+                    Assert.AreEqual(Visual.Tema.Fondo, panel.BackColor, "El marco nativo debe usar el fondo del sistema visual.");
+                }
+
+                using (var acceso = new Visual.frmInicio())
+                {
+                    InterfazGrupoA.Mostrar(acceso);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Acceso debe mostrar su contenido sin fondo negro.");
+                    Assert.AreSame(entornoBienvenida, EntornoDelPanel(panel), "Bienvenida y Acceso deben usar el mismo CoreWebView2Environment.");
+                }
+
+                string registro = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "errores.log");
+                Assert.IsTrue(File.Exists(registro) && File.ReadAllText(registro).Contains("[carga] pantalla=bienvenida ms="),
+                    "La primera vista debe registrar su tiempo de carga en errores.log.");
+                Assert.IsTrue(File.ReadAllText(registro).Contains("[carga] pantalla=acceso ms="),
+                    "Cada vista debe registrar su tiempo de carga en errores.log.");
+            });
+        }
+
+        private static object EntornoDelPanel(Visual.Web.PanelWeb panel)
+        {
+            object motor = typeof(Visual.Web.PanelWeb).GetField("motor", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(panel);
+            object navegador = motor.GetType().GetField("navegador", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(motor);
+            object core = navegador.GetType().GetProperty("CoreWebView2").GetValue(navegador, null);
+            return core.GetType().GetProperty("Environment").GetValue(core, null);
+        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.

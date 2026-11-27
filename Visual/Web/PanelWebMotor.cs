@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,9 +16,8 @@ namespace Visual.Web
     public sealed class PanelWebMotor : UserControl
     {
         private const string Origen = "https://eventaura.local/";
-        [ThreadStatic]
+        private static readonly object bloqueoEntorno = new object();
         private static Task<CoreWebView2Environment> entorno;
-        [ThreadStatic]
         private static string perfilWebPrueba;
         private WebView2 navegador;
         private Uri pagina;
@@ -25,13 +25,22 @@ namespace Visual.Web
         private int version;
         private bool cargada;
         private bool fallida;
+        private bool mostrada;
+        private Stopwatch relojCarga;
+
+        static PanelWebMotor()
+        {
+            // Evita el primer destello blanco que WebView2 puede mostrar antes de aplicar
+            // DefaultBackgroundColor; se limita al proceso y al fondo opaco de las vistas.
+            Environment.SetEnvironmentVariable("WEBVIEW2_DEFAULT_BACKGROUND_COLOR", Tema.Fondo.ToArgb().ToString("X8"), EnvironmentVariableTarget.Process);
+        }
 
         public event Action<object> VistaLista;
         public event Action<object> VistaNoDisponible;
         public event Action<object> Mensaje;
         public event Action<object> Escape;
 
-        public PanelWebMotor() { BackColor = Tema.Superficie; }
+        public PanelWebMotor() { BackColor = Tema.Fondo; }
 
         public Task CapturarAsync(Stream imagen) =>
             navegador.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, imagen);
@@ -43,29 +52,17 @@ namespace Visual.Web
         public async void Cargar(string archivo)
         {
             if (pagina != null || fallida) return;
+            relojCarga = Stopwatch.StartNew();
             pagina = new Uri(Origen + Path.GetFileName(archivo));
             string carpeta = Path.Combine(Path.GetDirectoryName(typeof(PanelWebMotor).Assembly.Location), "Web");
             try
             {
                 if (!File.Exists(Path.Combine(carpeta, Path.GetFileName(archivo)))) throw new FileNotFoundException(archivo);
-                navegador = new WebView2 { Dock = DockStyle.Fill };
+                // Se deja visible para que Chromium pinte; PanelWeb conserva el marco nativo por encima
+                // hasta recibir VistaLista después de dos frames de requestAnimationFrame.
+                navegador = new WebView2 { Dock = DockStyle.Fill, Visible = true, DefaultBackgroundColor = Tema.Fondo };
                 Controls.Add(navegador);
-                if (entorno == null || entorno.IsFaulted)
-                {
-                    string perfilPruebas = Environment.GetEnvironmentVariable("EVENTAURA_WEBVIEW2_USER_DATA");
-                    string carpetaDatos;
-                    if (string.IsNullOrWhiteSpace(perfilPruebas))
-                        carpetaDatos = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "WebView2");
-                    else
-                    {
-                        if (perfilWebPrueba == null)
-                            perfilWebPrueba = Path.Combine(perfilPruebas, Guid.NewGuid().ToString("N"));
-                        carpetaDatos = perfilWebPrueba;
-                    }
-                    entorno = CoreWebView2Environment.CreateAsync(null, carpetaDatos,
-                        new CoreWebView2EnvironmentOptions("--disable-background-networking --disable-component-update --disable-sync --no-pings"));
-                }
-                await navegador.EnsureCoreWebView2Async(await entorno);
+                await navegador.EnsureCoreWebView2Async(await ObtenerEntornoCompartido());
                 if (IsDisposed || fallida) return;
                 var core = navegador.CoreWebView2;
                 core.SetVirtualHostNameToFolderMapping("eventaura.local", carpeta, CoreWebView2HostResourceAccessKind.Deny);
@@ -127,12 +124,53 @@ namespace Visual.Web
                     Desactivar(new InvalidOperationException("WebView2 did not render data: " + (respuesta ?? "<null>")));
                     return;
                 }
-                VistaLista?.Invoke(null);
+                if (!mostrada)
+                {
+                    await EsperarPrimerPintado();
+                    if (IsDisposed || fallida || actual != version) return;
+                    mostrada = true;
+                    ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)(relojCarga?.ElapsedMilliseconds ?? 0));
+                    VistaLista?.Invoke(null);
+                }
             }
             catch (Exception error)
             {
                 Desactivar(error);
             }
+        }
+
+        private static Task<CoreWebView2Environment> ObtenerEntornoCompartido()
+        {
+            lock (bloqueoEntorno)
+            {
+                if (entorno != null && !entorno.IsFaulted) return entorno;
+                string perfilPruebas = Environment.GetEnvironmentVariable("EVENTAURA_WEBVIEW2_USER_DATA");
+                string carpetaDatos;
+                if (string.IsNullOrWhiteSpace(perfilPruebas))
+                    carpetaDatos = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "WebView2");
+                else
+                {
+                    if (perfilWebPrueba == null)
+                        perfilWebPrueba = Path.Combine(perfilPruebas, Guid.NewGuid().ToString("N"));
+                    carpetaDatos = perfilWebPrueba;
+                }
+                entorno = CoreWebView2Environment.CreateAsync(null, carpetaDatos,
+                    new CoreWebView2EnvironmentOptions("--disable-background-networking --disable-component-update --disable-sync --no-pings"));
+                return entorno;
+            }
+        }
+
+        private async Task EsperarPrimerPintado()
+        {
+            await navegador.ExecuteScriptAsync("(()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.dataset.eventAuraPintada='true'));return true})()");
+            var espera = Stopwatch.StartNew();
+            while (!IsDisposed && !fallida && espera.ElapsedMilliseconds < 2000)
+            {
+                await Task.Delay(16);
+                string pintada = await navegador.ExecuteScriptAsync("document.documentElement.dataset.eventAuraPintada==='true'");
+                if (pintada == "true") return;
+            }
+            throw new TimeoutException("La vista web no completó su primer pintado en 2 segundos.");
         }
 
         private void Recibir(object sender, CoreWebView2WebMessageReceivedEventArgs e)
