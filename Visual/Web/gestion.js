@@ -42,7 +42,7 @@ function dibujarLocales(m) {
 function dibujarEventosLocal(m) {
   app.replaceChildren(); const s = seccion("Eventos del local");
   if (m.local) s.append(nodo("p", "secundario", m.local));
-  const grilla = nodo("div", "grilla");
+  const grilla = nodo("div", "grilla eventos-local");
   (m.eventos || []).forEach(e => {
     const t = nodo("button", "tarjeta seleccionable" + (e.id === m.seleccionado ? " activa" : "")); t.type = "button";
     t.addEventListener("click", () => enviar({ tipo: "eventoLocal", id: e.id }));
@@ -50,7 +50,14 @@ function dibujarEventosLocal(m) {
     if (e.motivo) t.append(nodo("span", "secundario", "Motivo: " + e.motivo)); grilla.append(t);
   });
   if (!m.eventos || !m.eventos.length) grilla.append(estadoVacio("Todavía no hay eventos en este local.", "Agregar evento", "agregar"));
-  s.append(grilla); app.append(s);
+  const acciones = nodo("div", "acciones-gestion");
+  [["Volver", "volver", "accion accion-neutra"], ["Eliminar evento", "eliminar", "accion accion-neutra"],
+    ["Administrar evento", "administrar", "accion accion-neutra"], ["Agregar evento", "agregar", "accion"]].forEach(([texto, accion, clase]) => {
+    const boton = nodo("button", clase, texto); boton.type = "button";
+    boton.disabled = (accion === "eliminar" || accion === "administrar") && !m.seleccionado;
+    boton.addEventListener("click", () => enviar({ tipo: "accionEventoLocal", accion, id: m.seleccionado })); acciones.append(boton);
+  });
+  s.append(grilla, acciones); app.append(s);
 }
 function dibujarControlIngreso(m) {
   app.replaceChildren(); const s = seccion("Control de ingreso");

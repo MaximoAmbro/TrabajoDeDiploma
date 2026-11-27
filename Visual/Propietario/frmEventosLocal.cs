@@ -24,22 +24,7 @@ namespace Visual.Vendedor
             InitializeComponent();
             Shown += (s, e) =>
             {
-                ColocarTitulo(label2);
-                Disposicion.AlinearGrupo(btnVolver, btnEliminarEvento, btnAdministrarEvento, btnAgregarEvento);
-                int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
-                ClientSize = new System.Drawing.Size(Math.Max(ClientSize.Width, btnAgregarEvento.Right + margen), ClientSize.Height);
-                int separacion = Disposicion.Pixeles(this, Tema.Espacio.XL);
-                int finalEncabezado = label2.Bottom;
-                if (!string.IsNullOrWhiteSpace(lblNombre.Text))
-                {
-                    lblNombre.Font = Tema.Cuerpo;
-                    lblNombre.Left = label2.Left;
-                    lblNombre.Top = label2.Bottom + Disposicion.Pixeles(this, Tema.Espacio.S);
-                    lblNombre.Height = lblNombre.GetPreferredSize(new System.Drawing.Size(lblNombre.Width, 0)).Height;
-                    finalEncabezado = lblNombre.Bottom;
-                }
-                dgvEventos.Top = finalEncabezado + separacion;
-                Disposicion.ExtenderGrilla(dgvEventos, btnVolver);
+                DistribuirContenidoEventos();
                 estadoSinEventos.AjustarA(dgvEventos);
                 dgvEventos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                 AjustarWebEventos();
@@ -51,7 +36,7 @@ namespace Visual.Vendedor
             eventosWeb.VistaNoDisponible += ActualizarVistaEventos;
             eventosWeb.Escape += () => { Message m = default(Message); ProcessCmdKey(ref m, Keys.Escape); };
             eventosWeb.Mensaje += RecibirMensajeEventos;
-            SizeChanged += (s, e) => AjustarWebEventos();
+            SizeChanged += (s, e) => { DistribuirContenidoEventos(); AjustarWebEventos(); };
             AcceptButton = btnAgregarEvento;
             dgvEventos.KeyDown += (s, e) =>
             {
@@ -67,6 +52,30 @@ namespace Visual.Vendedor
             estadoSinEventos.Cargar("Todavía no hay eventos en este local. Creá uno para empezar a ofrecer entradas.", "Agregar evento");
             estadoSinEventos.Accion += () => btnAgregarEvento.PerformClick();
             Controls.Add(estadoSinEventos);
+        }
+
+        private void DistribuirContenidoEventos()
+        {
+            if (!IsHandleCreated || IsDisposed) return;
+            ColocarTitulo(label2);
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+            Disposicion.AlinearGrupo(btnVolver, btnEliminarEvento, btnAdministrarEvento, btnAgregarEvento);
+            ClientSize = new System.Drawing.Size(Math.Max(ClientSize.Width, btnAgregarEvento.Right + margen), ClientSize.Height);
+            btnVolver.Top = btnEliminarEvento.Top = btnAdministrarEvento.Top = btnAgregarEvento.Top =
+                Math.Max(label2.Bottom + margen, ClientSize.Height - margen - btnVolver.Height);
+            int finalEncabezado = label2.Bottom;
+            if (!string.IsNullOrWhiteSpace(NombreLocal))
+            {
+                lblNombre.Font = Tema.Cuerpo;
+                lblNombre.Left = label2.Left;
+                lblNombre.Top = label2.Bottom + Disposicion.Pixeles(this, Tema.Espacio.S);
+                lblNombre.Height = lblNombre.GetPreferredSize(new System.Drawing.Size(lblNombre.Width, 0)).Height;
+                finalEncabezado = lblNombre.Bottom;
+            }
+            int separacion = Disposicion.Pixeles(this, Tema.Espacio.XL);
+            dgvEventos.Top = finalEncabezado + separacion;
+            Disposicion.ExtenderGrilla(dgvEventos, btnVolver);
+            estadoSinEventos?.AjustarA(dgvEventos);
         }
 
         private void frmEventosLocal_Load(object sender, EventArgs e)
@@ -179,6 +188,7 @@ namespace Visual.Vendedor
             label2.Text = "Eventos del local";
             label2.Visible = !web;
             lblNombre.Visible = !web;
+            btnVolver.Visible = btnEliminarEvento.Visible = btnAdministrarEvento.Visible = btnAgregarEvento.Visible = !web;
             eventosWeb.Visible = web;
             avisoWeb.Visible = eventosWeb.InicializacionTerminada && !web;
             // La grilla conserva su ruta de teclado y queda cubierta por el panel web.
@@ -202,6 +212,20 @@ namespace Visual.Vendedor
         {
             var tipo = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"tipo\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
             if (!tipo.Success) return;
+            if (tipo.Groups[1].Value == "accionEventoLocal")
+            {
+                string accion = System.Text.RegularExpressions.Regex.Match(texto, "\\\"accion\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"").Groups[1].Value;
+                if (accion == "volver") { btnVolver.PerformClick(); return; }
+                if (accion == "agregar") { btnAgregarEvento.PerformClick(); return; }
+                var seleccionado = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
+                if (!seleccionado.Success || !int.TryParse(seleccionado.Groups[1].Value, out int id)) return;
+                var filaElegida = dgvEventos.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => Convert.ToInt32(r.Cells["ID"].Value) == id);
+                if (filaElegida == null) return;
+                filaElegida.Selected = true; dgvEventos.CurrentCell = filaElegida.Cells["Nombre"];
+                if (accion == "administrar") btnAdministrarEvento.PerformClick();
+                else if (accion == "eliminar") btnEliminarEvento.PerformClick();
+                return;
+            }
             if (tipo.Groups[1].Value == "agregar") { btnAgregarEvento.PerformClick(); return; }
             var id = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
             if (tipo.Groups[1].Value != "eventoLocal" || !id.Success || !int.TryParse(id.Groups[1].Value, out int eventoId)) return;

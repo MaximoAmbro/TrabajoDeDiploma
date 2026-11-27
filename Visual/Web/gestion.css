@@ -4,6 +4,8 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 .seccion { display: grid; gap: var(--e2); min-width: 0; }
 .encabezado { margin: 0; color: var(--texto-secundario); font: var(--n6); letter-spacing: var(--n6-ls); text-transform: uppercase; }
 .grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--ancho-lateral), 1fr)); gap: var(--e2); align-content: start; }
+.eventos-local { grid-auto-rows: minmax(128px, auto); }
+.acciones-gestion { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--e2); padding-top: var(--e3); }
 .tarjeta { min-width: 0; padding: var(--e3); border: 1px solid var(--borde); border-radius: var(--radio-tarjeta);
     background: var(--superficie); display: grid; gap: var(--e2); transition: background-color var(--transicion), border-color var(--transicion); }
 .tarjeta:hover { background: var(--fondo); border-color: var(--texto-secundario); }
@@ -26,7 +28,7 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 .accion:active { background: var(--primario-presionado); }
 .seleccionable { width: 100%; color: var(--texto); text-align: left; cursor: pointer; }
 .etiqueta { width: max-content; padding: var(--e1) var(--e2); border: 1px solid var(--borde); border-radius: var(--radio-control);
-    color: var(--texto-secundario); font: var(--n5); }
+    color: var(--texto-secundario); font: var(--n5); white-space: nowrap; }
 .formulario { display: grid; grid-template-columns: minmax(var(--ancho-lateral), 1fr) minmax(var(--ancho-lateral), 1fr) auto; gap: var(--e3); align-items: end; }
 .campo { display: grid; gap: var(--e1); color: var(--texto-secundario); }
 .campo input, .campo select, .campo textarea { min-width: 0; min-height: var(--alto-control); padding: 0 var(--e2); border: 1px solid var(--borde-control);

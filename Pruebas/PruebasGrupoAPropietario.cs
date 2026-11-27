@@ -41,6 +41,38 @@ namespace Pruebas
             });
         }
 
+        // CP-395 — T-62: la grilla de eventos del local llega hasta las acciones inferiores.
+        [TestMethod("CP-395: Eventos del local muestra estados completos en toda la grilla")]
+        public void CP395_EventosDelLocalSinCorteInferior()
+        {
+            EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.Organizador();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                using (var form = new Visual.Vendedor.frmEventosLocal
+                {
+                    IDUsuario = organizador.Id, IDlocal = evento.IdLocal, NombreUsuario = organizador.Mail,
+                    NombreLocal = "Local de eventos", ClientSize = new Size(1100, 720)
+                })
+                {
+                    Mostrar(form);
+                    var web = ControlDe<Visual.Web.PanelWeb>(form, "eventosLocalWeb");
+                    var espera = System.Diagnostics.Stopwatch.StartNew();
+                    while (!web.InicializacionTerminada && espera.Elapsed < TimeSpan.FromSeconds(20)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+                    Assert.IsTrue(web.Preparado && web.Visible, "Eventos del local debe usar la vista web.");
+                    Assert.IsTrue(web.Height >= 400, "La grilla debe extenderse hasta las acciones inferiores.");
+                    Assert.IsFalse(ControlDe<Button>(form, "btnAgregarEvento").Visible, "La fila de acciones WinForms no debe duplicarse debajo de las tarjetas web.");
+                    var script = web.EjecutarScriptAsync("(()=>{const e=document.querySelector('.eventos-local .etiqueta');return !!e&&e.textContent==='Publicado'&&!!document.querySelector('.acciones-gestion')&&e.getBoundingClientRect().bottom<=document.querySelector('#app').getBoundingClientRect().bottom})()");
+                    var esperaScript = System.Diagnostics.Stopwatch.StartNew();
+                    while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+                    Assert.IsTrue(script.IsCompleted, "WebView2 debe responder la medida de la etiqueta.");
+                    Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "La etiqueta de estado debe verse completa en la tarjeta.");
+                }
+            });
+        }
+
         // CP-386 — T-52: cerrar una ventana secundaria devuelve al menú que la abrió.
         [TestMethod("CP-386: X en ventanas secundarias de Administrador y Organizador vuelve al origen")]
         public void CP386_CerrarSecundariaDevuelveAlMenuOrigen()

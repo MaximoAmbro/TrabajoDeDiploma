@@ -102,7 +102,7 @@ namespace Visual.Vendedor
             this.btnAdministrarEvento.Name = "btnAdministrarEvento";
             this.btnAdministrarEvento.Size = new System.Drawing.Size(224, 40);
             this.btnAdministrarEvento.TabIndex = 47;
-            this.btnAdministrarEvento.Text = "Administrar Evento";
+            this.btnAdministrarEvento.Text = "Administrar evento";
             this.btnAdministrarEvento.Click += new System.EventHandler(this.btnAdministrarEvento_Click);
             // 
             // btnAgregarEvento
@@ -113,7 +113,7 @@ namespace Visual.Vendedor
             this.btnAgregarEvento.Name = "btnAgregarEvento";
             this.btnAgregarEvento.Size = new System.Drawing.Size(208, 40);
             this.btnAgregarEvento.TabIndex = 48;
-            this.btnAgregarEvento.Text = "Agregar Evento";
+            this.btnAgregarEvento.Text = "Agregar evento";
             this.btnAgregarEvento.Click += new System.EventHandler(this.btnAgregarEvento_Click);
             // 
             // frmEventosLocal
