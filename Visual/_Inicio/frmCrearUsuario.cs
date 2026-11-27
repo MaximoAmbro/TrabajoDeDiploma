@@ -17,6 +17,8 @@ namespace Visual
     public partial class frmCrearUsuario : FormularioEventAura
     {
         private readonly bool _altaAdministrador;
+        private Button _ojoAdminClave;
+        private Button _ojoAdminConfirmacion;
         private Componentes.IndicadorFortaleza _fortaleza;
         private readonly Web.PanelWeb _altaWeb = new Web.PanelWeb { Name = "altaCuentaWeb", Visible = false };
         private string _mailPendiente;
@@ -31,6 +33,14 @@ namespace Visual
         {
             _altaAdministrador = altaAdministrador;
             InitializeComponent();
+            if (_altaAdministrador)
+            {
+                _ojoAdminClave = CrearOjoWinForms(TxtPassword);
+                _ojoAdminConfirmacion = CrearOjoWinForms(TxtConfirmpassword);
+                Controls.Add(_ojoAdminClave);
+                Controls.Add(_ojoAdminConfirmacion);
+                checkbxShowPass.Visible = false;
+            }
             if (!_altaAdministrador)
             {
                 MinimumSize = new Size(1000, 680);
@@ -72,19 +82,27 @@ namespace Visual
                 label1.Left = (ClientSize.Width - label1.Width) / 2;
                 int Px(int medida) => Disposicion.Pixeles(this, medida);
                 ClientSize = new Size(Math.Max(1100, ClientSize.Width), Math.Max(720, ClientSize.Height));
-                int izquierda = Math.Max(Px(Tema.Espacio.XXL), (ClientSize.Width - Px(2 * Tema.AnchoCampo + Tema.Espacio.L)) / 2);
-                int derecha = izquierda + Px(Tema.AnchoCampo + Tema.Espacio.L);
+                int anchoGrupo = Px(Tema.AnchoCampo + (_altaAdministrador ? 48 : 0));
+                int izquierda = Math.Max(Px(Tema.Espacio.XXL), (ClientSize.Width - Px(2 * Tema.AnchoCampo + Tema.Espacio.L) - (_altaAdministrador ? Px(96) : 0)) / 2);
+                int derecha = izquierda + anchoGrupo + Px(Tema.Espacio.L);
                 txtNombre.Left = txtmail.Left = TxtPassword.Left = izquierda;
                 txtApellido.Left = TxtConfirmpassword.Left = derecha;
                 ColocarCampo(label6, txtNombre);
                 ColocarCampo(label5, txtApellido);
                 ColocarCampo(lblmail, txtmail);
-                txtmail.Width = Px(2 * Tema.AnchoCampo + Tema.Espacio.L);
+                txtmail.Width = Px(2 * Tema.AnchoCampo + Tema.Espacio.L) + (_altaAdministrador ? Px(96) : 0);
                 ColocarCampo(label3, TxtPassword);
                 ColocarCampo(label4, TxtConfirmpassword);
                 _fortaleza.SetBounds(TxtPassword.Left, TxtPassword.Bottom + Px(Tema.Espacio.S), TxtPassword.Width, Px(Tema.Espacio.XL));
                 checkbxShowPass.Location = new Point(TxtPassword.Left, _fortaleza.Bottom + Px(Tema.Espacio.L));
-                btnregistrarse.SetBounds(TxtPassword.Left, checkbxShowPass.Bottom + Px(Tema.Espacio.XL),
+                if (_altaAdministrador)
+                {
+                    _ojoAdminClave.SetBounds(TxtPassword.Right + Px(Tema.Espacio.S), TxtPassword.Top + (TxtPassword.Height - Px(Tema.AltoBoton)) / 2, Px(Tema.AltoBoton), Px(Tema.AltoBoton));
+                    _ojoAdminConfirmacion.SetBounds(TxtConfirmpassword.Right + Px(Tema.Espacio.S), TxtConfirmpassword.Top + (TxtConfirmpassword.Height - Px(Tema.AltoBoton)) / 2, Px(Tema.AltoBoton), Px(Tema.AltoBoton));
+                    checkbxShowPass.Visible = false;
+                }
+                int topAccion = _altaAdministrador ? _fortaleza.Bottom + Px(Tema.Espacio.XL) : checkbxShowPass.Bottom + Px(Tema.Espacio.XL);
+                btnregistrarse.SetBounds(TxtPassword.Left, topAccion,
                     TxtPassword.Width, Px(Tema.AltoBoton));
                 lblyatengocuen.Location = new Point(TxtConfirmpassword.Left, btnregistrarse.Top);
                 ClientSize = new Size(ClientSize.Width, Math.Max(720, btnregistrarse.Bottom + Px(Tema.Espacio.XXL)));
@@ -97,6 +115,35 @@ namespace Visual
                 lblyatengocuen.Text = "Volver a administración";
             }
             Tema.ComoEnlace(lblyatengocuen);
+        }
+
+        private static Button CrearOjoWinForms(TextBox campo)
+        {
+            var ojo = new Button
+            {
+                Name = campo.Name + "Ojo",
+                Text = "◉",
+                AccessibleName = "Mostrar contraseña",
+                AccessibleDescription = "Muestra u oculta la contraseña de " + campo.AccessibleName,
+                AccessibleRole = AccessibleRole.PushButton,
+                TabStop = true,
+                Size = new Size(40, 40),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Tema.Superficie,
+                ForeColor = Tema.TextoSecundario,
+                UseVisualStyleBackColor = false
+            };
+            ojo.FlatAppearance.BorderColor = Tema.BordeControl;
+            ojo.FlatAppearance.BorderSize = 1;
+            ojo.Click += (s, e) =>
+            {
+                bool mostrar = campo.UseSystemPasswordChar;
+                campo.UseSystemPasswordChar = !mostrar;
+                ojo.AccessibleName = mostrar ? "Ocultar contraseña" : "Mostrar contraseña";
+                ojo.AccessibleDescription = ojo.AccessibleName + " del campo " + campo.Name;
+                ojo.AccessibleDefaultActionDescription = ojo.AccessibleName;
+            };
+            return ojo;
         }
 
         public void ConfigurarVerificacionSesion(int idUsuario, string correo, Action alCompletar)

@@ -271,6 +271,33 @@ namespace Pruebas
             });
         }
 
+        // CP-401 — T-70: el alta de administrador reemplaza la casilla por ojos accesibles.
+        [TestMethod("CP-401: Crear administrador usa ojos de contraseña accesibles")]
+        public void CP401_OjosEnAltaAdministrador()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmCrearUsuario(true) { ClientSize = new Size(1100, 720) })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    Assert.IsFalse(InterfazGrupoA.ControlDe<CheckBox>(form, "checkbxShowPass").Visible,
+                        "La casilla Mostrar contraseña no debe aparecer en Crear administrador.");
+                    foreach (string nombre in new[] { "TxtPassword", "TxtConfirmpassword" })
+                    {
+                        var ojo = InterfazGrupoA.ControlDe<Button>(form, nombre + "Ojo");
+                        var campo = InterfazGrupoA.ControlDe<TextBox>(form, nombre);
+                        Assert.IsTrue(ojo.Visible && ojo.TabStop && ojo.AccessibleRole == AccessibleRole.PushButton);
+                        Assert.AreEqual("Mostrar contraseña", ojo.AccessibleName);
+                        ojo.PerformClick();
+                        Assert.IsFalse(campo.UseSystemPasswordChar, "El ojo debe mostrar el campo correspondiente.");
+                        Assert.AreEqual("Ocultar contraseña", ojo.AccessibleName);
+                        Assert.IsTrue(ojo.Visible, "El ojo debe seguir visible mientras se muestra la contraseña.");
+                    }
+                }
+            });
+        }
+
         private static void Esperar(Func<bool> condicion, string mensaje)
         {
             var reloj = Stopwatch.StartNew();
