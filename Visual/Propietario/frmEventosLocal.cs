@@ -227,8 +227,8 @@ namespace Visual.Vendedor
                 return;
             }
             if (tipo.Groups[1].Value == "agregar") { btnAgregarEvento.PerformClick(); return; }
-            var id = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
-            if (tipo.Groups[1].Value != "eventoLocal" || !id.Success || !int.TryParse(id.Groups[1].Value, out int eventoId)) return;
+            var idEventoMatch = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
+            if (tipo.Groups[1].Value != "eventoLocal" || !idEventoMatch.Success || !int.TryParse(idEventoMatch.Groups[1].Value, out int eventoId)) return;
             var fila = dgvEventos.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => Convert.ToInt32(r.Cells["ID"].Value) == eventoId);
             if (fila != null) { fila.Selected = true; dgvEventos.CurrentCell = fila.Cells["Nombre"]; }
             ActualizarModeloEventos();
