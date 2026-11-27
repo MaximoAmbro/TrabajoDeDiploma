@@ -50,23 +50,18 @@ namespace Visual
                 ProcessCmdKey(ref mensaje, Keys.Escape);
             };
             avisoWeb.Text = "Vista web no disponible. El reporte se muestra en la tabla.";
-            SizeChanged += (s, e) => ActualizarVistaWeb();
+            SizeChanged += (s, e) => AjustarRepartoVertical();
             Shown += (s, e) =>
             {
                 Disposicion.AjustarAreaVisible(this);
                 Disposicion.LimitarAncho(lblLectura);
-                int pie = Math.Min(btnExportar.Top, btnVolver.Top);
-                lblLectura.Height = Math.Min(lblLectura.Height,
-                    Math.Max(0, pie - lblLectura.Top - Disposicion.Pixeles(this, Tema.Espacio.S)));
                 foreach (Control selector in new Control[] { cmbReporte, cmbFiltro, dtpDesde, dtpHasta, dtpCorte })
                     Tema.EstiloSelector(selector);
                 ColocarRotulo(lblReporte, cmbReporte);
                 ColocarRotulo(lblFiltro, cmbFiltro);
                 ColocarRotulo(lblDesde, dtpDesde);
                 ColocarRotulo(lblHasta, dtpHasta);
-                int espacio = Disposicion.Pixeles(this, Tema.Espacio.S);
-                lblLectura.Top = pie - lblLectura.Height - espacio;
-                dgvReporte.Height = Math.Max(1, lblLectura.Top - dgvReporte.Top - espacio);
+                AjustarRepartoVertical();
                 estadoSinReporte.AjustarA(dgvReporte);
                 btnGenerar.PerformClick();
                 vistaWeb.Cargar("datos.html");
@@ -230,6 +225,21 @@ namespace Visual
             }
             if (vistaWeb.Visible) vistaWeb.BringToFront();
             if (avisoWeb.Visible) avisoWeb.BringToFront();
+        }
+
+        private void AjustarRepartoVertical()
+        {
+            if (dgvReporte == null || btnExportar == null || btnVolver == null) return;
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+            int separacion = Disposicion.Pixeles(this, Tema.Espacio.S);
+            int acciones = Math.Min(btnExportar.Height, btnVolver.Height);
+            int pie = ClientSize.Height - margen - acciones;
+            btnExportar.Top = btnVolver.Top = pie;
+            lblLectura.Top = Math.Max(dgvReporte.Top, pie - lblLectura.Height - separacion);
+            lblLectura.Height = Math.Max(1, Math.Min(lblLectura.Height, pie - lblLectura.Top - separacion));
+            dgvReporte.Height = Math.Max(1, lblLectura.Top - dgvReporte.Top - separacion);
+            estadoSinReporte?.AjustarA(dgvReporte);
+            ActualizarVistaWeb();
         }
 
         // Crea el reporte con los filtros de la pantalla. null si GestorReportes lo rechaza.

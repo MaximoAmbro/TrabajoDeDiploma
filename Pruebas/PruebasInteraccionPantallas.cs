@@ -371,6 +371,33 @@ namespace Pruebas
                 }
             });
         }
+
+        // CP-392 — T-59: el gráfico y la tabla ocupan el alto disponible de Reportes.
+        [TestMethod("CP-392: Reportes da espacio al gráfico y mantiene la tabla visible en el documento")]
+        public void CP392_ReportesOcupaAltoYConservaTabla()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var evento = Fake.EventoPublicado(25000m, 100);
+                Fake.CambiarFechaEvento(evento.Id, DateTime.Today.AddDays(-1));
+                Fake.CompraConfirmada(cliente, evento, 2, false);
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmReportes())
+                {
+                    form.ClientSize = new Size(1100, 720);
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "reporteWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Reportes debe cargar la vista web.");
+                    Assert.IsTrue(panel.Height >= 320, "El gráfico necesita el alto libre hasta las acciones inferiores.");
+                    Assert.AreEqual("true", Ejecutar(panel,
+                        "(()=>{const g=document.querySelector('#datos .grafico'),t=document.querySelector('#datos table');return !!g&&!!t&&getComputedStyle(t.parentElement).display!=='none'&&!document.querySelector('#datos details')})()"),
+                        "La tabla debe estar en el flujo visible, debajo del gráfico, sin quedar detrás de un desplegable.");
+                    Assert.IsTrue(form.Height <= 790, "Reportes debe respetar el alto máximo de ventana.");
+                }
+            });
+        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.
