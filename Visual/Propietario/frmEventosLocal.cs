@@ -114,6 +114,7 @@ namespace Visual.Vendedor
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
         private void btnVolver_Click(object sender, EventArgs e)
         {
+            if (VolverALaVentanaOrigen()) return;
             frmMisLocales frm = new frmMisLocales();
             frm.NombreUsuario = NombreUsuario;
             frm.IDUsuario = IDUsuario;
@@ -126,7 +127,7 @@ namespace Visual.Vendedor
             frm.NombreUsuario = NombreUsuario;
             frm.IDUsuario = IDUsuario;
             frm.NombreLocal = NombreLocal;
-            frm.Show(); this.Close();
+            AbrirSecundaria(frm);
         }
         private void btnAdministrarEvento_Click(object sender, EventArgs e)
         {
@@ -143,7 +144,7 @@ namespace Visual.Vendedor
             frm.NombreLocal = NombreLocal;
             frm.IDEvento = EventoSeleccionado;
             frm.NombreEvento = Convert.ToString(dgvEventos.CurrentRow.Cells["Nombre"].Value);
-            frm.Show(); this.Close();
+            AbrirSecundaria(frm);
 
         }
 

@@ -117,11 +117,22 @@ namespace Visual.Propietario
 
         private frmEventosLocal VolverAlListado()
         {
+            var origen = Retorno as frmEventosLocal;
+            if (origen != null && !origen.IsDisposed)
+            {
+                Retorno = null;
+                origen.CargaEventos();
+                origen.Show();
+                origen.Activate();
+                Close();
+                return origen;
+            }
             frmEventosLocal frm = new frmEventosLocal();
             frm.NombreUsuario = NombreUsuario;
             frm.IDlocal = IDlocal;
             frm.IDUsuario = IDUsuario;
             frm.NombreLocal = NombreLocal;
+            frm.Retorno = Retorno;
             frm.Show(); this.Hide();
             return frm;
         }

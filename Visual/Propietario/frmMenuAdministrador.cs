@@ -39,8 +39,7 @@ namespace Visual
             btnCambiarContrasena.Click += (s, e) =>
             {
                 var cambio = new frmCambiarContraseña { CorreoInicial = GestorSesion.Instance.UsuarioActual?.Mail, Retorno = this };
-                cambio.Show();
-                Hide();
+                AbrirSecundaria(cambio);
             };
             Controls.Add(btnCambiarContrasena);
             btnCerrarSesion.Location = new Point(496, 200);
@@ -91,16 +90,14 @@ namespace Visual
         {
             GestorSesion.Instance.RequerirAdministrador();
             var form = new frmReportes { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario };
-            form.Show();
-            Hide();
+            AbrirSecundaria(form);
         }
 
         private void CrearAdministrador(object sender, EventArgs e)
         {
             GestorSesion.Instance.RequerirAdministrador();
             var alta = new frmCrearUsuario(true);
-            alta.Show();
-            Hide();
+            AbrirSecundaria(alta);
         }
 
         private void CerrarSesion(object sender, EventArgs e)

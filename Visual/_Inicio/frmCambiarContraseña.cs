@@ -15,7 +15,6 @@ namespace Visual
     public partial class frmCambiarContraseña : FormularioEventAura
     {
         public string CorreoInicial { get; set; }
-        public Form Retorno { get; set; }
         private readonly bool _recuperacion;
         private Componentes.IndicadorFortaleza _fortaleza;
         private Componentes.EtiquetaAyuda _estadoCorreo;

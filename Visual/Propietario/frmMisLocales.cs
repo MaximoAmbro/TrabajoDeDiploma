@@ -113,7 +113,7 @@ namespace Visual
         private void AbrirRegistroLocal()
         {
             var form = new frmRegistrarLocal { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario };
-            form.Show(); Hide();
+            AbrirSecundaria(form);
         }
 
         private void FormatearGrilla()
@@ -145,8 +145,7 @@ namespace Visual
                 frm.NombreUsuario = NombreUsuario;
                 frm.IDlocal = idLocalSeleccionado;
                 frm.IDUsuario = IDUsuario;
-                frm.Show();
-                this.Hide();
+                AbrirSecundaria(frm);
             }
             else
             {
@@ -155,6 +154,7 @@ namespace Visual
         }
         private void btnVolver_Click(object sender, EventArgs e)
         {
+            if (VolverALaVentanaOrigen()) return;
             frmMenuPropietario frm = new frmMenuPropietario();
             frm.NombreUsuario = NombreUsuario;
             frm.IDUsuario = IDUsuario;

@@ -12,6 +12,37 @@ namespace Pruebas
     [TestClass]
     public class PruebasGrupoAPropietario
     {
+        // CP-386 — T-52: cerrar una ventana secundaria devuelve al menú que la abrió.
+        [TestMethod("CP-386: X en ventanas secundarias de Administrador y Organizador vuelve al origen")]
+        public void CP386_CerrarSecundariaDevuelveAlMenuOrigen()
+        {
+            EnSta(() =>
+            {
+                Usuario organizador = Fake.Organizador();
+                Fake.ComoOrganizador(organizador);
+                using (var menu = new Visual.frmMenuPropietario { IDUsuario = organizador.Id, NombreUsuario = organizador.Mail })
+                {
+                    Mostrar(menu);
+                    ControlDe<Button>(menu, "btnMisLocales").PerformClick();
+                    var locales = Application.OpenForms.OfType<Visual.frmMisLocales>().Single(f => f.Visible);
+                    Assert.IsFalse(menu.Visible);
+                    locales.Close();
+                    Assert.IsTrue(menu.Visible, "Cerrar Mis locales debe restaurar el menú del Organizador.");
+                }
+
+                Fake.ComoAdministrador();
+                using (var menu = new Visual.frmMenuAdministrador { IDUsuario = GestorSesion.Instance.UsuarioActual.Id })
+                {
+                    Mostrar(menu);
+                    ControlDe<Button>(menu, "btnCrearAdministrador").PerformClick();
+                    var alta = Application.OpenForms.OfType<Visual.frmCrearUsuario>().Single(f => f.Visible);
+                    Assert.IsFalse(menu.Visible);
+                    alta.Close();
+                    Assert.IsTrue(menu.Visible, "Cerrar Crear administrador debe restaurar el menú del Administrador.");
+                }
+            });
+        }
+
         // CP-385 — T-49/RNF-03: las dos ventanas de administración respetan el techo de alto.
         [TestMethod("CP-385: Auditoría y revisión de eventos no superan 790 px")]
         public void CP385_AlturaDePantallasDeAdministracion()

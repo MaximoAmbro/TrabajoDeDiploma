@@ -264,7 +264,7 @@ namespace Visual
         {
             var compra=new FrmCompraCliente {IDUsuario=IDUsuario,IDEvento=idEvento,NombreUsuario=NombreUsuario,SectorInicial=sector};
             if (NavegacionCliente.Navegar(compra)) return;
-            compra.Show();Hide();
+            AbrirSecundaria(compra);
         }
 
         // Texto guía dentro del TextBox (EM_SETCUEBANNER): .NET Framework no tiene PlaceholderText.
@@ -293,6 +293,7 @@ namespace Visual
         private void btnVolver_Click(object sender, EventArgs e)
         {
             if (NavegacionCliente.Inicio()) return;
+            if (VolverALaVentanaOrigen()) return;
             frmMenuCliente frm = new frmMenuCliente();
             frm.IDUsuario = IDUsuario;
             frm.NombreUsuario = NombreUsuario;

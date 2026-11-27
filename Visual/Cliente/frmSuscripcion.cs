@@ -192,6 +192,7 @@ namespace Visual
         private void btnVolver_Click(object sender, EventArgs e)
         {
             if (NavegacionCliente.Volver()) return;
+            if (VolverALaVentanaOrigen()) return;
             frmMenuCliente frm = new frmMenuCliente();
             frm.NombreUsuario = NombreUsuario;
             frm.IDUsuario = IDUsuario;

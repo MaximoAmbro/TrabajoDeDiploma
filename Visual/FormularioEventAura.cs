@@ -10,6 +10,8 @@ namespace Visual
     // termina la aplicación: antes quedaba un proceso sin ventanas (hallazgo U-01).
     public class FormularioEventAura : Form
     {
+        public Form Retorno { get; set; }
+
         public FormularioEventAura()
         {
             Font = Tema.Cuerpo;
@@ -185,12 +187,38 @@ namespace Visual
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             base.OnFormClosed(e);
+            Form retorno = Retorno;
+            Retorno = null;
+            if (retorno != null && !retorno.IsDisposed)
+            {
+                retorno.Show();
+                retorno.Activate();
+            }
             // Application.MessageLoop es false en las pruebas: ahí nunca se termina el proceso.
             if (Application.MessageLoop &&
                 DebeTerminarAplicacion(this, e.CloseReason, Application.OpenForms.Cast<Form>().ToList()))
             {
                 Application.Exit();
             }
+        }
+
+        protected void AbrirSecundaria(Form ventana)
+        {
+            if (ventana == null) throw new ArgumentNullException(nameof(ventana));
+            if (ventana is FormularioEventAura eventAura) eventAura.Retorno = this;
+            ventana.Show();
+            Hide();
+        }
+
+        protected bool VolverALaVentanaOrigen()
+        {
+            if (Retorno == null || Retorno.IsDisposed) return false;
+            Form destino = Retorno;
+            Retorno = null;
+            destino.Show();
+            destino.Activate();
+            Close();
+            return true;
         }
     }
 }

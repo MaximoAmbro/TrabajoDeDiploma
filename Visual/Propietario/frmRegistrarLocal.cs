@@ -76,9 +76,19 @@ namespace Visual
         }
         private Visual.frmMenuPropietario Cerrar()
         {
+            var origen = Retorno as frmMenuPropietario;
+            if (origen != null && !origen.IsDisposed)
+            {
+                Retorno = null;
+                origen.Show();
+                origen.Activate();
+                Close();
+                return origen;
+            }
             frmMenuPropietario frm = new frmMenuPropietario();
             frm.NombreUsuario = NombreUsuario;
             frm.IDUsuario = IDUsuario;
+            frm.Retorno = Retorno;
             frm.Show(); this.Hide();
             return frm;
         }

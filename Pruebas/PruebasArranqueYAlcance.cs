@@ -59,12 +59,12 @@ namespace Pruebas
             string arranque = File.ReadAllText(Path.Combine(raiz, "Pruebas", "PruebasArranqueYAlcance.cs"));
             string sinDialogos = File.ReadAllText(Path.Combine(raiz, "Pruebas", "PruebasEjecucionSinDialogos.cs"));
             string pantallas = File.ReadAllText(Path.Combine(raiz, "Pruebas", "PruebasInteraccionPantallas.cs"));
-            Assert.IsFalse(arranque.Contains("GetProcessesByName"), "CP-209 no debe cerrar una instancia previa de Visual.exe.");
+            Assert.IsFalse(Regex.IsMatch(arranque, @"Process\s*\.\s*GetProcessesByName\s*\("), "CP-209 no debe cerrar una instancia previa de Visual.exe.");
             StringAssert.Contains(arranque, "Process.Start(new ProcessStartInfo(exe)");
             StringAssert.Contains(arranque, "proceso.Kill()");
-            Assert.IsFalse(sinDialogos.Contains("GetProcessesByName"), "CP-156 debe detener solo el proceso que inició.");
+            Assert.IsFalse(Regex.IsMatch(sinDialogos, @"Process\s*\.\s*GetProcessesByName\s*\("), "CP-156 debe detener solo el proceso que inició.");
             StringAssert.Contains(sinDialogos, "proceso.Kill()");
-            Assert.IsFalse(pantallas.Contains("GetProcessesByName"), "CP-359 y CP-360 no deben cerrar Visual.exe por nombre.");
+            Assert.IsFalse(Regex.IsMatch(pantallas, @"Process\s*\.\s*GetProcessesByName\s*\("), "CP-359 y CP-360 no deben cerrar Visual.exe por nombre.");
         }
 
         // CP-210 — RF-01/RF-22, RNF-03: comprobar referencias de navegación y salida de formularios.

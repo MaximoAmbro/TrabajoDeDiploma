@@ -140,6 +140,7 @@ namespace Visual
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
         private void btnVolver_Click(object sender, EventArgs e)
         {
+            if (VolverALaVentanaOrigen()) return;
             frmMenuPropietario frm = new frmMenuPropietario();
             frm.IDUsuario = IDUsuario;
             frm.NombreUsuario = NombreUsuario;

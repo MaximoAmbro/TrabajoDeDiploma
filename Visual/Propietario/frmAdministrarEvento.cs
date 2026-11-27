@@ -47,7 +47,7 @@ namespace Visual.Vendedor
             form.NombreUsuario = NombreUsuario;
             form.IDUsuario = IDUsuario;
             form.NombreLocal = NombreEvento;
-            form.Show(); this.Hide();
+            AbrirSecundaria(form);
         }
         private void frmAgregarEventoLocal_Load(object sender, EventArgs e)
         {
@@ -164,7 +164,7 @@ namespace Visual.Vendedor
             frm.IDEvento = IDEvento;
             frm.NombreEvento = NombreEvento;
             frm.NombreLocal=NombreLocal;
-            frm.Show(); this.Close();
+            AbrirSecundaria(frm);
         }
         private void btnEliminarSector_Click(object sender, EventArgs e)
         {
@@ -192,6 +192,12 @@ namespace Visual.Vendedor
         }
         private void btnVolver_Click1(object sender, EventArgs e)
         {
+            var origen = Retorno as frmEventosLocal;
+            if (VolverALaVentanaOrigen())
+            {
+                origen?.CargaEventos();
+                return;
+            }
             frmEventosLocal frmEventosLocal = new frmEventosLocal();
             frmEventosLocal.IDlocal = IDlocal;
             frmEventosLocal.IDUsuario = IDUsuario;

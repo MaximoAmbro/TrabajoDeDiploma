@@ -398,6 +398,7 @@ namespace Visual
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
         private void btnVolver_Click(object sender, EventArgs e)
         {
+            if (VolverALaVentanaOrigen()) return;
             Form frm;
             if (GestorSesion.Instance.UsuarioActual != null && GestorSesion.Instance.UsuarioActual.TipoUsuario == "Administrador")
                 frm = new frmMenuAdministrador { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario };

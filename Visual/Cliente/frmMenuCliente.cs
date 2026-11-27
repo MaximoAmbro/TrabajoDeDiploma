@@ -60,8 +60,7 @@ namespace Visual
                 var cambio = new frmCambiarContraseña { CorreoInicial = GestorSesion.Instance.UsuarioActual?.Mail, Retorno = this };
                 if (!NavegacionCliente.Navegar(cambio))
                 {
-                    cambio.Show();
-                    Hide();
+                    AbrirSecundaria(cambio);
                 }
             };
             Controls.Add(btnCambiarContrasena);
@@ -307,7 +306,7 @@ namespace Visual
         {
             var pantalla = new frmEventosCliente { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario };
             if (NavegacionCliente.Activa) AbrirDesdeMenu(pantalla);
-            else { pantalla.Show(); Hide(); }
+            else AbrirSecundaria(pantalla);
             if (evento != null) pantalla.ElegirEvento(evento);
         }
 
@@ -315,14 +314,14 @@ namespace Visual
         {
             var pantalla = new frmHistorialCliente { NombreUsuario = NombreUsuario, IDUsuario = IDUsuario };
             if (NavegacionCliente.Activa) AbrirDesdeMenu(pantalla);
-            else { pantalla.Show(); Hide(); }
+            else AbrirSecundaria(pantalla);
         }
 
         private void btnSuscripcion_Click(object sender, EventArgs e)
         {
             var pantalla = new frmSuscripcion { NombreUsuario = NombreUsuario, IDUsuario = IDUsuario };
             if (NavegacionCliente.Activa) AbrirDesdeMenu(pantalla);
-            else { pantalla.Show(); Hide(); }
+            else AbrirSecundaria(pantalla);
         }
 
         private void btnAtras_Click(object sender, EventArgs e) { VolverPagina(); }

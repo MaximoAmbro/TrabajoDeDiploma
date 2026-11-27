@@ -52,8 +52,7 @@ namespace Visual
             btnCambiarContrasena.Click += (s, e) =>
             {
                 var cambio = new frmCambiarContraseña { CorreoInicial = GestorSesion.Instance.UsuarioActual?.Mail, Retorno = this };
-                cambio.Show();
-                Hide();
+                AbrirSecundaria(cambio);
             };
             var inicio = new Componentes.BotonSecundario { Name = "btnInicio", Text = "Inicio" };
             inicio.Click += (s, e) => zonaOrganizador.AutoScrollPosition = Point.Empty;
@@ -138,28 +137,28 @@ namespace Visual
             frmMisLocales frm = new frmMisLocales();
             frm.IDUsuario = IDUsuario;
             frm.NombreUsuario = NombreUsuario;
-            frm.Show(); this.Hide();
+            AbrirSecundaria(frm);
         }
         private void btnRegistrarLocal_Click(object sender, EventArgs e)
         {
             frmRegistrarLocal frm = new frmRegistrarLocal();
             frm.IDUsuario = IDUsuario;
             frm.NombreUsuario = NombreUsuario;
-            frm.Show(); this.Hide();
+            AbrirSecundaria(frm);
         }
         private void btnListasEspera_Click(object sender, EventArgs e)
         {
             frmListasEspera frm = new frmListasEspera();
             frm.IDUsuario = IDUsuario;
             frm.NombreUsuario = NombreUsuario;
-            frm.Show(); this.Hide();
+            AbrirSecundaria(frm);
         }
         private void btnReportes_Click(object sender, EventArgs e)
         {
             frmReportes frm = new frmReportes();
             frm.IDUsuario = IDUsuario;
             frm.NombreUsuario = NombreUsuario;
-            frm.Show(); this.Hide();
+            AbrirSecundaria(frm);
         }
         private void btnControlIngreso_Click(object sender, EventArgs e)
         {

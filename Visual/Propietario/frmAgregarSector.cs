@@ -63,6 +63,16 @@ namespace Visual.Vendedor
 
         private void lblVolver_Click(object sender, EventArgs e)
         {
+            var origen = Retorno as frmAdministrarEvento;
+            if (origen != null && !origen.IsDisposed)
+            {
+                Retorno = null;
+                origen.CargarDGV();
+                origen.Show();
+                origen.Activate();
+                Close();
+                return;
+            }
             frmAdministrarEvento form = new frmAdministrarEvento();
             form.IDlocal = IDlocal;
             form.IDEvento = IDEvento;
@@ -70,6 +80,7 @@ namespace Visual.Vendedor
             form.NombreUsuario = NombreUsuario;
             form.NombreLocal = NombreLocal;
             form.IDUsuario = IDUsuario;
+            form.Retorno = Retorno;
             form.Show(); this.Hide();
         }
 

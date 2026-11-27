@@ -152,7 +152,7 @@ namespace Visual
         {
             var eventos = new frmEventosCliente { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario };
             if (NavegacionCliente.AbrirDesdeMenu(eventos)) return;
-            eventos.Show(); Hide();
+            AbrirSecundaria(eventos);
         }
 
         private void dgvCompras_SelectionChanged(object sender, EventArgs e)
@@ -379,6 +379,7 @@ namespace Visual
         private void btnVolver_Click(object sender, EventArgs e)
         {
             if (NavegacionCliente.Volver()) return;
+            if (VolverALaVentanaOrigen()) return;
             frmMenuCliente frm = new frmMenuCliente();
             frm.NombreUsuario = NombreUsuario;
             frm.IDUsuario = IDUsuario;
