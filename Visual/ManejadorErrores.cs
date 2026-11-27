@@ -30,6 +30,7 @@ namespace Visual
         {
             if (instalado) return;
             instalado = true;
+            RegistrarCompilacion();
             // Mantiene el manejo de errores críticos de Windows, pero permite que WER registre
             // las caídas nativas (evento Application Error 1000).
             SetErrorMode(0x0001);
@@ -44,6 +45,22 @@ namespace Visual
             Application.Idle += ConectarRegistroDeCierres;
             Application.ApplicationExit += (s, e) => RegistrarCierreAplicacion();
             AppDomain.CurrentDomain.ProcessExit += (s, e) => RegistrarFinProceso();
+        }
+
+        private static void RegistrarCompilacion()
+        {
+            try
+            {
+                string ejecutable = typeof(ManejadorErrores).Assembly.Location;
+                string compiladoUtc = File.GetLastWriteTimeUtc(ejecutable).ToString("O");
+                string carpeta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura");
+                Directory.CreateDirectory(carpeta);
+                string linea = DateTime.Now.ToString("O") + " [compilacion] archivo=" + Path.GetFileName(ejecutable) +
+                    " compiladoUtc=" + compiladoUtc + Environment.NewLine;
+                lock (escritura) File.AppendAllText(Path.Combine(carpeta, "errores.log"), linea);
+            }
+            catch (IOException) { System.Diagnostics.Trace.WriteLine("No se pudo registrar la compilación de EventAura."); }
+            catch (UnauthorizedAccessException) { System.Diagnostics.Trace.WriteLine("Sin permiso para registrar la compilación de EventAura."); }
         }
 
         private static void ConectarRegistroDeCierres(object sender, EventArgs e)
