@@ -354,9 +354,8 @@ namespace Pruebas
                 Fake.ComoOrganizador(organizador);
                 var local = new Entidades.Local { Nombre = "Local revisión", Direccion = "Rosario", Capacidad = 200 };
                 local.Id = GestorLocales.Instance.Registrar(local);
-                var evento = Fake.EventoBorrador(local.Id, DateTime.Now.AddDays(14));
-                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Precio = 1000m, Capacidad = 100 });
-                GestorEventos.Instance.Publicar(evento.Id);
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                Fake.CambiarEstadoDeEvento(evento.Id, GestorEventos.EstadoEnRevision);
                 Fake.ComoAdministrador();
                 using (var form = new Visual.frmRevisarEventos())
                 {
@@ -405,7 +404,7 @@ namespace Pruebas
         public void CP393_VerificacionSesionSinPanelVacio()
         {
             var emisorAnterior = SeleccionEnviadorCodigos.Actual;
-            SeleccionEnviadorCodigos.Actual = new Visual.EnviadorSimulado();
+            SeleccionEnviadorCodigos.Actual = new EnviadorSimulado();
             try
             {
                 InterfazGrupoA.EnSta(() =>
