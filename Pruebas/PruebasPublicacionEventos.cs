@@ -79,6 +79,31 @@ namespace Pruebas
             Assert.AreEqual(GestorEventos.EstadoBorrador, GestorEventos.Instance.ObtenerPorId(evento.Id).Estado);
         }
 
+        // CP-383 — T-48: el evento pasado se rechaza al crear y al publicar.
+        [TestMethod("CP-383: No se puede crear ni publicar un evento con fecha pasada")]
+        public void EventoPasadoSeRechazaAlCrearYPublicar()
+        {
+            Usuario organizador = Fake.PropietarioSinLocales();
+            Fake.ComoOrganizador(organizador);
+            var local = new Local { Nombre = "test Local fecha futura", Direccion = "Calle de prueba 123", Capacidad = 300 };
+            local.Id = GestorLocales.Instance.Registrar(local);
+
+            var pasado = new Evento { Nombre = "test Evento pasado", Fecha = DateTime.Now.AddDays(-1), IdLocal = local.Id, Categoria = "Concierto" };
+            ReglaNegocioException alCrear = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.Crear(pasado));
+            Assert.AreEqual("RN-PENDIENTE", alCrear.Regla);
+            Assert.AreEqual("La fecha del evento debe ser futura.", alCrear.Message);
+            Assert.AreEqual(0, pasado.Id, "El rechazo al crear no debe insertar el evento.");
+
+            Evento borrador = CrearEvento(local.Id, "test Evento que vence antes de publicar");
+            GestorEventos.Instance.AgregarSector(borrador.Id, new Sector { Nombre = "Campo", Precio = 1000m, Capacidad = 50 });
+            Fake.CambiarFechaDeEvento(borrador.Id, DateTime.Now.AddDays(-1));
+            ReglaNegocioException alPublicar = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.Publicar(borrador.Id));
+            Assert.AreEqual("RN-PENDIENTE", alPublicar.Regla);
+            Assert.AreEqual("La fecha del evento debe ser futura.", alPublicar.Message);
+            Assert.AreEqual(GestorEventos.EstadoBorrador, GestorEventos.Instance.ObtenerPorId(borrador.Id).Estado,
+                "La publicación rechazada debe conservar el borrador.");
+        }
+
         // CP-198 — RF-21/RF-22, RN-48/RN-54: la revisión es global y exige fundamento.
         [TestMethod("CP-198: Organizador no rechaza eventos y el Administrador debe justificarlo")]
         public void CP198_RechazoProtegidoYMotivoObligatorio()

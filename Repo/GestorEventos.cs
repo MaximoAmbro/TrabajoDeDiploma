@@ -56,6 +56,7 @@ namespace Negocio
         {
             GestorSesion.Instance.RequerirOrganizador();
             ValidarEvento(e);
+            ValidarFechaFutura(e.Fecha);
             RequerirLocalPropio(e.IdLocal);
             e.Sectores = new List<Sector>();
             e.Estado = EstadoBorrador;
@@ -73,6 +74,7 @@ namespace Negocio
             {
                 throw new ArgumentNullException(nameof(e));
             }
+            ValidarFechaFutura(e.Fecha);
             if (e.Id > 0) { Publicar(e.Id); return e.Id; }
             throw new ReglaNegocioException("RN-06", "Guardá el evento como borrador, agregale sectores y después elegí Publicar.");
         }
@@ -86,6 +88,7 @@ namespace Negocio
             Evento evento = RepositorioEventos.Instance.ObtenerPorId(idEvento);
             if (evento == null || evento.Estado != EstadoBorrador)
                 throw new ReglaNegocioException("RN-06", "Solo podés publicar un evento que esté en borrador.");
+            ValidarFechaFutura(evento.Fecha);
             List<Sector> sectores = RepositorioSectores.Instance.ObtenerPorEvento(idEvento);
             if (!sectores.Any(s => s != null && s.Capacidad > 0))
                 throw new ReglaNegocioException("RN-06", "No se puede publicar el evento: necesita al menos un sector con capacidad mayor que cero.");
@@ -378,6 +381,13 @@ namespace Negocio
             {
                 throw new ArgumentException("La preventa tiene que terminar antes de la fecha del evento.");
             }
+        }
+
+        private static void ValidarFechaFutura(DateTime fecha)
+        {
+            if (fecha <= DateTime.Now)
+                // Claude Code: asignar el identificador RN definitivo a esta regla antes de congelar.
+                throw new ReglaNegocioException("RN-PENDIENTE", "La fecha del evento debe ser futura.");
         }
 
         private static void ValidarSector(Sector s)

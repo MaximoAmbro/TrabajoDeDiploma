@@ -205,6 +205,33 @@ namespace Pruebas
                 }
             });
         }
+
+        // CP-384 — T-48: el alta presenta el motivo y no guarda una fecha pasada.
+        [TestMethod("CP-384: Alta de evento informa que la fecha debe ser futura")]
+        public void CP384_AltaRechazaFechaPasadaConAviso()
+        {
+            EnSta(() =>
+            {
+                Fake.ComoOrganizador();
+                Evento referencia = Fake.EventoBorradorSinSectores();
+                Local local = GestorLocales.Instance.PorId(referencia.IdLocal);
+                int cantidadAntes = GestorEventos.Instance.PorLocal(local.Id).Count;
+                using (var form = new Visual.Propietario.frmAgregarEvento { IDlocal = local.Id, IDUsuario = local.IdPropietario })
+                {
+                    Mostrar(form);
+                    ControlDe<TextBox>(form, "txtNombre").Text = "test Evento con fecha pasada";
+                    ControlDe<DateTimePicker>(form, "dtEvento").Value = DateTime.Now.AddDays(-1);
+                    ControlDe<ComboBox>(form, "cmbCategoria").SelectedIndex = 0;
+                    ControlDe<Button>(form, "btnRegistrar").PerformClick();
+                    var aviso = ControlDe<Control>(form, "avisoSistema");
+                    Assert.IsTrue(aviso.Visible);
+                    StringAssert.Contains(aviso.Text, "La fecha del evento debe ser futura.");
+                    Assert.IsTrue(form.Visible, "El alta debe conservar los datos para corregir la fecha.");
+                    Assert.AreEqual(cantidadAntes, GestorEventos.Instance.PorLocal(local.Id).Count,
+                        "Una fecha pasada no debe crear el borrador.");
+                }
+            });
+        }
         // CP-74 — RF-12, RN-06/RN-54: agregar sectores no publica y el primer evento va a revisión.
         [DataTestMethod]
         [DataRow(0, DisplayName = "CP-74: Sector de capacidad cero conserva Borrador")]

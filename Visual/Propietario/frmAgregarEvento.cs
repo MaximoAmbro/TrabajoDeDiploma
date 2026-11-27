@@ -96,6 +96,11 @@ namespace Visual.Propietario
             {
                 GestorEventos.Instance.Crear(evento);
             }
+            catch (ReglaNegocioException ex)
+            {
+                Avisos.Regla(this, "Crear evento", ex);
+                return;
+            }
             catch (ArgumentException ex)
             {
                 Avisos.Informativo(this, ex.Message);
