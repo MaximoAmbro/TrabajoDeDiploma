@@ -96,7 +96,7 @@ function dibujarAuditoria(m) {
   app.append(s);
 }
 function dibujarRevision(m) {
-  app.replaceChildren(); const s = seccion("Pendientes de publicación"); const layout = nodo("div", "revision"); const lista = nodo("div", "grilla");
+  app.replaceChildren(); const s = seccion("Revisión de eventos"); const layout = nodo("div", "revision"); const lista = nodo("div", "grilla");
   (m.eventos || []).forEach(e => { const b = nodo("button", "tarjeta seleccionable" + (e.id === m.seleccionado ? " activa" : "")); b.type = "button";
     b.addEventListener("click", () => enviar({ tipo: "revision", id: e.id })); b.append(nodo("strong", "dato", e.nombre), nodo("span", "secundario", e.fecha)); lista.append(b); });
   if (!m.eventos || !m.eventos.length) lista.append(estadoVacio("No hay eventos pendientes de revisión.", "Actualizar", "actualizar"));
