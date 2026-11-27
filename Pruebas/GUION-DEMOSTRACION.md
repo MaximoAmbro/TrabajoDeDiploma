@@ -15,6 +15,17 @@ Guion para recorrer el sistema sin ayuda. Es el documento del operador: dice qu�
     correo con sesión y la suscripción;
   - **sin recorrer:** las secciones 5 y 8 y la preventa (sección 6.2/6.3), por tiempo;
   - **144 DPI: pendiente, con JC presente.** No se cambia la escala de Windows sin JC.
+- **27/11 a la noche, sobre el ejecutable de `c82e945` (mismo código que `muestra-1`), con la semilla
+  de T-56** (`f7159f1`). Capturas en `docs/verificaciones/guion-2026-11-27/`:
+  - **sección 5:** control de ingreso con los eventos de la semilla. «Ingreso válido», «ya ingresó» y
+    «corresponde a otro evento». Sin preparar nada a mano;
+  - **sección 8:** las filas de la solicitud de Organizador (RN-52). Los mensajes ya son los de la
+    regla, pero aparecen **detrás del diálogo** (T-77);
+  - **preventa (6.3):** el Organizador la fija y Paula sin suscripción recibe el rechazo de la regla;
+    con suscripción, arma el paquete;
+  - **el recorrido de 10 minutos** («0. Para mostrarle la aplicación a Máximo»), escrito con estos
+    pasos. Como recorrido completo de punta a punta no lo hice: lo hace JC;
+  - **144 DPI: sigue pendiente, con JC presente.**
 
 > **La base de la demo, en una línea:** está armada y lista desde el 27/11 como
 > `BddEventAura_Demostracion`, en `.\SQLEXPRESS`. Para usarla, en el `Visual.exe.config` de la copia
@@ -26,6 +37,46 @@ Guion para recorrer el sistema sin ayuda. Es el documento del operador: dice qu�
 > depurador»: una vez, la aplicación lanzada desde Visual Studio se cerró sola sin dejar rastro.
 - **Secciones 3 a 8:** reescritas y recorridas el 24/11/2026 sobre el ejecutable compilado a las 16:29 (`942b451`), contra la misma base. Cada sección termina con lo verificado y lo que quedó sin verificar. La tabla de la sección 8 dice, fila por fila, qué rechazos se vieron en pantalla.
 - Durante el recorrido (sección 2 a las 16:00; secciones 3 a 8 entre las 16:33 y las 16:59) no se bloqueó ninguna cuenta, no se cerró ninguna sesión por inactividad y `errores.log` no registró ningún error.
+
+## 0. Para mostrarle la aplicación a Máximo en 10 minutos (`muestra-1`)
+
+Para JC. Cada paso dice con qué cuenta entrar, qué tocar y qué decir. Los pasos están recorridos
+por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, con reloj, no.
+
+**Antes, el mismo día:**
+1. Rearmá `BddEventAura_Demostracion` («Armar la base de demostración», abajo). Tiene que ser
+   **el mismo día**: los dos eventos con el ingreso abierto empiezan media hora y hora y media
+   después de armarla, y el ingreso cierra 12 horas después del inicio.
+2. Abrí `Visual\bin\Debug\Visual.exe` con doble clic, **no desde Visual Studio** (T-38).
+
+**Tres cosas de `muestra-1` que conviene saber antes de empezar:**
+- **Cada vista web tarda unos 2 segundos.** Mientras tanto se ve una versión vieja de la pantalla y, en
+  algunas, un rectángulo negro (T-76). Esperá a que cambie antes de tocar nada.
+- **Las ventanas aparte del Organizador y del Administrador se cierran con «Volver» o «Cerrar», no
+  con la X:** la X cierra toda la aplicación (T-52). Esc en «Crear administrador» también.
+- **En la suscripción, confirmá con el botón, no con Esc:** Esc cierra el cuadro y además saca la
+  pantalla a «Inicio» (T-47).
+
+| Min. | Cuenta | Qué hacés | Qué decís |
+|---|---|---|---|
+| 0:00 | — | **Bienvenida**, **Iniciar sesión** | «Una sola aplicación para tres perfiles. Lo de la izquierda es lo que la diferencia: entrada más todo lo que va alrededor, en una compra.» |
+| 0:30 | `plata@eventaura.com` / `Cliente123` (Paula, Plata) | **Inicio:** las tarjetas de fidelidad, próximas entradas y lista de espera | «Paula es Plata: tiene 5 % de descuento por sus compras del último año. El nivel se recalcula solo.» |
+| 1:00 | Paula | **Eventos disponibles**, buscá `Taller`, **Ver entradas** | «El catálogo muestra solo eventos publicados y futuros. Este tiene pocas entradas: el mapa lo marca.» |
+| 1:45 | Paula | Elegí el sector, **Armar paquete**, sumá una entrada y un servicio si el evento lo ofrece | «El total se arma a la vista. El descuento es solo sobre las entradas; el cargo por servicio es el 15 % del subtotal con descuento.» |
+| 3:00 | Paula | **Continuar al pago**, **Seguir sin seguro** (si el botón queda abajo, desplazá: T-53). En **Pago seguro**: `Paula Plata`, `4111 1111 1111 1111`, `12/29`, `123`, **Pagar** | «El pago es simulado: se guarda un token, nunca el número.» |
+| 4:00 | Paula | **Compra confirmada** con el pedido `EA-…`; **Aceptar**. Después **Mis entradas** | «Cada entrada tiene su QR en un PDF, en Documentos. El código es el que se valida en la puerta.» |
+| 5:00 | Paula | **Mi suscripción**, **Mensual**, **Contratar** y confirmá con el botón | «La suscripción da seguro sin cargo, preventa y prioridad en la lista de espera. No es otro descuento.» |
+| 5:45 | **Cerrar sesión** y `organizador@eventaura.com` / `Cliente123` | **Inicio** del Organizador, **Control de ingreso**: elegí **Peña de los viernes**, escribí `EA-HOY-1-02` y **Registrar ingreso**; repetí el mismo código; cerrá con **Volver** | «Ingreso válido.» y después «La entrada ya ingresó el…»: «un QR sirve una sola vez, y solo en los eventos de sus propios locales.» |
+| 7:00 | **Cerrar sesión** y `admin@eventaura.com` / `Admin1234` (Ana) | **Panel de plataforma**; **Eventos en revisión**: **Ciclo de cantautoras del río**, **Aprobar y publicar**; **Cerrar** | «El primer evento de un organizador nuevo pasa por revisión. Desde ahí, publica directo.» |
+| 8:30 | Ana | **Registro de auditoría:** la aprobación recién hecha, con hora y correo; **Cerrar** | «Todo lo sensible queda registrado.» |
+| 9:15 | Ana | **Reportes globales**, RPT-01, **Generar** y **Exportar PDF**; **Volver** | «Los cinco reportes se exportan a PDF; queda en Documentos.» |
+| 10:00 | — | Fin | — |
+
+**Si sobra tiempo:**
+- la lista de espera de **Clásico Rosarino**, el único agotado (sección 6.4);
+- la preventa (sección 6.3);
+- el rechazo de un evento en revisión con su motivo: queda el segundo, «Feria de diseño
+  independiente».
 
 ## 1. Preparar y abrir
 
@@ -236,9 +287,24 @@ En un pedido sin seguro, la interfaz no deja devolver: aunque marques la casilla
 
 ## 5. QR de ingreso y privacidad entre clientes
 
-**El ingreso solo se acepta desde 6 horas antes hasta 12 horas después del evento** (parámetros `INGRESO_HORAS_ANTES` e `INGRESO_HORAS_DESPUES`). Con las semillas, ningún evento cae en esa ventana el día de la presentación, así que hay que preparar uno.
+**El ingreso solo se acepta desde 6 horas antes hasta 12 horas después del evento** (parámetros `INGRESO_HORAS_ANTES` e `INGRESO_HORAS_DESPUES`).
 
-**Preparación, antes de la presentación.** El formulario **Agregar evento** pide solo la fecha: la hora del evento queda en la hora en que se abrió el formulario (anotado para Codex). Hay dos caminos:
+**Con la semilla de demostración desde el 27/11 (T-56) no hay que preparar nada,** si la base se armó el
+mismo día.
+- **Los eventos:** el Organizador de la demostración tiene **Peña de los viernes** (Galpón 11, empezó
+  media hora antes de armar la base) y **Cumbia en el andén** (Galpón 17, hora y media antes).
+- **Las entradas:** ocho por evento, con códigos cortos para tipear: `EA-HOY-1-01` a `EA-HOY-1-08` y
+  `EA-HOY-2-01` a `EA-HOY-2-08`. Las de número impar ya ingresaron; **las pares están sin usar**.
+
+**Verificado el 27/11 a las 18:21:**
+- `EA-HOY-2-02` en Cumbia en el andén: «Ingreso válido. Bienvenido.», y el contador pasó de 4 a 5;
+- el mismo código otra vez: «La entrada ya ingresó el 27/11/2026 18:21:40.»;
+- `EA-HOY-1-04`, que es de la Peña, en Cumbia: «La entrada corresponde a otro evento.».
+
+El selector arranca en el evento más antiguo, que es Cumbia en el andén.
+
+**Sin la semilla de T-56** (una base vieja, o armada otro día), hay que preparar un evento: lo que
+sigue. El formulario **Agregar evento** pide solo la fecha: la hora del evento queda en la hora en que se abrió el formulario (anotado para Codex). Hay dos caminos:
 1. **El evento de la sección 7.** Paula, ya Organizadora, crea su evento y Ana lo aprueba. Hay que crearlo el día de la presentación unas horas antes, o crearlo y después ajustar su hora en la base de demostración (nunca en otra base):
 
    ```sql
@@ -274,6 +340,19 @@ El Administrador de plataforma no tiene locales y no hace el control de ingreso.
 1. **Contratar.** Como Paula, abrí **Mi suscripción**. Sin suscripción activa dice «No tenés una suscripción activa.» y muestra los beneficios: seguro de entrada sin cargo, preventa exclusiva y prioridad en las listas de espera, «Sin descuento extra: rige el de tu nivel.». Elegí **Mensual: $ 9.000 por mes** y pulsá **Contratar**. El cuadro dice «¿Contratar el plan Mensual por $ 9.000,00? La suscripción no se renueva automáticamente al vencer.». Elegí **Sí**. **Vas a ver** «Suscripción Mensual contratada. Vence el {fecha}. No se renueva automáticamente.» y «Plan Mensual activo». Con una suscripción activa, **Contratar** queda deshabilitado: no se puede contratar una segunda.
 2. **Seguro bonificado.** Armá una compra y marcá **Seguro de entrada**: el resumen muestra «Seguro sin cargo (1 entradas)» y el total no cambia. Para salir sin pagar, pulsá **Volver al listado**: el cuadro pregunta «Si volvés al listado se descarta el paquete que armaste. ¿Querés volver?».
 3. **Preventa.** El Organizador puede fijar el fin de la preventa en **Administrar evento** (**Preventa para suscriptores hasta**, **Guardar preventa**). Hasta ese momento, el evento se vende solo a suscriptores.
+   1. Como Organizador: **Mis locales**, **Galpón 17**, **Ver eventos**, **Festival del río**,
+      **Administrar Evento**. Marcá la casilla de **Preventa para suscriptores hasta**, poné una fecha
+      futura y pulsá **Guardar preventa**. **Vas a ver** «Preventa para suscriptores hasta el {dd/MM/aaaa HH:mm}.».
+   2. Como Paula **sin suscripción:** la tarjeta del catálogo sigue diciendo «Disponible», sin marca
+      de preventa. La ficha sí la nombra: «Preventa para suscriptores hasta {dd/MM HH:mm}». Elegí un
+      sector y pulsá **Armar paquete**. **Vas a ver** ««Festival del río» está en preventa exclusiva para
+      suscriptores hasta el {dd/MM/aaaa} a las {HH:mm}. Contratá una suscripción desde «Mi suscripción» o
+      volvé cuando termine la preventa.», y no se abre el armador.
+   3. Con la suscripción contratada (paso 1), lo mismo abre el armador con el paquete en cero.
+
+   **Verificado el 27/11 a las 18:56**, con la preventa hasta el 01/12/2026 18:56
+   (`docs/verificaciones/guion-2026-11-27/preventa-*.png`). Que el catálogo no marque la preventa
+   queda en T-55.
 4. **Lista de espera.** Buscá **Clásico Rosarino** (agotado: la ficha muestra los tres sectores «AGOTADO») y pulsá **Armar paquete**.
    1. **Vas a ver** «Entradas agotadas. Anotate en la lista de espera. Los avisos de disponibilidad se muestran al iniciar sesión.».
    2. Pulsá **Anotarme en la lista de espera**. **Vas a ver** «Te anotaste en la lista de espera de «Clásico Rosarino». Podés consultar tu posición. Si vuelve a haber entradas, te lo mostramos al iniciar sesión.», y el botón pasa a **Ya estás en la lista de espera**.
@@ -297,7 +376,6 @@ El Administrador de plataforma no tiene locales y no hace el control de ingreso.
 volver a recorrerlo.
 
 **No verificado:**
-- la preventa (paso 3);
 - la prioridad temporal (paso 5), que necesita 15 minutos de espera real.
 
 ## 7. Tres perfiles y administración
@@ -377,13 +455,13 @@ Probá estos rechazos solo con datos de demostración. Los textos entre comillas
 | Iniciar sesión con un correo existente y contraseña incorrecta; repetir con uno inexistente | En ambos casos, exactamente `Mail o contraseña incorrectos.`, en el mismo tiempo. No se muestra el número de intentos restantes. | Sí, los dos casos, 1,2 s cada uno |
 | Registrar un correo que ya pertenece a una cuenta | La pantalla responde igual que con un correo nuevo («Verificá tu correo», «Si la cuenta existe, enviamos un código…»), para no revelar qué cuentas existen. No se crea una segunda cuenta. | Sí. El guion anterior decía `Ya existe una cuenta registrada con ese mail.`: ese mensaje ya no se muestra en el alta |
 | Comprar desde una cuenta sin correo verificado | `Verificá tu correo antes de iniciar una compra.` | No |
-| Registrar dos veces el mismo QR | `La entrada ya ingresó el {dd/MM/aaaa HH:mm:ss}.` | Sí |
+| Registrar dos veces el mismo QR | `La entrada ya ingresó el {dd/MM/aaaa HH:mm:ss}.` | Sí; 27/11 también, con `EA-HOY-2-02` |
 | Devolver una entrada ya ingresada | `No podés devolver una entrada que ya se usó para ingresar.` | No |
 | Devolver sin seguro | La interfaz no lo permite: el botón **Devolver** queda deshabilitado. La regla responde `Solo se pueden devolver entradas con seguro, y el seguro se contrata únicamente durante la compra.` (batería). | Sí, el botón deshabilitado |
 | Intentar agregar seguro después de pagar | No se ofrece esa operación; el seguro solo se decide durante el armado. | Sí, el aviso del armado |
 | Un cliente leer u operar datos de otra cuenta | `Solo podés operar sobre los datos de tu propia cuenta.` | No; solo se vio que Oscar no ve los pedidos de Paula |
 | Controlar el ingreso de un evento ajeno | `Solo podés controlar el ingreso de eventos de tus locales.` | No |
-| Comprar durante la preventa con una cuenta no suscriptora | `«{evento}» está en preventa exclusiva para suscriptores hasta el {dd/MM/aaaa a las HH:mm}. Contratá una suscripción desde «Mi suscripción» o volvé cuando termine la preventa.` | No |
+| Comprar durante la preventa con una cuenta no suscriptora | `«{evento}» está en preventa exclusiva para suscriptores hasta el {dd/MM/aaaa a las HH:mm}. Contratá una suscripción desde «Mi suscripción» o volvé cuando termine la preventa.` | **27/11: sí**, Festival del río |
 | No suscriptor intenta comprar un cupo liberado dentro de los 15 minutos de prioridad | `El lugar liberado está reservado temporalmente para suscriptores inscriptos en la lista de espera. Intentá al finalizar la ventana de prioridad.` | No |
 | Suscriptor intenta anotarse cuando aún quedan entradas | `El evento todavía tiene entradas: la lista de espera se habilita cuando se agota.` | No |
 | Anotarse en la lista de espera de un evento pasado o no publicado | `El evento ya pasó o no está publicado: no admite inscripciones en la lista de espera.` | No |
@@ -397,9 +475,10 @@ Probá estos rechazos solo con datos de demostración. Los textos entre comillas
 | Organizador intenta revisar una solicitud o aprobar un evento | `Esta operación es solo para el Administrador` | No |
 | Administrador intenta una operación exclusiva del Organizador | `Esta operación es solo para el Organizador.` | No |
 | Publicar un evento sin sectores con capacidad positiva | `No se puede publicar el evento: necesita al menos un sector con capacidad mayor que cero.` El evento queda en Borrador. | Sí |
-| CUIT con dígito verificador incorrecto | Debería ser `El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador.`. **Hoy se ve** «Ocurrió un error inesperado y la operación no se completó…». | Sí: mensaje genérico. No mostrar hasta que Codex lo corrija |
-| CBU con dígitos verificadores incorrectos | Debería ser `Ingresá un CBU válido de 22 dígitos o un alias bancario de 6 a 20 caracteres.`. Usa el mismo camino que el CUIT. | No; por el mismo código, probablemente da el mensaje genérico |
-| Enviar la solicitud sin confirmar el teléfono | Debería ser `Verificá este teléfono con el código enviado antes de presentar la solicitud.`. **Hoy se ve** el mensaje genérico. | Sí: mensaje genérico |
+| CUIT con dígito verificador incorrecto | `El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador.` **Aparece en el shell, detrás del diálogo**, durante 3 s (T-77): para verlo, corré el diálogo a un costado. | **27/11: sí**, con `20123456781` |
+| CBU con dígitos verificadores incorrectos, o alias de menos de 6 caracteres | `Ingresá un CBU válido de 22 dígitos o un alias bancario de 6 a 20 caracteres.` Detrás del diálogo (T-77). **Ojo:** 22 ceros pasa, porque sus dígitos verificadores dan bien. | **27/11: sí**, con `1234567890123456789012` y con `ab` |
+| Enviar la solicitud sin documentación adjunta | `Completá los datos del responsable y del local.` No dice que falta la documentación (T-55). Detrás del diálogo | **27/11: sí** |
+| Enviar la solicitud sin confirmar el teléfono | `Verificá este teléfono con el código enviado antes de presentar la solicitud.` Detrás del diálogo (T-77) | **27/11: sí** |
 | Código de teléfono incorrecto | **Hoy se ve** el mensaje genérico en lugar del de la regla. | Sí: mensaje genérico |
 | Adjuntar un archivo que no sea PNG o JPEG, o que supere 512 KB | Debería ser `Adjuntá una imagen PNG o JPEG válida, comprimida y de hasta 512 KB.`. Usa el mismo camino que el CUIT. | No; probablemente da el mensaje genérico |
 | Rechazar una solicitud con el motivo vacío | Debería ser `Escribí el motivo del rechazo.`. **Hoy se ve** el mensaje genérico. | Sí: mensaje genérico |
@@ -409,7 +488,7 @@ Probá estos rechazos solo con datos de demostración. Los textos entre comillas
 | Un Organizador intenta rechazar su propio evento o el de otro | `Esta operación es solo para el Administrador` | No |
 | Comprar en un evento pasado o no publicado | `El evento no está disponible para la venta: ya pasó o no está publicado.` | No |
 | Usar un QR inexistente | `El código no existe.` | Sí |
-| Usar un QR de otro evento | `La entrada corresponde a otro evento.` | Sí |
+| Usar un QR de otro evento | `La entrada corresponde a otro evento.` | Sí; 27/11 también, con `EA-HOY-1-04` |
 | Usar un QR reembolsado del mismo evento | `La entrada está reembolsada.` | No |
 | Usar una entrada pendiente o vencida | `La entrada está pendiente o vencida.` | No |
 | Registrar un ingreso fuera de la ventana | `Fuera del horario de ingreso o evento no disponible.` | No |
@@ -438,4 +517,4 @@ El recorrido completo dura unos **42–65 minutos**, sin contar preparación de 
 - El rediseño de navegación de una sola ventana cubre el recorrido del cliente. Las pantallas de administración todavía se abren como formularios separados.
 - Las portadas de la semilla son generadas. La carga de imagen propia se demuestra desde administración con un archivo de imagen válido.
 - No fuerces errores editando la base durante la presentación ni uses una compra ya reembolsada para probar ingreso. Para el QR, prepará antes un evento dentro de la ventana de ingreso y una entrada confirmada y no usada (sección 5).
-- Hasta que Codex lo corrija, no muestres los rechazos del formulario de solicitud de Organizador ni el rechazo de solicitud sin motivo: hoy muestran «Ocurrió un error inesperado…» (sección 8).
+- Los rechazos del formulario de solicitud de Organizador ya dan el mensaje de la regla (verificado el 27/11), pero aparecen en el shell, detrás del diálogo, y duran 3 s (T-77). Hasta que se corrija, si los mostrás, corré antes el diálogo a un costado.
