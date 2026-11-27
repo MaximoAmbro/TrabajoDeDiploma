@@ -39,7 +39,11 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 .campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--texto-secundario); }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: 2px solid var(--primario); outline-offset: 0; border-color: var(--primario); }
 .resultado { margin: 0; padding: var(--e3); border-left: var(--e1) solid var(--seleccion); border-radius: var(--radio-control);
-    background: var(--fondo); }
+    background: var(--fondo); animation: aviso-aparece 160ms ease-out both; }
+.resultado-ok { border-left-color: var(--exito-texto); background: var(--exito); color: var(--exito-texto); }
+.resultado-ok::before { content: "✓"; margin-right: var(--e2); font-weight: 700; }
+.resultado-rechazo { border-left-color: var(--error-texto); background: var(--error); color: var(--error-texto); }
+.resultado-rechazo::before { content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: var(--e2); border: 1px solid currentColor; border-radius: 50%; font-weight: 700; }
 .tabla { width: 100%; border-collapse: collapse; background: var(--superficie); }
 .tabla th, .tabla td { padding: var(--e2); border: 1px solid var(--borde); text-align: left; vertical-align: top; }
 .tabla th { color: var(--texto-secundario); font: var(--n5); font-weight: 600; }

@@ -245,6 +245,32 @@ namespace Pruebas
             });
         }
 
+        // CP-399 — T-75: el resultado de ingreso distingue aprobación y rechazo, con volver dentro de la vista.
+        [TestMethod("CP-399: Control de ingreso distingue estados y mantiene la acción dentro de la vista web")]
+        public void CP399_EstadosControlIngresoEnWeb()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                using (var form = new Visual.frmControlIngreso())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "controlIngresoWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Control de ingreso debe cargar su vista web.");
+                    Ejecutar(panel, "window.eventAuraDibujar({vista:'controlIngreso',eventos:[{id:1,nombre:'Evento'}],seleccionado:1,resultado:'Ingreso válido. Bienvenido.',resultadoValido:true,contador:'Ingresos registrados: 1'})");
+                    string estado = Ejecutar(panel,
+                        "(()=>{const r=document.querySelector('.resultado');const b=[...document.querySelectorAll('button')].find(x=>x.textContent==='Volver al panel');return (r&&r.className||'sin resultado')+'|'+(b?'boton':'sin boton')+'|'+document.querySelector('#app').innerText})()");
+                    Assert.IsTrue(estado.Contains("resultado resultado-ok|boton"),
+                        "El acceso válido debe mostrarse con estado positivo y el regreso quedar en la vista: " + estado);
+                    Ejecutar(panel, "window.eventAuraDibujar({vista:'controlIngreso',eventos:[{id:1,nombre:'Evento'}],seleccionado:1,resultado:'La entrada corresponde a otro evento.',resultadoValido:false,contador:'Ingresos registrados: 1'})");
+                    Assert.AreEqual("true", Ejecutar(panel, "!!document.querySelector('.resultado-rechazo')"),
+                        "El rechazo debe verse con estilo distinto al ingreso válido.");
+                }
+            });
+        }
+
         private static void Esperar(Func<bool> condicion, string mensaje)
         {
             var reloj = Stopwatch.StartNew();

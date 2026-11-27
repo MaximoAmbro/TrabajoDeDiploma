@@ -9,6 +9,7 @@ namespace Visual
     public partial class frmControlIngreso : FormularioEventAura
     {
         private Componentes.EstadoVacio estadoSinEventos;
+        private bool? ultimoIngresoValido;
         private readonly Web.PanelWeb ingresoWeb = new Web.PanelWeb { Name = "controlIngresoWeb", Dock = DockStyle.None, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoControlIngresoWeb", AutoSize = true, ForeColor = Tema.TextoSecundario, Text = "Vista web no disponible. Se muestra el control de Windows Forms.", Visible = false };
         public frmControlIngreso()
@@ -71,6 +72,7 @@ namespace Visual
                 ResultadoIngreso resultado = GestorIngresos.Instance.Registrar(txtCodigo.Text, evento.Id);
                 lblResultado.Text = resultado.Mensaje;
                 lblResultado.ForeColor = resultado.Valido ? Tema.Exito : Tema.Error;
+                ultimoIngresoValido = resultado.Valido;
                 if (resultado.Motivo != MotivoIngreso.NoAutorizado) ActualizarContador();
                 txtCodigo.Clear();
                 ActualizarModeloIngreso();
@@ -83,7 +85,7 @@ namespace Visual
         {
             if (ingresoWeb == null || IsDisposed) return;
             int top = lblEvento.Top;
-            int bottom = Math.Max(btnVolver.Top, lblResultado.Bottom);
+            int bottom = ClientSize.Height - Disposicion.Pixeles(this, Tema.Espacio.L);
             ingresoWeb.SetBounds(lblEvento.Left, top, Math.Max(1, ClientSize.Width - lblEvento.Left * 2), Math.Max(1, bottom - top));
             avisoWeb.Location = new System.Drawing.Point(ingresoWeb.Left, Math.Max(lblTituloIngreso.Bottom, ingresoWeb.Top - avisoWeb.Height));
         }
@@ -92,6 +94,7 @@ namespace Visual
         {
             bool web = ingresoWeb.Preparado;
             lblTituloIngreso.Visible = !web;
+            btnVolver.Visible = !web;
             ingresoWeb.Visible = web;
             avisoWeb.Visible = ingresoWeb.InicializacionTerminada && !web;
             bool vacio = cmbEventos.Items.Count == 0;
@@ -106,7 +109,7 @@ namespace Visual
             Evento seleccionado = cmbEventos.SelectedItem as Evento;
             ingresoWeb.Actualizar(new { vista = "controlIngreso", eventos, seleccionado = seleccionado?.Id,
                 codigo = txtCodigo.Text, resultado = lblResultado.Text,
-                contador = lblContador.Text });
+                resultadoValido = ultimoIngresoValido, contador = lblContador.Text });
         }
 
         private void RecibirMensajeIngreso(string texto)
@@ -131,6 +134,7 @@ namespace Visual
 
         private void EventoCambiado(object sender, EventArgs e)
         {
+            ultimoIngresoValido = null;
             lblResultado.Text = "Escaneá una entrada.";
             ActualizarContador();
             ActualizarModeloIngreso();

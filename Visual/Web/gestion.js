@@ -77,8 +77,12 @@ function dibujarControlIngreso(m) {
     const boton = nodo("button", "accion", "Registrar ingreso"); boton.type = "submit";
     form.append(labelEvento, labelCodigo, boton);
     form.addEventListener("submit", e => { e.preventDefault(); enviar({ tipo: "ingreso", id: Number(select.value), codigo: codigo.value }); });
-    const resultado = nodo("div", "resultado", m.resultado || "Escaneá una entrada.");
-    s.append(form, resultado, nodo("p", "secundario dato", m.contador || ""));
+    const resultado = nodo("div", "resultado" + (m.resultadoValido === true ? " resultado-ok" : m.resultadoValido === false ? " resultado-rechazo" : ""), m.resultado || "Escaneá una entrada.");
+    resultado.setAttribute("role", "status"); resultado.setAttribute("aria-live", "polite");
+    const acciones = nodo("div", "acciones-gestion");
+    const volver = nodo("button", "accion accion-neutra", "Volver al panel"); volver.type = "button";
+    volver.addEventListener("click", () => enviar({ tipo: "volver" })); acciones.append(volver);
+    s.append(form, resultado, nodo("p", "secundario dato", m.contador || ""), acciones);
   }
   app.append(s);
 }
