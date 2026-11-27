@@ -110,6 +110,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-73 | Codex | **P2.** «Solicitar ser Organizador» en WinForms, encima del shell web | abierto (27/11, inventario) |
 | T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | abierto (27/11, inventario) |
 | T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | abierto (27/11, inventario) |
+| T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | abierto (27/11, medido antes del arreglo) |
 
 ---
 
@@ -1232,6 +1233,24 @@ ejecutable viejo ni el respaldo: se comprobó con el HEAD `c82e945` compilado a 
   entrada ya ingresó…» y «La entrada corresponde a otro evento» se ven con el mismo recuadro gris:
   en la puerta conviene que el válido y el rechazo se distingan de un vistazo, con color e ícono
   (`t56-ingreso-*.png`, con la semilla de T-56).
+
+**T-76 · P1 · Codex · La pantalla en negro y el respaldo al abrir cada vista.** Es lo que JC vio:
+«la pantalla en negro 1 o 2 segundos» y las pantallas «viejas» que desentonaban.
+- **Medido el 27/11** sobre `c82e945`: 12 pantallas, 3 vueltas, fotogramas cada 30 ms
+  (`docs/verificaciones/carga-2026-11-27/MEDICION-CARGA.md`).
+- **Al abrir, toda vista web:**
+  1. muestra durante unos 2 s su respaldo WinForms, con su propio título y sus grillas;
+  2. en «Mi suscripción», «Cambiar contraseña» y «Control de ingreso», encima de un rectángulo
+     negro del 20 al 41 % de la ventana;
+  3. llega al estado final a los 2,1 a 2,6 s.
+- **Las WinForms puras** quedan listas en menos de 120 ms.
+
+**Listo cuando,** medido con `tools/Carga/`:
+- no hay fotogramas con negro de más del 2 % de la ventana;
+- el respaldo no se ve mientras la vista web carga;
+- el estado final llega en 1 s o menos, o, si no se llega, sin negro ni respaldo en el medio.
+
+La causa probable está en el informe.
 
 ## Personas
 
