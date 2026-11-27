@@ -147,8 +147,8 @@ namespace Pruebas
                         "El formulario WinForms viejo debe seguir oculto mientras la maqueta web está activa.");
                     var mensaje = EnviadorSimulado.Ultimo(correo, "Verificacion");
                     Assert.IsNotNull(mensaje, "El recorrido real debe emitir el correo simulado de verificación.");
-                    Ejecutar(panelAlta, "document.getElementById('codigo-correo').value=" + Newtonsoft.Json.JsonConvert.SerializeObject(mensaje.Codigo) + ";"+
-                        "document.getElementById('confirmar-correo').click()");
+                    Ejecutar(panelAlta, "(()=>{const c=document.getElementById('codigo-correo');c.value=" + Newtonsoft.Json.JsonConvert.SerializeObject(mensaje.Codigo) + ";"+
+                        "c.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));return true;})()");
                     Esperar(() => Ejecutar(panelAlta, "!document.querySelector('[data-vista=listo]').classList.contains('oculto')") == "true",
                         "Un correo confirmado debe avanzar a la pantalla final y no regresar al comienzo del alta.");
                     Assert.IsTrue(panelAlta.Visible, "La verificación exitosa no debe caer al respaldo WinForms.");

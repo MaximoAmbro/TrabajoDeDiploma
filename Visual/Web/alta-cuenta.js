@@ -232,6 +232,11 @@
         ocupado($("#confirmar-correo"), true, "Confirmando…");
         puente.enviar({ tipo: "confirmarCorreo", codigo: texto("codigo-correo").trim() });
     });
+    $("#codigo-correo").addEventListener("keydown", e => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        $("#confirmar-correo").click();
+    });
     $("#enviar-codigo-telefono").addEventListener("click", () => {
         ocupado($("#enviar-codigo-telefono"), true, "Enviando…");
         puente.enviar({ tipo: "enviarCodigoTelefono", telefono: estado.telefono });
