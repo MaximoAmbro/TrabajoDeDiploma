@@ -239,6 +239,33 @@ namespace Pruebas
                 StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
                 StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
             }
+
+        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
+        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
+        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
+                    Ejecutar(panel, "document.querySelector('#contratar').click();true");
+                    Assert.AreEqual("true", Ejecutar(panel, "document.querySelector('#confirmacion').open"),
+                        "Contratar debe abrir el diálogo web.");
+                    Ejecutar(panel, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));true");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
+                        "Escape debe cerrar el diálogo.");
+                    Assert.IsTrue(form.Visible, "Escape no debe disparar la navegación de la pantalla de suscripción.");
+                    Assert.IsFalse(Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
+                        "Escape del modal no debe abrir ni volver a Inicio.");
+                }
+            });
+        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.

@@ -50,6 +50,13 @@
         puente.enviar({ tipo: accionPendiente === "contratar" ? "contratarConfirmado" : "cancelarConfirmado", plan: seleccion });
     });
     document.addEventListener("keydown", e => {
+        const dialogo = $("#confirmacion");
+        if (e.key === "Escape" && dialogo.open) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            dialogo.close();
+            return;
+        }
         if (e.key === "Enter" && !e.defaultPrevented && e.target.closest("#planes")) {
             e.preventDefault();
             if (!$("#contratar").classList.contains("oculto")) $("#contratar").click();
