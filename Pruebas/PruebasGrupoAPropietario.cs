@@ -34,6 +34,30 @@ namespace Pruebas
             });
         }
 
+        // CP-402 — T-68: el evento sin sectores ofrece una sola acción para agregarlos.
+        [TestMethod("CP-402: Administrar evento no duplica Agregar sector en el estado vacío")]
+        public void CP402_AccionUnicaAlAgregarPrimerSector()
+        {
+            EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.Organizador();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores();
+                using (var form = new Visual.Vendedor.frmAdministrarEvento
+                {
+                    IDUsuario = organizador.Id, IDlocal = evento.IdLocal, IDEvento = evento.Id, NombreEvento = evento.Nombre
+                })
+                {
+                    Mostrar(form);
+                    Assert.IsTrue(ControlDe<Visual.Componentes.EstadoVacio>(form, "estadoSinSectores").Visible);
+                    Assert.IsFalse(ControlDe<Button>(form, "btnAgregarSector").Visible,
+                        "El botón inferior debe ocultarse mientras el estado vacío ofrece Agregar sector.");
+                    Assert.IsFalse(ControlDe<Button>(form, "btnEliminarSector").Visible);
+                }
+            });
+        }
+
         // CP-394 — T-61: Mis locales ocupa el alto disponible y marca la tarjeta elegida.
         [TestMethod("CP-394: Mis locales usa el alto libre y diferencia la selección")]
         public void CP394_MisLocalesUsaAltoDisponible()

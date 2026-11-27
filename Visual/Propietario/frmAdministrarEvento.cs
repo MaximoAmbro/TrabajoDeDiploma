@@ -142,11 +142,15 @@ namespace Visual.Vendedor
             {
                 dgvSectores.Visible = false;
                 estadoSinSectores.Visible = true;
+                btnAgregarSector.Visible = false;
+                btnEliminarSector.Visible = false;
                 return;
             }
 
             estadoSinSectores.Visible = false;
             dgvSectores.Visible = true;
+            btnAgregarSector.Visible = true;
+            btnEliminarSector.Visible = true;
             dgvSectores.DataSource = sectores
                 .Select(s => new { ID = s.Id, s.Nombre, s.Capacidad, s.Precio })
                 .ToList();
