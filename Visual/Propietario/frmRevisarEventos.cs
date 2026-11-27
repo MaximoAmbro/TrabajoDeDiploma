@@ -86,7 +86,7 @@ namespace Visual
         {
             if (revisionWeb == null || IsDisposed) return;
             int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
-            int top = margen;
+            int top = Disposicion.Pixeles(this, Tema.AltoBarraSuperior + Tema.Espacio.L);
             revisionWeb.SetBounds(margen, top, Math.Max(1, ClientSize.Width - margen * 2), Math.Max(1, ClientSize.Height - top - margen));
             avisoWeb.Location = new Point(margen, Math.Max(0, top - avisoWeb.Height));
         }
