@@ -56,6 +56,10 @@ namespace Visual
             dgvLista.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvLista.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             Tema.EstiloGrilla(dgvLista);
+            dgvLista.DefaultCellStyle.SelectionBackColor = Tema.Fondo;
+            dgvLista.DefaultCellStyle.SelectionForeColor = Tema.Texto;
+            cmbEventos.DrawMode = DrawMode.OwnerDrawFixed;
+            cmbEventos.DrawItem += DibujarEvento;
             dgvLista.Columns.Add("Posicion", "Posición");
             dgvLista.Columns.Add("Cliente", "Cliente");
             dgvLista.Columns.Add("Mail", "Mail");
@@ -71,6 +75,19 @@ namespace Visual
             }
 
             CargarEventos();
+        }
+
+        private void DibujarEvento(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0) return;
+            bool seleccionado = (e.State & DrawItemState.Selected) != 0;
+            using (var fondo = new System.Drawing.SolidBrush(seleccionado ? Tema.Fondo : Tema.Superficie))
+                e.Graphics.FillRectangle(fondo, e.Bounds);
+            string texto = cmbEventos.GetItemText(cmbEventos.Items[e.Index]);
+            var area = Rectangle.Inflate(e.Bounds, -Disposicion.Pixeles(cmbEventos, Tema.Espacio.S), 0);
+            TextRenderer.DrawText(e.Graphics, texto, Tema.Cuerpo, area, Tema.Texto,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            if ((e.State & DrawItemState.Focus) != 0) e.DrawFocusRectangle();
         }
 
         // Eventos agotados de los locales del Organizador (RN-10). También los que ya no están

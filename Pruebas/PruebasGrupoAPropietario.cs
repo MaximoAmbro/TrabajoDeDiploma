@@ -12,6 +12,28 @@ namespace Pruebas
     [TestClass]
     public class PruebasGrupoAPropietario
     {
+        // CP-400 — T-71: la selección del filtro es neutra y la grilla no conserva el violeta de acción.
+        [TestMethod("CP-400: Listas de espera usa selección neutra en combo y grilla")]
+        public void CP400_ListasDeEsperaSeleccionNeutra()
+        {
+            EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.Organizador();
+                Fake.ComoOrganizador(organizador);
+                using (var form = new Visual.frmListasEspera { IDUsuario = organizador.Id })
+                {
+                    Mostrar(form);
+                    var combo = ControlDe<ComboBox>(form, "cmbEventos");
+                    var grilla = ControlDe<DataGridView>(form, "dgvLista");
+                    Assert.AreEqual(DrawMode.OwnerDrawFixed, combo.DrawMode, "El combo debe dibujar su selección con el tema.");
+                    Assert.AreEqual(Visual.Tema.Fondo, grilla.DefaultCellStyle.SelectionBackColor,
+                        "La selección de la lista no debe usar el violeta reservado a acciones.");
+                    Assert.AreEqual(Visual.Tema.Texto, grilla.DefaultCellStyle.SelectionForeColor);
+                }
+            });
+        }
+
         // CP-394 — T-61: Mis locales ocupa el alto disponible y marca la tarjeta elegida.
         [TestMethod("CP-394: Mis locales usa el alto libre y diferencia la selección")]
         public void CP394_MisLocalesUsaAltoDisponible()
