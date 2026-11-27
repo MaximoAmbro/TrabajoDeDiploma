@@ -1,6 +1,7 @@
 # Estado del documento entregable
 
-> **Desactualizado en el plan. El vigente es [PLAN-DOCUMENTO.md](PLAN-DOCUMENTO.md) (11/11):**
+> **Desactualizado en el plan. El vigente es [PLAN-DOCUMENTO.md](PLAN-DOCUMENTO.md):** el del 11/11 está
+> desde el 27/11 en su sección «Antecedente», debajo del checklist nuevo.
 > - Máximo volvió al proyecto (JC lo confirmó el 13/11) y es quien aplica las correcciones en el
 >   Word; entre el 10/11 y el 13/11 se lo dio por fuera, y lo escrito en esos días lo refleja;
 > - Word ya está activado;

@@ -231,6 +231,15 @@ acceso, alta de cuenta, recuperación y cambio de contraseña, catálogo, armado
 entradas, suscripción, reportes, panel del Administrador, auditoría, revisión de eventos, mis locales,
 eventos del local y control de ingreso. **El Pago pasa a web (encargo de Codex):** serían 16.
 
+**Actualizado el 27/11 a la noche,** con `docs/INVENTARIO-PANTALLAS.md` sobre `c82e945`:
+- el Pago ya es web (`9977314`);
+- cinco pantallas son **mixtas**: Mis entradas, los dos Reportes, Control de ingreso y Eventos en
+  revisión;
+- Codex está pasando a web más pantallas (T-66 a T-75), empezando por la ficha del evento.
+
+El número de `[[VISTAS_WEB]]` se cuenta en el inventario cuando se congele el código. El párrafo
+no cambia, salvo ese número.
+
 1. Fila Presentación, columna Responsabilidad:
    > Veinticinco pantallas. [[VISTAS_WEB]] de ellas muestran su contenido como una página web local
    > dentro de un control WebView2. No abre conexiones ni contiene SQL: solo invoca a la capa de
