@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -17,8 +18,8 @@ namespace Visual.Web
     {
         private const string Origen = "https://eventaura.local/";
         private static readonly object bloqueoEntorno = new object();
-        private static Task<CoreWebView2Environment> entorno;
-        private static string perfilWebPrueba;
+        [ThreadStatic] private static Task<CoreWebView2Environment> entorno;
+        [ThreadStatic] private static string perfilWebPrueba;
         private WebView2 navegador;
         private Uri pagina;
         private object datos;

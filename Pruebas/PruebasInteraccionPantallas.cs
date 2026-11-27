@@ -377,10 +377,7 @@ namespace Pruebas
 
         private static object EntornoDelPanel(Visual.Web.PanelWeb panel)
         {
-            object motor = typeof(Visual.Web.PanelWeb).GetField("motor", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(panel);
-            object navegador = motor.GetType().GetField("navegador", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(motor);
-            object core = navegador.GetType().GetProperty("CoreWebView2").GetValue(navegador, null);
-            return core.GetType().GetProperty("Environment").GetValue(core, null);
+            return typeof(Visual.Web.PanelWebMotor).GetField("entorno", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
         }
 
         // CP-391 — T-58: revisión web ocupa el área del diálogo y contiene todas sus acciones.
