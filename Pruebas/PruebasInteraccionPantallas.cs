@@ -341,6 +341,36 @@ namespace Pruebas
             object core = navegador.GetType().GetProperty("CoreWebView2").GetValue(navegador, null);
             return core.GetType().GetProperty("Environment").GetValue(core, null);
         }
+
+        // CP-391 — T-58: revisión web ocupa el área del diálogo y contiene todas sus acciones.
+        [TestMethod("CP-391: Revisión de eventos muestra título, motivo y acciones dentro de la vista web")]
+        public void CP391_RevisionCompletaEnWeb()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var local = new Entidades.Local { Nombre = "Local revisión", Direccion = "Rosario", Capacidad = 200 };
+                local.Id = GestorLocales.Instance.Registrar(local);
+                var evento = Fake.EventoBorrador(local.Id, DateTime.Now.AddDays(14));
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Precio = 1000m, Capacidad = 100 });
+                GestorEventos.Instance.Publicar(evento.Id);
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmRevisarEventos())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "revisionEventosWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La revisión debe cargar la vista web.");
+                    Assert.IsTrue(form.Height <= 790, "La revisión debe respetar el máximo de alto.");
+                    Assert.AreEqual("true", Ejecutar(panel,
+                        "(()=>{const a=document.querySelector('#app'),r=a.getBoundingClientRect();return !!a.querySelector('#accion-revision-aprobar')&&!!a.querySelector('#accion-revision-rechazar')&&!!a.querySelector('#accion-revision-cerrar')&&!!a.querySelector('textarea')&&r.height<=innerHeight})()"),
+                        "Título de sección, motivo y acciones deben estar dentro del área web visible.");
+                    Assert.IsFalse(InterfazGrupoA.ControlDe<Button>(form, "btnCerrarRevision").Visible,
+                        "Las acciones WinForms no deben quedar flotando debajo de la vista web.");
+                }
+            });
+        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.

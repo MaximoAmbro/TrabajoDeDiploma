@@ -24,7 +24,7 @@ namespace Visual
         public frmRevisarEventos()
         {
             GestorSesion.Instance.RequerirAdministrador();
-            Text = "Revisión de eventos";
+            Text = "Eventos en revisión";
             StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(1100, 680);
             MinimumSize = new Size(1000, 640);
@@ -85,10 +85,10 @@ namespace Visual
         private void AjustarWebRevision()
         {
             if (revisionWeb == null || IsDisposed) return;
-            int top = pendientes.Top;
-            int bottom = Math.Min(aprobar.Top - 8, ClientSize.Height - 64);
-            revisionWeb.SetBounds(pendientes.Left, top, Math.Max(1, ClientSize.Width - pendientes.Left * 2), Math.Max(1, bottom - top));
-            avisoWeb.Location = new Point(revisionWeb.Left, Math.Max(0, revisionWeb.Top - avisoWeb.Height));
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+            int top = margen;
+            revisionWeb.SetBounds(margen, top, Math.Max(1, ClientSize.Width - margen * 2), Math.Max(1, ClientSize.Height - top - margen));
+            avisoWeb.Location = new Point(margen, Math.Max(0, top - avisoWeb.Height));
         }
 
         private void ActualizarVistaRevision()
@@ -99,6 +99,7 @@ namespace Visual
             avisoWeb.Visible = revisionWeb.InicializacionTerminada && !web;
             pendientes.Visible = !web && pendientes.Items.Count > 0;
             detalle.Visible = etiquetaMotivo.Visible = motivo.Visible = !web;
+            aprobar.Visible = rechazar.Visible = cerrar.Visible = !web;
             estadoSinEventos.Visible = !web && pendientes.Items.Count == 0;
             if (web) revisionWeb.BringToFront(); else avisoWeb.BringToFront();
         }
@@ -117,6 +118,19 @@ namespace Visual
             var tipo = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"tipo\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
             if (!tipo.Success) return;
             if (tipo.Groups[1].Value == "actualizar") { Cargar(); return; }
+            if (tipo.Groups[1].Value == "cerrar") { Close(); return; }
+            if (tipo.Groups[1].Value == "accionRevision")
+            {
+                var accion = System.Text.RegularExpressions.Regex.Match(texto, "\\\"accion\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
+                var idAccion = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
+                var motivoAccion = System.Text.RegularExpressions.Regex.Match(texto, "\\\"motivo\\\"\\s*:\\s*\\\"((?:\\\\.|[^\\\"])*)\\\"");
+                if (!idAccion.Success || !int.TryParse(idAccion.Groups[1].Value, out int seleccionado) ||
+                    (pendientes.SelectedItem as Evento)?.Id != seleccionado) return;
+                if (motivoAccion.Success) motivo.Text = Newtonsoft.Json.JsonConvert.DeserializeObject<string>("\"" + motivoAccion.Groups[1].Value + "\"");
+                if (accion.Groups[1].Value == "aprobar") Aprobar();
+                else if (accion.Groups[1].Value == "rechazar") Rechazar();
+                return;
+            }
             if (tipo.Groups[1].Value == "motivoRevision")
             {
                 var valor = System.Text.RegularExpressions.Regex.Match(texto, "\\\"texto\\\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\"");

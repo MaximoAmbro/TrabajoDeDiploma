@@ -41,6 +41,11 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 .tabla th { color: var(--texto-secundario); font: var(--n5); font-weight: 600; }
 .tabla tbody tr:nth-child(even) { background: var(--fondo); }
 .revision { display: grid; grid-template-columns: minmax(var(--ancho-lateral), .9fr) minmax(var(--ancho-lateral), 1.1fr); gap: var(--e3); }
+.accionesRevision { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.accion-neutra { background: var(--superficie); border-color: var(--borde-control); color: var(--texto); }
+.accion-neutra:hover { background: var(--fondo); border-color: var(--texto-secundario); }
+.accion-neutra:active { background: var(--borde); }
+.accion:disabled { background: var(--fondo); border-color: var(--borde); color: var(--texto-secundario); cursor: not-allowed; }
 .detalleRevision textarea { width: 100%; min-height: var(--e8); padding: var(--e2); border: 1px solid var(--borde-control);
     border-radius: var(--radio-control); background: var(--superficie); color: var(--texto); font: var(--n4); }
 .detalleRevision textarea:focus { outline: 2px solid var(--primario); outline-offset: 0; border-color: var(--primario); }

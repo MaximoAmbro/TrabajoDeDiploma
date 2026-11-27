@@ -78,13 +78,19 @@ function dibujarAuditoria(m) {
   app.append(s);
 }
 function dibujarRevision(m) {
-  app.replaceChildren(); const s = seccion("Revisión de eventos"); const layout = nodo("div", "revision"); const lista = nodo("div", "grilla");
+  app.replaceChildren(); const s = seccion("Pendientes de publicación"); const layout = nodo("div", "revision"); const lista = nodo("div", "grilla");
   (m.eventos || []).forEach(e => { const b = nodo("button", "tarjeta seleccionable" + (e.id === m.seleccionado ? " activa" : "")); b.type = "button";
     b.addEventListener("click", () => enviar({ tipo: "revision", id: e.id })); b.append(nodo("strong", "dato", e.nombre), nodo("span", "secundario", e.fecha)); lista.append(b); });
   if (!m.eventos || !m.eventos.length) lista.append(estadoVacio("No hay eventos pendientes de revisión.", "Actualizar", "actualizar"));
   const detalle = nodo("article", "tarjeta detalleRevision"); detalle.append(nodo("h3", "dato", m.nombre || "Elegí un evento"), nodo("p", "secundario", m.detalle || ""));
   detalle.append(nodo("label", "campo", "Motivo del rechazo (obligatorio)")); const motivo = document.createElement("textarea"); motivo.value = m.motivo || "";
-  motivo.addEventListener("input", () => enviar({ tipo: "motivoRevision", texto: motivo.value })); detalle.append(motivo); layout.append(lista, detalle); s.append(layout); app.append(s);
+  motivo.addEventListener("input", () => enviar({ tipo: "motivoRevision", texto: motivo.value })); detalle.append(motivo);
+  const acciones = nodo("div", "accionesRevision");
+  [["Aprobar y publicar", "aprobar", "accion"], ["Rechazar y devolver", "rechazar", "accion accion-neutra"], ["Cerrar", "cerrar", "accion accion-neutra"]].forEach(([texto, accion, clase]) => {
+    const b = nodo("button", clase, texto); b.id = "accion-revision-" + accion; b.type = "button"; b.disabled = accion !== "cerrar" && !m.seleccionado;
+    b.addEventListener("click", () => enviar({ tipo: "accionRevision", accion, id: m.seleccionado, motivo: motivo.value })); acciones.append(b);
+  });
+  detalle.append(acciones); layout.append(lista, detalle); s.append(layout); app.append(s);
 }
 window.eventAuraDibujar = m => {
   switch (m && m.vista) {
