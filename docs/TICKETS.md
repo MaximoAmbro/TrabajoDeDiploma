@@ -111,6 +111,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | abierto (27/11, inventario) |
 | T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | abierto (27/11, inventario) |
 | T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | abierto (27/11, medido antes del arreglo) |
+| T-77 | Codex | **P2.** «Solicitar ser Organizador»: los errores salen en el shell, detrás del diálogo modal, y duran 3 s; el usuario no ve nada | abierto (27/11) |
 
 ---
 
@@ -1251,6 +1252,27 @@ ejecutable viejo ni el respaldo: se comprobó con el HEAD `c82e945` compilado a 
 - el estado final llega en 1 s o menos, o, si no se llega, sin negro ni respaldo en el medio.
 
 La causa probable está en el informe.
+
+**T-77 · P2 · Codex · Los errores de la solicitud de Organizador no se ven.** Verificado el 27/11 sobre
+`c82e945`, como Paula.
+- **RN-52 funciona:** CUIT `20123456781` da «El CUIT no es válido…»; CBU `1234567890123456789012`
+  y alias `ab` dan «Ingresá un CBU válido…»; sin teléfono verificado, «Verificá este teléfono…».
+- **El problema:** `AvisosEnPantalla.Mostrar` manda el aviso a `NavegacionCliente.MostrarAviso` si
+  existe el shell. Así el aviso aparece en «Mi cuenta», **detrás** del diálogo modal, y se va a los
+  3 s. En la posición normal del diálogo solo asoma una franja rosa a la derecha
+  (`docs/verificaciones/guion-2026-11-27/rn52-1-aviso-detras-del-dialogo.png`). Al usuario,
+  **Enviar solicitud** le parece un botón que no hace nada.
+- **Listo cuando** el error se ve dentro del diálogo o encima de él, y no se va solo antes de que
+  el usuario corrija.
+
+**T-55, puntos nuevos del 27/11 a la noche (P3):**
+- **Solicitud sin documentación:** dice «Completá los datos del responsable y del local.», y no
+  que falta la documentación.
+- **CBU de 22 ceros:** pasa la validación, porque sus dígitos verificadores dan bien. Decide JC si
+  se rechaza.
+- **Preventa:**
+  - la tarjeta del catálogo dice «Disponible», sin marca de preventa;
+  - el aviso «Preventa para suscriptores hasta…» tapa la portada en «Administrar evento».
 
 ## Personas
 
