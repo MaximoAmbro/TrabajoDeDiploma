@@ -152,6 +152,7 @@ input::-ms-reveal, input::-ms-clear { display: none !important; }
 /* ---------- Avisos ---------- */
 .aviso { display: flex; flex-direction: column; gap: var(--e1); padding: var(--e3) var(--e4); border-radius: var(--radio-control);
     font: var(--n5); letter-spacing: var(--n5-ls); }
+.aviso:not(.oculto) { animation: aviso-aparece 160ms ease-out both; }
 .aviso strong { font-weight: 600; font-size: 13.33px; letter-spacing: 0; }
 .aviso-error { background: var(--error); color: var(--error-texto); }
 .aviso-neutro { background: var(--fondo); color: var(--texto); border-left: 2px solid var(--texto-secundario); }
@@ -250,6 +251,9 @@ input::-ms-reveal, input::-ms-clear { display: none !important; }
     #form-codigo .pila-4 { gap: var(--e3); }
 }
 
+@keyframes aviso-aparece { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+    .aviso:not(.oculto) { animation: none; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }

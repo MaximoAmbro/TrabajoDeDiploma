@@ -1,5 +1,7 @@
 using System;
+using System.Diagnostics;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace Visual
@@ -7,8 +9,13 @@ namespace Visual
     /// <summary>Diálogo modal propio con el tema de EventAura y navegación de teclado.</summary>
     public sealed class DialogoEventAura : Form
     {
+        private const uint SPI_GETCLIENTAREAANIMATION = 0x1042;
+        private Timer animacion;
         public string TituloDialogo { get; }
         public string MensajeDialogo { get; }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool SystemParametersInfo(uint action, uint param, ref bool valor, uint flags);
 
         private DialogoEventAura(string titulo, string mensaje, string confirmar, string volver,
             bool peligro, DialogResult predeterminado)
@@ -54,6 +61,36 @@ namespace Visual
             AcceptButton = predeterminado == DialogResult.No ? cancelar : aceptar;
             CancelButton = cancelar;
             ActiveControl = AcceptButton as Control;
+            Shown += AnimarApertura;
+            FormClosed += (s, e) => { if (animacion != null) { animacion.Stop(); animacion.Dispose(); animacion = null; } };
+        }
+
+        private void AnimarApertura(object sender, EventArgs e)
+        {
+            bool habilitadas = true;
+            if (!SystemParametersInfo(SPI_GETCLIENTAREAANIMATION, 0, ref habilitadas, 0) || !habilitadas) return;
+            Rectangle final = Bounds;
+            int anchoInicial = Math.Max(1, (int)Math.Round(final.Width * .97));
+            int altoInicial = Math.Max(1, (int)Math.Round(final.Height * .97));
+            SetBounds(final.Left + (final.Width - anchoInicial) / 2, final.Top + (final.Height - altoInicial) / 2,
+                anchoInicial, altoInicial, BoundsSpecified.All);
+            Opacity = .96;
+            var reloj = Stopwatch.StartNew();
+            animacion = new Timer { Interval = 15 };
+            animacion.Tick += (s, args) =>
+            {
+                double progreso = Math.Min(1, reloj.Elapsed.TotalMilliseconds / 180d);
+                double ease = 1 - Math.Pow(1 - progreso, 3);
+                int ancho = (int)Math.Round(anchoInicial + (final.Width - anchoInicial) * ease);
+                int alto = (int)Math.Round(altoInicial + (final.Height - altoInicial) * ease);
+                SetBounds(final.Left + (final.Width - ancho) / 2, final.Top + (final.Height - alto) / 2,
+                    ancho, alto, BoundsSpecified.All);
+                Opacity = .96 + .04 * ease;
+                if (progreso < 1) return;
+                animacion.Stop(); animacion.Dispose(); animacion = null;
+                Bounds = final; Opacity = 1;
+            };
+            animacion.Start();
         }
 
         public static DialogResult Confirmar(IWin32Window propietario, string titulo, string mensaje,
