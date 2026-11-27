@@ -39,7 +39,7 @@
             aceptar.textContent = "Confirmar cancelación";
         }
         dialogo.showModal();
-        aceptar.focus();
+        (accion === "cancelar" ? $("#volver-confirmacion") : aceptar).focus();
     }
     $("#contratar").addEventListener("click", () => abrirConfirmacion("contratar"));
     $("#cancelar").addEventListener("click", () => abrirConfirmacion("cancelar"));
@@ -51,6 +51,12 @@
     });
     document.addEventListener("keydown", e => {
         const dialogo = $("#confirmacion");
+        if (e.key === "Enter" && dialogo.open && accionPendiente === "cancelar") {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            $("#volver-confirmacion").click();
+            return;
+        }
         if (e.key === "Escape" && dialogo.open) {
             e.preventDefault();
             e.stopImmediatePropagation();

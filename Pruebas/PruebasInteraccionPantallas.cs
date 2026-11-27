@@ -266,6 +266,37 @@ namespace Pruebas
                 }
             });
         }
+
+        // CP-387 — T-51: Enter en una confirmación destructiva no activa la acción.
+        [TestMethod("CP-387: Enter cancela el diálogo de baja sin cancelar la suscripción")]
+        public void CP387_EnterNoConfirmaCancelacionSuscripcion()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
+                    Ejecutar(panel,
+                        "window.__mensajes=[]; EventAuraPuente.enviar=m=>window.__mensajes.push(m); " +
+                        "document.querySelector('#cancelar').classList.remove('oculto'); " +
+                        "document.querySelector('#cancelar').click(); " +
+                        "({foco:document.activeElement.id, abierto:document.querySelector('#confirmacion').open})");
+                    Assert.AreEqual("volver-confirmacion", Ejecutar(panel, "document.activeElement.id"),
+                        "El foco inicial debe quedar en Volver.");
+                    Ejecutar(panel,
+                        "document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));true");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
+                        "Enter debe cerrar con Volver, sin confirmar la baja.");
+                    Assert.AreEqual("0", Ejecutar(panel, "window.__mensajes.length"),
+                        "Enter nunca debe enviar cancelarConfirmado al negocio.");
+                }
+            });
+        }
         }
 
         // CP-371 - RF-15/RNF-02: la acción de recuperación queda a la vista en el tamaño objetivo.
