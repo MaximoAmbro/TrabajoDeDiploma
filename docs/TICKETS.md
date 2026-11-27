@@ -99,6 +99,16 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-55 | Codex | **P3.** Detalles del Administrador y del Organizador (motivo que queda escrito, avisos que tapan, sector sin aviso, Enter en verificar correo) | abierto (27/11) |
 | T-56 | Claude Code | **P2.** Semilla de demostración: ningún evento en revisión ni con ingreso abierto hoy; no se pueden mostrar esas dos pantallas | abierto (27/11) |
 | T-57 a T-64 | Codex | Las 8 brechas más grandes de la auditoría de pulido (`docs/AUDITORIA-PULIDO-2026-11-27.md`) | abierto (27/11) |
+| T-65 | Codex | Los scripts de prueba matan solo sus propios procesos (decisión de JC, 27/11) | en revisión: `b384584` |
+| T-66 | Codex | **P1.** Ficha del evento en WinForms entre el catálogo y el armador, que son web | abierto (27/11, inventario) |
+| T-67 | Codex | **P1.** «Mis entradas» mixta: hueco de 170 px arriba, botones WinForms, «1 entradas», sin detalle visible al elegir | abierto (27/11, inventario) |
+| T-68 | Codex | **P2.** «Administrar evento» en WinForms | abierto (27/11, inventario) |
+| T-69 | Codex | **P2.** «Agregar evento» y «Agregar sector» en WinForms | abierto (27/11, inventario) |
+| T-70 | Codex | **P2.** «Crear administrador» en WinForms, con la casilla «Mostrar contraseña» que T-43 sacó de la web | abierto (27/11, inventario) |
+| T-71 | Codex | **P2.** «Listas de espera» del Organizador en WinForms | abierto (27/11, inventario) |
+| T-72 | Codex | **P3.** «Registrar local» en WinForms | abierto (27/11, inventario) |
+| T-73 | Codex | **P2.** «Solicitar ser Organizador» en WinForms, encima del shell web | abierto (27/11, inventario) |
+| T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | abierto (27/11, inventario) |
 
 ---
 
@@ -1183,6 +1193,39 @@ ingreso abierto. Se hace en `BaseDatos/semilla-demostracion.sql`.
 
 Qué baja cada una está en la sección 2 de la auditoría. Las animaciones aprobadas por JC van en
 T-57 (éxito) y en el modal de la suscripción.
+
+**Decisiones de JC del 27/11, a la noche:**
+- **T-52:** cerrar una ventana secundaria, con la X o con Esc, vuelve a la ventana que la abrió; solo
+  la ventana principal cierra la aplicación, y sin pedir confirmación.
+- **T-51:** en una acción destructiva, Enter no confirma.
+- **T-48:** no se puede crear ni publicar un evento con fecha pasada. La regla queda asignada en
+  `docs/04-casos-prueba.md` cuando Codex suba su caso.
+- **T-65:** los scripts de prueba matan solo sus propios procesos.
+
+**T-66 a T-74 · Inventario de pantallas.** Salen de `docs/INVENTARIO-PANTALLAS.md`: son las
+pantallas que siguen en WinForms o mezcladas y desentonan con las vistas web vecinas. Ninguna es un
+ejecutable viejo ni el respaldo: se comprobó con el HEAD `c82e945` compilado a las 18:11.
+- **T-66 (P1) · Ficha del evento.** Portada, mapa de sectores y botones son WinForms. Queda entre
+  el catálogo y el armador, los dos web, en el recorrido de la demo. Migrarla a web, o al menos
+  restilizarla con los tokens de `sistema.css` (tipografía, radios y botones).
+- **T-67 (P1) · Mis entradas.**
+  - las tarjetas son web y «Volver» / «Devolver» son WinForms;
+  - entre el título y «Compras recientes» quedan unos 170 px vacíos;
+  - dice «1 entradas»;
+  - al elegir una tarjeta no aparece ningún detalle a la vista y «Devolver» sigue gris.
+  Captura: `docs/verificaciones/inventario-2026-11-27/cli-mis-entradas.png`. El título repetido era
+  T-46.
+- **T-68 (P2) · Administrar evento.** Grilla, selector de fecha y botones WinForms.
+- **T-69 (P2) · Agregar evento y Agregar sector.** Formularios WinForms. Los títulos son T-55.
+- **T-70 (P2) · Crear administrador.** Formulario WinForms con «Mostrar contraseña». Las vistas web
+  usan el ojo (T-43): usar `alta-cuenta.html` también para este modo, o poner el ojo.
+- **T-71 (P2) · Listas de espera.** Grilla WinForms con un combo violeta sólido
+  (`org-Listas-de-espera.png`).
+- **T-72 (P3) · Registrar local.** Formulario WinForms corto (`org-Registrar-local.png`).
+- **T-73 (P2) · Solicitar ser Organizador.** Ventana WinForms de unos 900 × 658 encima del shell,
+  con un hueco de 100 px entre el teléfono y el local (`cli-solicitud-organizador.png`).
+- **T-74 (P3) · `compra.html`.** Ninguna pantalla la carga. Es la única vista con `tema.css` en vez
+  de `sistema.css`: borrarla con su `.css` y su `.js`, o migrarla.
 
 ## Personas
 
