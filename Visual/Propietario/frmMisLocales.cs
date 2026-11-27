@@ -72,6 +72,9 @@ namespace Visual
                 .Select(l => new { ID = l.Id, l.Nombre, l.Direccion, l.Capacidad })
                 .ToList();
 
+            if (dgvLocales.Rows.Count > 0 && dgvLocales.Columns.Count > 0)
+                dgvLocales.CurrentCell = dgvLocales.Rows[0].Cells[0];
+
             FormatearGrilla();
             dgvLocales.Visible = locales.Count > 0;
             estadoSinLocales.Visible = locales.Count == 0;
