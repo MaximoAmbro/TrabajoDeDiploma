@@ -70,7 +70,7 @@ Lo que vi en pantalla tiene captura. Lo demás está clasificado por código y f
 | **Administrar evento** | WinForms, 840 × 508 | Sí | Vieja | **Sí:** grilla, selector de fecha y botones WinForms | **Sí** (publicar) | 6,0 | **T-68 (P2)** |
 | **Agregar evento** / **Agregar sector** | WinForms | Sí | Vieja | **Sí** | **Sí** | 4,5 a 5,0 | **T-69 (P2)** |
 | **Registrar local** | WinForms, 720 × 424 | Sí | Vieja | Sí, aunque es corto y prolijo | No | — | **T-72 (P3)** · `verificaciones/inventario-2026-11-27/org-Registrar-local.png` |
-| Control de ingreso | Web (`gestion.html`) en ventana aparte | Sí | Nueva | No | Sí, con T-56 | 5,0 | — |
+| Control de ingreso | **Mixta:** formulario web (`gestion.html`) con «Volver» WinForms suelto a media altura, en ventana aparte | Sí | Nueva a medias | Algo: el botón y unos 250 px vacíos debajo del resultado; «válido», «ya ingresó» y «otro evento» se ven con el mismo estilo neutro | Sí, desde T-56 | 5,0 | **T-75 (P2)** · `verificaciones/inventario-2026-11-27/t56-ingreso-*.png` |
 | **Listas de espera** | WinForms, 840 × 508 | Sí | Vieja | **Sí:** grilla WinForms y un combo violeta sólido | Sí (lista de espera) | — | **T-71 (P2)** · `verificaciones/inventario-2026-11-27/org-Listas-de-espera.png` |
 | Reportes | **Mixta:** datos y gráfico web (`datos.html`) en una ventana WinForms con filtros y botones WinForms | Sí | Nueva a medias | Sí | Sí | 4,5 | T-59, ya abierto (P1) |
 | Cambiar contraseña | Web | Sí | Nueva | No | No | 7,0 | — |
@@ -81,7 +81,7 @@ Lo que vi en pantalla tiene captura. Lo demás está clasificado por código y f
 |---|---|---|---|---|---|---|---|
 | Inicio (panel de plataforma) | Web (`datos.html`) dentro del shell WinForms | Sí | Nueva | No | Sí | 7,0 | — |
 | **Solicitudes de organizador** | WinForms, ventana aparte | Sí | Vieja | **Sí:** lista WinForms con la selección azul de Windows | **Sí** | 5,0 | T-63, ya abierto |
-| Eventos en revisión | Web (`gestion.html`) en ventana aparte de 823 px | Sí | Nueva | Algo | Sí, con T-56 | 4,0 | T-58 y T-49, ya abiertos |
+| Eventos en revisión | **Mixta:** lista y detalle web (`gestion.html`) con «Aprobar», «Rechazar» y «Cerrar» WinForms, en ventana aparte de 823 px | Sí | Nueva a medias | **Sí:** la vista web queda cortada a la altura del campo del motivo y los botones WinForms flotan debajo | Sí, desde T-56 | 4,0 | T-58 y T-49, ya abiertos · `verificaciones/inventario-2026-11-27/t56-revision.png` |
 | Auditoría | Web (`gestion.html`) en ventana aparte de 823 px | Sí | Nueva | Algo | Sí | 5,0 | T-60 y T-49, ya abiertos |
 | Reportes globales | Mixta, igual que la del Organizador | Sí | Nueva a medias | Sí | Sí | 4,5 | T-59, ya abierto |
 | **Crear administrador** | WinForms (el alta web no se usa en este modo) | Sí | Vieja | **Sí:** usa la casilla «Mostrar contraseña», que T-43 sacó de todas las vistas web | No | 5,0 | **T-70 (P2)** |
@@ -106,15 +106,17 @@ Primero lo que entra en el recorrido de demostración; adentro, por cuánto dese
 7. **Listas de espera:** T-71, P2.
 8. **Solicitar ser Organizador:** T-73, P2.
 9. **Crear administrador:** T-70, P2.
-10. **Registrar local:** T-72, P3.
-11. **`compra.html`:** T-74, P3.
+10. **Control de ingreso:** T-75, P2.
+11. **Registrar local:** T-72, P3.
+12. **`compra.html`:** T-74, P3.
 
 **Conteo de filas:** 36 en total.
-- **Web: 18.**
+- **Web: 16.**
 - **WinForms: 15.** Cuentan el shell, los diálogos y el respaldo, que no se migran.
-- **Mixtas: 3:** Mis entradas y los dos Reportes.
+- **Mixtas: 5:** Mis entradas, los dos Reportes, Control de ingreso y Eventos en revisión. Las dos
+  últimas se vieron con la semilla de T-56.
 
 Una fila puede ser más de una ventana: Agregar evento y Agregar sector van juntas, y los modales
 cuentan dentro de su pantalla.
-- **Para migrar o restilizar:** 11 pantallas, en la lista de arriba.
-- **Tickets nuevos:** T-66 a T-74. T-65 es el que nombró JC, de los procesos de las pruebas.
+- **Para migrar o restilizar:** 12 pantallas, en la lista de arriba.
+- **Tickets nuevos:** T-66 a T-75. T-65 es el que nombró JC, de los procesos de las pruebas.

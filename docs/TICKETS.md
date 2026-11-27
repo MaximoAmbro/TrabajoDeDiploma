@@ -97,7 +97,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-53 | Codex | **P2.** Armador: el aviso del seguro empuja «Continuar al pago» debajo del borde | abierto (27/11) |
 | T-54 | Codex | **P2.** Alta de cuenta a 1100 × 720: «Volver» y «Crear cuenta» quedan cortados | abierto (27/11) |
 | T-55 | Codex | **P3.** Detalles del Administrador y del Organizador (motivo que queda escrito, avisos que tapan, sector sin aviso, Enter en verificar correo) | abierto (27/11) |
-| T-56 | Claude Code | **P2.** Semilla de demostración: ningún evento en revisión ni con ingreso abierto hoy; no se pueden mostrar esas dos pantallas | abierto (27/11) |
+| T-56 | Claude Code | **P2.** Semilla de demostración: ningún evento en revisión ni con ingreso abierto hoy; no se pueden mostrar esas dos pantallas | **cerrado el 27/11:** la semilla suma 2 eventos con el ingreso abierto y 2 en revisión, con fechas relativas, y 4 comprobaciones nuevas. Verificado en la aplicación: ingreso válido, repetido y de otro evento; los dos en «Eventos en revisión» |
 | T-57 a T-64 | Codex | Las 8 brechas más grandes de la auditoría de pulido (`docs/AUDITORIA-PULIDO-2026-11-27.md`) | abierto (27/11) |
 | T-65 | Codex | Los scripts de prueba matan solo sus propios procesos (decisión de JC, 27/11) | en revisión: `b384584` |
 | T-66 | Codex | **P1.** Ficha del evento en WinForms entre el catálogo y el armador, que son web | abierto (27/11, inventario) |
@@ -109,6 +109,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-72 | Codex | **P3.** «Registrar local» en WinForms | abierto (27/11, inventario) |
 | T-73 | Codex | **P2.** «Solicitar ser Organizador» en WinForms, encima del shell web | abierto (27/11, inventario) |
 | T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | abierto (27/11, inventario) |
+| T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | abierto (27/11, inventario) |
 
 ---
 
@@ -1226,6 +1227,11 @@ ejecutable viejo ni el respaldo: se comprobó con el HEAD `c82e945` compilado a 
   con un hueco de 100 px entre el teléfono y el local (`cli-solicitud-organizador.png`).
 - **T-74 (P3) · `compra.html`.** Ninguna pantalla la carga. Es la única vista con `tema.css` en vez
   de `sistema.css`: borrarla con su `.css` y su `.js`, o migrarla.
+- **T-75 (P2) · Control de ingreso.** La vista web ocupa la parte de arriba y «Volver» es un botón
+  WinForms suelto a media altura, con unos 250 px vacíos debajo. «Ingreso válido. Bienvenido.», «La
+  entrada ya ingresó…» y «La entrada corresponde a otro evento» se ven con el mismo recuadro gris:
+  en la puerta conviene que el válido y el rechazo se distingan de un vistazo, con color e ícono
+  (`t56-ingreso-*.png`, con la semilla de T-56).
 
 ## Personas
 
