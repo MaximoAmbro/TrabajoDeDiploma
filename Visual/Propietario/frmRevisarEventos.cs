@@ -27,7 +27,7 @@ namespace Visual
             Text = "Eventos en revisión";
             StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(1100, 680);
-            MinimumSize = new Size(1000, 640);
+            MinimumSize = new Size(1116, 759);
             Controls.Add(tituloRevision);
             Controls.AddRange(new Control[] { pendientes, detalle, etiquetaMotivo, motivo, aprobar, rechazar, cerrar });
             CancelButton = cerrar;
