@@ -211,6 +211,40 @@ namespace Pruebas
             });
         }
 
+        // CP-398 — T-66: la ficha del evento usa la vista web y conserva la selección de sector.
+        [TestMethod("CP-398: La ficha web conserva el sector elegido al armar el paquete")]
+        public void CP398_FichaEventoWebYSectorSeleccionado()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var evento = Fake.EventoPublicado(25000m, 100);
+                int sectorEsperado = GestorEventos.Instance.Sectores(evento.Id).First().Id;
+                using (var host = new Form { ClientSize = new Size(1100, 720) })
+                using (var ficha = new Visual.Componentes.FichaEvento { Dock = DockStyle.Fill })
+                {
+                    int? sectorComprado = null;
+                    ficha.Comprar += (e, sector) => sectorComprado = sector;
+                    host.Controls.Add(ficha);
+                    ficha.Cargar(evento);
+                    InterfazGrupoA.Mostrar(host);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(host, "fichaEventoWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La ficha debe completar su vista web.");
+                    Assert.AreEqual("true", Ejecutar(panel,
+                        "(()=>document.querySelector('h1')?.textContent==='" + evento.Nombre.Replace("'", "\\'") + "'&&document.querySelectorAll('.sector:not(:disabled)').length===1)()"),
+                        "La ficha debe mostrar título y sector con el catálogo.");
+                    Ejecutar(panel, "document.querySelector('.sector:not(:disabled)').click();true");
+                    Esperar(() => Ejecutar(panel, "document.querySelector('.sector.seleccionado')!==null") == "true",
+                        "El sector seleccionado debe quedar visible.");
+                    Ejecutar(panel, "document.querySelector('.boton-primario').click();true");
+                    Esperar(() => sectorComprado.HasValue, "Armar paquete debe mandar a C# el sector elegido.");
+                    Assert.AreEqual(sectorEsperado, sectorComprado.Value);
+                }
+            });
+        }
+
         private static void Esperar(Func<bool> condicion, string mensaje)
         {
             var reloj = Stopwatch.StartNew();
