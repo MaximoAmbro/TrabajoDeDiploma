@@ -73,8 +73,8 @@ namespace Visual
                 .ToList();
 
             FormatearGrilla();
-            if (dgvLocales.Rows.Count > 0 && dgvLocales.Columns.Count > 0)
-                dgvLocales.CurrentCell = dgvLocales.Rows[0].Cells[0];
+            if (dgvLocales.Rows.Count > 0 && dgvLocales.Columns.Contains("Nombre"))
+                dgvLocales.CurrentCell = dgvLocales.Rows[0].Cells["Nombre"];
             dgvLocales.Visible = locales.Count > 0;
             estadoSinLocales.Visible = locales.Count == 0;
             btnEventosLocal.Enabled = locales.Count > 0;
