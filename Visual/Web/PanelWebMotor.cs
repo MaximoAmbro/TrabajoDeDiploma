@@ -17,9 +17,11 @@ namespace Visual.Web
     public sealed class PanelWebMotor : UserControl
     {
         private const string Origen = "https://eventaura.local/";
+        private const int MaximoMotoresEnEspera = 4;
         private static readonly object bloqueoEntorno = new object();
         [ThreadStatic] private static Task<CoreWebView2Environment> entorno;
         [ThreadStatic] private static string perfilWebPrueba;
+        [ThreadStatic] private static System.Collections.Generic.Stack<PanelWebMotor> motoresEnEspera;
         private WebView2 navegador;
         private Uri pagina;
         private object datos;
@@ -27,7 +29,10 @@ namespace Visual.Web
         private bool cargada;
         private bool fallida;
         private bool mostrada;
+        private bool eventosCoreVinculados;
+        private ulong ultimaNavegacion;
         private Stopwatch relojCarga;
+        private Stopwatch relojEtapa;
 
         static PanelWebMotor()
         {
@@ -43,6 +48,17 @@ namespace Visual.Web
 
         public PanelWebMotor() { BackColor = Tema.Fondo; }
 
+        public static PanelWebMotor CrearOReutilizar()
+        {
+            if (motoresEnEspera != null && motoresEnEspera.Count > 0)
+            {
+                var motor = motoresEnEspera.Pop();
+                motor.BackColor = Tema.Fondo;
+                return motor;
+            }
+            return new PanelWebMotor();
+        }
+
         public Task CapturarAsync(Stream imagen) =>
             navegador.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, imagen);
 
@@ -54,48 +70,65 @@ namespace Visual.Web
         {
             if (pagina != null || fallida) return;
             relojCarga = Stopwatch.StartNew();
+            relojEtapa = Stopwatch.StartNew();
             pagina = new Uri(Origen + Path.GetFileName(archivo));
             string carpeta = Path.Combine(Path.GetDirectoryName(typeof(PanelWebMotor).Assembly.Location), "Web");
             try
             {
                 if (!File.Exists(Path.Combine(carpeta, Path.GetFileName(archivo)))) throw new FileNotFoundException(archivo);
                 // Se deja visible para que Chromium pinte; PanelWeb conserva el marco nativo por encima
-                // hasta recibir VistaLista después de dos frames de requestAnimationFrame.
-                navegador = new WebView2 { Dock = DockStyle.Fill, Visible = true, DefaultBackgroundColor = Tema.Fondo };
+                // hasta que el DOM recibe el modelo y ExecuteScriptAsync confirma la actualización.
+                if (navegador == null)
+                    navegador = new WebView2 { Dock = DockStyle.Fill, Visible = true, DefaultBackgroundColor = Tema.Fondo };
+                navegador.Visible = true;
+                navegador.Dock = DockStyle.Fill;
                 Controls.Add(navegador);
-                await navegador.EnsureCoreWebView2Async(await ObtenerEntornoCompartido());
+                if (navegador.CoreWebView2 == null)
+                    await navegador.EnsureCoreWebView2Async(await ObtenerEntornoCompartido());
+                ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "control", (int)relojEtapa.ElapsedMilliseconds);
+                relojEtapa.Restart();
                 if (IsDisposed || fallida) return;
                 var core = navegador.CoreWebView2;
-                core.SetVirtualHostNameToFolderMapping("eventaura.local", carpeta, CoreWebView2HostResourceAccessKind.Deny);
-                core.Settings.AreHostObjectsAllowed = false;
-                core.Settings.AreDevToolsEnabled = false;
-                core.Settings.AreDefaultContextMenusEnabled = false;
-                core.Settings.AreBrowserAcceleratorKeysEnabled = false;
-                core.NavigationStarting += (s, e) => e.Cancel = e.Uri != pagina.AbsoluteUri;
-                core.FrameNavigationStarting += (s, e) => e.Cancel = true;
-                core.NewWindowRequested += (s, e) => e.Handled = true;
-                core.PermissionRequested += (s, e) => e.State = CoreWebView2PermissionState.Deny;
-                core.DownloadStarting += (s, e) => e.Cancel = true;
-                core.ProcessFailed += (s, e) => Desactivar(
-                    new InvalidOperationException("WebView2 process failed: " + e.ProcessFailedKind));
-                core.AddWebResourceRequestedFilter("*", CoreWebView2WebResourceContext.All);
-                core.WebResourceRequested += (s, e) =>
+                if (!eventosCoreVinculados)
                 {
-                    if (!e.Request.Uri.StartsWith(Origen, StringComparison.Ordinal))
-                        e.Response = core.Environment.CreateWebResourceResponse(null, 403, "Forbidden", "");
-                };
-                core.WebMessageReceived += Recibir;
-                core.NavigationCompleted += async (s, e) =>
-                {
-                    if (IsDisposed || fallida) return;
-                    if (!e.IsSuccess)
+                    core.SetVirtualHostNameToFolderMapping("eventaura.local", carpeta, CoreWebView2HostResourceAccessKind.Deny);
+                    core.Settings.AreHostObjectsAllowed = false;
+                    core.Settings.AreDevToolsEnabled = false;
+                    core.Settings.AreDefaultContextMenusEnabled = false;
+                    core.Settings.AreBrowserAcceleratorKeysEnabled = false;
+                    core.NavigationStarting += (s, e) =>
                     {
-                        Desactivar(new InvalidOperationException("WebView2 navigation failed: " + e.WebErrorStatus));
-                        return;
-                    }
-                    cargada = true;
-                    await Renderizar();
-                };
+                        e.Cancel = pagina == null || e.Uri != pagina.AbsoluteUri;
+                        if (!e.Cancel) ultimaNavegacion = e.NavigationId;
+                    };
+                    core.FrameNavigationStarting += (s, e) => e.Cancel = true;
+                    core.NewWindowRequested += (s, e) => e.Handled = true;
+                    core.PermissionRequested += (s, e) => e.State = CoreWebView2PermissionState.Deny;
+                    core.DownloadStarting += (s, e) => e.Cancel = true;
+                    core.ProcessFailed += (s, e) => Desactivar(
+                        new InvalidOperationException("WebView2 process failed: " + e.ProcessFailedKind));
+                    core.AddWebResourceRequestedFilter("*", CoreWebView2WebResourceContext.All);
+                    core.WebResourceRequested += (s, e) =>
+                    {
+                        if (!e.Request.Uri.StartsWith(Origen, StringComparison.Ordinal))
+                            e.Response = core.Environment.CreateWebResourceResponse(null, 403, "Forbidden", "");
+                    };
+                    core.WebMessageReceived += Recibir;
+                    core.NavigationCompleted += async (s, e) =>
+                    {
+                        if (IsDisposed || fallida || pagina == null || e.NavigationId != ultimaNavegacion) return;
+                        if (!e.IsSuccess)
+                        {
+                            Desactivar(new InvalidOperationException("WebView2 navigation failed: " + e.WebErrorStatus));
+                            return;
+                        }
+                        cargada = true;
+                        ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "navegacion", (int)relojEtapa.ElapsedMilliseconds);
+                        relojEtapa.Restart();
+                        await Renderizar();
+                    };
+                    eventosCoreVinculados = true;
+                }
                 core.Navigate(pagina.AbsoluteUri);
             }
             catch (Exception error)
@@ -125,9 +158,14 @@ namespace Visual.Web
                     Desactivar(new InvalidOperationException("WebView2 did not render data: " + (respuesta ?? "<null>")));
                     return;
                 }
+                ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "dom", (int)relojEtapa.ElapsedMilliseconds);
+                relojEtapa.Restart();
                 if (!mostrada)
                 {
-                    await EsperarPrimerPintado();
+                    // ExecuteScriptAsync vuelve después de actualizar el DOM; el documento ya
+                    // terminó NavigationCompleted y el fondo del WebView coincide con el tema.
+                    // Esperar requestAnimationFrame mientras el marco nativo lo cubre puede activar
+                    // el throttle de Chromium y agregar dos segundos a cada navegación.
                     if (IsDisposed || fallida || actual != version) return;
                     mostrada = true;
                     ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)(relojCarga?.ElapsedMilliseconds ?? 0));
@@ -161,27 +199,35 @@ namespace Visual.Web
             }
         }
 
-        private async Task EsperarPrimerPintado()
-        {
-            await navegador.ExecuteScriptAsync("(()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.dataset.eventAuraPintada='true'));return true})()");
-            var espera = Stopwatch.StartNew();
-            while (!IsDisposed && !fallida && espera.ElapsedMilliseconds < 2000)
-            {
-                await Task.Delay(16);
-                string pintada = await navegador.ExecuteScriptAsync("document.documentElement.dataset.eventAuraPintada==='true'");
-                if (pintada == "true") return;
-            }
-            throw new TimeoutException("La vista web no completó su primer pintado en 2 segundos.");
-        }
-
         private void Recibir(object sender, CoreWebView2WebMessageReceivedEventArgs e)
         {
-            if (e.Source != pagina.AbsoluteUri) return;
+            if (pagina == null || e.Source != pagina.AbsoluteUri) return;
             JObject mensaje;
             try { mensaje = JObject.Parse(e.WebMessageAsJson); }
             catch (JsonException) { return; }
             if (mensaje["tipo"]?.ToString() == "escape") Escape?.Invoke(null);
             else Mensaje?.Invoke(mensaje.ToString(Formatting.None));
+        }
+
+        public bool IntentarReciclar()
+        {
+            if (fallida || !mostrada || navegador == null || (motoresEnEspera != null && motoresEnEspera.Count >= MaximoMotoresEnEspera)) return false;
+            VistaLista = VistaNoDisponible = Mensaje = Escape = null;
+            navegador.Visible = false;
+            try { navegador.CoreWebView2?.Stop(); } catch (Exception error) { Trace.WriteLine(error); }
+            navegador.Parent?.Controls.Remove(navegador);
+            Parent = null;
+            pagina = null; datos = null; version = 0; cargada = false; mostrada = false; ultimaNavegacion = 0; relojCarga = null; relojEtapa = null;
+            if (motoresEnEspera == null) motoresEnEspera = new System.Collections.Generic.Stack<PanelWebMotor>();
+            motoresEnEspera.Push(this);
+            return true;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            navegador?.Dispose();
+            navegador = null;
+            base.Dispose(disposing);
         }
 
         private void Desactivar(Exception motivo = null)

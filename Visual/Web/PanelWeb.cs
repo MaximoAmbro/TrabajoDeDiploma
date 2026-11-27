@@ -74,7 +74,8 @@ namespace Visual.Web
             {
                 string ensamblado = typeof(PanelWeb).Assembly.GetName().Name;
                 var tipo = Type.GetType("Visual.Web.PanelWebMotor, " + ensamblado, true);
-                motor = Activator.CreateInstance(tipo);
+                motor = tipo.GetMethod("CrearOReutilizar", BindingFlags.Public | BindingFlags.Static)?.Invoke(null, null)
+                    ?? Activator.CreateInstance(tipo);
                 var control = (Control)motor;
                 control.BackColor = BackColor;
                 control.Dock = DockStyle.Fill;
@@ -105,6 +106,24 @@ namespace Visual.Web
             if (motor == null || fallida) return;
             try { motor.GetType().GetMethod("Actualizar").Invoke(motor, new[] { modelo }); }
             catch (Exception error) { Desactivar(error); }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && motor is Control control)
+            {
+                Controls.Remove(control);
+                bool reciclado = false;
+                try
+                {
+                    var reciclar = control.GetType().GetMethod("IntentarReciclar", BindingFlags.Instance | BindingFlags.Public);
+                    if (reciclar != null) reciclado = (bool)reciclar.Invoke(control, null);
+                }
+                catch (Exception error) { ManejadorErrores.Registrar(error); }
+                if (!reciclado) control.Dispose();
+                motor = null;
+            }
+            base.Dispose(disposing);
         }
 
         internal void SimularFallaPosteriorALaCarga()

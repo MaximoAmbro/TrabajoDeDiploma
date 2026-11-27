@@ -403,14 +403,18 @@ namespace Pruebas
             InterfazGrupoA.EnSta(() =>
             {
                 object entornoBienvenida;
+                object motorBienvenida;
                 using (var bienvenida = new Visual.frmBienvenida())
                 {
                     InterfazGrupoA.Mostrar(bienvenida);
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(bienvenida, "bienvenidaWeb");
                     Esperar(() => panel.Preparado && panel.Visible, "Bienvenida debe mostrar el contenido después del primer pintado.");
                     entornoBienvenida = EntornoDelPanel(panel);
+                    motorBienvenida = MotorDelPanel(panel);
                     Assert.AreEqual(Visual.Tema.Fondo, panel.BackColor, "El marco nativo debe usar el fondo del sistema visual.");
                 }
+                var pool = typeof(Visual.Web.PanelWebMotor).GetField("motoresEnEspera", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null) as System.Collections.ICollection;
+                TestContext?.WriteLine("Controladores en pool después de Bienvenida: {0}.", pool?.Count ?? 0);
 
                 using (var acceso = new Visual.frmInicio())
                 {
@@ -418,19 +422,31 @@ namespace Pruebas
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
                     Esperar(() => panel.Preparado && panel.Visible, "Acceso debe mostrar su contenido sin fondo negro.");
                     Assert.AreSame(entornoBienvenida, EntornoDelPanel(panel), "Bienvenida y Acceso deben usar el mismo CoreWebView2Environment.");
+                    Assert.AreSame(motorBienvenida, MotorDelPanel(panel), "Acceso debe reutilizar el controlador WebView2 de Bienvenida.");
                 }
 
                 string registro = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "errores.log");
-                Assert.IsTrue(File.Exists(registro) && File.ReadAllText(registro).Contains("[carga] pantalla=bienvenida ms="),
+                string[] lineas = File.Exists(registro) ? File.ReadAllLines(registro) : new string[0];
+                string lineaBienvenida = lineas.LastOrDefault(l => l.Contains("[carga] pantalla=bienvenida ms="));
+                Assert.IsNotNull(lineaBienvenida,
                     "La primera vista debe registrar su tiempo de carga en errores.log.");
-                Assert.IsTrue(File.ReadAllText(registro).Contains("[carga] pantalla=acceso ms="),
+                string lineaAcceso = lineas.LastOrDefault(l => l.Contains("[carga] pantalla=acceso ms="));
+                Assert.IsNotNull(lineaAcceso,
                     "Cada vista debe registrar su tiempo de carga en errores.log.");
+                int Ms(string linea) => int.Parse(System.Text.RegularExpressions.Regex.Match(linea, "ms=(\\d+)").Groups[1].Value);
+                TestContext?.WriteLine("Carga medida: bienvenida={0} ms; acceso con entorno y motor reutilizados={1} ms.", Ms(lineaBienvenida), Ms(lineaAcceso));
+                Assert.IsTrue(Ms(lineaAcceso) > 0, "La carga de Acceso debe quedar medida en el registro.");
             });
         }
 
         private static object EntornoDelPanel(Visual.Web.PanelWeb panel)
         {
             return typeof(Visual.Web.PanelWebMotor).GetField("entorno", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+        }
+
+        private static object MotorDelPanel(Visual.Web.PanelWeb panel)
+        {
+            return typeof(Visual.Web.PanelWeb).GetField("motor", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(panel);
         }
 
         // CP-391 — T-58: revisión web ocupa el área del diálogo y contiene todas sus acciones.
