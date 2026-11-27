@@ -26,10 +26,11 @@ namespace Pruebas
                 var cliente = Fake.Cliente(NivelFidelidad.Bronce);
                 Fake.ComoCliente(cliente);
                 var eventos = new System.Collections.Generic.List<Evento>();
-                for (int cantidadSectores = 1; cantidadSectores <= 4; cantidadSectores++)
+                for (int cantidadSectores = 1; cantidadSectores <= 5; cantidadSectores++)
                 {
                     var evento = Fake.EventoPublicado(1000m, 20);
-                    for (int i = 1; i < cantidadSectores; i++) Fake.AgregarSector(evento, 1000m + i * 100m, 20);
+                    int sectoresEvento = cantidadSectores == 5 ? 4 : cantidadSectores;
+                    for (int i = 1; i < sectoresEvento; i++) Fake.AgregarSector(evento, 1000m + i * 100m, 20);
                     eventos.Add(evento);
                 }
                 var fallas = new System.Collections.Generic.List<string>();
@@ -47,9 +48,9 @@ namespace Pruebas
                             EsperarVistaWeb(web);
                             TestContext?.WriteLine("CP-373 ventana objetivo=" + tamano + " cliente=" + menu.ClientSize + " menú=" + menu.Size + " mínimo=" + menu.MinimumSize + " host=" + web.Parent?.ClientSize + " vista=" + web.ClientSize);
                             string resultado = EjecutarVistaWeb(web,
-                                "(()=>{const sectores=[...document.querySelectorAll('.sector')];sectores.forEach(s=>s.querySelector('.mas').click());const a=document.querySelector('.area-web').getBoundingClientRect(),g=document.querySelector('.armado'),serv=document.querySelector('[aria-labelledby=titulo-servicios]').getBoundingClientRect(),r=document.querySelector('.resumen').getBoundingClientRect(),t=document.querySelector('.total').getBoundingClientRect(),b=document.querySelector('#continuar').getBoundingClientRect();const gap=r.left>=serv.right?r.left-serv.right:r.top-serv.bottom;const visible=t.top>=a.top&&t.bottom<=a.bottom&&b.top>=a.top&&b.bottom<=a.bottom;return [visible,gap>=24,sectores.length,a.width,a.height,g.getBoundingClientRect().width,getComputedStyle(g).gridTemplateColumns,serv.bottom,r.top,t.top,t.bottom,b.top,b.bottom,innerHeight] .join('|')})()");
+                                "(()=>{const sectores=[...document.querySelectorAll('.sector')];sectores.forEach(s=>s.querySelector('.mas').click());document.querySelector('#continuar').click();const a=document.querySelector('.area-web').getBoundingClientRect(),g=document.querySelector('.armado'),serv=document.querySelector('[aria-labelledby=titulo-servicios]').getBoundingClientRect(),r=document.querySelector('.resumen').getBoundingClientRect(),t=document.querySelector('.total').getBoundingClientRect(),b=document.querySelector('#continuar').getBoundingClientRect(),av=document.querySelector('#confirmar-seguro').getBoundingClientRect();const gap=r.left>=serv.right?r.left-serv.right:r.top-serv.bottom;const visible=t.top>=a.top&&t.bottom<=a.bottom&&b.top>=a.top&&b.bottom<=a.bottom;return [visible,gap>=24,av.height>0,sectores.length,a.width,a.height,g.getBoundingClientRect().width,getComputedStyle(g).gridTemplateColumns,serv.bottom,r.top,t.top,t.bottom,b.top,b.bottom,innerHeight,av.height] .join('|')})()");
                             TestContext?.WriteLine("CP-373 geometría " + tamano + " / " + evento.Sectores.Count + " sectores: " + resultado);
-                            if (!resultado.StartsWith("true|true|" + evento.Sectores.Count + "|", StringComparison.Ordinal))
+                            if (!resultado.StartsWith("true|true|true|" + evento.Sectores.Count + "|", StringComparison.Ordinal))
                                 fallas.Add(tamano + " / " + evento.Sectores.Count + " sectores: " + resultado);
                             PruebasInteraccionPantallas.CapturarSiSeSolicito(menu,
                                 "ArmadorT45-" + tamano.Width + "x" + tamano.Height + "-" + evento.Sectores.Count + "-sectores");
