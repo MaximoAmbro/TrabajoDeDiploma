@@ -26,8 +26,8 @@ namespace Visual
             GestorSesion.Instance.RequerirAdministrador();
             Text = "Revisión de eventos";
             StartPosition = FormStartPosition.CenterParent;
-            ClientSize = new Size(1100, 720);
-            MinimumSize = new Size(1000, 680);
+            ClientSize = new Size(1100, 680);
+            MinimumSize = new Size(1000, 640);
             Controls.Add(tituloRevision);
             Controls.AddRange(new Control[] { pendientes, detalle, etiquetaMotivo, motivo, aprobar, rechazar, cerrar });
             CancelButton = cerrar;

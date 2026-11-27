@@ -12,6 +12,26 @@ namespace Pruebas
     [TestClass]
     public class PruebasGrupoAPropietario
     {
+        // CP-385 — T-49/RNF-03: las dos ventanas de administración respetan el techo de alto.
+        [TestMethod("CP-385: Auditoría y revisión de eventos no superan 790 px")]
+        public void CP385_AlturaDePantallasDeAdministracion()
+        {
+            EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var auditoria = new Visual.frmAuditoria())
+                {
+                    Mostrar(auditoria);
+                    Assert.IsTrue(auditoria.Height <= 790, "Auditoría excede el alto máximo: " + auditoria.Size);
+                }
+                using (var revision = new Visual.frmRevisarEventos())
+                {
+                    Mostrar(revision);
+                    Assert.IsTrue(revision.Height <= 790, "Revisión de eventos excede el alto máximo: " + revision.Size);
+                }
+            });
+        }
+
         // CP-69 — RF-12, RNF-03, RN-39; PA-04, C9.1/9.17: selector y acciones accesibles.
         [DataTestMethod]
         [DataRow(1f, DisplayName = "CP-69: Agregar evento conserva selector y acciones al 100 por ciento")]
