@@ -73,6 +73,29 @@ namespace Pruebas
             });
         }
 
+        // CP-396 — T-60: Auditoría deja de empezar en una franja sin título.
+        [TestMethod("CP-396: Auditoría muestra un título con la jerarquía del sistema")]
+        public void CP396_AuditoriaConTituloVisible()
+        {
+            EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmAuditoria())
+                {
+                    Mostrar(form);
+                    var web = ControlDe<Visual.Web.PanelWeb>(form, "auditoriaWeb");
+                    var espera = System.Diagnostics.Stopwatch.StartNew();
+                    while (!web.InicializacionTerminada && espera.Elapsed < TimeSpan.FromSeconds(20)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+                    Assert.IsTrue(web.Preparado && web.Visible, "Auditoría debe mostrar su vista web.");
+                    var script = web.EjecutarScriptAsync("(()=>{const h=document.querySelector('#app h2');return !!h&&h.textContent==='Auditoría'&&parseFloat(getComputedStyle(h).fontSize)>=18})()");
+                    var esperaScript = System.Diagnostics.Stopwatch.StartNew();
+                    while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+                    Assert.IsTrue(script.IsCompleted, "WebView2 debe responder el tamaño del título.");
+                    Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "El título debe destacar a primera vista.");
+                }
+            });
+        }
+
         // CP-386 — T-52: cerrar una ventana secundaria devuelve al menú que la abrió.
         [TestMethod("CP-386: X en ventanas secundarias de Administrador y Organizador vuelve al origen")]
         public void CP386_CerrarSecundariaDevuelveAlMenuOrigen()
