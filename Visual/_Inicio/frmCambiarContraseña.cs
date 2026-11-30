@@ -139,7 +139,7 @@ namespace Visual
             foreach (Control control in Controls)
                 if (control != barraSuperior && control != _recuperacionWeb) control.Visible = true;
             barraSuperior.BringToFront();
-            AvisosEnPantalla.Mostrar(this, "Vista web no disponible. Podés continuar en este formulario.");
+            AvisarRespaldoWeb();
         }
 
         private void ProcesarMensajeRecuperacion(string json)

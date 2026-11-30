@@ -204,7 +204,7 @@ namespace Visual
                 if (control != barraSuperior && control != _altaWeb) control.Visible = true;
             checkbxShowPass.Visible = true;
             barraSuperior.BringToFront();
-            AvisosEnPantalla.Mostrar(this, "Vista web no disponible. Podés continuar en este formulario.");
+            AvisarRespaldoWeb();
         }
 
         private void VolverAlAcceso()

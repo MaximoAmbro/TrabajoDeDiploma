@@ -32,6 +32,20 @@ namespace Visual
             }
         }
 
+        protected void AvisarRespaldoWeb()
+        {
+            var barra = Controls.OfType<Componentes.BarraSuperior>().FirstOrDefault();
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+            var aviso = new Componentes.EtiquetaAyuda
+            {
+                Name = "avisoEntradaWeb", AutoSize = true, AccessibleRole = AccessibleRole.Alert,
+                Text = "Vista web no disponible. Podés continuar en este formulario.",
+                Location = new System.Drawing.Point(margen, barra?.Bottom ?? margen)
+            };
+            Controls.Add(aviso);
+            aviso.BringToFront();
+        }
+
         protected void ColocarTitulo(Label titulo)
         {
             titulo.Left = Disposicion.Pixeles(this, Tema.Espacio.XXL);
