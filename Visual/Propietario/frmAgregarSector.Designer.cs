@@ -115,7 +115,7 @@ namespace Visual.Vendedor
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(368, 32);
             this.label1.TabIndex = 38;
-            this.label1.Text = "Registrar sector";
+            this.label1.Text = "Agregar sector";
             // 
             // lblVolver
             // 

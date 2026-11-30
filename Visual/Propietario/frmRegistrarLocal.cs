@@ -21,6 +21,7 @@ namespace Visual
             InitializeComponent();
             Shown += (s, e) =>
             {
+                BackColor = Tema.Fondo;
                 ColocarTitulo(label1);
                 txtNombre.Left = txtDireccion.Left = txtCapacidad.Left = Disposicion.Pixeles(this, Tema.Espacio.XXL);
                 ColocarCampo(label6, txtNombre);
@@ -29,6 +30,7 @@ namespace Visual
                 ColocarCampo(label3, txtCapacidad);
                 txtAltura.Left = txtDireccion.Right + Disposicion.Pixeles(this, Tema.Espacio.L);
                 ColocarRotulo(lblmail, txtAltura);
+                txtNombre.Width = txtAltura.Right - txtNombre.Left;
                 ClientSize = new System.Drawing.Size(txtAltura.Right + Disposicion.Pixeles(this, Tema.Espacio.XXL), ClientSize.Height);
                 Disposicion.AlinearAccionesFormulario(this, txtDireccion, btnregistrarse, lblyatengocuen);
             };

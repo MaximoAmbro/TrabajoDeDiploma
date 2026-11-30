@@ -20,7 +20,7 @@ namespace Visual
         private readonly Label archivo = new Label { AutoSize = true, Text = "No seleccionaste documentación." };
         private byte[] imagen;
         private string nombreArchivo;
-        private readonly Componentes.EtiquetaAyuda estadoEnvioTelefono = new Componentes.EtiquetaAyuda { Name="estadoEnvioTelefono", Location=new Point(24, 288), Size=new Size(820,36) };
+        private readonly Componentes.EtiquetaAyuda estadoEnvioTelefono = new Componentes.EtiquetaAyuda { Name="estadoEnvioTelefono", Location=new Point(455, 284), Size=new Size(408,44) };
 
         public frmSolicitudOrganizador()
         {
@@ -43,6 +43,7 @@ namespace Visual
             enviar.Click += (s,e)=>EnviarCodigo(enviar);
             confirmar.Click += (s,e)=>Ejecutar(()=>GestorSolicitudesOrganizador.Instance.ConfirmarCodigoTelefono(telefono.Text,codigo.Text), "Teléfono verificado.", confirmar);
             Controls.AddRange(new Control[] { enviar, confirmar, estadoEnvioTelefono });
+            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(24, 300), AutoSize = true });
             Agregar("Nombre del local", local, 24, 332);
             Agregar("Dirección", direccion, 455, 332);
             Agregar("Capacidad", capacidad, 24, 400);
@@ -60,6 +61,7 @@ namespace Visual
             AutoScaleMode = AutoScaleMode.Dpi;
             Shown += (s, e) =>
             {
+                BackColor = Tema.Fondo;
                 Disposicion.AlinearGrupo(enviar, confirmar);
                 int espacio = Disposicion.Pixeles(this, Tema.Espacio.S);
                 nota.Top = Math.Max(nota.Top, archivo.Bottom + espacio);

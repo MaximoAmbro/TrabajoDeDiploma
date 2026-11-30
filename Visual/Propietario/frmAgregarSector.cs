@@ -22,6 +22,7 @@ namespace Visual.Vendedor
             InitializeComponent();
             Shown += (s, e) =>
             {
+                BackColor = Tema.Fondo;
                 ColocarTitulo(label1);
                 txtNombre.Left = txtCapacidad.Left = txtPrecio.Left = Disposicion.Pixeles(this, Tema.Espacio.XXL);
                 ColocarCampo(label6, txtNombre);

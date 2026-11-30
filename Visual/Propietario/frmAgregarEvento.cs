@@ -22,6 +22,7 @@ namespace Visual.Propietario
             InitializeComponent();
             Shown += (s, e) =>
             {
+                BackColor = Tema.Fondo;
                 dtEvento.Format = DateTimePickerFormat.Custom;
                 dtEvento.CustomFormat = "dd/MM/yyyy HH:mm";
                 DateTime ahora = DateTime.Now;
