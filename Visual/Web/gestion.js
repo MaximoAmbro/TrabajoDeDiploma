@@ -70,7 +70,7 @@ function dibujarEventosLocal(m) {
   s.append(grilla, acciones); app.append(s);
 }
 function dibujarControlIngreso(m) {
-  const volverAlCodigo = document.activeElement?.hasAttribute("data-foco-inicial");
+  const volverAlCodigo = !app.firstChild || document.activeElement?.hasAttribute("data-foco-inicial");
   app.replaceChildren(); const s = seccion("Control de ingreso");
   if (!m.eventos || !m.eventos.length) s.append(estadoVacio("No hay eventos con ingreso abierto en tus locales.", "Volver al panel", "volver"));
   else {

@@ -304,7 +304,8 @@ namespace Pruebas
                     var organizador = Fake.Organizador();
                     Fake.ComoOrganizador(organizador);
                     var evento = Fake.EventoPublicadoPara(organizador, 1000m, 10);
-                    Fake.CambiarFechaEvento(evento.Id, DateTime.Now.AddHours(1));
+                    Fake.CambiarFechaEvento(evento.Id, DateTime.Now.AddMinutes(-1));
+                    Assert.IsTrue(GestorIngresos.Instance.EventosConIngresoAbierto().Any(e => e.Id == evento.Id));
                 }
                 using (var origen = new Form())
                 using (var formulario = (Visual.FormularioEventAura)Activator.CreateInstance(tipo))
@@ -320,6 +321,7 @@ namespace Pruebas
                     if (nombre == "frmPago" || nombre == "frmControlIngreso")
                     {
                         string campo = nombre == "frmPago" ? "#titular" : "#app input";
+                        Assert.AreEqual("true", Ejecutar(panel, "!!document.querySelector('" + campo + "')"), "La vista debe tener el campo de la prueba.");
                         Esperar(() => Ejecutar(panel, "document.activeElement.matches('" + campo + "')") == "true",
                             nombre + " debe enfocar el campo principal.");
                         EnviarTeclaReal(0x58); // X, como un caracter del lector o del teclado.
