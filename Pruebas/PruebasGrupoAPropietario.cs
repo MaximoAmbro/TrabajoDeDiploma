@@ -130,9 +130,24 @@ namespace Pruebas
                     }
                     Pulsar("Agregar evento", () => Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Any(f => f.Visible));
                     Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Single().Close();
-                    web.EjecutarScriptAsync("document.querySelector('.eventos-local button').click()");
+                    void SeleccionarTarjeta()
+                    {
+                        web.EjecutarScriptAsync("document.querySelector('.eventos-local button').click()");
+                        bool AdministrarHabilitado()
+                        {
+                            var consulta = web.EjecutarScriptAsync("Array.from(document.querySelectorAll('.acciones-gestion button')).some(b=>b.textContent==='Administrar evento'&&!b.disabled)");
+                            var reloj = System.Diagnostics.Stopwatch.StartNew();
+                            while (!consulta.IsCompleted && reloj.ElapsedMilliseconds < 1000) Application.DoEvents();
+                            return consulta.Status == System.Threading.Tasks.TaskStatus.RanToCompletion && consulta.Result == "true";
+                        }
+                        var relojSeleccion = System.Diagnostics.Stopwatch.StartNew();
+                        while (!AdministrarHabilitado() && relojSeleccion.ElapsedMilliseconds < 5000) Application.DoEvents();
+                        Assert.IsTrue(AdministrarHabilitado(), "La tarjeta seleccionada debe habilitar las acciones.");
+                    }
+                    SeleccionarTarjeta();
                     Pulsar("Administrar evento", () => Application.OpenForms.OfType<Visual.Vendedor.frmAdministrarEvento>().Any(f => f.Visible));
                     Application.OpenForms.OfType<Visual.Vendedor.frmAdministrarEvento>().Single().Close();
+                    SeleccionarTarjeta();
                     DialogosPrueba.Comprobar(() => Pulsar("Eliminar evento",
                         () => GestorEventos.Instance.ObtenerPorId(evento.Id) == null),
                         new DialogoEsperado { Titulo = "Eliminar evento", Respuesta = DialogResult.Yes });

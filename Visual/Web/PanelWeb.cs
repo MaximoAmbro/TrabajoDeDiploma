@@ -140,7 +140,7 @@ namespace Visual.Web
         internal void SimularFallaPosteriorALaCarga()
         {
             if (!Preparado || motor == null) return;
-            try { motor.GetType().GetMethod("Desactivar", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(motor, null); }
+            try { motor.GetType().GetMethod("Desactivar", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(motor, new object[] { null }); }
             catch (Exception error) { Desactivar(error); }
         }
 
