@@ -34,7 +34,10 @@ function dibujarHistorial(m) {
   devolver.disabled = !m.puedeDevolver;
   devolver.textContent = m.textoDevolver || "Devolver";
   devolver.addEventListener("click", () => enviar({ tipo: "devolver" }));
-  acciones.append(devolver); detalle.append(acciones); app.append(compras, detalle);
+  const volver = nodo("button", "accion accion-neutra", "Volver");
+  volver.type = "button";
+  volver.addEventListener("click", () => enviar({ tipo: "volver" }));
+  acciones.append(volver, devolver); detalle.append(acciones); app.append(compras, detalle);
 }
 function dibujarLocales(m) {
   app.replaceChildren(); const s = seccion("Mis locales"); const grilla = nodo("div", "grilla");

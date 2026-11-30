@@ -209,7 +209,7 @@ namespace Visual
         {
             if (historialWeb == null || IsDisposed) return;
             int arriba = NavegacionCliente.Activa ? Disposicion.Pixeles(this, Tema.Espacio.M) : dgvCompras.Top;
-            int abajo = NavegacionCliente.Activa ? btnVolver.Top - Disposicion.Pixeles(this, Tema.Espacio.M) : lblAyuda.Top;
+            int abajo = ClientSize.Height - Disposicion.Pixeles(this, Tema.Espacio.XL);
             historialWeb.SetBounds(dgvCompras.Left, arriba,
                 Math.Max(1, ClientSize.Width - dgvCompras.Left * 2), Math.Max(1, abajo - arriba));
             avisoWeb.Location = new Point(historialWeb.Left, Math.Max(0, historialWeb.Top - avisoWeb.Height));
@@ -221,6 +221,8 @@ namespace Visual
             label1.Text = "Mis entradas";
             label1.Visible = !NavegacionCliente.Activa;
             historialWeb.Visible = web;
+            btnVolver.Visible = !web;
+            btnDevolver.Visible = !web && dgvCompras.Rows.Count > 0;
             avisoWeb.Visible = historialWeb.InicializacionTerminada && !web;
             dgvCompras.Visible = !web && dgvCompras.Rows.Count > 0;
             dgvEntradas.Visible = !web && dgvCompras.Rows.Count > 0;
@@ -260,7 +262,8 @@ namespace Visual
             var tipo = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"tipo\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
             if (!tipo.Success) return;
             if (tipo.Groups[1].Value == "eventos") { AbrirEventos(); return; }
-            if (tipo.Groups[1].Value == "devolver") { btnDevolver.PerformClick(); return; }
+            if (tipo.Groups[1].Value == "devolver") { if (btnDevolver.Enabled) DevolverElegidas(); return; }
+            if (tipo.Groups[1].Value == "volver") { btnVolver_Click(this, EventArgs.Empty); return; }
             var idMatch = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"id\\\"\\s*:\\s*(\\d+)");
             if (!idMatch.Success || !int.TryParse(idMatch.Groups[1].Value, out int id)) return;
             if (tipo.Groups[1].Value == "compra")
@@ -308,7 +311,9 @@ namespace Visual
         }
 
         // RN-29: se devuelven entradas y servicios; no el cargo por servicio ni el seguro.
-        private void btnDevolver_Click(object sender, EventArgs e)
+        private void btnDevolver_Click(object sender, EventArgs e) => DevolverElegidas();
+
+        private void DevolverElegidas()
         {
             List<Entrada> elegidas = EntradasElegidas();
             if (elegidas.Count == 0)
