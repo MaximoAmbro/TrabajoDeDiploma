@@ -150,7 +150,7 @@ namespace Pruebas
                     SeleccionarTarjeta();
                     DialogosPrueba.Comprobar(() => Pulsar("Eliminar evento",
                         () => GestorEventos.Instance.ObtenerPorId(evento.Id) == null),
-                        new DialogoEsperado { Titulo = "Eliminar evento", Respuesta = DialogResult.Yes });
+                        new DialogoEsperado { Titulo = "Eliminar evento", Texto = evento.Nombre, Respuesta = DialogResult.Yes });
                     Pulsar("Volver", () => Application.OpenForms.OfType<Visual.frmMisLocales>().Any(f => f.Visible));
 
                 }

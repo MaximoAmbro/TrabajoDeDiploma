@@ -76,6 +76,12 @@ namespace Pruebas
                     Assert.IsTrue(GestorCompras.Instance.PagosDe(pago.Compra).Any(p => p.Estado == EstadoPago.Aprobado),
                         "La compra debe quedar confirmada por la lógica original del negocio.");
                     Assert.AreEqual("1", confirmacion.Controls.Find("lstArchivos", true).OfType<ListBox>().Single().Items.Count.ToString());
+                    var comprobante = (Visual.Web.PanelWeb)confirmacion.Controls.Find("confirmacionWeb", true).Single();
+                    EsperarValor(() => comprobante.Preparado ? comprobante : null, "Debe abrir Compra confirmada web.");
+                    EjecutarVistaWeb(comprobante, "document.querySelector('#aceptar').click();true");
+                    EsperarValor(() => menu.Controls.Find("paginafrmEventosCliente", true).FirstOrDefault(c => c.Visible),
+                        "Volver a eventos debe volver al catalogo desde Compra confirmada.");
+
                     TestContext?.WriteLine("CP-380 compra=" + idCompra + " tickets=" + string.Join(";", rutasTicket));
                     }
                 }
