@@ -4,7 +4,8 @@
 $ErrorActionPreference = 'Stop'
 $v = $PSScriptRoot; . "$v\Uia.ps1"; . "$v\Win.ps1"
 $app = Join-Path $v ("app-" + $Base)
-Get-Process Visual -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "*\app-$Base\*" } | Stop-Process -Force
+. "$v\Procesos.ps1"
+Cerrar-Propios $Base
 Start-Sleep -Milliseconds 500
 # Siempre recopia del clon: nunca correr un ejecutable viejo.
 if (Test-Path $app) { Remove-Item $app -Recurse -Force }
@@ -15,6 +16,7 @@ $t = [IO.File]::ReadAllText($cfg) -replace 'Initial Catalog=[^;]+;', "Initial Ca
 "ejecutable: clon " + (git -C "$env:TEMP\eaclon" log -1 --format=%h) + ", compilado " + (Get-Item (Join-Path $app 'Visual.exe')).LastWriteTime
 $p = Start-Process (Join-Path $app 'Visual.exe') -WorkingDirectory $app -PassThru
 Set-Content "$v\pid.txt" $p.Id
+Registrar-Propio $Base $p
 $w = Ventana $p '*' 40; Start-Sleep 4
 for ($i = 0; $i -lt 40 -and -not ((Ventanas $p) | Where-Object { $_.Current.Name }); $i++) { Start-Sleep -Milliseconds 500 }
 $w = (Ventanas $p | Where-Object { $_.Current.Name })[0]

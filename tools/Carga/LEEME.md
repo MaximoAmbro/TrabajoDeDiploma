@@ -40,3 +40,6 @@ De cada tramo se guarda un fotograma.
 
 **Limitación:** las coordenadas del menú son las de 1200 × 760 a 96 DPI. A 144 DPI hay que
 medirlas de nuevo.
+
+**Procesos:** `Abrir.ps1` anota en `pids-<base>.txt` el PID y la hora de inicio de cada `Visual.exe` que
+lanza, y solo cierra esos. Para cerrar al terminar: `. .\Procesos.ps1; Cerrar-Propios <base>`.
