@@ -287,6 +287,33 @@ namespace Pruebas
             });
         }
 
+        // CP-404: el puente web entrega Escape a la accion real de cada pantalla.
+        [DataTestMethod]
+        [DataRow("frmEventosLocal", "eventosLocalWeb")]
+        [DataRow("frmControlIngreso", "controlIngresoWeb")]
+        [DataRow("frmRevisarEventos", "revisionEventosWeb")]
+        [DataRow("frmPago", "pagoWeb")]
+        public void CP404_EscapeWebCierraPantalla(string nombre, string panelNombre)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var tipo = typeof(Visual.FormularioEventAura).Assembly.GetTypes().Single(t => t.Name == nombre);
+                PrepararSesion(tipo);
+                using (var origen = new Form())
+                using (var formulario = (Visual.FormularioEventAura)Activator.CreateInstance(tipo))
+                {
+                    PrepararContextoSeleccionado(formulario);
+                    formulario.Retorno = origen;
+                    InterfazGrupoA.Mostrar(formulario);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(formulario, panelNombre);
+                    Esperar(() => panel.Preparado, "La vista debe recibir Escape desde el DOM.");
+                    panel.EjecutarScriptAsync("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))");
+                    Esperar(() => formulario.IsDisposed || !formulario.Visible ||
+                        (formulario is Visual.frmPago && formulario.DialogResult == DialogResult.Cancel), nombre + " debe cerrarse con Escape web.");
+                }
+            });
+        }
+
         // CP-401 — T-70: el alta de administrador reemplaza la casilla por ojos accesibles.
         [TestMethod("CP-401: Crear administrador usa ojos de contraseña accesibles")]
         public void CP401_OjosEnAltaAdministrador()
