@@ -22,9 +22,7 @@ namespace Visual.Propietario
             InitializeComponent();
             Shown += (s, e) =>
             {
-                BackColor = Tema.Fondo;
-                foreach (Control control in Controls)
-                    if (control is Componentes.EtiquetaTematica) control.BackColor = System.Drawing.Color.Transparent;
+                Tema.AplicarFondoDeFormulario(this);
                 dtEvento.Format = DateTimePickerFormat.Custom;
                 dtEvento.CustomFormat = "dd/MM/yyyy HH:mm";
                 DateTime ahora = DateTime.Now;

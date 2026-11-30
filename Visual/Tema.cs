@@ -333,6 +333,13 @@ namespace Visual
             return restante.TotalMinutes < 1 ? Error : Texto;
         }
 
+        internal static void AplicarFondoDeFormulario(Form formulario)
+        {
+            formulario.BackColor = Fondo;
+            foreach (Control control in formulario.Controls)
+                if (control is Componentes.EtiquetaTematica) control.BackColor = Color.Transparent;
+        }
+
         public static void ComoSuperficie(Control control) { control.BackColor = Superficie; control.ForeColor = Texto; }
         public static void ComoFondo(Control control) { control.BackColor = Fondo; control.ForeColor = Texto; }
         public static void ComoDocumento(Label etiqueta) { etiqueta.Font = Comprobante; etiqueta.ForeColor = Texto; }
