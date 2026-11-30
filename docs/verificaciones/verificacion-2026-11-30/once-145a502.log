@@ -1,0 +1,187 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la ejecución de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-82: Alta guarda preventa y conserva la fecha al publicar [897 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasGrupoAPreventa.CP82_PrevantaDelPropietario:
+System.InvalidOperationException: La secuencia no contiene ningún elemento coincidente
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   en Pruebas.PruebasGrupoAPreventa.<>c__DisplayClass1_0.<CP82_PrevantaDelPropietario>b__0() en C:\EA\base\Pruebas\PruebasGrupoAPreventa.cs:línea 108
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 30
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasGrupoAPreventa.CP82_PrevantaDelPropietario(String escenario) en C:\EA\base\Pruebas\PruebasGrupoAPreventa.cs:línea 73
+
+  Con error CP-385: Auditoría y revisión de eventos no superan 790 px [108 ms]
+  Mensaje de error:
+   Error de Assert.IsTrue. Auditoría excede el alto máximo: {Width=1116, Height=823}
+  Seguimiento de la pila:
+     en Pruebas.PruebasGrupoAPropietario.<>c.<CP385_AlturaDePantallasDeAdministracion>b__6_0() en C:\EA\base\Pruebas\PruebasGrupoAPropietario.cs:línea 186
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 30
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasGrupoAPropietario.CP385_AlturaDePantallasDeAdministracion() en C:\EA\base\Pruebas\PruebasGrupoAPropietario.cs:línea 180
+
+  Con error CP-74: Sector de capacidad cero conserva Borrador [52 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasGrupoAPropietario.CP74_PublicacionAlAgregarSector:
+System.InvalidOperationException: La secuencia no contiene ningún elemento coincidente
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   en Pruebas.PruebasGrupoAPropietario.<>c__DisplayClass13_0.<CP74_PublicacionAlAgregarSector>b__0() en C:\EA\base\Pruebas\PruebasGrupoAPropietario.cs:línea 432
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 30
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasGrupoAPropietario.CP74_PublicacionAlAgregarSector(Int32 capacidad) en C:\EA\base\Pruebas\PruebasGrupoAPropietario.cs:línea 422
+
+  Con error CP-74: Agregar sector conserva Borrador antes de publicar [51 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasGrupoAPropietario.CP74_PublicacionAlAgregarSector:
+System.InvalidOperationException: La secuencia no contiene ningún elemento coincidente
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   en Pruebas.PruebasGrupoAPropietario.<>c__DisplayClass13_0.<CP74_PublicacionAlAgregarSector>b__0() en C:\EA\base\Pruebas\PruebasGrupoAPropietario.cs:línea 432
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 30
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasGrupoAPropietario.CP74_PublicacionAlAgregarSector(Int32 capacidad) en C:\EA\base\Pruebas\PruebasGrupoAPropietario.cs:línea 422
+
+  Con error CP-391: Revisión de eventos muestra título, motivo y acciones dentro de la vista web [2 s]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasInteraccionPantallas.CP391_RevisionCompletaEnWeb:
+Microsoft.Data.SqlClient.SqlException: The DELETE statement conflicted with the REFERENCE constraint "FK_Locales_Propietario". The conflict occurred in database "BddEventAura_Pruebas", table "dbo.Locales", column 'PropietarioID'.
+The statement has been terminated.
+  Seguimiento de la pila:
+      en Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   en Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   en Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   en Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   en Pruebas.Fake.Ejecutar(String consulta, Object[] parametros) en C:\EA\base\Pruebas\Fake.cs:línea 386
+   en Pruebas.Fake.Limpiar() en C:\EA\base\Pruebas\Fake.cs:línea 147
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 43
+   en Pruebas.PruebasInteraccionPantallas.CP391_RevisionCompletaEnWeb() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 456
+
+  Con error CP-392: Reportes da espacio al gráfico y mantiene la tabla visible en el documento [4 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasInteraccionPantallas.CP392_ReportesOcupaAltoYConservaTabla:
+Microsoft.Data.SqlClient.SqlException: The DELETE statement conflicted with the REFERENCE constraint "FK_Locales_Propietario". The conflict occurred in database "BddEventAura_Pruebas", table "dbo.Locales", column 'PropietarioID'.
+The statement has been terminated.
+  Seguimiento de la pila:
+      en Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   en Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   en Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   en Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   en Pruebas.Fake.Ejecutar(String consulta, Object[] parametros) en C:\EA\base\Pruebas\Fake.cs:línea 386
+   en Pruebas.Fake.Limpiar() en C:\EA\base\Pruebas\Fake.cs:línea 147
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 25
+   en Pruebas.PruebasInteraccionPantallas.CP392_ReportesOcupaAltoYConservaTabla() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 485
+
+  Con error CP-393: Verificar correo en sesión usa todo el área y muestra el campo [4 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasInteraccionPantallas.CP393_VerificacionSesionSinPanelVacio:
+Microsoft.Data.SqlClient.SqlException: The DELETE statement conflicted with the REFERENCE constraint "FK_Locales_Propietario". The conflict occurred in database "BddEventAura_Pruebas", table "dbo.Locales", column 'PropietarioID'.
+The statement has been terminated.
+  Seguimiento de la pila:
+      en Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   en Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   en Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   en Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   en Pruebas.Fake.Ejecutar(String consulta, Object[] parametros) en C:\EA\base\Pruebas\Fake.cs:línea 386
+   en Pruebas.Fake.Limpiar() en C:\EA\base\Pruebas\Fake.cs:línea 147
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 25
+   en Pruebas.PruebasInteraccionPantallas.CP393_VerificacionSesionSinPanelVacio() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 516
+
+  Con error CP-371: Restablecer contraseña entra sin scroll a 1100x720 [3 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasInteraccionPantallas.CP371_RecuperacionSinDesplazamiento:
+Microsoft.Data.SqlClient.SqlException: The DELETE statement conflicted with the REFERENCE constraint "FK_Locales_Propietario". The conflict occurred in database "BddEventAura_Pruebas", table "dbo.Locales", column 'PropietarioID'.
+The statement has been terminated.
+  Seguimiento de la pila:
+      en Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   en Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   en Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   en Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   en Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   en Microsoft.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   en Pruebas.Fake.Ejecutar(String consulta, Object[] parametros) en C:\EA\base\Pruebas\Fake.cs:línea 386
+   en Pruebas.Fake.Limpiar() en C:\EA\base\Pruebas\Fake.cs:línea 147
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 25
+   en Pruebas.PruebasInteraccionPantallas.CP371_RecuperacionSinDesplazamiento() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 540
+
+  Con error CP-359: Quitar las DLL de WebView2 y Newtonsoft activa el respaldo de las vistas [4 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. Versión 17.14.0 (x64) de VSTest
+
+Iniciando la ejecución de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-359: Quitar las DLL de WebView2 y Newtonsoft activa el respaldo de las vistas [40 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasInteraccionPantallas.CP359_RespaldoConDependenciasAusentesEnCopia:
+System.IO.FileNotFoundException: No se puede cargar el archivo o ensamblado 'Microsoft.Web.WebView2.WinForms, Version=1.0.2903.40, Culture=neutral, PublicKeyToken=2a8ab48044d2601e' ni una de sus dependencias. El sistema no puede encontrar el archivo especificado.
+  Seguimiento de la pila:
+      en Visual.Web.PanelWebMotor.Dispose(Boolean disposing)
+   en System.ComponentModel.Component.Dispose()
+   en Visual.Web.PanelWeb.Dispose(Boolean disposing) en C:\EA\base\Visual\Web\PanelWeb.cs:línea 123
+   en System.ComponentModel.Component.Dispose()
+   en Pruebas.PruebasInteraccionPantallas.ProbarPanelSinDependencias() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 639
+   en Pruebas.PruebasInteraccionPantallas.CP359_RespaldoConDependenciasAusentesEnCopia() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 583
+
+
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 4,2631 Segundos
+
+No se pudo ejecutar la serie de pruebas.
+
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.CP359_RespaldoConDependenciasAusentesEnCopia() en C:\EA\base\Pruebas\PruebasInteraccionPantallas.cs:línea 615
+
+  Con error CP-188: Rechazar una solicitud exige motivo [180 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasSolicitudesOrganizador.CP188_RechazoSinMotivoSeRechaza:
+System.InvalidOperationException: La secuencia no contiene elementos
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   en Pruebas.InterfazGrupoA.ControlDe[T](Control padre, String nombre) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 14
+   en Pruebas.PruebasSolicitudesOrganizador.<>c__DisplayClass9_0.<CP188_RechazoSinMotivoSeRechaza>b__1() en C:\EA\base\Pruebas\PruebasSolicitudesOrganizador.cs:línea 109
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 30
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasSolicitudesOrganizador.CP188_RechazoSinMotivoSeRechaza() en C:\EA\base\Pruebas\PruebasSolicitudesOrganizador.cs:línea 98
+
+  Con error CP-160: Tarjeta abre ficha y el sector elegido llega al paquete [7 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <true>, pero es <false>. El total y Continuar al pago deben verse completos en el armador dentro de Mi cuenta.
+  Seguimiento de la pila:
+     en Pruebas.PruebasVistasVisibles.<>c.<CP160_Flujo>b__7_0() en C:\EA\base\Pruebas\PruebasVistasVisibles.cs:línea 274
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 30
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\base\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasVistasVisibles.CP160_Flujo() en C:\EA\base\Pruebas\PruebasVistasVisibles.cs:línea 209
+
+ADVERTENCIA: Se sobrescribirá el archivo de resultados: C:\EA\res\once-145a502.trx
+Archivo de resultados: C:\EA\res\once-145a502.trx
+
+Con error! - Con error:    11, Superado:     4, Omitido:     0, Total:    15, Duración: 17 s - Pruebas.dll (net48)

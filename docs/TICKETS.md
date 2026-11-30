@@ -88,32 +88,132 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-44 | Codex | Pedidos directos de JC del 26/11 a la tarde: cambio de contraseña dentro de Mi cuenta, suscripción web, armador y agotados al final | verificado en ejecución el 26/11: pasan el cambio de contraseña, la suscripción, el mapa y el catálogo; **el total del armador no se ve** (T-45) |
 | T-45 | Codex | Armador: el total y «Continuar al pago» quedaban debajo del borde | **cerrado:** `b20c358` y `5717cf3`. Verificado en ejecución el 27/11 en 5 eventos de 1, 2, 3, 4 y 4 sectores, en 1200 × 760 de área cliente: siempre visibles. 1100 × 720 no se alcanza en esta pantalla (el mínimo de «Mi cuenta» es 1200 × 760); lo cubre CP-373. Queda T-53 |
 | T-46 | Codex | «Mis entradas» con el título repetido; campos de Pago sin `Edit`; alineación del pago | **en revisión:** el Pago pasó a web (`9977314`) y sus campos ahora son `Edit` con nombre (verificado el 27/11). Los títulos se unificaron en `3be9960` (CP-379), sin mirar «Mis entradas» en pantalla |
-| T-47 | Codex | **P1.** «Mi suscripción»: Esc en el modal lo cierra y además saca de la pantalla a «Inicio» | abierto (27/11) |
-| T-48 | Codex | **P1.** Se puede crear y **publicar** un evento con fecha pasada; el aviso dice «aparece en el catálogo» | abierto (27/11) |
-| T-49 | Codex | **P1.** «Auditoría» y «Revisión de eventos» miden 823 px de alto: pasan el techo de 790 (RNF-03) | abierto (27/11) |
-| T-50 | Codex | **P2.** «Mi suscripción»: el círculo de cada opción tapa el nombre del plan («M●nsual») | abierto (27/11) |
-| T-51 | Codex | **P2.** «Cancelar suscripción»: Enter confirma la cancelación; PA-12 pedía «No» por defecto | abierto (27/11) |
-| T-52 | Codex, decide JC | **P2.** La X de una ventana secundaria del Administrador o del Organizador cierra toda la aplicación, sin preguntar | abierto (27/11) |
-| T-53 | Codex | **P2.** Armador: el aviso del seguro empuja «Continuar al pago» debajo del borde | abierto (27/11) |
+| T-47 | Codex | **P1.** «Mi suscripción»: Esc en el modal lo cierra y además saca de la pantalla a «Inicio» | **cerrado 30/11:** Esc real cierra solo el diálogo, en `b01c347` |
+| T-48 | Codex | **P1.** Se puede crear y **publicar** un evento con fecha pasada; el aviso dice «aparece en el catálogo» | **en revisión:** pasan CP-383 y CP-384; en pantalla no se puede verificar, porque T-78 tapa «Agregar evento» |
+| T-49 | Codex | **P1.** «Auditoría» y «Revisión de eventos» miden 823 px de alto: pasan el techo de 790 (RNF-03) | **cerrado 30/11:** 783 px las dos (`f066baa`) |
+| T-50 | Codex | **P2.** «Mi suscripción»: el círculo de cada opción tapa el nombre del plan («M●nsual») | **cerrado 30/11:** el círculo ya no tapa el nombre |
+| T-51 | Codex | **P2.** «Cancelar suscripción»: Enter confirma la cancelación; PA-12 pedía «No» por defecto | **cerrado 30/11:** Enter real deja la suscripción activa |
+| T-52 | Codex, decide JC | **P2.** La X de una ventana secundaria del Administrador o del Organizador cierra toda la aplicación, sin preguntar | **parcial 30/11:** la X vuelve al origen en las 11 ventanas de menú y solo la principal cierra la app; Esc falla en dos (T-80) |
+| T-53 | Codex | **P2.** Armador: el aviso del seguro empuja «Continuar al pago» debajo del borde | **cerrado 30/11:** con el aviso, «Continuar» en y = 624 a 665 de 759, en 5 eventos |
 | T-54 | Codex | **P2.** Alta de cuenta a 1100 × 720: «Volver» y «Crear cuenta» quedan cortados | abierto (27/11) |
 | T-55 | Codex | **P3.** Detalles del Administrador y del Organizador (motivo que queda escrito, avisos que tapan, sector sin aviso, Enter en verificar correo) | abierto (27/11) |
 | T-56 | Claude Code | **P2.** Semilla de demostración: ningún evento en revisión ni con ingreso abierto hoy; no se pueden mostrar esas dos pantallas | **cerrado el 27/11:** la semilla suma 2 eventos con el ingreso abierto y 2 en revisión, con fechas relativas, y 4 comprobaciones nuevas. Verificado en la aplicación: ingreso válido, repetido y de otro evento; los dos en «Eventos en revisión» |
 | T-57 a T-64 | Codex | Las 8 brechas más grandes de la auditoría de pulido (`docs/AUDITORIA-PULIDO-2026-11-27.md`) | abierto (27/11) |
-| T-65 | Codex | Los scripts de prueba matan solo sus propios procesos (decisión de JC, 27/11) | en revisión: `b384584` |
-| T-66 | Codex | **P1.** Ficha del evento en WinForms entre el catálogo y el armador, que son web | abierto (27/11, inventario) |
+| T-65 | Codex | Los scripts de prueba matan solo sus propios procesos (decisión de JC, 27/11) | **cerrado 30/11:** un `Visual.exe` ajeno siguió vivo mientras corrían CP-156, CP-209, CP-359, CP-360 y CP-381 |
+| T-66 | Codex | **P1.** Ficha del evento en WinForms entre el catálogo y el armador, que son web | **en revisión 30/11:** la ficha es web; queda T-81 |
 | T-67 | Codex | **P1.** «Mis entradas» mixta: hueco de 170 px arriba, botones WinForms, «1 entradas», sin detalle visible al elegir | abierto (27/11, inventario) |
 | T-68 | Codex | **P2.** «Administrar evento» en WinForms | abierto (27/11, inventario) |
 | T-69 | Codex | **P2.** «Agregar evento» y «Agregar sector» en WinForms | abierto (27/11, inventario) |
-| T-70 | Codex | **P2.** «Crear administrador» en WinForms, con la casilla «Mostrar contraseña» que T-43 sacó de la web | abierto (27/11, inventario) |
+| T-70 | Codex | **P2.** «Crear administrador» en WinForms, con la casilla «Mostrar contraseña» que T-43 sacó de la web | **en revisión 30/11:** hay ojos, pero sin ícono (T-84) |
 | T-71 | Codex | **P2.** «Listas de espera» del Organizador en WinForms | abierto (27/11, inventario) |
 | T-72 | Codex | **P3.** «Registrar local» en WinForms | abierto (27/11, inventario) |
 | T-73 | Codex | **P2.** «Solicitar ser Organizador» en WinForms, encima del shell web | abierto (27/11, inventario) |
-| T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | abierto (27/11, inventario) |
-| T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | abierto (27/11, inventario) |
-| T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | abierto (27/11, medido antes del arreglo) |
+| T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | **cerrado:** `7feea25` |
+| T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | **cerrado 30/11:** válido en verde, repetido, otro evento e inexistente en rojo; «Volver al panel» en la vista |
+| T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | **cerrado 30/11:** 2110–2580 ms → 133–588 ms, sin negro. Queda el esquema claro (T-92) |
 | T-77 | Codex | **P2.** «Solicitar ser Organizador»: los errores salen en el shell, detrás del diálogo modal, y duran 3 s; el usuario no ve nada | abierto (27/11) |
+| T-78 | Codex | **P0.** «Eventos del local»: Volver, Eliminar, Administrar y Agregar evento no responden, ni Esc | abierto (30/11) |
+| T-79 | Codex | **P1.** Compra confirmada: «Abrir carpeta» y «Volver a eventos» no responden | abierto (30/11) |
+| T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | abierto (30/11) |
+| T-81 | Codex | **P1.** Ficha del evento: con 2 o más sectores «Armar paquete» queda debajo del borde | abierto (30/11) |
+| T-82 | Codex | **P1.** CP-357 falla siempre en `f066baa`: Tab cae en el respaldo mientras carga la vista | abierto (30/11) |
+| T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | abierto (30/11) |
+| T-84 | Codex | **P2.** Crear administrador: los dos ojos de contraseña salen como un cuadro vacío | abierto (30/11) |
+| T-85 | Codex | **P2.** «Mis entradas»: dos botones «Devolver», uno web y uno WinForms | abierto (30/11) |
+| T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | abierto (30/11) |
+| T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | abierto (30/11) |
+| T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | abierto (30/11) |
+| T-89 | Codex | **P3.** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
+| T-90 | Codex | **P3.** Los controles del respaldo, tapados, siguen en el árbol de accesibilidad | abierto (30/11) |
+| T-91 | Codex | **P3.** Si Windows cierra la ventana principal sin pasar por la X, el proceso queda vivo | abierto (30/11) |
+| T-92 | Codex | **P2.** T-76: esquema claro, reputación apagada y motor en espera más de 1 s (receta) | abierto (30/11) |
+| T-93 | Codex | **P1.** CP-74 (dos filas): sin sectores no se podía agregar el primero | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-94 | Codex | **P2.** CP-82: la misma causa que T-93 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-95 | Codex | **P2.** CP-160: la prueba mide el estilo, no si el total se ve | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-96 | Codex | **P1.** CP-385: dos ventanas de 823 px | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-97 | Codex | **P1.** CP-359: el respaldo falla sin las DLL | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-98 | Codex | **P3.** CP-188: la prueba busca el aviso viejo | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-99 | Codex | **P3.** CP-391: deja un local sin borrar | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-100 | Codex | **P3.** CP-392: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-101 | Codex | **P3.** CP-393: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-102 | Codex | **P3.** CP-371: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 
 ---
+
+## Verificación del 30/11 sobre `b01c347` (tickets T-78 a T-102)
+
+Claude Code, sin JC, sobre un clon limpio en `C:\EA\head` (`b01c347`; último código, `f066baa`). Ventana de 1200 × 760,
+96 DPI, base `BddEventAura_T56_Demostracion`. Capturas en `docs/verificaciones/verificacion-2026-11-30/`.
+
+**T-78 · P0 · «Eventos del local» no responde.** Con la vista web no hace nada: **Volver, Eliminar,
+Administrar, Agregar evento y Esc**. Solo sale la X. El Organizador no puede crear ni administrar eventos.
+- **Causa:** `ActualizarVistaWeb` oculta los botones WinForms (`frmEventosLocal.cs:191`) y `RecibirMensajeEventos`
+  los llama con `PerformClick()` (líneas 218 a 229). `Button.PerformClick` no hace nada si el botón está oculto.
+  Entró en `ca3b141`; no está en `muestra-1`.
+- **Cambio mínimo:** llamar al método, no al botón: `btnVolver_Click(this, EventArgs.Empty)`, etc. Hacer lo mismo en la
+  línea 47 (doble clic), la 53 (estado vacío) y la 229.
+- **Prueba que falta:** tocar el botón de la vista y esperar la ventana, con el formulario mostrado.
+- Captura: `t78-eventos-local-botones.png`.
+
+**T-79 · P1 · Compra confirmada.** `frmConfirmacion.cs:149-150`: `PerformClick` sobre botones ocultos por
+`ActualizarVistaWeb`. «Abrir carpeta» no abre el explorador y «Volver a eventos» no vuelve: hay que salir por la barra lateral.
+Cambio mínimo: el de T-78. Captura: `t79-*.png`. La compra y el PDF están bien (EA-000327, $ 13.656,25).
+
+**T-80 · P1 · Esc.** En `frmRevisarEventos.cs:57` y en `frmControlIngreso.cs:22` (el `CancelButton`, `btnVolver`, se
+oculta en la línea 97). Son los dos casos que fallan de T-52. En el Pago (`frmPago.cs:41`, `btnCancelar`), Esc tampoco
+hace nada. Cambio mínimo: `Close()` o el método de cancelar, no `PerformClick`.
+
+**Auditar todos los `PerformClick()` del mismo patrón** (24 llamadas en `Visual/`). Los que se llaman desde una vista
+web con sus botones ocultos son los de T-78, T-79 y T-80. **Por qué la batería no los vio:** CP-391 y CP-395 comprueban que
+el botón web existe y el WinForms no se ve, pero no lo tocan.
+
+**T-81 · P1 · Ficha.** Con 1 sector, «Armar paquete» se ve. Con 2, 3 o 4 queda debajo del borde. Es el renglón 2 del congelamiento. Cambio mínimo: en `ficha-evento.css`, `.acciones` con
+`position: sticky; bottom: 0; background: var(--superficie)` y `.portada` de 120 px de alto. Capturas:
+`t81-*.png`. Al elegir un sector, la página se redibuja entera y el foco del teclado vuelve al principio.
+
+**T-82 · P1 · CP-357.** Falla siempre en `f066baa` (3 de 3) y pasa en `145a502`. Cinco ventanas: Cambiar contraseña, Compra
+confirmada, Crear usuario, Pago y Mi suscripción: «Tab dejó el foco nativo en un control no navegable». **Es una carrera de
+la prueba:** con T-76 la vista termina de cargar mientras la prueba recorre el respaldo con Tab. **Cambio mínimo:** en
+`VerificarFoco`, esperar `panel.InicializacionTerminada` antes de elegir el camino nativo. **Para el producto:** mientras
+carga, el foco queda en un campo del respaldo, tapado; lo que se teclea en ese medio segundo se pierde. Codex tiene
+sin commitear un cambio en `PanelWeb.SetVisibleCore` que puede tocarlo.
+
+**T-83 · P2 · Títulos cortados.** La etiqueta del título del shell mide menos que la letra: «Pago» pierde la cola de la g y
+«disponibles» la de la p. Captura: `t83-t87-pago.png`.
+
+**T-84 · P2 · Ojos de Crear administrador.** Salen como un cuadro vacío (`frmCrearUsuario.cs:124`). Captura: `t84-*.png`.
+
+**T-85 · P2 · Mis entradas.** Hay un «Devolver» en la vista y otro WinForms abajo. Captura: `t85-*.png`. Codex lo tiene a medio hacer, sin commitear.
+
+**T-86 · P2 · Catálogo.** Entra una fila y «Ver entradas» queda cortado por el borde de la vista (`t86-catalogo.png`).
+
+**T-87 · P2 · Pago.** El panel termina a 1000 px y deja 200 a la derecha; la barra queda en el medio.
+
+**T-88 · P2 · Armador.** En «Tu paquete» el desglose tiene 100 px de alto con barra propia y tapa el cargo por servicio,
+que suma al total. Debajo hay espacio. Captura: `armador-2-sectores.png`.
+
+**T-89 · P3 · Encabezado.** Al mover la ventana a 1200 × 760, «Organizador Demostración» se ve dos veces (`t89-encabezado.png`).
+
+**T-90 · P3 · Accesibilidad.** En «Eventos del local» UI Automation lista la grilla del respaldo, tapada por la vista.
+
+**T-91 · P3 · Proceso vivo.** Con `WM_CLOSE` a secas (el pedido de cierre de otro programa) la ventana principal se cierra y
+`Visual.exe` seguía vivo a los 20 s, sin ventanas. Con la X (`SC_CLOSE`) sale en 0,1 a 1,7 s.
+
+**T-92 · P2 · Resto de T-76.** Receta completa en `docs/verificaciones/carga-webview2-20261130.md`.
+
+**Las 11 fallas de `145a502`.** Repetidas en un clon limpio (11 de 15 ejecuciones fallan): `once-145a502.log`. Todas
+pasan en `f066baa`: la batería completa da 397 de 398, con solo CP-357 (T-82). `bateria-head.log`.
+
+| Ticket | Caso | Clase | Causa | Cambio mínimo (ya hecho en `f066baa`) |
+|---|---|---|---|---|
+| T-93 | CP-74 ×2 | **Producto** y prueba vieja | T-68 ocultó `btnAgregarSector` y el estado vacío llamaba a `btnAgregarSector.PerformClick()`: **el Organizador no podía agregar el primer sector**. La prueba buscaba el botón oculto | `AbrirAltaSector()`; la prueba toca el estado vacío |
+| T-94 | CP-82 | **Producto** (T-93) y prueba vieja | La misma. El cambio de producto (T-68) está aprobado por el inventario | Ídem |
+| T-95 | CP-160 | Prueba frágil | El total **se ve**: medido, y CP-373 pasa. Además de la geometría, pedía `max-height` ≤ 440, que `7ed5d82` quitó. No es T-45 | `max-height: 440px` y la prueba mira los bordes visibles |
+| T-96 | CP-385 | **Producto** | `MinimumSize` de 759 px obliga a la ventana de 823 | `MinimumSize` 1000 × 680 |
+| T-97 | CP-359 | **Producto** | El `Dispose` de `PanelWebMotor`, con un campo de tipo WebView2, carga la DLL que no está (entró en `3d5fa36`). **No es T-65** | Quitar esa sobrescritura |
+| T-98 | CP-188 | Prueba frágil | Buscaba `avisoSistema`; el texto pasó a `estadoRevisionSolicitud` | Buscar el nuevo |
+| T-99 | CP-391 | Datos de prueba | Crea «Local revisión», sin el prefijo `test`, y la limpieza no lo borra | Borrar los locales de los usuarios de prueba |
+| T-100 a T-102 | CP-392, CP-393, CP-371 | Datos de prueba | La limpieza choca con ese local | Lo mismo |
 
 ## Antes de congelar el código
 
@@ -922,6 +1022,12 @@ pasar de Visual Studio a la ventana de Claude, y al tomar una captura con Win+Sh
 3. Si se cierra sin el depurador, mirar `errores.log`: el registro nuevo dice el origen.
 
 **Estado:** en revisión. No reproduce sin depurador; con el depurador, a cargo de JC.
+
+**30/11 · ¿T-52 explica los cierres de JC?** Es una explicación probable, no probada. Hasta `c82e945`, cerrar
+una ventana secundaria del Administrador o del Organizador con la X (y con Esc en «Crear administrador», registrado en
+`errores.log` el 27/11 a las 18:42:40 con `ApplicationExitCall`) cerraba toda la aplicación sin preguntar.
+Encaja con «se cerró sola» y con que no quedara un error. **No encaja** con el cierre en el Pago, que es del Cliente
+y no abre una ventana aparte. Con T-52 corregido en `f066baa` no volvió a pasar: 11 ventanas, X y Esc.
 
 ### T-39 · Codex · P0: una cuenta sin verificar queda trabada
 

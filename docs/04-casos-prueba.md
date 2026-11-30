@@ -398,7 +398,8 @@ sección 0).
 
 **Notas de lectura:**
 - **Cuarta revisión contra el código, 29/11 (HEAD `145a502`):** CP-381 a CP-387, CP-390 a CP-396 y CP-398 a CP-402 nuevas, cada una comparada con su método. **CP-388, CP-389 y CP-397 no existen.** No hay números repetidos en los `[TestMethod]`. Reescritas: CP-373, CP-379 y CP-380.
-  - **CP-74 (2 filas) y CP-82 quedaron viejas por un cambio de producto,** no por una falla: desde T-68 (`04151cc`) `btnAgregarSector` se oculta mientras no hay sectores y la acción es la del estado vacío. Las dos pruebas seguían buscando el botón oculto. Codex las corrige el 29/11.
+  - **CP-74 (2 filas) y CP-82: había una falla del producto, además de la prueba vieja.** Desde T-68 (`04151cc`) el botón `btnAgregarSector` se oculta mientras no hay sectores, y el estado vacío lo llamaba con `PerformClick`, que no hace nada sobre un botón oculto: no se podía agregar el primer sector. Corregido en `f066baa`, y las pruebas tocan el estado vacío (T-93).
+  - **El mismo patrón quedó en «Eventos del local» y la compra confirmada (T-78 y T-79) y ninguna prueba lo ve:** CP-391, CP-395 y CP-398 comprueban que el botón web existe, pero solo CP-398 lo toca.
   - **Lo que estas pruebas no ven:** el parpadeo negro y la carga lenta (CP-390 acepta cualquier tiempo), el Escape y el Enter del teclado real (CP-382 y CP-387 los inyectan), la X de las demás ventanas secundarias (CP-386 prueba dos), los colores y el contraste, y que un texto quede cortado. Para eso están las mediciones de `docs/verificaciones/` y la auditoría de pulido.
 - **Tercera revisión contra el código, 27/11 (HEAD `9295e3c`):** CP-372 a CP-378 nuevas; CP-77, CP-78 y CP-82 reescritas. Cada fila se comparó con su método. **Siguen sin poder detectar una falla visual:**
   - **el ojo nativo duplicado:** CP-372 lee el CSS y CP-364, CP-378 y CP-211 cuentan el DOM. Solo una captura lo muestra; CP-378 la guarda si se pide, pero nadie la compara;

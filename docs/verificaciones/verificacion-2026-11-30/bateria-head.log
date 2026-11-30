@@ -1,0 +1,116 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la ejecución de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-357: Teclado y geometría de las 26 ventanas reales [11 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <5>. Interacción real defectuosa: frmCambiarContraseña | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+   en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+   en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824; frmConfirmacion | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+   en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+   en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824; frmCrearUsuario | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+   en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+   en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824; frmPago | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+   en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+   en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824; frmSuscripcion | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+   en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+   en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.CP357_InteraccionRealDeLasPantallas() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 854
+
+  Mensajes de salida estándar:
+ frmAdministrarEvento | foco/tab nativo: OK (6 controles) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarEvento | foco/tab nativo: OK (6 controles) | Enter: btnRegistrar; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarSector | foco/tab nativo: OK (4 controles) | Enter: btnregistrarse; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAuditoria | foco/tab nativo: OK (3 controles) | Enter: buscarAuditoria; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmBienvenida | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmCambiarContraseña | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ FrmCompraCliente | foco: lnkNiveles | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmConfirmacion | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ frmControlIngreso | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: btnRegistrar (deshabilitado por falta de selección/contexto); Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmCrearUsuario | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ frmEventosCliente | foco/tab nativo: OK (9 controles) | Enter: btnBuscar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmEventosLocal | foco/tab nativo: OK (1 controles) | Enter: btnAgregarEvento; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmHistorialCliente | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmInicio | foco DOM: OK (BUTTON#; 7 controles tabulables) | Enter: btninicio; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmListasEspera | foco/tab nativo: OK (2 controles) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuAdministrador | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarSesion | ventana: OK (96 DPI; Sizable)
+ frmMenuCliente | foco: btnInicio | Enter: sin acción predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuPropietario | foco: btnInicio | Enter: sin acción predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMisLocales | foco/tab nativo: OK (2 controles) | Enter: btnEventosLocal; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmPago | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ frmRegistrarLocal | foco/tab nativo: OK (5 controles) | Enter: btnregistrarse; Esc: lblyatengocuen | ventana: OK (96 DPI; FixedSingle)
+ frmReportes | foco/tab nativo: OK (6 controles) | Enter: btnGenerar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmRevisarEventos | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarRevision | ventana: OK (96 DPI; Sizable)
+ frmRevisarSolicitudesOrganizador | foco/tab nativo: OK (3 controles) | Enter: ; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmSolicitudOrganizador | foco/tab nativo: OK (12 controles) | Enter: ; Esc:  | ventana: OK (96 DPI; FixedSingle)
+ frmSuscripcion | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ 
+ 
+ Mensajes de TestContext:
+ frmAdministrarEvento | foco/tab nativo: OK (6 controles) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarEvento | foco/tab nativo: OK (6 controles) | Enter: btnRegistrar; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarSector | foco/tab nativo: OK (4 controles) | Enter: btnregistrarse; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAuditoria | foco/tab nativo: OK (3 controles) | Enter: buscarAuditoria; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmBienvenida | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmCambiarContraseña | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ FrmCompraCliente | foco: lnkNiveles | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmConfirmacion | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ frmControlIngreso | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: btnRegistrar (deshabilitado por falta de selección/contexto); Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmCrearUsuario | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ frmEventosCliente | foco/tab nativo: OK (9 controles) | Enter: btnBuscar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmEventosLocal | foco/tab nativo: OK (1 controles) | Enter: btnAgregarEvento; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmHistorialCliente | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmInicio | foco DOM: OK (BUTTON#; 7 controles tabulables) | Enter: btninicio; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmListasEspera | foco/tab nativo: OK (2 controles) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuAdministrador | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarSesion | ventana: OK (96 DPI; Sizable)
+ frmMenuCliente | foco: btnInicio | Enter: sin acción predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuPropietario | foco: btnInicio | Enter: sin acción predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMisLocales | foco/tab nativo: OK (2 controles) | Enter: btnEventosLocal; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmPago | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+ frmRegistrarLocal | foco/tab nativo: OK (5 controles) | Enter: btnregistrarse; Esc: lblyatengocuen | ventana: OK (96 DPI; FixedSingle)
+ frmReportes | foco/tab nativo: OK (6 controles) | Enter: btnGenerar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmRevisarEventos | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarRevision | ventana: OK (96 DPI; Sizable)
+ frmRevisarSolicitudesOrganizador | foco/tab nativo: OK (3 controles) | Enter: ; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmSolicitudOrganizador | foco/tab nativo: OK (12 controles) | Enter: ; Esc:  | ventana: OK (96 DPI; FixedSingle)
+ frmSuscripcion | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab dejó el foco nativo en un control no navegable.
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 1022
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 966
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass29_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\head\Pruebas\PruebasInteraccionPantallas.cs:línea 824
+
+
+Archivo de resultados: C:\EA\res\bateria-head.trx
+
+Con error! - Con error:     1, Superado:   397, Omitido:     0, Total:   398, Duración: 2 m 44 s - Pruebas.dll (net48)

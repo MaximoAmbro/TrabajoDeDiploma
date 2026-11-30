@@ -83,4 +83,39 @@ mismos scripts. La comparación va abajo, en «Después».
 
 ## Después
 
-Pendiente: se mide cuando Codex suba T-76.
+Claude Code, 30/11/2026, 00:52 a 01:00. **Ejecutable:** HEAD `b01c347`, compilado en un clon limpio a las
+00:46:13; el código es `f066baa`, que incluye `1149744` (T-76). Mismos scripts, base, tamaño y método.
+
+| Rol | Pantalla | Antes: hasta el estado final (ms) | Después (ms) | Negro después |
+|---|---|---|---|---|
+| Cliente | Eventos disponibles | 2549 a 2580 | **499 a 588** | 0 % |
+| Cliente | Mis entradas | 2131 a 2161 | **151 a 166** | 0 % |
+| Cliente | Mi suscripción | 2110 a 2127 | **133 a 138** | 0 % |
+| Cliente | Cambiar contraseña | 2148 a 2157 | **139 a 169** | 0 % |
+| Organizador | Mis locales | 2111 a 2131 | **171** | 0 % de la aplicación (1) |
+| Organizador | Control de ingreso | 2117 a 2140 | **139** | 0 % |
+| Organizador | Reportes | 2173 a 2252 | **279** | 0 % de la aplicación (1) |
+| Organizador | Listas de espera (WinForms) | 90 a 114 | 112 | 0 % de la aplicación (1) |
+
+(1) La medida marcó 21 a 38 % de negro durante 30 a 65 ms. Los fotogramas muestran que es la terminal
+de atrás: el menú se oculta antes de que aparezca la ventana nueva. Organizador tiene una sola vuelta
+válida (la segunda falló porque Esc no cierra Control de ingreso, T-80). El Administrador no se volvió a medir.
+
+**A ojo, con los fotogramas:** mientras carga se ve un marco gris claro con «Cargando vista…», sin el
+respaldo entero y sin negro. Queda un resto: en «Mi suscripción» y «Mis entradas» asoman unos píxeles de los
+controles viejos por el borde izquierdo durante unos 100 ms (T-92).
+
+**Contra la vara de T-76:** sin negro, **cumple**; respaldo oculto, cumple salvo ese borde; neutro mientras
+carga, cumple; 1 s o menos, **cumple**.
+
+### Memoria en la aplicación real
+
+Procesos `msedgewebview2.exe` que dependen de ese `Visual.exe`, no todos los de la máquina:
+
+| Recorrido | Inicio | Vuelta 1 | Vuelta 2 | Vuelta 3 | Vuelta 4 |
+|---|---|---|---|---|---|
+| Cliente, 6 vistas por vuelta | 7 · 229 MB | 8 · 258 MB | 8 · 255 MB | 8 · 254 MB | 8 · 257 MB |
+| Administrador, 4 ventanas por vuelta | 8 · 260 MB | 9 · 319 MB | 9 · 315 MB | 9 · 317 MB | 9 · 320 MB |
+
+**No crece.** `Visual.exe` se queda en 30 a 33 MB y 607 a 616 manejadores. El banco de las 14 vistas está en
+`docs/verificaciones/carga-webview2-20261130.md`.

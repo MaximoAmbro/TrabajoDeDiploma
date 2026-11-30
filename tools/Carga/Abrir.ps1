@@ -3,17 +3,18 @@
 # lo apunta a $Base en .\SQLEXPRESS, lo abre e inicia sesión. Anota el hash del clon.
 $ErrorActionPreference = 'Stop'
 $v = $PSScriptRoot; . "$v\Uia.ps1"; . "$v\Win.ps1"
+$clon = if ($env:EA_CLON) { $env:EA_CLON } else { "$env:TEMP\eaclon" }
 $app = Join-Path $v ("app-" + $Base)
 . "$v\Procesos.ps1"
 Cerrar-Propios $Base
 Start-Sleep -Milliseconds 500
 # Siempre recopia del clon: nunca correr un ejecutable viejo.
 if (Test-Path $app) { Remove-Item $app -Recurse -Force }
-Copy-Item "$env:TEMP\eaclon\Visual\bin\Debug" $app -Recurse
+Copy-Item (Join-Path $clon "Visual/bin/Debug") $app -Recurse
 $cfg = Join-Path $app 'Visual.exe.config'
 $t = [IO.File]::ReadAllText($cfg) -replace 'Initial Catalog=[^;]+;', "Initial Catalog=$Base;" -replace 'Data Source=[^;]+;', 'Data Source=.\SQLEXPRESS;'
 [IO.File]::WriteAllText($cfg, $t)
-"ejecutable: clon " + (git -C "$env:TEMP\eaclon" log -1 --format=%h) + ", compilado " + (Get-Item (Join-Path $app 'Visual.exe')).LastWriteTime
+"ejecutable: clon " + (git -C $clon log -1 --format=%h) + ", compilado " + (Get-Item (Join-Path $app 'Visual.exe')).LastWriteTime
 $p = Start-Process (Join-Path $app 'Visual.exe') -WorkingDirectory $app -PassThru
 Set-Content "$v\pid.txt" $p.Id
 Registrar-Propio $Base $p
