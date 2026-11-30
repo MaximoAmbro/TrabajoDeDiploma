@@ -19,7 +19,7 @@ namespace Visual
             Controls.Add(avisoWeb);
             ingresoWeb.VistaLista += ActualizarVistaIngreso;
             ingresoWeb.VistaNoDisponible += ActualizarVistaIngreso;
-            ingresoWeb.Escape += () => { Message m = default(Message); ProcessCmdKey(ref m, Keys.Escape); };
+            ingresoWeb.Escape += Close;
             ingresoWeb.Mensaje += RecibirMensajeIngreso;
             Shown += (s, e) => { AjustarWebIngreso(); ingresoWeb.Cargar("gestion.html"); };
             SizeChanged += (s, e) => AjustarWebIngreso();

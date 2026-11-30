@@ -146,8 +146,8 @@ namespace Visual
             JObject mensaje;
             try { mensaje = JObject.Parse(json ?? "{}"); }
             catch (Newtonsoft.Json.JsonException) { return; }
-            if (mensaje["tipo"]?.ToString() == "abrirCarpeta") btnAbrirCarpeta.PerformClick();
-            else if (mensaje["tipo"]?.ToString() == "aceptar") btnAceptar.PerformClick();
+            if (mensaje["tipo"]?.ToString() == "abrirCarpeta") btnAbrirCarpeta_Click(this, EventArgs.Empty);
+            else if (mensaje["tipo"]?.ToString() == "aceptar") btnAceptar_Click(this, EventArgs.Empty);
         }
 
         private const int AnchoLinea = 36;

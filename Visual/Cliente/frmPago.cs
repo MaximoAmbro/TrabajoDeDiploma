@@ -38,7 +38,7 @@ namespace Visual
             pagoWeb.VistaLista += ActualizarVistaPago;
             pagoWeb.VistaNoDisponible += ActualizarVistaPago;
             pagoWeb.Mensaje += RecibirMensajePago;
-            pagoWeb.Escape += () => btnCancelar.PerformClick();
+            pagoWeb.Escape += () => btnCancelar_Click(this, EventArgs.Empty);
             txtVencimiento.TextChanged += txtVencimiento_TextChanged;
             txtTitular.AccessibleName = lblTitular.Text;
             txtNumero.AccessibleName = lblNumero.Text;

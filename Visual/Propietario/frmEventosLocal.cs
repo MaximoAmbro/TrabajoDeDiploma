@@ -34,7 +34,7 @@ namespace Visual.Vendedor
             Controls.Add(avisoWeb);
             eventosWeb.VistaLista += ActualizarVistaEventos;
             eventosWeb.VistaNoDisponible += ActualizarVistaEventos;
-            eventosWeb.Escape += () => { Message m = default(Message); ProcessCmdKey(ref m, Keys.Escape); };
+            eventosWeb.Escape += VolverAMisLocales;
             eventosWeb.Mensaje += RecibirMensajeEventos;
             SizeChanged += (s, e) => { DistribuirContenidoEventos(); AjustarWebEventos(); };
             AcceptButton = btnAgregarEvento;
@@ -50,7 +50,7 @@ namespace Visual.Vendedor
             estadoSinEventos = new Componentes.EstadoVacio { Name = "estadoSinEventos", Visible = false };
             estadoSinEventos.AjustarA(dgvEventos);
             estadoSinEventos.Cargar("Todavía no hay eventos en este local. Creá uno para empezar a ofrecer entradas.", "Agregar evento");
-            estadoSinEventos.Accion += () => btnAgregarEvento.PerformClick();
+            estadoSinEventos.Accion += () => AgregarEvento();
             Controls.Add(estadoSinEventos);
         }
 
@@ -84,7 +84,9 @@ namespace Visual.Vendedor
         }
 
         // RN-11: si el evento tiene entradas vendidas, Eliminar lo rechaza y se ofrece suspenderlo.
-        private void btnEliminarEvento_Click(object sender, EventArgs e)
+        private void btnEliminarEvento_Click(object sender, EventArgs e) => EliminarEvento();
+
+        private void EliminarEvento()
         {
             if (dgvEventos.CurrentRow == null)
             {
@@ -121,7 +123,9 @@ namespace Visual.Vendedor
         }
 
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
-        private void btnVolver_Click(object sender, EventArgs e)
+        private void btnVolver_Click(object sender, EventArgs e) => VolverAMisLocales();
+
+        private void VolverAMisLocales()
         {
             if (VolverALaVentanaOrigen()) return;
             frmMisLocales frm = new frmMisLocales();
@@ -129,7 +133,9 @@ namespace Visual.Vendedor
             frm.IDUsuario = IDUsuario;
             frm.Show(); this.Hide();
         }
-        private void btnAgregarEvento_Click(object sender, EventArgs e)
+        private void btnAgregarEvento_Click(object sender, EventArgs e) => AgregarEvento();
+
+        private void AgregarEvento()
         {
             Propietario.frmAgregarEvento frm = new Propietario.frmAgregarEvento();
             frm.IDlocal = IDlocal;
@@ -138,7 +144,9 @@ namespace Visual.Vendedor
             frm.NombreLocal = NombreLocal;
             AbrirSecundaria(frm);
         }
-        private void btnAdministrarEvento_Click(object sender, EventArgs e)
+        private void btnAdministrarEvento_Click(object sender, EventArgs e) => AdministrarEvento();
+
+        private void AdministrarEvento()
         {
             if (dgvEventos.CurrentRow == null)
             {
@@ -215,18 +223,18 @@ namespace Visual.Vendedor
             if (tipo.Groups[1].Value == "accionEventoLocal")
             {
                 string accion = System.Text.RegularExpressions.Regex.Match(texto, "\\\"accion\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"").Groups[1].Value;
-                if (accion == "volver") { btnVolver.PerformClick(); return; }
-                if (accion == "agregar") { btnAgregarEvento.PerformClick(); return; }
+                if (accion == "volver") { VolverAMisLocales(); return; }
+                if (accion == "agregar") { AgregarEvento(); return; }
                 var seleccionado = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
                 if (!seleccionado.Success || !int.TryParse(seleccionado.Groups[1].Value, out int id)) return;
                 var filaElegida = dgvEventos.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => Convert.ToInt32(r.Cells["ID"].Value) == id);
                 if (filaElegida == null) return;
                 filaElegida.Selected = true; dgvEventos.CurrentCell = filaElegida.Cells["Nombre"];
-                if (accion == "administrar") btnAdministrarEvento.PerformClick();
-                else if (accion == "eliminar") btnEliminarEvento.PerformClick();
+                if (accion == "administrar") AdministrarEvento();
+                else if (accion == "eliminar") EliminarEvento();
                 return;
             }
-            if (tipo.Groups[1].Value == "agregar") { btnAgregarEvento.PerformClick(); return; }
+            if (tipo.Groups[1].Value == "agregar") { AgregarEvento(); return; }
             var idEventoMatch = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
             if (tipo.Groups[1].Value != "eventoLocal" || !idEventoMatch.Success || !int.TryParse(idEventoMatch.Groups[1].Value, out int eventoId)) return;
             var fila = dgvEventos.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => Convert.ToInt32(r.Cells["ID"].Value) == eventoId);

@@ -35,7 +35,7 @@ namespace Visual
             Controls.Add(avisoWeb);
             revisionWeb.VistaLista += ActualizarVistaRevision;
             revisionWeb.VistaNoDisponible += ActualizarVistaRevision;
-            revisionWeb.Escape += () => { Message m = default(Message); ProcessCmdKey(ref m, Keys.Escape); };
+            revisionWeb.Escape += Close;
             revisionWeb.Mensaje += RecibirMensajeRevision;
             estadoSinEventos.AjustarA(pendientes);
             estadoSinEventos.Cargar("Todavía no hay eventos pendientes de revisión. Cuando un Organizador publique su primer evento, va a aparecer acá.", "Actualizar");
@@ -54,7 +54,7 @@ namespace Visual
         {
             if (keyData == Keys.Escape)
             {
-                cerrar.PerformClick();
+                Close();
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);

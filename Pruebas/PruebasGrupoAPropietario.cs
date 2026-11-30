@@ -115,6 +115,19 @@ namespace Pruebas
                     while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
                     Assert.IsTrue(script.IsCompleted, "WebView2 debe responder la medida de la etiqueta.");
                     Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "La etiqueta de estado debe verse completa en la tarjeta.");
+                    var clic = web.EjecutarScriptAsync("Array.from(document.querySelectorAll('.acciones-gestion button')).find(b=>b.textContent==='Agregar evento').click()");
+                    var relojAccion = System.Diagnostics.Stopwatch.StartNew();
+                    while (!Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Any(f => f.Visible) &&
+                        relojAccion.ElapsedMilliseconds < 5000)
+                    {
+                        Application.DoEvents();
+                        System.Threading.Thread.Sleep(10);
+                    }
+                    Assert.IsTrue(clic.IsCompleted && !clic.IsFaulted);
+                    var alta = Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Single();
+                    alta.Close();
+                    Assert.IsTrue(form.Visible, "La acci?n web debe abrir el alta aunque el bot?n nativo est? oculto.");
+
                 }
             });
         }
