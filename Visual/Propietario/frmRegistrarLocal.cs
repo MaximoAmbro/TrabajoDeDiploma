@@ -22,6 +22,8 @@ namespace Visual
             Shown += (s, e) =>
             {
                 BackColor = Tema.Fondo;
+                foreach (Control control in Controls)
+                    if (control is Componentes.EtiquetaTematica) control.BackColor = System.Drawing.Color.Transparent;
                 ColocarTitulo(label1);
                 txtNombre.Left = txtDireccion.Left = txtCapacidad.Left = Disposicion.Pixeles(this, Tema.Espacio.XXL);
                 ColocarCampo(label6, txtNombre);

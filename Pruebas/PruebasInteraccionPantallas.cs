@@ -920,6 +920,12 @@ namespace Pruebas
                                         "El total debe aparecer completo en la captura inicial.");
                             }
                             CapturarSiSeSolicito(formulario);
+                            if (new[] { "frmAgregarEvento", "frmAgregarSector", "frmRegistrarLocal" }.Contains(tipo.Name))
+                            {
+                                foreach (var rotulo in Descendientes(formulario).OfType<Visual.Componentes.EtiquetaTematica>().Where(r => r.Visible))
+                                    Assert.IsTrue(rotulo.BackColor == Color.Transparent || rotulo.BackColor == rotulo.Parent.BackColor,
+                                        tipo.Name + "." + rotulo.Name + " debe integrar su fondo con el contenedor.");
+                            }
                             if (cantidadCapturada != null)
                             {
                                 cantidadCapturada.Value = 0;
