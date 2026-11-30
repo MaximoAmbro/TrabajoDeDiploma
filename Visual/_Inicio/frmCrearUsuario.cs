@@ -51,7 +51,7 @@ namespace Visual
                 _altaWeb.VistaLista += MostrarAltaWeb;
                 _altaWeb.VistaNoDisponible += () => { _altaWeb.Visible = false; MostrarRespaldoAlta(); };
                 _altaWeb.Mensaje += ProcesarMensajeAlta;
-                _altaWeb.Escape += () => { if (_verificacionSesion) VolverDeVerificacionSesion(); else VolverAlAcceso(); };
+                _altaWeb.Escape += () => { if (_verificacionSesion) VolverDeVerificacionSesion(); else if (!VolverALaVentanaOrigen()) VolverAlAcceso(); };
                 _altaWeb.VistaLista += () =>
                 {
                     if (_verificacionSesion)
@@ -530,7 +530,7 @@ namespace Visual
         } // Revisa si los textbox estan vacios
         private Form Cerrar()
         {
-            if (VolverALaVentanaOrigen()) return null;
+            if (Retorno is frmInicio && VolverALaVentanaOrigen()) return null;
             if (_altaAdministrador)
             {
                 var menu = Application.OpenForms.OfType<frmMenuAdministrador>().FirstOrDefault();
@@ -540,7 +540,8 @@ namespace Visual
             }
             frmInicio frm = new frmInicio();
             frm.Show();
-            this.Hide();
+            Retorno = null;
+            Close();
             return null;
         } // cierra el form
 
