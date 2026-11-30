@@ -11,7 +11,8 @@ Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $bin, $salida | Out-Null
 Copy-Item (Join-Path $raiz 'Visual\bin\Debug\*') $bin -Recurse -Force
 
-$cfg = [IO.File]::ReadAllText((Join-Path $bin 'Visual.exe.config'))
+. (Join-Path $PSScriptRoot '..\ServidorSql.ps1')
+$cfg = Apuntar-Servidor ([IO.File]::ReadAllText((Join-Path $bin 'Visual.exe.config')))
 $cfg = $cfg -replace 'Initial Catalog=[^;]+;', 'Initial Catalog=BddEventAura_NoExiste;'
 if ($cfg -notmatch 'BddEventAura_NoExiste') { throw 'No se pudo apuntar la configuración a una base inexistente.' }
 [IO.File]::WriteAllText((Join-Path $bin 'ErrorNoControlado.exe.config'), $cfg)

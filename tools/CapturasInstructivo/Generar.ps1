@@ -15,7 +15,8 @@ Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $bin, $png | Out-Null
 Copy-Item (Join-Path $raiz 'Visual\bin\Debug\*') $bin -Recurse -Force
 
-$cfg = [IO.File]::ReadAllText((Join-Path $bin 'Visual.exe.config'))
+. (Join-Path $PSScriptRoot '..\ServidorSql.ps1')
+$cfg = Apuntar-Servidor ([IO.File]::ReadAllText((Join-Path $bin 'Visual.exe.config')))
 $cfg = $cfg.Replace('Initial Catalog=BddEventAura;', 'Initial Catalog=BddEventAura_Pruebas;')
 if ($cfg -notmatch 'BddEventAura_Pruebas') { throw 'No se pudo apuntar la configuración a la base de pruebas.' }
 [IO.File]::WriteAllText((Join-Path $bin 'Captura.exe.config'), $cfg)

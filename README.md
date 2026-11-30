@@ -120,7 +120,7 @@ tarjetas y una tabla. Comprobado el 27/11 haciendo que la aplicación no encuent
 
 ## Cómo correr las pruebas
 
-El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) tiene 234 casos y 379 ejecuciones. El
+El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **407 ejecuciones** (30/11/2026). El
 detalle de cada caso está en [docs/04-casos-prueba.md](docs/04-casos-prueba.md).
 
 Son **pruebas de integración contra SQL Server**, no unitarias: usan los mismos gestores y la
@@ -132,15 +132,23 @@ misma base que la aplicación. Por eso necesitan un servidor disponible.
   instala MSBuild y las herramientas de prueba (`vstest.console.exe`).
 - **SQL Server** accesible con autenticación de Windows y permiso para crear y borrar bases.
 
-### 1. Apuntar a tu servidor
+### 1. A qué servidor apuntan
 
-Abrí [Pruebas/App.config](Pruebas/App.config) y cambiá el `Data Source` por el nombre de tu
-instancia:
+**`tools\Proyecto.ps1 -Accion Probar` usa siempre un servidor local**, `.\SQLEXPRESS`, aunque
+`Pruebas/App.config` nombre otro. Si tu instancia tiene otro nombre, indicala con la variable de
+entorno `EVENTAURA_SQL`, en la misma terminal:
 
-```xml
-<add name="Visual.Properties.Settings.BddEventAura"
-     connectionString="Data Source=TU-PC\TU-INSTANCIA;Initial Catalog=BddEventAura_Pruebas;Integrated Security=True;Encrypt=True;TrustServerCertificate=True" ... />
+```powershell
+$env:EVENTAURA_SQL = '.\MIINSTANCIA'
 ```
+
+El script cambia `Pruebas\bin\Debug\net48\Pruebas.dll.config`, la copia que queda junto al binario
+después de compilar. No toca `Pruebas/App.config`. Los demás scripts de `tools/` que abren la
+aplicación usan la misma regla (`tools/ServidorSql.ps1`).
+
+**Cuidado con `vstest` directo.** El `Pruebas/App.config` del repositorio nombra la instancia de
+Máximo. Quien compile y llame a `vstest` sin pasar por `Proyecto.ps1` corre contra esa instancia:
+en ese caso, cambiá antes el `Data Source` de `Pruebas.dll.config`.
 
 **No cambies el `Initial Catalog`.** La base de pruebas se borra y se crea de nuevo en cada
 corrida, así que el nombre tiene que terminar en `_Pruebas`. Si no termina así, las pruebas
@@ -157,18 +165,16 @@ solución con el MSBuild de Visual Studio y después corre las pruebas.
 **Desde una terminal PowerShell**, en la raíz del repositorio:
 
 ```powershell
-& 'C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe' SistemaEntradas.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Debug -v:minimal -nologo
-
-$vstest = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.PackageGroup.TestTools.Core -find '**\TestPlatform\vstest.console.exe' | Select-Object -First 1
-& $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll /Logger:"console;verbosity=normal"
+powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Probar
 ```
 
-Si tenés otra edición de Visual Studio (Professional, Enterprise), cambiá `Community` en la
-ruta de MSBuild.
+Compila, apunta las pruebas al servidor local y las corre. Encuentra solo MSBuild y `vstest`.
 
-Para correr una sola prueba, agregá un filtro al final del comando de `vstest`:
+Para correr una sola prueba, **después** de una corrida de `Proyecto.ps1` (que ya apuntó la
+configuración), llamá a `vstest` con un filtro:
 
 ```powershell
+$vstest = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.PackageGroup.TestTools.Core -find '**\TestPlatform\vstest.console.exe' | Select-Object -First 1
 & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll /Tests:CP07
 ```
 
@@ -177,7 +183,7 @@ Para correr una sola prueba, agregá un filtro al final del comando de `vstest`:
 
 ### 3. Qué esperar
 
-Una corrida completa informa **379 pruebas superadas** y tarda unos 4 minutos. Muchas abren las
+Una corrida completa informa **407 pruebas superadas** y tarda unos 4 minutos. Muchas abren las
 pantallas reales: **no uses el teclado ni el mouse mientras corren**, y dejá la sesión de
 Windows abierta y sin bloquear. Las capturas que guardan van a `TestResults/`.
 
@@ -198,7 +204,7 @@ vuelve a borrar.
 | Síntoma | Causa probable |
 |---|---|
 | «Las pruebas se niegan a correr: el App.config de Pruebas apunta a …» | El `Initial Catalog` no termina en `_Pruebas` |
-| Error de conexión o «servidor no encontrado» | El `Data Source` no coincide con tu instancia, o el servicio de SQL Server está detenido |
+| Error de conexión o «servidor no encontrado» | `EVENTAURA_SQL` (o `.\SQLEXPRESS`, si no está) no coincide con tu instancia, o el servicio de SQL Server está detenido |
 | Error de permisos al crear la base | Tu usuario de Windows no puede crear bases en ese servidor |
 | No encuentra `MSBuild.exe` | Otra edición de Visual Studio: ajustá la ruta |
 | `$vstest` queda vacío | Falta instalar las herramientas de prueba de Visual Studio |

@@ -16,6 +16,10 @@ try {
             $vstest = & $vswhere -latest -products '*' -find '**\vstest.console.exe' | Select-Object -First 1
         }
         if (-not $vstest) { throw 'No se encuentra vstest.console.exe. Instale las herramientas de pruebas de Visual Studio.' }
+        . (Join-Path $PSScriptRoot 'ServidorSql.ps1')
+        $cfg = (Resolve-Path '.\Pruebas\bin\Debug\net48\Pruebas.dll.config').Path
+        [IO.File]::WriteAllText($cfg, (Apuntar-Servidor ([IO.File]::ReadAllText($cfg))))
+        "Servidor de las pruebas: $(Servidor-Pruebas)"
         & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll '/Logger:console;verbosity=normal'
         exit $LASTEXITCODE
     }

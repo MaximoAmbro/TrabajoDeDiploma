@@ -9,7 +9,8 @@ $bin = Join-Path $tmp 'bin'
 Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $bin | Out-Null
 Copy-Item (Join-Path $raiz 'Visual\bin\Debug\*') $bin -Recurse -Force
-$cfg = [IO.File]::ReadAllText((Join-Path $bin 'Visual.exe.config')).Replace('Initial Catalog=BddEventAura;', 'Initial Catalog=BddEventAura_Pruebas;')
+. (Join-Path $PSScriptRoot '..\ServidorSql.ps1')
+$cfg = (Apuntar-Servidor ([IO.File]::ReadAllText((Join-Path $bin 'Visual.exe.config')))).Replace('Initial Catalog=BddEventAura;', 'Initial Catalog=BddEventAura_Pruebas;')
 if ($cfg -notmatch 'BddEventAura_Pruebas') { throw 'No se pudo apuntar la configuración a la base de pruebas.' }
 [IO.File]::WriteAllText((Join-Path $bin 'Disenador.exe.config'), $cfg)
 
