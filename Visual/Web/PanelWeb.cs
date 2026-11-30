@@ -68,6 +68,7 @@ namespace Visual.Web
         {
             if (motor != null || fallida) return;
             Visible = true;
+            BringToFront();
             estadoCarga.Visible = true;
             estadoCarga.BringToFront();
             try

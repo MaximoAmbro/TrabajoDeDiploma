@@ -16,8 +16,8 @@ namespace Visual.Web
     // detrás de una frontera que permite construir el respaldo aunque falten las DLL.
     public sealed class PanelWebMotor : UserControl
     {
-        private const string Origen = "https://eventaura.local/";
-        private const int MaximoMotoresEnEspera = 4;
+        private const string Origen = "https://appassets.example/";
+        private const int MaximoMotoresEnEspera = 1;
         private static readonly object bloqueoEntorno = new object();
         [ThreadStatic] private static Task<CoreWebView2Environment> entorno;
         [ThreadStatic] private static string perfilWebPrueba;
@@ -91,7 +91,7 @@ namespace Visual.Web
                 var core = navegador.CoreWebView2;
                 if (!eventosCoreVinculados)
                 {
-                    core.SetVirtualHostNameToFolderMapping("eventaura.local", carpeta, CoreWebView2HostResourceAccessKind.Deny);
+                    core.SetVirtualHostNameToFolderMapping("appassets.example", carpeta, CoreWebView2HostResourceAccessKind.Deny);
                     core.Settings.AreHostObjectsAllowed = false;
                     core.Settings.AreDevToolsEnabled = false;
                     core.Settings.AreDefaultContextMenusEnabled = false;
@@ -162,11 +162,10 @@ namespace Visual.Web
                 relojEtapa.Restart();
                 if (!mostrada)
                 {
-                    // ExecuteScriptAsync vuelve después de actualizar el DOM; el documento ya
-                    // terminó NavigationCompleted y el fondo del WebView coincide con el tema.
-                    // Esperar requestAnimationFrame mientras el marco nativo lo cubre puede activar
-                    // el throttle de Chromium y agregar dos segundos a cada navegación.
-                    if (IsDisposed || fallida || actual != version) return;
+                    // La composici?n est? lista cuando Chromium puede entregar su primer cuadro.
+                    using (var cuadro = new MemoryStream())
+                        await CapturarAsync(cuadro);
+                    if (IsDisposed || fallida || actual != version || mostrada) return;
                     mostrada = true;
                     ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)(relojCarga?.ElapsedMilliseconds ?? 0));
                     VistaLista?.Invoke(null);
