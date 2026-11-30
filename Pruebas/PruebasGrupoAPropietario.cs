@@ -421,14 +421,15 @@ namespace Pruebas
         {
             EnSta(() =>
             {
-                Fake.ComoOrganizador();
-                Evento evento = Fake.EventoBorradorSinSectores();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                Evento evento = Fake.EventoBorradorSinSectores(organizador);
                 Local local = GestorLocales.Instance.PorId(evento.IdLocal);
                 using (var administrar = new Visual.Vendedor.frmAdministrarEvento
                     { IDEvento = evento.Id, IDlocal = local.Id, IDUsuario = local.IdPropietario, NombreEvento = evento.Nombre })
                 {
                     Mostrar(administrar);
-                    DialogosPrueba.Comprobar(() => ControlDe<Button>(administrar, "btnAgregarSector").PerformClick());
+                    DialogosPrueba.Comprobar(() => ControlDe<Button>(ControlDe<Visual.Componentes.EstadoVacio>(administrar, "estadoSinSectores"), "accionVacio").PerformClick());
                     Visual.Vendedor.frmAgregarSector sector = Application.OpenForms.OfType<Visual.Vendedor.frmAgregarSector>().Single(f => f.Visible);
                     CompletarSector(sector, "Nuevo", capacidad.ToString(), "1000");
                     DialogosPrueba.Comprobar(() => ControlDe<Button>(sector, "btnregistrarse").PerformClick(),

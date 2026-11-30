@@ -118,7 +118,7 @@ namespace Pruebas
                 "DECLARE @U TABLE (ID INT PRIMARY KEY); " +
                 "INSERT INTO @U SELECT ID FROM Usuario WHERE Mail LIKE 'test%' + @Dominio; " +
                 "DECLARE @L TABLE (ID INT PRIMARY KEY); " +
-                "INSERT INTO @L SELECT ID FROM Locales WHERE Nombre LIKE @Prefijo + '%'; " +
+                "INSERT INTO @L SELECT ID FROM Locales WHERE PropietarioID IN (SELECT ID FROM @U) OR Nombre LIKE @Prefijo + '%'; " +
                 "DECLARE @E TABLE (ID INT PRIMARY KEY); " +
                 "INSERT INTO @E SELECT ID FROM Eventos WHERE LocalID IN (SELECT ID FROM @L); " +
                 "DECLARE @S TABLE (ID INT PRIMARY KEY); " +
@@ -216,9 +216,9 @@ namespace Pruebas
             Ejecutar("UPDATE Eventos SET Fecha = @Fecha WHERE ID = @ID", "@Fecha", fecha, "@ID", id);
         }
 
-        public static Evento EventoBorradorSinSectores()
+        public static Evento EventoBorradorSinSectores(Usuario organizador = null)
         {
-            Evento evento = EventoPublicado(1000m, 0);
+            Evento evento = EventoPublicadoPara(organizador ?? Organizador(), 1000m, 0);
             Ejecutar("DELETE FROM Sectores WHERE EventoID = @ID; UPDATE Eventos SET Estado = @Estado WHERE ID = @ID",
                 "@ID", evento.Id, "@Estado", GestorEventos.EstadoBorrador);
             return Releer(evento.Id);

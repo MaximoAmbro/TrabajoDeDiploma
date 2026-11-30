@@ -106,7 +106,7 @@ namespace Pruebas
                 {
                     InterfazGrupoA.Mostrar(form);
                     form.Controls.OfType<Button>().Single(b => b.Text == "Rechazar").PerformClick();
-                    Assert.AreEqual(error.Message, InterfazGrupoA.ControlDe<Label>(form, "avisoSistema").Text);
+                    Assert.AreEqual(error.Message, InterfazGrupoA.ControlDe<Label>(form, "estadoRevisionSolicitud").Text);
                 }
             });
         }

@@ -104,7 +104,7 @@ namespace Pruebas
                     using (var administrar = Administrar(creado, local))
                     {
                         Mostrar(administrar);
-                        DialogosPrueba.Comprobar(() => ControlDe<Button>(administrar, "btnAgregarSector").PerformClick());
+                        DialogosPrueba.Comprobar(() => ControlDe<Button>(ControlDe<Visual.Componentes.EstadoVacio>(administrar, "estadoSinSectores"), "accionVacio").PerformClick());
                         Visual.Vendedor.frmAgregarSector sector = Application.OpenForms.OfType<Visual.Vendedor.frmAgregarSector>().Single(f => f.Visible);
                         ControlDe<TextBox>(sector, "txtNombre").Text = "Campo";
                         ControlDe<TextBox>(sector, "txtCapacidad").Text = "10";

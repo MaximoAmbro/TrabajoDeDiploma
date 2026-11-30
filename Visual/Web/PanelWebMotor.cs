@@ -222,13 +222,6 @@ namespace Visual.Web
             return true;
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            navegador?.Dispose();
-            navegador = null;
-            base.Dispose(disposing);
-        }
-
         private void Desactivar(Exception motivo = null)
         {
             if (IsDisposed || fallida) return;

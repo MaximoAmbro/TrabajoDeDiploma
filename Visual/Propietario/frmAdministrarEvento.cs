@@ -36,7 +36,7 @@ namespace Visual.Vendedor
             estadoSinSectores = new Visual.Componentes.EstadoVacio { Name = "estadoSinSectores", Visible = false };
             estadoSinSectores.AjustarA(dgvSectores);
             estadoSinSectores.Cargar("Este evento todavía no tiene sectores. Agregá uno para ofrecer entradas.", "Agregar sector");
-            estadoSinSectores.Accion += () => btnAgregarSector.PerformClick();
+            estadoSinSectores.Accion += () => AbrirAltaSector();
             Controls.Add(estadoSinSectores);
             Load += (s, e) => ActualizarPublicacion();
         }
@@ -159,7 +159,9 @@ namespace Visual.Vendedor
             dgvSectores.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCells;
         }
 
-        private void btnAgregarSector_Click(object sender, EventArgs e)
+        private void btnAgregarSector_Click(object sender, EventArgs e) => AbrirAltaSector();
+
+        private void AbrirAltaSector()
         {
             frmAgregarSector frm = new frmAgregarSector();
             frm.IDlocal = IDlocal;

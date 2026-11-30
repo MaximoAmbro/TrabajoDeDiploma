@@ -21,7 +21,7 @@ namespace Visual
             Controls.AddRange(new Control[] { desde, hasta, accion, buscar, tabla });
             Text = "Auditoría";
             StartPosition = FormStartPosition.CenterParent;
-            MinimumSize = new Size(1116, 759);
+            MinimumSize = new Size(1000, 680);
             this.ClientSize = new System.Drawing.Size(1100, 680);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = AutoScaleMode.Dpi;

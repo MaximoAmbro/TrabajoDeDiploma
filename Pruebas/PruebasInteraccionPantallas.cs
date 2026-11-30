@@ -487,8 +487,8 @@ namespace Pruebas
                 Fake.Limpiar();
                 var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
                 var evento = Fake.EventoPublicado(25000m, 100);
-                Fake.CambiarFechaEvento(evento.Id, DateTime.Today.AddDays(-1));
                 Fake.CompraConfirmada(cliente, evento, 2, false);
+                Fake.CambiarFechaEvento(evento.Id, DateTime.Today.AddDays(-1));
                 Fake.ComoAdministrador();
                 using (var form = new Visual.frmReportes())
                 {

@@ -129,7 +129,7 @@ body { padding: 0; }
 .resumen { position: sticky; top: 0; height: calc(100vh - 216px); min-height: 400px; display: flex; flex-direction: column; }
 .resumen > .pila { height: 100%; min-height: 0; display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: var(--e3); }
-.desglose { grid-row: 2; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
+.desglose { grid-row: 2; min-height: 0; max-height: 440px; overflow-y: auto; overscroll-behavior: contain; }
 .desglose, .vacio { grid-column: 1; }
 .vacio { grid-row: 2; align-self: center; }
 .total { grid-row: 4; margin-top: 0; }
