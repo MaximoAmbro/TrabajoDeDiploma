@@ -84,6 +84,10 @@ la sección «Metodología» (dos veces) y la 110. No llevan marcador porque sol
 nueva cubre RN-07 o RN-33. En el cierre se comprueba con `Extraer.py`; si cambia, son estos once
 lugares, más la lista de reglas «Son RN-01 a RN-06, RN-08 a RN-26…» de la p. 108.
 
+**RN-09 (p. 26 o 27):** el texto pasa a «Un evento con fecha pasada no se crea, no se publica y no admite
+ventas ni inscripciones en lista de espera.» (29/11, T-48). No cambia la cantidad de reglas. Los casos CP-383
+y CP-384 se suman a la fila de RN-09 en la matriz.
+
 ### 1.4 Referencias a pantallas (páginas en pausa ⏸)
 
 | Páginas | Qué | Tamaño en la lista |

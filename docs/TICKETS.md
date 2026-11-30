@@ -1201,8 +1201,9 @@ T-57 (éxito) y en el modal de la suscripción.
 - **T-52:** cerrar una ventana secundaria, con la X o con Esc, vuelve a la ventana que la abrió; solo
   la ventana principal cierra la aplicación, y sin pedir confirmación.
 - **T-51:** en una acción destructiva, Enter no confirma.
-- **T-48:** no se puede crear ni publicar un evento con fecha pasada. La regla queda asignada en
-  `docs/04-casos-prueba.md` cuando Codex suba su caso.
+- **T-48:** no se puede crear ni publicar un evento con fecha pasada. La regla es **RN-09**,
+  ampliada el 29/11 en `docs/02-reglas-negocio.md` (no se numera una nueva: la cuenta de reglas no cambia).
+  **Para Codex:** cambiar `RN-PENDIENTE` por `RN-09` en `Repo/GestorEventos.cs` y en CP-383.
 - **T-65:** los scripts de prueba matan solo sus propios procesos.
 
 **T-66 a T-74 · Inventario de pantallas.** Salen de `docs/INVENTARIO-PANTALLAS.md`: son las
