@@ -241,6 +241,11 @@ namespace Pruebas
                         "El catálogo debe adaptarse al panel del menú y no conservar su tamaño mínimo de ventana suelta.");
                     var webCatalogo = ControlDe<Visual.Web.PanelWeb>(listado, "catalogoWeb");
                     EsperarVistaWeb(webCatalogo);
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(menu, "CatalogoEnMiCuenta");
+                    Assert.AreEqual(Point.Empty, listado.Location, "El catalogo debe empezar en el origen del panel.");
+                    Assert.AreEqual("true", EjecutarVistaWeb(webCatalogo,
+                        "document.querySelector('#catalogo .evento .accion').getBoundingClientRect().bottom<=innerHeight"),
+                        "La primera fila debe mostrar Ver entradas sin desplazar.");
                     string catalogoCompleto = EjecutarVistaWeb(webCatalogo,
                         "(()=>{const cs=[...document.querySelectorAll('#catalogo .evento')];return cs.length>=2&&cs.every(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.accion').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&b.left>=0&&b.right<=innerWidth})&&document.scrollingElement.scrollWidth<=innerWidth})()");
                     Assert.AreEqual("true", catalogoCompleto,

@@ -18,7 +18,7 @@ namespace Visual
         private List<Evento> eventosMostrados = new List<Evento>();
         private bool vistaTabla;
         private bool fichaAbierta;
-        private readonly Web.PanelWeb catalogoWeb = new Web.PanelWeb { Name = "catalogoWeb", Visible = false };
+        private readonly Web.PanelWeb catalogoWeb = new Web.PanelWeb { Name = "catalogoWeb", EnfocarAlPreparar = false, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoCatalogoWeb", Dock = DockStyle.Top, Visible = false };
         private bool distribuyendoTarjetas;
         public frmEventosCliente()
@@ -76,7 +76,19 @@ namespace Visual
             Load += (s, e) => Distribuir();
         }
 
-        protected override void OnShown(EventArgs e){base.OnShown(e);Disposicion.AjustarAreaVisible(this);}
+        protected override void OnShown(EventArgs e)
+        {
+            if (!TopLevel)
+            {
+                label2.Visible = false;
+                int espacioTitulo = Disposicion.Pixeles(this, 36);
+                foreach (Control filtro in pnlBusqueda.Controls)
+                    if (filtro != label2) filtro.Top -= espacioTitulo;
+                pnlBusqueda.Height -= espacioTitulo;
+            }
+            base.OnShown(e);
+            if (TopLevel) Disposicion.AjustarAreaVisible(this);
+        }
         private const string TodasLasCategorias = "Todas";
 
         private void frmEventosCliente_Load(object sender, EventArgs e)
