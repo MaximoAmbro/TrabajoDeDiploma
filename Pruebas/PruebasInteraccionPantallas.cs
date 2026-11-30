@@ -202,10 +202,10 @@ namespace Pruebas
                     Assert.AreEqual("true", cabe,
                         "La compra y las dos casillas Devolver deben entrar en la ventana, sin que cada renglón mida una pantalla.");
                     Assert.AreEqual("true", Ejecutar(panel,
-                        "(()=>{const a=document.querySelector('.acciones-historial button');return cantidadEntradas('1')==='1 entrada'&&document.body.innerText.includes('2 entradas ·')&&!!a&&a.textContent==='Devolver'&&a.disabled})()"),
+                        "(()=>{const a=document.querySelector('#devolver-entradas');return cantidadEntradas('1')==='1 entrada'&&document.body.innerText.includes('2 entradas ·')&&!!a&&a.textContent==='Devolver'&&a.disabled})()"),
                         "El contador debe concordar en singular y plural; la acción web de devolución queda deshabilitada hasta seleccionar una entrada.");
                     Ejecutar(panel, "document.querySelector('.entrada-ticket input:not(:disabled)').click();true");
-                    Esperar(() => Ejecutar(panel, "!document.querySelector('.acciones-historial button').disabled") == "true",
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#devolver-entradas').disabled") == "true",
                         "Al marcar una entrada con seguro, la acción de devolución web debe habilitarse.");
                 }
             });

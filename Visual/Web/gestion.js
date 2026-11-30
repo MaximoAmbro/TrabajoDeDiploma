@@ -30,7 +30,7 @@ function dibujarHistorial(m) {
   if (!m.entradas || !m.entradas.length) filas.append(nodo("div", "vacio secundario", "Elegí un pedido para ver sus entradas."));
   detalle.append(filas);
   const acciones = nodo("div", "acciones-gestion acciones-historial");
-  const devolver = nodo("button", "accion", "Devolver entradas"); devolver.type = "button";
+  const devolver = nodo("button", "accion", "Devolver entradas"); devolver.type = "button"; devolver.id = "devolver-entradas";
   devolver.disabled = !m.puedeDevolver;
   devolver.textContent = m.textoDevolver || "Devolver";
   devolver.addEventListener("click", () => enviar({ tipo: "devolver" }));
