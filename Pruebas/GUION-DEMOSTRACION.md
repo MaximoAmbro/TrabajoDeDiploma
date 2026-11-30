@@ -44,7 +44,7 @@ Para JC. Cada paso dice con qué cuenta entrar, qué tocar y qué decir. Los pas
 por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, con reloj, no.
 
 **Antes, el mismo día:**
-1. Rearmá `BddEventAura_Demostracion` («Armar la base de demostración», abajo). Tiene que ser
+1. Rearmá `BddEventAura_Demostracion` con `tools\RearmarDemostracion.ps1` («Armar la base de demostración», abajo). Tiene que ser
    **el mismo día**: los dos eventos con el ingreso abierto empiezan media hora y hora y media
    después de armarla, y el ingreso cierra 12 horas después del inicio.
 2. Abrí `Visual\bin\Debug\Visual.exe` con doble clic, **no desde Visual Studio** (T-38).
@@ -92,6 +92,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación; no sigas con la demo.'
 El programa queda en `Visual\bin\Debug`. Para llevarlo a otra PC, copiá esa carpeta **entera**, con `Web\`, `runtimes\` y todas las DLL. Si falta un archivo, la aplicación falla o pierde las vistas web: ver `docs/AUDITORIA-RIESGOS-DEFENSA.md`, sección 4.
 
 ### Armar la base de demostración
+
+> **En un comando, el mismo día de la demostración** (menos de dos minutos; borra la base y la vuelve a
+> crear): con la aplicación cerrada, en la raíz del repositorio,
+> `powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1`. Al final muestra los eventos
+> futuros (25), los que están en revisión (2), los dos con el ingreso abierto y las entradas `EA-HOY`
+> sin usar (8). Si alguna cuenta no da, la semilla se detiene con un error. **No la armes más de diez horas
+> antes**: el ingreso de un evento cierra 12 horas después de empezar. Se probó el 29/11.
+> Lo que sigue es lo mismo a mano.
 
 Hace falta SQL Server 2017 o posterior. Todo esto se verificó el 24/11/2026 sobre SQL Server 2022 Express.
 

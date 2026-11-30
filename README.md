@@ -55,6 +55,17 @@ entradas vendidas): su nombre tiene que terminar en `_Demostracion`, y después 
 corre `BaseDatos/semilla-demostracion.sql`. El paso a paso y cómo apuntar la aplicación a ella y
 volver está en `Pruebas/GUION-DEMOSTRACION.md`, «Armar la base de demostración».
 
+**Rearmarla de cero en menos de dos minutos** (borra `BddEventAura_Demostracion` y la vuelve a crear;
+no acepta una base que no termine en `_Demostracion`). Con la aplicación cerrada, en la raíz:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1
+```
+
+Con otra instancia, agregá `-Servidor '(localdb)\MSSQLLocalDB'`. **Hacelo el mismo día de la
+demostración, no más de diez horas antes:** los dos eventos con el ingreso abierto empiezan media hora
+y hora y media antes de armarla, y el ingreso cierra 12 horas después del inicio.
+
 ### 3. Compilar
 
 Abrí `SistemaEntradas.sln` en Visual Studio y elegí **Compilar → Compilar solución**: Visual
