@@ -43,7 +43,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | ID | Dueño | Qué | Estado |
 |---|---|---|---|
 | T-01 | Codex | Terminar y commitear la tanda visual en curso (gráficos y disponibilidad) | cerrado: `ff79658` (24/11) |
-| T-02 | Codex | Prueba automática del respaldo de WebView2 | abierto: ejecutado el 26/11, CP-359 falla (ver T-31); falta el parámetro de capturas de `CapturarReforma.ps1`; 144 DPI sin probar |
+| T-02 | Codex | Prueba automática del respaldo de WebView2 | abierto: CP-359 pasa y `CapturarReforma.ps1` tiene `-Respaldo` (`1897a98`, estaba desde el 26/11). Falta que JC declare 144 DPI como no verificado |
 | T-03 | Codex | **URGENTE, confirmado:** sin las DLL de WebView2 o sin `Newtonsoft.Json.dll`, error en lugar del respaldo | cerrado: verificado sobre el ejecutable el 26/11, las 14 pantallas caen al respaldo |
 | T-04 | Codex | Carpeta de la aplicación para la defensa, completa y comprobada | abierto; ahora `Web\` tiene 27 archivos, no 11 |
 | T-05 | Codex | Lo que la reforma visual dejó declarado como fuera de conformidad | abierto: Codex lista los puntos primero y JC decide (26/11) |
@@ -63,14 +63,14 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-19 | Claude Code | `tools/VerificarReglasAgentes.ps1` no corre | abierto |
 | T-20 | Codex | **URGENTE:** sin base, la pantalla de inicio muestra la contraseña y no avisa nada | cerrado: verificado el 24/11 sobre el ejecutable (sin config y con la instancia inexistente) |
 | T-21 | Codex | El cartel de esquema sin `02-semilla.sql` pide correr `04` | cerrado: verificado sobre el `Visual.exe` real el 26/11 |
-| T-22 | Codex | El ticket se genera sin `try` después del pago confirmado; mensajes de PDF que no corresponden | abierto: el ticket pasa; **la exportación sin iText sigue mostrando «error inesperado»** (26/11) |
+| T-22 | Codex | El ticket se genera sin `try` después del pago confirmado; mensajes de PDF que no corresponden | **cerrado 30/11 (`f73472b`):** sin `itext*.dll`, «Exportar PDF» dice qué archivo falta y `errores.log` crece 0 bytes |
 | T-23 | Codex | **Para la defensa:** los rechazos de la solicitud de Organizador dicen «error inesperado» | cerrado: verificado el 26/11, los cinco casos muestran el mensaje de la regla |
 | T-24 | Codex | «Agregar evento» no deja elegir la hora | cerrado: verificado el 26/11 (evento a las 21:00) |
 | T-25 | Codex | El registro de auditoría muestra la hora UTC | cerrado: verificado el 26/11 (13:26 local) |
 | T-26 | Codex | **Para la defensa:** el catálogo y la compra quedan cortados dentro de «Mi cuenta» | abierto, reabierto el 26/11: **la compra desde el menú no se puede terminar** («Continuar al pago» fuera de la ventana) |
-| T-27 | Codex | Vistas web: copiar el encargo de diseño del 26/11 (resumen, selección neutra, muro y velo) | en revisión, salvo el velo de los pasos del alta, que falta |
-| T-28 | Codex | **Falla:** en el historial, cada compra ocupa una pantalla entera (A-1) | en curso (JC se lo pasó a Codex el 26/11) |
-| T-29 | Codex | Cuatro hallazgos de una línea de la auditoría visual (M-4, M-5, B-2 y B-3) | a confirmar: JC pasó la auditoría a Codex; no está dicho si incluye estos |
+| T-27 | Codex | Vistas web: copiar el encargo de diseño del 26/11 (resumen, selección neutra, muro y velo) | **cerrado 30/11 (`f73472b`):** remedido: el peor texto del panel da 4,51:1, en 4 pantallas y 3 tamaños |
+| T-28 | Codex | **Falla:** en el historial, cada compra ocupa una pantalla entera (A-1) | **cerrado 30/11 (`f73472b`):** dos entradas y «Devolver» juntos, en y = 585, 628 y 662 de 799 |
+| T-29 | Codex | Cuatro hallazgos de una línea de la auditoría visual (M-4, M-5, B-2 y B-3) | a decidir por JC: M-4 y M-5 ya están (`c333776`); quedan B-2 y B-3 (`docs/DECISIONES-PARA-JC-2026-11-30.md`) |
 | T-30 | JC | Decidir M-1 (gráfico de barras), M-3 (más de cuatro trazos violeta) y B-5 (`compra.*` sin uso) | cerrado: `4ee3003` |
 | T-31 | Codex | Corregir identificadores duplicados de pruebas y completar comentarios y matriz | abierto, reabierto el 26/11: la renumeración rompe CP-359 (filtro con el nombre viejo); cierra cuando CP-359 pasa |
 | T-32 | JC | P4, una sola tabla: ¿antes del congelamiento o después de la entrega? | decidido (26/11): entra solo si todo lo demás que bloquea T-06 cierra antes del 29/11 |
@@ -78,7 +78,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-34 | Claude Code | Revisar la transcripción de los casos nuevos desde el 24/11 | hecho en parte el 26/11 (filas de Codex revisadas y corregidas); cierra con T-31 |
 | T-35 | Claude Code | Poner `docs/disenos/` al día con lo que Codex integró | abierto, baja prioridad |
 | T-36 | Codex | `frmReportes` mide 960 px de alto, por encima del techo de 790 | abierto (26/11) |
-| T-37 | JC | ¿El alta y la recuperación avisan «Vista web no disponible» como las demás? | abierto (26/11) |
+| T-37 | JC | ¿El alta y la recuperación avisan «Vista web no disponible» como las demás? | **cerrado 30/11 (`f73472b`):** JC decidió avisar; el alta y la recuperación muestran el aviso sin las DLL. Aparte, T-105 |
 | T-38 | Codex, después JC | Cierre inesperado en el pago | **cerrado el 27/11 como «no reproducible fuera del depurador»** (decisión de JC). La demo se corre desde el ejecutable, nunca desde Visual Studio (guion y README). Se mantiene el registro de cierres |
 | T-39 | Codex | **P0:** una cuenta que sale del alta sin verificar no puede verificar después ni comprar | cerrado: `06a9451`, verificado en ejecución el 26/11 (detalles de título y desplazamiento en T-45) |
 | T-40 | Codex | El aviso verde del catálogo tapa los filtros de categoría y fecha | cerrado: `bb93fd4`, verificado en ejecución el 26/11 |
@@ -89,11 +89,11 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-45 | Codex | Armador: el total y «Continuar al pago» quedaban debajo del borde | **cerrado:** `b20c358` y `5717cf3`. Verificado en ejecución el 27/11 en 5 eventos de 1, 2, 3, 4 y 4 sectores, en 1200 × 760 de área cliente: siempre visibles. 1100 × 720 no se alcanza en esta pantalla (el mínimo de «Mi cuenta» es 1200 × 760); lo cubre CP-373. Queda T-53 |
 | T-46 | Codex | «Mis entradas» con el título repetido; campos de Pago sin `Edit`; alineación del pago | **en revisión:** el Pago pasó a web (`9977314`) y sus campos ahora son `Edit` con nombre (verificado el 27/11). Los títulos se unificaron en `3be9960` (CP-379), sin mirar «Mis entradas» en pantalla |
 | T-47 | Codex | **P1.** «Mi suscripción»: Esc en el modal lo cierra y además saca de la pantalla a «Inicio» | **cerrado 30/11:** Esc real cierra solo el diálogo, en `b01c347` |
-| T-48 | Codex | **P1.** Se puede crear y **publicar** un evento con fecha pasada; el aviso dice «aparece en el catálogo» | **en revisión:** pasan CP-383 y CP-384; en pantalla no se puede verificar, porque T-78 tapa «Agregar evento» |
+| T-48 | Codex | **P1.** Se puede crear y **publicar** un evento con fecha pasada; el aviso dice «aparece en el catálogo» | **cerrado 30/11 (`f73472b`):** en pantalla: con fecha de ayer avisa y no crea nada; con fecha futura crea, agrega sector y publica |
 | T-49 | Codex | **P1.** «Auditoría» y «Revisión de eventos» miden 823 px de alto: pasan el techo de 790 (RNF-03) | **cerrado 30/11:** 783 px las dos (`f066baa`) |
 | T-50 | Codex | **P2.** «Mi suscripción»: el círculo de cada opción tapa el nombre del plan («M●nsual») | **cerrado 30/11:** el círculo ya no tapa el nombre |
 | T-51 | Codex | **P2.** «Cancelar suscripción»: Enter confirma la cancelación; PA-12 pedía «No» por defecto | **cerrado 30/11:** Enter real deja la suscripción activa |
-| T-52 | Codex, decide JC | **P2.** La X de una ventana secundaria del Administrador o del Organizador cierra toda la aplicación, sin preguntar | **parcial 30/11:** la X vuelve al origen en las 11 ventanas de menú y solo la principal cierra la app; Esc falla en dos (T-80) |
+| T-52 | Codex, decide JC | **P2.** La X de una ventana secundaria del Administrador o del Organizador cierra toda la aplicación, sin preguntar | **cerrado 30/11 (`f73472b`):** la X vuelve al origen en las 10 ventanas que siguen siendo ventana (Reportes globales ahora va dentro del panel) y solo la principal cierra la app. El Esc sigue en T-80 |
 | T-53 | Codex | **P2.** Armador: el aviso del seguro empuja «Continuar al pago» debajo del borde | **cerrado 30/11:** con el aviso, «Continuar» en y = 624 a 665 de 759, en 5 eventos |
 | T-54 | Codex | **P2.** Alta de cuenta a 1100 × 720: «Volver» y «Crear cuenta» quedan cortados | abierto (27/11) |
 | T-55 | Codex | **P3.** Detalles del Administrador y del Organizador (motivo que queda escrito, avisos que tapan, sector sin aviso, Enter en verificar correo) | abierto (27/11) |
@@ -110,23 +110,23 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-73 | Codex | **P2.** «Solicitar ser Organizador» en WinForms, encima del shell web | abierto (27/11, inventario) |
 | T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | **cerrado:** `7feea25` |
 | T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | **cerrado 30/11:** válido en verde, repetido, otro evento e inexistente en rojo; «Volver al panel» en la vista |
-| T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | **cerrado 30/11:** 2110–2580 ms → 133–588 ms, sin negro. Queda el esquema claro (T-92) |
+| T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | **cerrado 30/11:** 2110–2580 ms → 133–588 ms, sin negro. Administrador remedido en `f73472b`: 56 a 267 ms |
 | T-77 | Codex | **P2.** «Solicitar ser Organizador»: los errores salen en el shell, detrás del diálogo modal, y duran 3 s; el usuario no ve nada | abierto (27/11) |
-| T-78 | Codex | **P0.** «Eventos del local»: Volver, Eliminar, Administrar y Agregar evento no responden, ni Esc | abierto (30/11) |
-| T-79 | Codex | **P1.** Compra confirmada: «Abrir carpeta» y «Volver a eventos» no responden | abierto (30/11) |
-| T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | abierto (30/11) |
-| T-81 | Codex | **P1.** Ficha del evento: con 2 o más sectores «Armar paquete» queda debajo del borde | abierto (30/11) |
-| T-82 | Codex | **P1.** CP-357 falla siempre en `f066baa`: Tab cae en el respaldo mientras carga la vista | abierto (30/11) |
+| T-78 | Codex | **P0.** «Eventos del local»: Volver, Eliminar, Administrar y Agregar evento no responden, ni Esc | **cerrado 30/11 (`f73472b`):** Volver, Eliminar (cancelar y confirmar), Suspender, Administrar y Agregar responden, comprobado en la base. El Esc recién abierta, en T-80 |
+| T-79 | Codex | **P1.** Compra confirmada: «Abrir carpeta» y «Volver a eventos» no responden | **cerrado 30/11 (`f73472b`):** «Abrir carpeta» abre el Explorador en la carpeta de los tickets y «Volver a eventos» vuelve (EA-000329) |
+| T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | **P1, parcial:** en `f73472b` el Esc anda después de hacer clic en la vista, pero no recién abierta: Control de ingreso, Eventos en revisión, Eventos del local y Pago. La causa es T-106 |
+| T-81 | Codex | **P1.** Ficha del evento: con 2 o más sectores «Armar paquete» queda debajo del borde | **cerrado 30/11 (`f73472b`):** «Armar paquete» en y = 675 a 715 de 799 con 1, 2, 3 y 4 sectores (5 eventos) |
+| T-82 | Codex | **P1.** CP-357 falla siempre en `f066baa`: Tab cae en el respaldo mientras carga la vista | **cerrado 30/11 (`f73472b`):** CP-357 pasa en la batería, 403 de 403 |
 | T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | abierto (30/11) |
 | T-84 | Codex | **P2.** Crear administrador: los dos ojos de contraseña salen como un cuadro vacío | abierto (30/11) |
-| T-85 | Codex | **P2.** «Mis entradas»: dos botones «Devolver», uno web y uno WinForms | abierto (30/11) |
+| T-85 | Codex | **P2.** «Mis entradas»: dos botones «Devolver», uno web y uno WinForms | **cerrado 30/11 (`f73472b`):** un solo «Devolver» en Mis entradas |
 | T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | abierto (30/11) |
 | T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | abierto (30/11) |
 | T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | abierto (30/11) |
 | T-89 | Codex | **P3.** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
 | T-90 | Codex | **P3.** Los controles del respaldo, tapados, siguen en el árbol de accesibilidad | abierto (30/11) |
 | T-91 | Codex | **P3.** Si Windows cierra la ventana principal sin pasar por la X, el proceso queda vivo | abierto (30/11) |
-| T-92 | Codex | **P2.** T-76: esquema claro, reputación apagada y motor en espera más de 1 s (receta) | abierto (30/11) |
+| T-92 | Codex | **P2.** T-76: esquema claro, reputación apagada y motor en espera más de 1 s (receta) | **parcial:** esquema claro y reputación apagada, hechos (`a070d56`). El motor en espera dura 3 s, no los 60 pedidos: quien lee más de 3 s vuelve a arrancar en frío. Sigue en P3 |
 | T-93 | Codex | **P1.** CP-74 (dos filas): sin sectores no se podía agregar el primero | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 | T-94 | Codex | **P2.** CP-82: la misma causa que T-93 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 | T-95 | Codex | **P2.** CP-160: la prueba mide el estilo, no si el total se ve | **cerrado 30/11:** `f066baa`, la batería lo pasa |
@@ -137,6 +137,13 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-100 | Codex | **P3.** CP-392: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 | T-101 | Codex | **P3.** CP-393: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 | T-102 | Codex | **P3.** CP-371: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
+| T-103 | Codex | **P1.** Cancelar el pago dice «La reserva se liberó» y no la libera: el cupo queda tomado hasta que vence. Salir por el menú, igual | abierto (30/11, `f73472b`) |
+| T-104 | Codex | **P1.** Después de cancelar el pago, el armador queda con «Reservando…» deshabilitado y no se puede reintentar | abierto (30/11, `f73472b`) |
+| T-105 | Codex | **P1.** Esc en «Crear cuenta» recién abierta cierra toda la aplicación, con la vista web y con el respaldo | abierto (30/11, `f73472b`) |
+| T-106 | Codex | **P1.** Al abrir varias vistas el foco queda en un control WinForms tapado: en Control de ingreso se pierde el escaneo, en Pago lo que se teclea | abierto (30/11, `f73472b`) |
+| T-107 | Codex | **P2.** Agregar evento, Agregar sector y Registrar local: rectángulos blancos detrás de los rótulos sobre el fondo gris | abierto (30/11, `f73472b`) |
+| T-108 | Codex | **P3.** Los botones del diálogo propio salen con el borde de abajo cortado | abierto (30/11, `f73472b`) |
+| T-109 | Codex | **P3.** Detalles: título «Registrar evento», avisos que tapan campos o duran menos de 3 s, aviso de error en verde, tarjeta que no elige al tocar su cuerpo, CP-403 y CP-404 sin la forma pedida | abierto (30/11, `f73472b`) |
 
 ---
 
@@ -214,6 +221,79 @@ pasan en `f066baa`: la batería completa da 397 de 398, con solo CP-357 (T-82). 
 | T-98 | CP-188 | Prueba frágil | Buscaba `avisoSistema`; el texto pasó a `estadoRevisionSolicitud` | Buscar el nuevo |
 | T-99 | CP-391 | Datos de prueba | Crea «Local revisión», sin el prefijo `test`, y la limpieza no lo borra | Borrar los locales de los usuarios de prueba |
 | T-100 a T-102 | CP-392, CP-393, CP-371 | Datos de prueba | La limpieza choca con ese local | Lo mismo |
+
+## Segunda verificación del 30/11 sobre `f73472b` (T-103 a T-109)
+
+Claude Code, sin JC, sobre un clon limpio en `C:\EA\fin`. Área cliente de «Mi cuenta» de 1200 × 760, 96 DPI, base
+`BddEventAura_T56_Demostracion`. Evidencia en `docs/verificaciones/verificacion-2026-11-30-b/`. Batería: **403 de 403**
+(`bateria-f73472b.log`).
+
+**T-103 · P1 · Cancelar el pago no libera la reserva.** «Cancelar pago» y Esc muestran «Cancelaste el pago. La reserva
+se liberó». En la base no: `Sectores.CantidadReservada` de «Muestra de cine rosarino» pasó de 0 a 1, 2 y 3 con tres
+salidas (Esc, «Cancelar pago» y el menú lateral) y las compras 327, 328 y 330 siguen Pendiente con su reserva.
+- **Causa:** `GestorCompras.Instance.Liberar` solo se llama en `frmPago_FormClosing` (`frmPago.cs:272`). Dentro de «Mi
+  cuenta» el Pago es una página: `frmMenuCliente.Mostrar` la quita y la descarta (`DiferirDescarte`) y **`FormClosing` no
+  ocurre**. Entró en `9977314` (27/11): **está en `muestra-1`**.
+- **Consecuencia:** el cupo vuelve recién cuando vence la reserva y alguien entra a una compra (RN-15).
+- **Cambio mínimo:** en `frmPago.Terminar`, si el resultado no es `OK` y `!cerrada`: `Liberar(Compra)`, `cerrada = true` y
+  frenar el temporizador antes de avisar. Y lo mismo cuando la página se descarta sin terminar (menú lateral): en
+  `Dispose` o en el descarte del host.
+- **Prueba que falta:** «Mi cuenta» → Pago → cancelar, y `CantidadReservada` vuelve a su valor. CP-404 mira que la
+  pantalla se cierre, con el formulario suelto. CP-33 cubre el rechazo, no la cancelación.
+- Capturas: `t103-aviso-falso.png`.
+
+**T-104 · P1 · «Reservando…».** Al volver del Pago, el botón del armador queda deshabilitado con «Reservando…», con Esc y
+con «Cancelar pago», aunque el aviso dice que se puede reintentar. Se destraba al cambiar la cantidad.
+- **Causa:** `armador-paquete.js:290` lo pone y solo lo quita el próximo modelo. `ResolverResultadoPago`
+  (`FrmCompraCliente.cs`) llama a `RecargarDisponibles`, que actualiza la grilla y el mapa nativos y no manda nada a la web.
+- **Cambio mínimo:** al volver de un pago no aprobado, mandar el modelo a la vista (lo mismo que `ActualizarResumen`).
+- Captura: `t103-reservando.png`.
+
+**T-105 · P1 · Esc en «Crear cuenta» cierra la aplicación.** Bienvenida → Crear cuenta → Esc, sin tocar nada: el proceso
+termina. Pasa con la vista web y sin las DLL. En la recuperación no pasa. `errores.log`: `frmCrearUsuario`
+(`UserClosing`) y después `ApplicationExitCall`.
+- **Causa:** el foco queda en un control nativo (T-106), así que el Esc llega a `FormularioEventAura.ProcessCmdKey`
+  (línea 95), que hace `Close()` porque no hay `CancelButton`. Al ser la última ventana visible, la aplicación termina.
+- **Cambio mínimo:** en `frmCrearUsuario`, que el Esc nativo haga lo de la vista (`VolverAlAcceso`, o `VolverDeVerificacionSesion`).
+- No es el cierre de T-38, que fue en el Pago.
+
+**T-106 · P1 · El foco inicial queda detrás de la vista.** Medido con UI Automation al abrir cada ventana: Control de
+ingreso, en el `ComboBox` nativo; Eventos en revisión, en el botón nativo «Aprobar y publicar»; Pago, en el `Edit` nativo;
+Crear cuenta, en la barra de fortaleza.
+- **Control de ingreso:** escanear recién abierta no registra nada (8 entradas sin usar antes y después). Con un clic en el
+  campo registra una; **después de cada ingreso el foco sale del campo y el segundo escaneo se pierde** (7 → 6, uno de dos).
+- **Pago:** lo tecleado va al campo tapado y Tab pasa al menú lateral.
+- **Esc (T-80):** no llega a la página, y el `CancelButton` nativo está oculto.
+- **Cambio mínimo, en un solo lugar:** cuando la vista queda lista (`PanelWeb`, junto a `VistaLista`), si el formulario es el
+  activo, `EnfocarVista()` y `focus()` en el primer campo (`#codigo` en el ingreso). Y en `FormularioEventAura.ProcessCmdKey`, si hay un
+  `PanelWeb` visible y listo, entregarle el Escape a su evento antes que a `CancelButton`. En el ingreso, devolver el
+  foco al campo después de cada resultado.
+- **Prueba que falta:** Escape y tecleo reales, no `dispatchEvent`. CP-404 no lo ve por eso.
+- Captura: `t106-ingreso-sin-foco.png`.
+
+**T-107 · P2 · Rótulos con fondo blanco.** `30c17e7` pone `BackColor = Tema.Fondo` en las tres ventanas y los rótulos
+quedan con el fondo blanco anterior. Cambio mínimo: fondo transparente en los rótulos, o volver al fondo blanco.
+Capturas: `t107-*.png`.
+
+**T-108 · P3 · Diálogo propio.** En «Eliminar evento» y «Suspender evento» falta el borde inferior de los botones
+(`t108-dialogo.png`).
+
+**T-109 · P3 · Detalles.**
+- «Agregar evento» se titula «Registrar evento» en la barra.
+- El aviso de fecha pasada tapa el título y desaparece antes de los 3 s; el del sector agregado tapa «Nombre»; el de
+  Reportes tapa las fechas. Sin las DLL de iText, el aviso de error sale en verde.
+- En Mis entradas solo elige el título de la tarjeta, no su cuerpo.
+- CP-404 no lleva `DisplayName` en sus `DataRow` ni las reglas en el comentario; CP-403 tiene un carácter roto.
+
+**Lo que sigue abierto de antes:** T-83 (títulos cortados), T-84, T-86 (catálogo, «Ver entradas» cortado), T-87, T-88.
+
+**T-76, Administrador** (`carga-adm.csv`, tres vueltas, hasta el final): Reportes globales 240–267 ms, Auditoría 193–200,
+Eventos en revisión 142–145, Crear administrador 75–86 y Solicitudes 56–83. Sin negro: el 36 % de Crear administrador es un solo
+fotograma al cambiar de ventana, con el escritorio oscuro detrás (deducido). El panel, en `errores.log`: 292 a 306 ms.
+
+**Las animaciones,** sobre el HTML con Playwright (Edge sin ventana; `animaciones.json`). Con `no-preference`: éxito 240 ms,
+modal de la suscripción 180 ms, aviso 160 ms y resultado del ingreso 160 ms, todas `ease-out`, terminan y quedan en su estado
+final. Con `reduce` no corre ninguna. **No** se vieron dentro de la aplicación: Windows las tiene apagadas en esta PC.
 
 ## Antes de congelar el código
 

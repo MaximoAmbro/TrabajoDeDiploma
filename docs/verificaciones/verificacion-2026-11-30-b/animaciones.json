@@ -1,0 +1,98 @@
+[
+ {
+  "nombre": "exito",
+  "rm": "no-preference",
+  "anim": "[{\"n\":\"exito\",\"ms\":240,\"curva\":\"linear\",\"kf\":\"ease-out\"}]",
+  "inicio": "exito",
+  "fin": "[[\"exito\",240]]",
+  "valores": 59,
+  "primero": "2 0 matrix(0.94, 0, 0, 0.94, 0, 0)",
+  "final": "496 1 matrix(1, 0, 0, 1, 0, 0)",
+  "estable_ms": 242,
+  "errs": ""
+ },
+ {
+  "nombre": "modal",
+  "rm": "no-preference",
+  "anim": "[{\"n\":\"modal-entrada\",\"ms\":180,\"curva\":\"linear\",\"kf\":\"ease-out\"}]",
+  "inicio": "modal-entrada",
+  "fin": "[[\"modal-entrada\",180]]",
+  "valores": 45,
+  "primero": "3 0 matrix(0.97, 0, 0, 0.97, 0, 0)",
+  "final": "493 1 matrix(1, 0, 0, 1, 0, 0)",
+  "estable_ms": 185,
+  "errs": ""
+ },
+ {
+  "nombre": "aviso",
+  "rm": "no-preference",
+  "anim": "[{\"n\":\"aviso-aparece\",\"ms\":160,\"curva\":\"linear\",\"kf\":\"ease-out\"}]",
+  "inicio": "aviso-aparece",
+  "fin": "[[\"aviso-aparece\",160]]",
+  "valores": 40,
+  "primero": "1 0 matrix(1, 0, 0, 1, 0, -4)",
+  "final": "494 1 matrix(1, 0, 0, 1, 0, 0)",
+  "estable_ms": 161,
+  "errs": ""
+ },
+ {
+  "nombre": "ingreso",
+  "rm": "no-preference",
+  "anim": "[{\"n\":\"aviso-aparece\",\"ms\":160,\"curva\":\"linear\",\"kf\":\"ease-out\"}]",
+  "inicio": "aviso-aparece",
+  "fin": "[[\"aviso-aparece\",160]]",
+  "valores": 40,
+  "primero": "1 0 matrix(1, 0, 0, 1, 0, -4)",
+  "final": "506 1 matrix(1, 0, 0, 1, 0, 0)",
+  "estable_ms": 177,
+  "errs": ""
+ },
+ {
+  "nombre": "exito",
+  "rm": "reduce",
+  "anim": "[]",
+  "inicio": "",
+  "fin": "[]",
+  "valores": 1,
+  "primero": "2 1 none",
+  "final": "498 1 none",
+  "estable_ms": 2,
+  "errs": ""
+ },
+ {
+  "nombre": "modal",
+  "rm": "reduce",
+  "anim": "[]",
+  "inicio": "",
+  "fin": "[]",
+  "valores": 1,
+  "primero": "3 1 none",
+  "final": "494 1 none",
+  "estable_ms": 3,
+  "errs": ""
+ },
+ {
+  "nombre": "aviso",
+  "rm": "reduce",
+  "anim": "[]",
+  "inicio": "",
+  "fin": "[]",
+  "valores": 1,
+  "primero": "0 1 none",
+  "final": "496 1 none",
+  "estable_ms": 0,
+  "errs": ""
+ },
+ {
+  "nombre": "ingreso",
+  "rm": "reduce",
+  "anim": "[]",
+  "inicio": "",
+  "fin": "[]",
+  "valores": 1,
+  "primero": "0 1 none",
+  "final": "506 1 none",
+  "estable_ms": 0,
+  "errs": ""
+ }
+]
