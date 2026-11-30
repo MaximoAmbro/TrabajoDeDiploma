@@ -387,7 +387,7 @@ namespace Negocio
         {
             if (fecha <= DateTime.Now)
                 // Claude Code: asignar el identificador RN definitivo a esta regla antes de congelar.
-                throw new ReglaNegocioException("RN-PENDIENTE", "La fecha del evento debe ser futura.");
+                throw new ReglaNegocioException("RN-09", "La fecha del evento debe ser futura.");
         }
 
         private static void ValidarSector(Sector s)

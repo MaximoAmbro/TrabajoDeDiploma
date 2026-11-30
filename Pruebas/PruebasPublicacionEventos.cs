@@ -90,7 +90,7 @@ namespace Pruebas
 
             var pasado = new Evento { Nombre = "test Evento pasado", Fecha = DateTime.Now.AddDays(-1), IdLocal = local.Id, Categoria = "Concierto" };
             ReglaNegocioException alCrear = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.Crear(pasado));
-            Assert.AreEqual("RN-PENDIENTE", alCrear.Regla);
+            Assert.AreEqual("RN-09", alCrear.Regla);
             Assert.AreEqual("La fecha del evento debe ser futura.", alCrear.Message);
             Assert.AreEqual(0, pasado.Id, "El rechazo al crear no debe insertar el evento.");
 
@@ -98,7 +98,7 @@ namespace Pruebas
             GestorEventos.Instance.AgregarSector(borrador.Id, new Sector { Nombre = "Campo", Precio = 1000m, Capacidad = 50 });
             Fake.CambiarFechaDeEvento(borrador.Id, DateTime.Now.AddDays(-1));
             ReglaNegocioException alPublicar = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.Publicar(borrador.Id));
-            Assert.AreEqual("RN-PENDIENTE", alPublicar.Regla);
+            Assert.AreEqual("RN-09", alPublicar.Regla);
             Assert.AreEqual("La fecha del evento debe ser futura.", alPublicar.Message);
             Assert.AreEqual(GestorEventos.EstadoBorrador, GestorEventos.Instance.ObtenerPorId(borrador.Id).Estado,
                 "La publicación rechazada debe conservar el borrador.");
