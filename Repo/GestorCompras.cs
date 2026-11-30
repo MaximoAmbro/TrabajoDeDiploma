@@ -111,7 +111,6 @@ namespace Negocio
         // el cupo se libera en el acto (RN-32) y la compra sigue Pendiente para un reintento.
         public bool Confirmar(Compra c, DatosTarjeta t)
         {
-            RequerirCompra(c == null ? 0 : c.Id);
             if (c == null)
             {
                 throw new ArgumentNullException(nameof(c));
@@ -204,6 +203,8 @@ namespace Negocio
             {
                 throw new ArgumentNullException(nameof(c));
             }
+            RequerirCompra(c.Id);
+            // La transaccion devuelve el cupo una sola vez aunque Cancelar y el cierre coincidan.
             RepositorioCompras.Instance.Liberar(c.Id);
             c.ReservaVence = null;
         }

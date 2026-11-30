@@ -264,6 +264,7 @@ namespace Visual
 
         private void Terminar(DialogResult resultado)
         {
+            if (resultado == DialogResult.Cancel) LiberarReservaAlSalir();
             if (NavegacionCliente.Activa && Terminado != null) Terminado(resultado);
             else DialogResult = resultado;
         }
@@ -271,12 +272,17 @@ namespace Visual
         // Cerrar sin pagar (Cancelar o la X) libera el cupo en el acto (RN-32).
         private void frmPago_FormClosing(object sender, FormClosingEventArgs e)
         {
-            tmrReserva.Stop();
-            if (!cerrada)
+            LiberarReservaAlSalir();
+        }
+
+        internal void LiberarReservaAlSalir()
+        {
+            if (!cerrada && Compra != null)
             {
                 GestorCompras.Instance.Liberar(Compra);
                 cerrada = true;
             }
+            tmrReserva.Stop();
         }
     }
 }

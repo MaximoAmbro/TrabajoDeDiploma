@@ -81,6 +81,7 @@ namespace Visual
                 seccionCompras, btnHistorial, btnSuscripcion, seccionCuenta,
                 btnSolicitudOrganizador, btnCambiarContrasena, lblvolver);
             SizeChanged += (s, e) => DistribuirContenido();
+            FormClosing += (s, e) => LiberarPagoDe(paginaActual);
             FormClosed += (s, e) => { NavegacionCliente.Desregistrar(this); temporizadorAviso?.Dispose(); };
             NavegacionCliente.Registrar(this);
             MarcarActivo(btnInicio);
@@ -172,6 +173,7 @@ namespace Visual
         {
             if (paginaActual != null && paginaActual != pagina)
             {
+                if (!guardarActual) LiberarPagoDe(paginaActual);
                 contenido.Controls.Remove(paginaActual);
                 paginaActual.Visible = false;
                 if (guardarActual) historial.Push(paginaActual);
@@ -208,6 +210,12 @@ namespace Visual
         private Componentes.HostFormularioCliente Envolver(Form pantalla)
         {
             return new Componentes.HostFormularioCliente(pantalla) { Dock = DockStyle.Fill };
+        }
+
+        private static void LiberarPagoDe(Control pagina)
+        {
+            if (pagina is Componentes.HostFormularioCliente host && host.Pantalla is frmPago pago)
+                pago.LiberarReservaAlSalir();
         }
 
         private void DiferirDescarte(Control control)
@@ -250,6 +258,7 @@ namespace Visual
 
         internal void CerrarSesion()
         {
+            LiberarPagoDe(paginaActual);
             while (historial.Count > 0) DiferirDescarte(historial.Pop());
             if (paginaActual != inicioCliente)
             {

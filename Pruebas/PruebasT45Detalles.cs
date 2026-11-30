@@ -89,6 +89,45 @@ namespace Pruebas
             });
         }
 
+        // CP-406: abandonar Pago devuelve el cupo que figura en la base.
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void CP406_AbandonarPagoLiberaCupo(bool viaMenu)
+        {
+            EnSta(() =>
+            {
+                var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var evento = Fake.EventoPublicado(25000m, 20);
+                int sector = GestorEventos.Instance.Sectores(evento.Id).Single().Id;
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    Mostrar(menu);
+                    var paquete = new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id };
+                    Assert.IsTrue(Visual.NavegacionCliente.AbrirDesdeMenu(paquete));
+                    var armador = ControlDe<Visual.Web.PanelWeb>(paquete, "resumenCompraWeb");
+                    EsperarVistaWeb(armador);
+                    EjecutarVistaWeb(armador, "document.querySelector('.mas').click();document.querySelector('#seguro').click();document.querySelector('#continuar').click();true");
+                    var pago = (Visual.frmPago)EsperarValor(() => menu.Controls.Find("paginafrmPago", true)
+                        .OfType<HostFormularioCliente>().FirstOrDefault(), "Debe abrir Pago.").Pantalla;
+                    var web = ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
+                    EsperarVistaWeb(web);
+                    Assert.AreEqual(19, GestorPaquetes.Instance.DisponiblesDe(sector));
+                    if (viaMenu) ControlDe<Button>(menu, "btnInicio").PerformClick();
+                    else EjecutarVistaWeb(web, "document.querySelector('#cancelar').click();true");
+                    EsperarValor(() => !pago.Visible || pago.IsDisposed ? menu : null, "Debe salir de Pago.");
+                    Application.DoEvents();
+                    Assert.AreEqual(20, GestorPaquetes.Instance.DisponiblesDe(sector),
+                        "El sector debe recuperar en SQL la entrada reservada.");
+                    if (!viaMenu)
+                        EsperarValor(() => EjecutarVistaWeb(armador,
+                            "(()=>{const b=document.querySelector('#continuar');return !b.disabled&&b.textContent==='Continuar al pago'})()") == "true"
+                            ? armador : null, "El armador debe volver a habilitar Continuar al pago.");
+                }
+            });
+        }
+
         // CP-379 — RNF-02: cada estado web expone un único título de pantalla y, en Mi cuenta, lo aporta el shell.
         [TestMethod("CP-379: Las vistas web no duplican el título de pantalla")]
         public void CP379_TitulosDeLasVistasNoSeDuplican()

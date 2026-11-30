@@ -459,6 +459,7 @@ namespace Visual
                 compraEnCurso = false;
                 ActualizarHabilitados();
                 RecargarDisponibles();
+                ActualizarResumen();
                 if (resultado == DialogResult.Cancel)
                 {
                     const string aviso = "Cancelaste el pago. La reserva se liberó; podés volver a intentarlo.";
