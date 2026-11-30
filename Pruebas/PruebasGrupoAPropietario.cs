@@ -115,18 +115,28 @@ namespace Pruebas
                     while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
                     Assert.IsTrue(script.IsCompleted, "WebView2 debe responder la medida de la etiqueta.");
                     Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "La etiqueta de estado debe verse completa en la tarjeta.");
-                    var clic = web.EjecutarScriptAsync("Array.from(document.querySelectorAll('.acciones-gestion button')).find(b=>b.textContent==='Agregar evento').click()");
-                    var relojAccion = System.Diagnostics.Stopwatch.StartNew();
-                    while (!Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Any(f => f.Visible) &&
-                        relojAccion.ElapsedMilliseconds < 5000)
+                    void Pulsar(string texto, Func<bool> resultado)
                     {
-                        Application.DoEvents();
-                        System.Threading.Thread.Sleep(10);
+                        string selector = "Array.from(document.querySelectorAll('.acciones-gestion button'))";
+                        var clic = web.EjecutarScriptAsync(selector + ".find(b=>b.textContent===" +
+                            Newtonsoft.Json.JsonConvert.SerializeObject(texto) + ").click()");
+                        var relojAccion = System.Diagnostics.Stopwatch.StartNew();
+                        while ((!clic.IsCompleted || !resultado()) && relojAccion.ElapsedMilliseconds < 5000)
+                        {
+                            Application.DoEvents();
+                            System.Threading.Thread.Sleep(10);
+                        }
+                        Assert.IsTrue(clic.IsCompleted && !clic.IsFaulted && resultado(), texto);
                     }
-                    Assert.IsTrue(clic.IsCompleted && !clic.IsFaulted);
-                    var alta = Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Single();
-                    alta.Close();
-                    Assert.IsTrue(form.Visible, "La acci?n web debe abrir el alta aunque el bot?n nativo est? oculto.");
+                    Pulsar("Agregar evento", () => Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Any(f => f.Visible));
+                    Application.OpenForms.OfType<Visual.Propietario.frmAgregarEvento>().Single().Close();
+                    web.EjecutarScriptAsync("document.querySelector('.eventos-local button').click()");
+                    Pulsar("Administrar evento", () => Application.OpenForms.OfType<Visual.Vendedor.frmAdministrarEvento>().Any(f => f.Visible));
+                    Application.OpenForms.OfType<Visual.Vendedor.frmAdministrarEvento>().Single().Close();
+                    DialogosPrueba.Comprobar(() => Pulsar("Eliminar evento",
+                        () => GestorEventos.Instance.ObtenerPorId(evento.Id) == null),
+                        new DialogoEsperado { Titulo = "Eliminar evento", Respuesta = DialogResult.Yes });
+                    Pulsar("Volver", () => Application.OpenForms.OfType<Visual.frmMisLocales>().Any(f => f.Visible));
 
                 }
             });

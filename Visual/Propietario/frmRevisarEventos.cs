@@ -50,16 +50,6 @@ namespace Visual
             SizeChanged += (s, e) => AjustarWebRevision();
         }
 
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        {
-            if (keyData == Keys.Escape)
-            {
-                Close();
-                return true;
-            }
-            return base.ProcessCmdKey(ref msg, keyData);
-        }
-
         private void Cargar()
         {
             pendientes.DataSource = null;

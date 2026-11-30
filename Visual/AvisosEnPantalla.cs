@@ -7,15 +7,15 @@ namespace Visual
 {
     public static class AvisosEnPantalla
     {
-        public static void Mostrar(Form formulario, string texto, bool error = false, int duracionMs = 0)
+        public static void Mostrar(Form formulario, string texto, bool error = false, int duracionMs = 0, string nombreAviso = "avisoSistema")
         {
             if (formulario == null || formulario.IsDisposed) return;
-            if (formulario.InvokeRequired) { formulario.BeginInvoke((Action)(()=>Mostrar(formulario,texto,error))); return; }
+            if (formulario.InvokeRequired) { formulario.BeginInvoke((Action)(()=>Mostrar(formulario,texto,error,duracionMs,nombreAviso))); return; }
             bool avisoVerificacion = string.Equals(texto, "Verificá tu correo antes de iniciar una compra.", StringComparison.Ordinal);
             int duracionShell = duracionMs > 0 ? duracionMs : avisoVerificacion ? 15000 : error ? 3000 : 6000;
-            if (NavegacionCliente.MostrarAviso(texto, error, duracionShell)) return;
-            foreach(var anterior in formulario.Controls.Cast<Control>().Where(c=>c.Name=="avisoSistema").ToArray()) anterior.Dispose();
-            var aviso = new Componentes.EtiquetaAyuda { Name="avisoSistema", Text=texto,
+            if (nombreAviso == "avisoSistema" && NavegacionCliente.MostrarAviso(texto, error, duracionShell)) return;
+            foreach(var anterior in formulario.Controls.Cast<Control>().Where(c=>c.Name == nombreAviso).ToArray()) anterior.Dispose();
+            var aviso = new Componentes.EtiquetaAyuda { Name=nombreAviso, Text=texto,
                 AutoSize=false, Padding=new Padding(16), AccessibleRole=AccessibleRole.Alert };
             Tema.EstiloAviso(aviso,error);
             int ancho=Math.Max(1,Math.Min(480,formulario.ClientSize.Width-32));

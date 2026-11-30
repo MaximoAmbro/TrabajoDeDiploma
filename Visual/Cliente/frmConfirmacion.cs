@@ -26,7 +26,11 @@ namespace Visual
             InitializeComponent();
             Controls.Add(vistaWeb);
             vistaWeb.VistaLista += ActualizarVistaWeb;
-            vistaWeb.VistaNoDisponible += ActualizarVistaWeb;
+            vistaWeb.VistaNoDisponible += () =>
+            {
+                ActualizarVistaWeb();
+                AvisosEnPantalla.Mostrar(this, "Vista web no disponible.", nombreAviso: "avisoConfirmacionWeb");
+            };
             vistaWeb.Mensaje += RecibirMensajeWeb;
             SizeChanged += (s, e) => AjustarVistaWeb();
             Shown += (s, e) => { AjustarVistaWeb(); vistaWeb.Cargar("confirmacion.html"); };

@@ -36,7 +36,11 @@ namespace Visual
             Controls.Add(ayudaDatosPrueba);
             Controls.Add(pagoWeb);
             pagoWeb.VistaLista += ActualizarVistaPago;
-            pagoWeb.VistaNoDisponible += ActualizarVistaPago;
+            pagoWeb.VistaNoDisponible += () =>
+            {
+                ActualizarVistaPago();
+                AvisosEnPantalla.Mostrar(this, "Vista web no disponible.", nombreAviso: "avisoPagoWeb");
+            };
             pagoWeb.Mensaje += RecibirMensajePago;
             pagoWeb.Escape += () => btnCancelar_Click(this, EventArgs.Empty);
             txtVencimiento.TextChanged += txtVencimiento_TextChanged;
