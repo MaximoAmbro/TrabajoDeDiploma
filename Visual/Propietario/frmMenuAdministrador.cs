@@ -18,6 +18,8 @@ namespace Visual
         private Componentes.BotonSecundario btnCrearAdministrador;
         private Componentes.PanelAdministrador panel;
         private readonly Panel lateral;
+        private readonly Componentes.BotonSecundario inicio;
+        private frmReportes reportes;
         private Componentes.EtiquetaRotulo seccionPlataforma;
         private Componentes.EtiquetaRotulo seccionRevision;
         private Componentes.EtiquetaRotulo seccionCuenta;
@@ -54,8 +56,8 @@ namespace Visual
             btnCrearAdministrador.Click += CrearAdministrador;
             Controls.Add(btnCrearAdministrador);
             panel.AuditoriaSolicitada += (s, e) => { using (var form = new frmAuditoria()) form.ShowDialog(this); };
-            var inicio = new Componentes.BotonSecundario { Name = "btnInicio", Text = "Inicio" };
-            inicio.Click += (s, e) => { panel.AutoScrollPosition = Point.Empty; panel.Cargar(); };
+            inicio = new Componentes.BotonSecundario { Name = "btnInicio", Text = "Inicio" };
+            inicio.Click += (s, e) => { reportes?.Close(); panel.AutoScrollPosition = Point.Empty; panel.Cargar(); };
             lateral = Disposicion.CrearLateral(this, inicio, seccionPlataforma, btnReportesGlobales, btnCrearAdministrador, panel.AccionAuditoria,
                 seccionRevision, btnSolicitudes, btnEventosEnRevision, seccionCuenta, btnCambiarContrasena, btnCerrarSesion);
             inicio.MarcarOpcionActual(true);
@@ -78,7 +80,9 @@ namespace Visual
 
         private void DistribuirPanel()
         {
-            if (lateral != null) Disposicion.DistribuirMenu(this, lateral, panel, titulo);
+            if (lateral == null) return;
+            Disposicion.DistribuirMenu(this, lateral, panel, titulo);
+            if (reportes != null) reportes.Bounds = panel.Bounds;
         }
 
         private static Componentes.EtiquetaRotulo Seccion(string nombre, string texto, int x, int ancho)
@@ -89,8 +93,28 @@ namespace Visual
         private void AbrirReportes(object sender, EventArgs e)
         {
             GestorSesion.Instance.RequerirAdministrador();
-            var form = new frmReportes { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario };
-            AbrirSecundaria(form);
+            if (reportes != null) { reportes.Focus(); return; }
+            string tituloInicio = titulo.Text;
+            reportes = new frmReportes { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario,
+                TopLevel = false, FormBorderStyle = FormBorderStyle.None, MinimumSize = Size.Empty };
+            reportes.FormClosed += (s, args) =>
+            {
+                reportes = null;
+                if (Disposing || IsDisposed) return;
+                titulo.Text = tituloInicio;
+                btnReportesGlobales.MarcarOpcionActual(false);
+                inicio.MarcarOpcionActual(true);
+                panel.Show();
+                inicio.Focus();
+            };
+            Controls.Add(reportes);
+            titulo.Text = btnReportesGlobales.Text;
+            inicio.MarcarOpcionActual(false);
+            btnReportesGlobales.MarcarOpcionActual(true);
+            panel.Hide();
+            reportes.Bounds = panel.Bounds;
+            reportes.Show();
+            reportes.BringToFront();
         }
 
         private void CrearAdministrador(object sender, EventArgs e)

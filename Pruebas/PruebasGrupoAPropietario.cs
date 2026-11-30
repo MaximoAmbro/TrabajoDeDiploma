@@ -186,6 +186,38 @@ namespace Pruebas
             });
         }
 
+        // CP-403 ? Reportes globales comparte la ventana con el lateral de plataforma.
+        [TestMethod("CP-403: Reportes globales se abre y vuelve dentro del panel")]
+        public void CP403_ReporteGlobalIntegrado()
+        {
+            EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var menu = new Visual.frmMenuAdministrador { IDUsuario = GestorSesion.Instance.UsuarioActual.Id })
+                {
+                    Mostrar(menu);
+                    ControlDe<Button>(menu, "btnReportesGlobales").PerformClick();
+                    var reporte = ControlDe<Visual.frmReportes>(menu, "frmReportes");
+                    Assert.IsFalse(reporte.TopLevel);
+                    Assert.IsTrue(menu.Visible && reporte.Visible);
+                    var web = ControlDe<Visual.Web.PanelWeb>(reporte, "reporteWeb");
+                    var reloj = System.Diagnostics.Stopwatch.StartNew();
+                    while (!web.InicializacionTerminada && reloj.ElapsedMilliseconds < 10000)
+                    {
+                        Application.DoEvents();
+                        System.Threading.Thread.Sleep(10);
+                    }
+                    Assert.IsTrue(web.Preparado);
+                    foreach (var control in new Control[] { ControlDe<Button>(reporte, "btnGenerar"),
+                        ControlDe<Button>(reporte, "btnExportar"), ControlDe<DateTimePicker>(reporte, "dtpHasta") })
+                        Assert.IsTrue(reporte.ClientRectangle.Contains(control.Bounds), control.Name);
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(menu, "ReportesGlobales");
+                    ControlDe<Button>(reporte, "btnVolver").PerformClick();
+                    Assert.IsTrue(reporte.IsDisposed && menu.Visible);
+                }
+            });
+        }
+
         // CP-385 — T-49/RNF-03: las dos ventanas de administración respetan el techo de alto.
         [TestMethod("CP-385: Auditoría y revisión de eventos no superan 790 px")]
         public void CP385_AlturaDePantallasDeAdministracion()
