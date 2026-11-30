@@ -33,6 +33,8 @@ namespace Pruebas
                 {
                     foreach (Form form in Application.OpenForms.Cast<Form>().ToArray())
                         if (!form.InvokeRequired) form.Dispose();
+                    var motor = typeof(Visual.Web.PanelWeb).Assembly.GetType("Visual.Web.PanelWebMotor", false);
+                    motor?.GetMethod("LiberarMotoresEnEspera")?.Invoke(null, null);
                     GestorSesion.Instance.Cerrar();
                 }
             }) { IsBackground = true };

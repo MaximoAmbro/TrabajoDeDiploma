@@ -33,6 +33,8 @@ namespace Visual.Web
         private ulong ultimaNavegacion;
         private Stopwatch relojCarga;
         private Stopwatch relojEtapa;
+        private System.Windows.Forms.Timer caducidad;
+        private int generacion;
 
         static PanelWebMotor()
         {
@@ -53,6 +55,8 @@ namespace Visual.Web
             if (motoresEnEspera != null && motoresEnEspera.Count > 0)
             {
                 var motor = motoresEnEspera.Pop();
+                motor.caducidad.Dispose();
+                motor.caducidad = null;
                 motor.BackColor = Tema.Fondo;
                 return motor;
             }
@@ -69,6 +73,7 @@ namespace Visual.Web
         public async void Cargar(string archivo)
         {
             if (pagina != null || fallida) return;
+            generacion++;
             relojCarga = Stopwatch.StartNew();
             relojEtapa = Stopwatch.StartNew();
             pagina = new Uri(Origen + Path.GetFileName(archivo));
@@ -85,13 +90,16 @@ namespace Visual.Web
                 Controls.Add(navegador);
                 if (navegador.CoreWebView2 == null)
                     await navegador.EnsureCoreWebView2Async(await ObtenerEntornoCompartido());
+                if (IsDisposed || fallida) return;
                 ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "control", (int)relojEtapa.ElapsedMilliseconds);
                 relojEtapa.Restart();
-                if (IsDisposed || fallida) return;
                 var core = navegador.CoreWebView2;
                 if (!eventosCoreVinculados)
                 {
                     core.SetVirtualHostNameToFolderMapping("appassets.example", carpeta, CoreWebView2HostResourceAccessKind.Deny);
+                    // La navegación se limita al origen local mapeado y bloquea recursos externos.
+                    core.Profile.PreferredColorScheme = CoreWebView2PreferredColorScheme.Light;
+                    core.Settings.IsReputationCheckingRequired = false;
                     core.Settings.AreHostObjectsAllowed = false;
                     core.Settings.AreDevToolsEnabled = false;
                     core.Settings.AreDefaultContextMenusEnabled = false;
@@ -147,12 +155,13 @@ namespace Visual.Web
         private async Task Renderizar()
         {
             if (IsDisposed || fallida) return;
+            int ciclo = generacion;
             int actual = version;
             try
             {
                 string json = JsonConvert.SerializeObject(new { tema = Tema.VariablesWeb(), datos });
                 string respuesta = await navegador.ExecuteScriptAsync("(()=>{try{return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
-                if (IsDisposed || fallida || actual != version) return;
+                if (IsDisposed || fallida || ciclo != generacion || actual != version) return;
                 if (respuesta != "true")
                 {
                     Desactivar(new InvalidOperationException("WebView2 did not render data: " + (respuesta ?? "<null>")));
@@ -162,13 +171,8 @@ namespace Visual.Web
                 relojEtapa.Restart();
                 if (!mostrada)
                 {
-                    // La composici?n est? lista cuando Chromium puede entregar su primer cuadro.
-                    using (var cuadro = new MemoryStream())
-                        await CapturarAsync(cuadro);
-                    if (IsDisposed || fallida || actual != version || mostrada) return;
-                    mostrada = true;
-                    ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)(relojCarga?.ElapsedMilliseconds ?? 0));
-                    VistaLista?.Invoke(null);
+                    string aviso = JsonConvert.SerializeObject(new { tipo = "vistaPintada", ciclo, actual });
+                    await navegador.ExecuteScriptAsync("requestAnimationFrame(()=>requestAnimationFrame(()=>chrome.webview.postMessage(" + aviso + ")))");
                 }
             }
             catch (Exception error)
@@ -204,6 +208,14 @@ namespace Visual.Web
             JObject mensaje;
             try { mensaje = JObject.Parse(e.WebMessageAsJson); }
             catch (JsonException) { return; }
+            if (mensaje["tipo"]?.ToString() == "vistaPintada")
+            {
+                if (mostrada || (int?)mensaje["ciclo"] != generacion || (int?)mensaje["actual"] != version) return;
+                mostrada = true;
+                ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)relojCarga.ElapsedMilliseconds);
+                VistaLista?.Invoke(null);
+                return;
+            }
             if (mensaje["tipo"]?.ToString() == "escape") Escape?.Invoke(null);
             else Mensaje?.Invoke(mensaje.ToString(Formatting.None));
         }
@@ -214,12 +226,25 @@ namespace Visual.Web
             VistaLista = VistaNoDisponible = Mensaje = Escape = null;
             navegador.Visible = false;
             try { navegador.CoreWebView2?.Stop(); } catch (Exception error) { Trace.WriteLine(error); }
-            navegador.Parent?.Controls.Remove(navegador);
+            generacion++;
             Parent = null;
             pagina = null; datos = null; version = 0; cargada = false; mostrada = false; ultimaNavegacion = 0; relojCarga = null; relojEtapa = null;
             if (motoresEnEspera == null) motoresEnEspera = new System.Collections.Generic.Stack<PanelWebMotor>();
             motoresEnEspera.Push(this);
+            caducidad = new System.Windows.Forms.Timer { Interval = 3000 };
+            caducidad.Tick += (s, e) => LiberarMotoresEnEspera();
+            caducidad.Start();
             return true;
+        }
+
+        public static void LiberarMotoresEnEspera()
+        {
+            while (motoresEnEspera != null && motoresEnEspera.Count > 0)
+            {
+                var motor = motoresEnEspera.Pop();
+                motor.caducidad?.Dispose();
+                motor.Dispose();
+            }
         }
 
         private void Desactivar(Exception motivo = null)

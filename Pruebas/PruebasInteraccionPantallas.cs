@@ -759,9 +759,9 @@ namespace Pruebas
                                     Application.DoEvents();
                                 }
                             }
-                            Application.DoEvents();
-                            Thread.Sleep(30);
-                            Application.DoEvents();
+                            var paneles = Descendientes(formulario).OfType<Visual.Web.PanelWeb>().ToArray();
+                            Esperar(() => paneles.All(panel => !panel.Cargando),
+                                tipo.Name + " debe terminar de cargar antes de medir foco y geometría.");
                             VerificarMigracionWeb(formulario);
                             VerificarTamanoVentanaWeb(formulario);
 

@@ -43,7 +43,7 @@ namespace Visual
             enviar.Click += (s,e)=>EnviarCodigo(enviar);
             confirmar.Click += (s,e)=>Ejecutar(()=>GestorSolicitudesOrganizador.Instance.ConfirmarCodigoTelefono(telefono.Text,codigo.Text), "Teléfono verificado.", confirmar);
             Controls.AddRange(new Control[] { enviar, confirmar, estadoEnvioTelefono });
-            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(24, 300), AutoSize = true });
+            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(24, 272), AutoSize = true });
             Agregar("Nombre del local", local, 24, 332);
             Agregar("Dirección", direccion, 455, 332);
             Agregar("Capacidad", capacidad, 24, 400);

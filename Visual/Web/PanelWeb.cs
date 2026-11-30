@@ -12,6 +12,7 @@ namespace Visual.Web
         private object motor;
         private object datos;
         private bool fallida;
+        private bool cargando;
         private readonly Label estadoCarga = new Label
         {
             Name = "estadoCargaVistaWeb",
@@ -23,6 +24,7 @@ namespace Visual.Web
         };
 
         public bool Preparado { get; private set; }
+        internal bool Cargando => cargando;
         public bool InicializacionTerminada => Preparado || fallida;
 
         public Task CapturarAsync(Stream imagen)
@@ -67,6 +69,7 @@ namespace Visual.Web
         public void Cargar(string archivo)
         {
             if (motor != null || fallida) return;
+            cargando = true;
             Visible = true;
             BringToFront();
             estadoCarga.Visible = true;
@@ -85,6 +88,7 @@ namespace Visual.Web
                 estadoCarga.BringToFront();
                 Vincular("VistaLista", _ =>
                 {
+                    cargando = false;
                     Preparado = true;
                     estadoCarga.Dispose();
                     VistaLista?.Invoke();
@@ -99,6 +103,12 @@ namespace Visual.Web
             {
                 Desactivar(error);
             }
+        }
+
+        protected override void SetVisibleCore(bool value)
+        {
+            // El marco de carga debe seguir cubriendo el respaldo mientras Chromium pinta.
+            base.SetVisibleCore(value || (cargando && !Disposing));
         }
 
         public void Actualizar(object modelo)
@@ -143,6 +153,7 @@ namespace Visual.Web
         {
             if (IsDisposed || fallida) return;
             if (error != null) ManejadorErrores.Registrar(error);
+            cargando = false;
             fallida = true;
             Preparado = false;
             Hide();
