@@ -16,8 +16,10 @@ Los creé yo. Claude Code no me dejó borrarlos, y no insistí. Con Visual.exe c
 
 | Ruta | Qué es | Tamaño |
 |---|---|---|
-| `C:\EA\` | Clones limpios (`base`, `head` y los que figuren), binarios copiados (`ajeno`, `carga`), capturas y scripts | 1,2 GB o más |
+| `C:\EA\` | Clones limpios (`base`, `head` y `fin`), binarios copiados (`ajeno`, `carga`, `sindll` y `sinitext`), capturas y scripts | 2 GB o más |
 | `%TEMP%\eaclon\` | Clon limpio del 27/11, que usa `tools/Carga` por omisión | 528 MB |
 | `%TEMP%\banco-webview2\` y `%TEMP%\banco-*` | Banco de WebView2 y sus perfiles | menos de 100 MB |
+| Base `BddEventAura_T56_Demostracion` | Base de prueba de esta verificación; quedó con reservas de T-103 | — |
+| `Documentos\A1.Tickets EVENTAURA`: el PDF de la compra EA-000329 | Ticket de prueba de Paula Plata | — |
 
 **No borrar** `BddEventAura_Demostracion`, ni `docs/BORRADOR-ENCARGO-CODEX-2026-11-26.md` hasta que Codex termine.

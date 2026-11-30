@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **30/11/2026, 02:00**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
+Última actualización: **30/11/2026, 12:10**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,11 +23,11 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | **Cortó por límite de uso y reanuda el 30/11 a las 04:31.** Sus últimos commits son `1149744` (T-76) y `f066baa` (las once fallas). Dejó **sin commitear** cambios en 14 archivos: `Pruebas/InterfazGrupoA.cs`, `Pruebas/PruebasGrupoAPropietario.cs`, `frmHistorialCliente`, `frmAgregarEvento` (2), `frmAgregarSector` (2), `frmMenuAdministrador`, `frmRegistrarLocal`, `frmReportes`, `frmSolicitudOrganizador`, `PanelWeb.cs`, `PanelWebMotor.cs` y `gestion.js`. Nadie los tocó. Su lock quedó huérfano y lo tomé a las 00:19 sin procesos suyos; lo borré al terminar |
-| **Codex, al volver** | 1) **T-78 (P0)**, y con él T-79 y T-80: la misma causa, `PerformClick` sobre un botón oculto. 2) **T-82**, CP-357. 3) **T-81**. 4) T-92: la receta de T-76. 5) T-48: `RN-PENDIENTE` pasa a `RN-09` en `GestorEventos.cs` y CP-383. Después, T-83 a T-91 |
-| **Claude Code** | Hecho el 29 y 30/11: casos CP-381 a CP-402, RN-09, verificación de `b01c347`, banco de WebView2, segunda pasada, lista de capturas y base de demostración. Al volver Codex: verificar T-78 a T-82 y repetir la batería desde un clon limpio |
-| **JC** | Decidir T-05, T-29 y T-37; declarar T-02 (144 DPI); activar las animaciones de Windows un rato para ver las tres animaciones. Rearmar `BddEventAura_Demostracion` el día que la muestre |
-| **Ramas** | `JC`, publicada en `origin/JC`. **`muestra-2` no existe:** hay un P0 y P1 abiertos y la batería da 397 de 398 |
+| **Codex** | Terminó su tanda (`bb8e7ed` a `f73472b`, 403 de 403) y creó `.codex-listo`. Sin cambios sin commitear |
+| **Codex, al volver** | 1) **T-103** y **T-104** (Pago). 2) **T-106**, que arregla también **T-80**, y **T-105**. 3) T-107, T-86 y lo que JC decida de T-29. Cada arreglo con una prueba que use la tecla o el clic real y mire la base. Borrar `.codex-listo` al empezar |
+| **Claude Code** | Verificó `f73472b` y la batería, escribió los borradores del documento (`docs/borradores-documento/`) y actualizó tickets, casos y congelamiento. Al volver Codex: verificar T-103 a T-107 y repetir la batería |
+| **JC** | Decidir T-29 y T-02 (`docs/DECISIONES-PARA-JC-2026-11-30.md`), la extensión del congelamiento y qué entra de T-05; leer los borradores; borrar `C:\EA` y los temporales. Rearmar `BddEventAura_Demostracion` el día que la muestre |
+| **Ramas** | `JC`, publicada en `origin/JC`. **`muestra-2` no existe:** la batería da 100 %, pero hay cinco P1 |
 
 ---
 

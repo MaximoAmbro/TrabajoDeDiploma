@@ -1,6 +1,6 @@
 # Vistas web locales (arquitectura)
 
-**Notas.** Verificado en `Visual/Web/PanelWeb.cs` y `PanelWebMotor.cs` de `f066baa`; si el código final cambia el host
+**Notas.** Verificado en `Visual/Web/PanelWeb.cs` y `PanelWebMotor.cs` de `f066baa`, y releído en `f73472b`; si el código final cambia el host
 o el filtro, hay que volver a leerlos. Los tiempos salen de `docs/verificaciones/carga-webview2-20261130.md`.
 Reemplaza a los textos 1 y 2 de `docs/CIERRE-DOCUMENTO.md`, sección 4, que nombran la dirección `eventaura.local`:
 **ya no existe**. Las alternativas descartadas son el razonamiento de Claude Code, no una decisión documentada en su

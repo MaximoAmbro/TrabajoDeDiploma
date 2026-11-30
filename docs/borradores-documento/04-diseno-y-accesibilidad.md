@@ -21,8 +21,8 @@ encima del alto máximo de 790 píxeles fijado para RNF-03.
 reales, porque las pantallas de entrada tienen texto sobre una imagen. Esa medición mostró rótulos del
 panel lateral entre 3,75 y 4,16:1. Se agregó un velo detrás del texto, y el peor caso, en dieciséis combinaciones de
 pantalla y resolución, pasó a 4,51:1. También se corrigieron el texto secundario del botón principal de la bienvenida,
-que daba 4,3:1, y los ejemplos dentro de los campos, que daban 3,35:1. [[DATO: valores vueltos a medir sobre el código
-congelado; es el renglón 6 del congelamiento]]
+que daba 4,3:1, y los ejemplos dentro de los campos, que daban 3,35:1. Medido otra vez el 30/11 sobre `f73472b`: 4,51:1 en las
+cuatro pantallas y tres tamaños. [[DATO: repetir sobre el código congelado]]
 
 **La información no depende solo del color.** Cada estado lleva un texto o un ícono. El resultado del control de
 ingreso se distingue por su mensaje, además de su color.
@@ -36,7 +36,7 @@ Los botones dicen la acción en lugar de «Sí» y «No». Cuando la acción no 
 opción segura: en la baja de la suscripción, Enter no confirma. Escape cierra solo el diálogo.
 
 **Teclado.** El recorrido se puede hacer con el teclado, y el elemento con foco tiene un anillo visible de 2 píxeles.
-[[DATO: confirmar Escape en todas las ventanas; al 30/11 fallaba en tres, T-80]]
+[[DATO: confirmar Escape en todas las ventanas; al 30/11, en cuatro no respondía recién abiertas (T-80 y T-106)]]
 
 **Movimiento.** Se usa para explicar un cambio, no como adorno. Las transiciones duran 120 milisegundos y ninguna
 animación pasa de 300. Son pocas: la aparición de los avisos, el diálogo de la suscripción, la marca de la compra
