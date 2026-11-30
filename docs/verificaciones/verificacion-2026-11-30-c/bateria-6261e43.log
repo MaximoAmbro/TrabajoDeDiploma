@@ -1,0 +1,571 @@
+
+  Determinando los proyectos que se van a restaurar...
+  Restaurando el paquete NuGet Microsoft.Bcl.Cryptography.8.0.0.
+  Restaurando el paquete NuGet Azure.Core.1.38.0.
+  Restaurando el paquete NuGet Azure.Identity.1.11.4.
+  Restaurando el paquete NuGet Microsoft.Data.SqlClient.6.0.2.
+  Restaurando el paquete NuGet Microsoft.Data.SqlClient.SNI.6.0.2.
+  Restaurando el paquete NuGet itext.commons.9.2.0.
+  Restaurando el paquete NuGet Microsoft.Extensions.Caching.Abstractions.8.0.0.
+  Restaurando el paquete NuGet BouncyCastle.Cryptography.2.4.0.
+  Restaurando el paquete NuGet itext.bouncy-castle-adapter.9.2.0.
+  Restaurando el paquete NuGet Microsoft.Extensions.Caching.Memory.8.0.1.
+  Restaurando el paquete NuGet itext.9.2.0.
+  Restaurando el paquete NuGet Microsoft.Bcl.AsyncInterfaces.8.0.0.
+  Agregando el paquete "itext.bouncy-castle-adapter.9.2.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Data.SqlClient.SNI.6.0.2" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "itext.commons.9.2.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Azure.Core.1.38.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Extensions.Caching.Memory.8.0.1" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "itext.9.2.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "BouncyCastle.Cryptography.2.4.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Azure.Identity.1.11.4" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Extensions.Caching.Abstractions.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Data.SqlClient.6.0.2" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Bcl.AsyncInterfaces.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Bcl.Cryptography.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Azure.Identity.1.11.4" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "itext.commons.9.2.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "itext.bouncy-castle-adapter.9.2.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Extensions.DependencyInjection.5.0.0.
+  Restaurando el paquete NuGet Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2.
+  Restaurando el paquete NuGet Microsoft.Extensions.Logging.5.0.0.
+  Agregando el paquete "Microsoft.Extensions.DependencyInjection.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Extensions.Logging.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Bcl.Cryptography.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Extensions.Logging.Abstractions.8.0.2.
+  Se agregó el paquete "Azure.Core.1.38.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Extensions.Options.8.0.2.
+  Se agregó el paquete "Microsoft.Bcl.AsyncInterfaces.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Extensions.Primitives.8.0.0.
+  Agregando el paquete "Microsoft.Extensions.Logging.Abstractions.8.0.2" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Extensions.Options.8.0.2" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Extensions.Primitives.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.Caching.Abstractions.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Identity.Client.4.61.3.
+  Agregando el paquete "Microsoft.Identity.Client.4.61.3" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.Caching.Memory.8.0.1" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Identity.Client.Extensions.Msal.4.61.3.
+  Agregando el paquete "Microsoft.Identity.Client.Extensions.Msal.4.61.3" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Data.SqlClient.SNI.6.0.2" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.IdentityModel.Abstractions.7.5.0.
+  Agregando el paquete "Microsoft.IdentityModel.Abstractions.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "BouncyCastle.Cryptography.2.4.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.Logging.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.IdentityModel.JsonWebTokens.7.5.0.
+  Restaurando el paquete NuGet Microsoft.IdentityModel.Logging.7.5.0.
+  Se agregó el paquete "Microsoft.Extensions.DependencyInjection.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.IdentityModel.JsonWebTokens.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.IdentityModel.Logging.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.IdentityModel.Protocols.7.5.0.
+  Agregando el paquete "Microsoft.IdentityModel.Protocols.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Identity.Client.Extensions.Msal.4.61.3" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.IdentityModel.Protocols.OpenIdConnect.7.5.0.
+  Agregando el paquete "Microsoft.IdentityModel.Protocols.OpenIdConnect.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.Primitives.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.IdentityModel.Tokens.7.5.0.
+  Restaurando el paquete NuGet Newtonsoft.Json.13.0.1.
+  Se agregó el paquete "Microsoft.IdentityModel.Abstractions.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet QRCoder.1.6.0.
+  Agregando el paquete "Microsoft.IdentityModel.Tokens.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "QRCoder.1.6.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Identity.Client.4.61.3" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Buffers.4.5.1.
+  Se agregó el paquete "Microsoft.IdentityModel.JsonWebTokens.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.ClientModel.1.0.0.
+  Agregando el paquete "System.Buffers.4.5.1" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.ClientModel.1.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.IdentityModel.Logging.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Configuration.ConfigurationManager.8.0.0.
+  Se agregó el paquete "Microsoft.IdentityModel.Protocols.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.Configuration.ConfigurationManager.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Diagnostics.DiagnosticSource.8.0.1.
+  Agregando el paquete "Newtonsoft.Json.13.0.1" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.Diagnostics.DiagnosticSource.8.0.1" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.IdentityModel.Protocols.OpenIdConnect.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.IdentityModel.Tokens.Jwt.7.5.0.
+  Agregando el paquete "System.IdentityModel.Tokens.Jwt.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.ClientModel.1.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.IO.FileSystem.AccessControl.5.0.0.
+  Agregando el paquete "System.IO.FileSystem.AccessControl.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "itext.9.2.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Memory.4.5.5.
+  Se agregó el paquete "QRCoder.1.6.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Memory.Data.1.0.2.
+  Agregando el paquete "System.Memory.4.5.5" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.Memory.Data.1.0.2" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.IdentityModel.Tokens.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Numerics.Vectors.4.5.0.
+  Agregando el paquete "System.Numerics.Vectors.4.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.Options.8.0.2" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Runtime.CompilerServices.Unsafe.6.0.0.
+  Se agregó el paquete "System.Buffers.4.5.1" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Security.AccessControl.5.0.0.
+  Agregando el paquete "System.Runtime.CompilerServices.Unsafe.6.0.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.Security.AccessControl.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.IdentityModel.Tokens.Jwt.7.5.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Security.Cryptography.Pkcs.8.0.1.
+  Se agregó el paquete "System.Memory.Data.1.0.2" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Security.Cryptography.ProtectedData.4.7.0.
+  Agregando el paquete "System.Security.Cryptography.Pkcs.8.0.1" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.Security.Cryptography.ProtectedData.4.7.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Diagnostics.DiagnosticSource.8.0.1" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Security.Principal.Windows.5.0.0.
+  Se agregó el paquete "System.Configuration.ConfigurationManager.8.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Text.Encodings.Web.6.0.0.
+  Agregando el paquete "System.Security.Principal.Windows.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "System.Text.Encodings.Web.6.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Memory.4.5.5" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Text.Json.6.0.10.
+  Agregando el paquete "System.Text.Json.6.0.10" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Runtime.CompilerServices.Unsafe.6.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.Threading.Tasks.Extensions.4.5.4.
+  Agregando el paquete "System.Threading.Tasks.Extensions.4.5.4" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Data.SqlClient.6.0.2" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet System.ValueTuple.4.5.0.
+  Agregando el paquete "System.ValueTuple.4.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Text.Encodings.Web.6.0.0" a la carpeta "C:\EA\n1\packages"
+  Restaurando el paquete NuGet Microsoft.Web.WebView2.1.0.2903.40.
+  Se agregó el paquete "System.IO.FileSystem.AccessControl.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Extensions.Logging.Abstractions.8.0.2" a la carpeta "C:\EA\n1\packages"
+  Agregando el paquete "Microsoft.Web.WebView2.1.0.2903.40" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Numerics.Vectors.4.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Security.Cryptography.Pkcs.8.0.1" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Security.Cryptography.ProtectedData.4.7.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Security.AccessControl.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Threading.Tasks.Extensions.4.5.4" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.ValueTuple.4.5.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Security.Principal.Windows.5.0.0" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "System.Text.Json.6.0.10" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Newtonsoft.Json.13.0.1" a la carpeta "C:\EA\n1\packages"
+  Se agregó el paquete "Microsoft.Web.WebView2.1.0.2903.40" a la carpeta "C:\EA\n1\packages"
+C:\EA\n1\Visual\Visual.csproj : warning NU1903: El paquete "System.Security.Cryptography.Pkcs" 8.0.1 tiene una vulnerabilidad de gravedad high conocida, https://github.com/advisories/GHSA-846f-f764-76mx [C:\EA\n1\SistemaEntradas.sln]
+C:\EA\n1\Visual\Visual.csproj : warning NU1902: El paquete "System.Security.Cryptography.Pkcs" 8.0.1 tiene una vulnerabilidad de gravedad moderate conocida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [C:\EA\n1\SistemaEntradas.sln]
+  Se ha restaurado C:\EA\n1\Entidade\Entidades.csproj (en 440 ms).
+  Se ha restaurado C:\EA\n1\Repo\Repositorio.csproj (en 507 ms).
+  Se ha restaurado C:\EA\n1\Datos\Datos.csproj (en 507 ms).
+  Se ha restaurado C:\EA\n1\Pruebas\Pruebas.csproj (en 556 ms).
+  Entidades -> C:\EA\n1\Entidade\bin\Debug\netstandard2.0\Entidades.dll
+  Datos -> C:\EA\n1\Datos\bin\Debug\netstandard2.0\Datos.dll
+  Repositorio -> C:\EA\n1\Repo\bin\Debug\netstandard2.0\Repositorio.dll
+  Visual -> C:\EA\n1\Visual\bin\Debug\Visual.exe
+  Pruebas -> C:\EA\n1\Pruebas\bin\Debug\net48\Pruebas.dll
+Servidor de las pruebas: .\SQLEXPRESS
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la ejecución de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-148: Cerrar la confirmación vuelve al listado sin mostrar un armado vacío [4 s]
+  Correctas CP-105: Medición del login PBKDF2 con 600000 iteraciones [8 s]
+  Correctas CP-105: Medición del login PBKDF2 con 310000 iteraciones [4 s]
+  Correctas CP-109: Preparación completa con 1178 clientes y hashes a 310000 [897 ms]
+  Correctas CP-209: El ejecutable Visual.exe arranca y permanece abierto [6 s]
+  Correctas CP-381: Los runners no cierran procesos ajenos [151 ms]
+  Correctas CP-210: Las pantallas tienen una ruta de entrada y una salida visible [765 ms]
+  Correctas CP-183: Administrador sin locales y organizador de la semilla con acceso propio [1 s]
+  Correctas CP-182: Organizador solo ve sus eventos y cifras; Administrador conserva vista global [1 s]
+  Correctas CP-30: Filtros y rechazo de eventos pasados o suspendidos [42 ms]
+  Correctas CP-31: Topes de cupo y paquete sin entradas [25 ms]
+  Correctas CP-32: Pago aprobado, QR únicos y registro tokenizado [28 ms]
+  Correctas CP-33: Pago rechazado libera el cupo y registra el intento [32 ms]
+  Correctas CP-34: Reserva vencida libera el cupo sin cobrar [31 ms]
+  Correctas CP-43: El plazo lo fija la reserva, no el parámetro vigente [23 ms]
+  Correctas CP-26: Registro Bronce, sin suscripción y correo único [684 ms]
+  Correctas CP-27: Inicio de sesión correcto con espacios en el correo [1 s]
+  Correctas CP-28: Bloqueo por intentos y recuperación tras el vencimiento [5 s]
+  Correctas CP-45: RegistrarCliente crea un cliente Bronce [1 s]
+  Correctas CP-29: Datos faltantes o correo inexistente sin sesión [1 s]
+  Correctas CP-156: Excepción en Load aborta el proceso de ensayo sin cartel del framework [405 ms]
+  Correctas CP-157: Manejador global presenta aviso no modal sin detalle técnico [41 ms]
+  Correctas CP-358: Sin conexión, inicio avisa dentro de la ventana y mantiene oculta la contraseña [87 ms]
+  Correctas CP-164: Inicio nombra el primer script faltante y lo muestra dentro de la ventana [223 ms]
+  Correctas CP-197: El registro de diagnóstico incluye cada migración numerada [9 ms]
+  Correctas CP-119: TOTAL destacado coincide con el resumen vacío [832 ms]
+  Correctas CP-119: TOTAL destacado coincide con dos entradas [775 ms]
+  Correctas CP-120: IndicadorPasos no serializa estilo [218 ms]
+  Correctas CP-120: EtiquetaTotal no serializa estilo [35 ms]
+  Correctas CP-01: 2 compras → Bronce, 0 % [20 ms]
+  Correctas CP-02: 3 compras → Plata, 5 % [14 ms]
+  Correctas CP-03: 6 compras → Plata, no asciende [13 ms]
+  Correctas CP-04: 7 compras → Oro, 7,5 % [16 ms]
+  Correctas CP05_ElDescuentoNoAlcanzaALosServicios [25 ms]
+  Correctas CP06_LaCompraDeHace13MesesQuedaFueraDeLaVentana [12 ms]
+  Correctas CP07_SeFacturaElPrecioCongelado [26 ms]
+  Correctas CP08_LaSeptimaSeCobraAl5YOroRigeDesdeLaOctava [39 ms]
+  Correctas CP09_ReembolsoBajaElContadorPeroNoElNivel [51 ms]
+  Correctas CP10_LaSuscripcionNoSumaPorcentaje [24 ms]
+  Correctas CP-11: Referencia de $99.625 [17 ms]
+  Correctas CP-12: Altura de los formularios [88 ms]
+  Correctas CP-53: Program instala el manejador global antes de ejecutar formularios [< 1 ms]
+  Correctas CP-62: Contraste y fuentes del sistema de diseño [1 ms]
+  Correctas CP-63: FrmCompraCliente sin estilo propio [2 ms]
+  Correctas CP-63: frmConfirmacion sin estilo propio [1 ms]
+  Correctas CP-63: frmEventosCliente sin estilo propio [< 1 ms]
+  Correctas CP-63: frmHistorialCliente sin estilo propio [1 ms]
+  Correctas CP-63: frmMenuCliente sin estilo propio [1 ms]
+  Correctas CP-63: frmPago sin estilo propio [< 1 ms]
+  Correctas CP-63: frmSuscripcion sin estilo propio [< 1 ms]
+  Correctas CP-63: frmAdministrarEvento sin estilo propio [< 1 ms]
+  Correctas CP-63: frmAgregarEvento sin estilo propio [1 ms]
+  Correctas CP-63: frmAgregarSector sin estilo propio [< 1 ms]
+  Correctas CP-63: frmControlIngreso sin estilo propio [< 1 ms]
+  Correctas CP-63: frmEventosLocal sin estilo propio [1 ms]
+  Correctas CP-63: frmListasEspera sin estilo propio [1 ms]
+  Correctas CP-63: frmMenuPropietario sin estilo propio [< 1 ms]
+  Correctas CP-63: frmMenuAdministrador sin estilo serializado [< 1 ms]
+  Correctas CP-63: frmMisLocales sin estilo propio [< 1 ms]
+  Correctas CP-63: frmRegistrarLocal sin estilo propio [< 1 ms]
+  Correctas CP-63: frmReportes sin estilo propio [5 ms]
+  Correctas CP-63: frmCambiarContraseña sin estilo propio [1 ms]
+  Correctas CP-63: frmCrearUsuario sin estilo propio [1 ms]
+  Correctas CP-63: frmInicio sin estilo propio [1 ms]
+  Correctas CP-64: DPI de sistema declarado mediante el manifiesto [13 ms]
+  Correctas CP-354: Enter, Esc, orden de tabulación, foco inicial y ventana no adaptable [58 ms]
+  Correctas CP-83: Lista agotada muestra columnas, prioridad y contadores [119 ms]
+  Correctas CP-83: Organizador sin listas ve el combo deshabilitado [926 ms]
+  Correctas CP-84: Cancelar el plan no cambia la prioridad ya registrada en la espera [45 ms]
+  Correctas CP-85: Menú de Organizador mantiene acciones visibles al 100 y 150 por ciento [249 ms]
+  Correctas CP-85: El menú de cliente no ofrece reportes [82 ms]
+  Correctas CP-85: Visual no contiene conexiones ni comandos SQL [33 ms]
+  Correctas CP-66: Login inicia con foco en el correo [65 ms]
+  Correctas CP-66: Administrador entra al menú de administración [1 s]
+  Correctas CP-67: Doble acceso del administrador y migración de credencial heredada [4 s]
+  Correctas CP-68: Login conserva bloqueo al quinto fallo con mensaje uniforme [101 ms]
+  Correctas CP-68: Login no revela diez ni cinco minutos de bloqueo [1 s]
+  Correctas CP-81: Preventa se lista y rechaza al cliente sin plan con fecha y hora [461 ms]
+  Correctas CP-81: Suscriptor puede abrir la compra en preventa [377 ms]
+  Correctas CP-81: Sin preventa compran clientes con y sin suscripción [770 ms]
+  Correctas CP-82: Alta guarda preventa y conserva la fecha al publicar [489 ms]
+  Correctas CP-82: Preventa posterior al evento se rechaza sin insertar [193 ms]
+  Correctas CP-82: Administrar muestra preventa tildada y fecha persistida [104 ms]
+  Correctas CP-82: Quitar preventa informa y persiste NULL [93 ms]
+  Correctas CP-82: Administrar sin preventa muestra selector destildado [82 ms]
+  Correctas CP-400: Listas de espera usa selección neutra en combo y grilla [76 ms]
+  Correctas CP-402: Administrar evento no duplica Agregar sector en el estado vacío [82 ms]
+  Correctas CP-394: Mis locales usa el alto libre y diferencia la selección [693 ms]
+  Correctas CP-395: Eventos del local muestra estados completos en toda la grilla [1 s]
+  Correctas CP-396: Auditoría muestra un título con la jerarquía del sistema [868 ms]
+  Correctas CP-386: X en ventanas secundarias de Administrador y Organizador vuelve al origen [417 ms]
+  Correctas CP-403: Reportes globales se abre y vuelve dentro del panel [851 ms]
+  Correctas CP-385: Auditoría y revisión de eventos no superan 790 px [380 ms]
+  Correctas CP-69: Agregar evento conserva selector y acciones al 100 por ciento [255 ms]
+  Correctas CP-69: Agregar evento conserva acciones en notebook al 150 por ciento [195 ms]
+  Correctas CP-70: Registrar local recorre los campos con Tab [110 ms]
+  Correctas CP-70: Alta de local aparece en la base y en Mis locales [280 ms]
+  Correctas CP-71: Mis locales aplica las propiedades y el color del tema [186 ms]
+  Correctas CP-71: CurrentCell abre eventos del segundo local [278 ms]
+  Correctas CP-72: El botón de sectores dice Agregar sector [192 ms]
+  Correctas CP-72: Sector acepta precio con coma decimal [146 ms]
+  Correctas CP-72: Sector acepta precio con punto decimal [107 ms]
+  Correctas CP-73: Alta de evento guarda y lista un borrador [193 ms]
+  Correctas CP-73: Sin categoría no se inserta el evento [153 ms]
+  Correctas CP-384: Alta de evento informa que la fecha debe ser futura [172 ms]
+  Correctas CP-74: Sector de capacidad cero conserva Borrador [1 s]
+  Correctas CP-74: Agregar sector conserva Borrador antes de publicar [1 s]
+  Correctas CP-75: RN-38 informa capacidad disponible sin insertar [93 ms]
+  Correctas CP-75: RN-06 informa el código y conserva el último sector [175 ms]
+  Correctas CP-177: Codec reduce una imagen grande y conserva una portada decodificable [99 ms]
+  Correctas CP-178: Codec rechaza bytes que no son una imagen [4 ms]
+  Correctas CP-180: Codec rechaza una imagen cuyo archivo supera 10 MB [< 1 ms]
+  Correctas CP-179: Portada autorizada se guarda y se recupera desde la base [14 ms]
+  Correctas CP-86: Semilla sola genera y exporta los cinco reportes sin ventas del evento 1 [272 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-01 [343 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-02 [446 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-03 [433 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-04 [456 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-05 [438 ms]
+  Correctas CP-88: RPT-01 reproduce entradas, ingreso, ticket y ocupación [381 ms]
+  Correctas CP-88: RPT-01 filtra Concierto [355 ms]
+  Correctas CP-88: RPT-02 reproduce cinco combinaciones y porcentajes [2 s]
+  Correctas CP-88: RPT-02 filtra las 1500 unidades de Duki [822 ms]
+  Correctas CP-88: RPT-03 reproduce niveles y corte sin actividad [394 ms]
+  Correctas CP-88: RPT-04 reproduce adopción de seguros y planes [396 ms]
+  Correctas CP-88: RPT-05 reproduce demanda y filtro Solo agotados [405 ms]
+  Correctas CP-88: RPT-01 alinea números, resalta TOTAL y muestra la lectura [405 ms]
+  Correctas CP-89: Exportar usa la carpeta temporal indicada y ofrece abrir el PDF [447 ms]
+  Correctas CP-89: Archivo bloqueado informa el error y conserva la pantalla [444 ms]
+  Correctas CP-90: PDF del reporte contiene marca, código, período, solicitante y paginación [646 ms]
+  Correctas CP-76: Mi suscripción sin plan muestra precios, beneficios y controles completos [716 ms]
+  Correctas CP-77: Contratar Mensual muestra precio, vencimiento y habilitados [768 ms]
+  Correctas CP-77: Cancelar suscripción pide No por defecto y elimina beneficios [728 ms]
+  Correctas CP-78: Segunda ventana de suscripción rechaza duplicado con RN-25 [956 ms]
+  Correctas CP-79: Suscriptor tiene seguro sin cargo y no recibe pregunta al comprar [423 ms]
+  Correctas CP-79: Sin suscripción el seguro de dos entradas cuesta diez mil [246 ms]
+  Correctas CP-80: Pago de suscriptor con seguro guarda una póliza gratuita por entrada [516 ms]
+  Correctas CP-80: Pago sin seguro no crea pólizas [484 ms]
+  Correctas CP-126: DeEvento exige administrador antes de devolver datos personales [184 ms]
+  Correctas CP-127: PagosDe rechaza ajenos y ausencia de sesión [78 ms]
+  Correctas CP-128: ObtenerPorId rechaza la compra de otro [78 ms]
+  Correctas CP-129: SegurosDe rechaza pólizas ajenas [54 ms]
+  Correctas CP-130: Un hash robado no autentica ni se migra como contraseña [2 s]
+  Correctas CP-131: Evento suspendido no registra ingreso [71 ms]
+  Correctas CP-132: UPDATE de ingreso rechaza evento distinto [59 ms]
+  Correctas CP-133: UPDATE de ingreso exige estado confirmado [65 ms]
+  Correctas CP-134: Pendiente y vencida tienen rechazo específico sin ingresar [57 ms]
+  Correctas CP-135: Los dos bordes de ingreso están incluidos y los segundos externos no [53 ms]
+  Correctas CP-136: Código con espacios se normaliza y persiste ingreso [66 ms]
+  Correctas CP-137: EstaInscripto exige titular [38 ms]
+  Correctas CP-138: ComprasEnVentana exige titular [36 ms]
+  Correctas CP-139: CalcularDescuento exige titular [33 ms]
+  Correctas CP-140: Nuevo paquete exige titular [35 ms]
+  Correctas CP-141: PorPropietario requiere sesión de Organizador [32 ms]
+  Correctas CP-142: EventosConIngresoAbierto requiere sesión de Organizador [30 ms]
+  Correctas CP-143: Ejecutar reporte existente exige administrador [35 ms]
+  Correctas CP-144: EventosEntre exige administrador [31 ms]
+  Correctas CP-145: El índice QR rechaza duplicados y rollback conserva la entrada [52 ms]
+  Correctas CP-154: Encabezado sin usuario persistido no bloquea el formulario [32 ms]
+  Correctas CP-155: Barra sin sesión muestra solo la marca sin consultar un usuario [4 ms]
+  Correctas CP-152: Barra de identidad no serializa tipografía ni colores [16 ms]
+  Correctas CP-153: Icono Aura incluye 16, 32, 48, 64 y 256 píxeles [1 ms]
+  Correctas CP-99: Una entrada válida ingresa sin cambiar su estado de venta [166 ms]
+  Correctas CP-100: El segundo ingreso se rechaza con la fecha original [71 ms]
+  Correctas CP-101: La entrada reembolsada no ingresa [171 ms]
+  Correctas CP-102: El código inventado se rechaza [60 ms]
+  Correctas CP-103: Evento equivocado y horario inválido no consumen el ticket [57 ms]
+  Correctas CP-104: Diez ingresos simultáneos admiten exactamente uno durante cien rondas [2 s]
+  Correctas CP-181: SQL rechaza CantidadVendida nula, cero o distinta de uno [27 ms]
+  Correctas CP-110: SQL admite los cuatro estados de entrada y rechaza uno ajeno [16 ms]
+  Correctas CP-360: Fallo al generar el ticket conserva el pedido y muestra recuperación [7 s]
+  Correctas CP-364: El alta web completa correo y continúa al acceso sin volver a crear la cuenta [4 s]
+  Correctas CP-365: El historial web muestra una compra y sus devoluciones dentro de la vista [1 s]
+  Correctas CP-398: La ficha web conserva el sector elegido al armar el paquete [1 s]
+  Correctas CP-399: Control de ingreso distingue estados y mantiene la acción dentro de la vista web [1 s]
+  Correctas CP404_EscapeWebCierraPantalla ("frmEventosLocal","eventosLocalWeb") [713 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmControlIngreso","controlIngresoWeb") [753 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmRevisarEventos","revisionEventosWeb") [674 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmPago","pagoWeb") [806 ms]
+  Correctas CP-405: Esc en alta web vuelve al acceso [727 ms]
+  Correctas CP-405: Esc en respaldo de alta vuelve al acceso [746 ms]
+  Correctas CP-401: Crear administrador usa ojos de contraseña accesibles [145 ms]
+  Correctas CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento [1 ms]
+  Correctas CP-382: Escape cierra solo la confirmación de suscripción [697 ms]
+  Correctas CP-387: Enter cancela el diálogo de baja sin cancelar la suscripción [688 ms]
+  Correctas CP-390: Las vistas web comparten entorno y registran su carga [741 ms]
+  Correctas CP-391: Revisión de eventos muestra título, motivo y acciones dentro de la vista web [1 s]
+  Correctas CP-392: Reportes da espacio al gráfico y mantiene la tabla visible en el documento [769 ms]
+  Correctas CP-393: Verificar correo en sesión usa todo el área y muestra el campo [586 ms]
+  Correctas CP-371: Restablecer contraseña entra sin scroll a 1100x720 [642 ms]
+  Correctas CP-359: Quitar las DLL de WebView2 y Newtonsoft activa el respaldo de las vistas [6 s]
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [16 s]
+  Correctas CP-13: Paquete máximo y título largo sin recortes [448 ms]
+  Correctas CP-14: Registro sin datos precargados [96 ms]
+  Correctas CP-16: Búsqueda sin filas editables [377 ms]
+  Correctas CP-22: Devolver deshabilitado sin selección [311 ms]
+  Correctas CP-17: Aviso al comprar sin resultados [288 ms]
+  Correctas CP-19: Confirmación al descartar el paquete [608 ms]
+  Correctas CP-20: Cantidad inválida restaura el paquete (variante 1) [213 ms]
+  Correctas CP-20: Cantidad inválida restaura el paquete (variante 2) [161 ms]
+  Correctas CP-15: Registro rechaza datos inválidos (variante 1) [143 ms]
+  Correctas CP-15: Registro rechaza datos inválidos (variante 2) [224 ms]
+  Correctas CP-15: Registro rechaza datos inválidos (variante 3) [251 ms]
+  Correctas CP-15: Registro rechaza datos inválidos (variante 4) [1 s]
+  Correctas CP-21: Confirmación y protección de eventos con ventas [550 ms]
+  Correctas CP-23: Selección actualiza Devolver [156 ms]
+  Correctas CP-24: Servicios al recuperar cupo [219 ms]
+  Correctas CP-18: Guía de búsqueda con foco [230 ms]
+  Correctas CP-25: Acciones visibles en escala simulada (variante 1) [589 ms]
+  Correctas CP-25: Acciones visibles en escala simulada (variante 2) [544 ms]
+  Correctas CP-25: Acciones visibles en escala simulada (variante 3) [541 ms]
+  Correctas CP-39: Temporizador de reserva normal y en el último minuto [339 ms]
+  Correctas CP-40: Cupo restante por sector y única columna editable [227 ms]
+  Correctas CP-41: Confirmación al comprar sin seguro con No por defecto [219 ms]
+  Correctas CP-42: Explicación de niveles con los umbrales vigentes [227 ms]
+  Correctas CP-44: Registro sin selector de perfil crea solo clientes [1 s]
+  Correctas CP-46: Volver al inicio cierra sesión de cliente [196 ms]
+  Correctas CP-46: Volver al inicio cierra sesión de administrador [193 ms]
+  Correctas CP-47: Otra ventana visible mantiene la aplicación [25 ms]
+  Correctas CP-47: Sin otras ventanas termina la aplicación [12 ms]
+  Correctas CP-47: Solo ventanas ocultas no mantienen la aplicación [5 ms]
+  Correctas CP-47: ApplicationExitCall no vuelve a pedir salida [7 ms]
+  Correctas CP-48: Cerrar la compra confirma el descarte del paquete [348 ms]
+  Correctas CP-49: Cantidad seleccionada e indicación para escribir entradas [148 ms]
+  Correctas CP-50: Comprar y Seguro se habilitan solo con entradas [259 ms]
+  Correctas CP-51: Error de base de datos sin detalle técnico [17 ms]
+  Correctas CP-51: Error de negocio con mensaje claro y sin ID interno [16 ms]
+  Correctas CP-51: Error inesperado sin detalle técnico [5 ms]
+  Correctas CP-52: Pago de evento eliminado vuelve al listado sin cobrar [203 ms]
+  Correctas CP-54: Encabezados de sectores completos con ajuste de línea [123 ms]
+  Correctas CP-65: Ticket PDF conserva evento, sector, pedido y código completo [145 ms]
+  Correctas CP-123: Administrador no lista, registra ni cuenta eventos ajenos [745 ms]
+  Correctas CP-123: Sin sesión no se listan eventos para ingreso [13 ms]
+  Correctas CP-123: Evento de 00:30 no aparece a las 18:29:59 anteriores [14 ms]
+  Correctas CP-123: Evento de 00:30 aparece a las 18:30 anteriores [15 ms]
+  Correctas CP-123: Evento aparece hasta el cierre exacto de su ventana [18 ms]
+  Correctas CP-123: Evento desaparece después del cierre de su ventana [17 ms]
+  Correctas CP-124: Cambio sin sesión rechaza igual cuenta existente e inexistente [131 ms]
+  Correctas CP-124: Quinto fallo al cambiar no revela bloqueo [149 ms]
+  Correctas CP-124: Cuenta bloqueada y correo inexistente muestran lo mismo [170 ms]
+  Correctas CP-117: Cliente consulta su posición y el enlace la muestra [281 ms]
+  Correctas CP-117: Posición respeta prioridad de suscriptores [74 ms]
+  Correctas CP-117: Cliente no consulta la posición de otro [48 ms]
+  Correctas CP-117: Sin sesión no se consulta posición [85 ms]
+  Correctas CP-374: El armador confirma la inscripción en lista de espera [733 ms]
+  Correctas CP-118: No se avisa mientras el evento siga agotado [49 ms]
+  Correctas CP-118: Liberar una entrada genera aviso al iniciar sesión [873 ms]
+  Correctas CP-118: Cliente no lee avisos de otra cuenta [32 ms]
+  Correctas CP-118: Sin sesión no se leen avisos [33 ms]
+  Correctas CP-118: Una reserva que ocupa el último cupo impide el aviso [44 ms]
+  Correctas CP-118: Un evento suspendido no genera aviso de venta [29 ms]
+  Correctas CP-150: Mapa ordena por precio y rechaza un sector agotado [3 ms]
+  Correctas CP-151: Clic en mapa arma una entrada por el mismo gestor [120 ms]
+  Correctas CP-125: Reembolso rechaza no suscriptor dentro de la ventana [54 ms]
+  Correctas CP-125: Suscriptor inscripto compra dentro de la ventana [55 ms]
+  Correctas CP-125: No suscriptor compra después de la ventana [126 ms]
+  Correctas CP-125: Reserva vencida activa prioridad [71 ms]
+  Correctas CP-125: Suscriptor compra el cupo de reserva vencida [42 ms]
+  Correctas CP-125: Pago rechazado activa prioridad [37 ms]
+  Correctas CP-125: Suscriptor sin inscripción no usa prioridad [31 ms]
+  Correctas CP-125: Reintento de pago no saltea prioridad [48 ms]
+  Correctas CP-204: Primer evento requiere revisión; los siguientes se publican tras aprobación [713 ms]
+  Correctas CP-205: Publicar sin sector con capacidad se rechaza [850 ms]
+  Correctas CP-383: No se puede crear ni publicar un evento con fecha pasada [704 ms]
+  Correctas CP-198: Organizador no rechaza eventos y el Administrador debe justificarlo [1 s]
+  Correctas CP-199: Rechazo devuelve a borrador, muestra el motivo y exige nueva revisión [829 ms]
+  Correctas CP-146: Cliente recibe NoAutorizado y RN-34 sin excepción al registrar ingreso [41 ms]
+  Correctas CP-146: Sin sesión recibe NoAutorizado y RN-34 sin excepción al registrar ingreso [32 ms]
+  Correctas CP-55: Registro rechaza un tipo de usuario inválido [5 ms]
+  Correctas CP-56: Evento publicado conserva su último sector con capacidad [16 ms]
+  Correctas CP-57: Paquete rechaza un servicio que su evento no ofrece [18 ms]
+  Correctas CP-58: Cliente con suscripción activa no puede contratar otra [9 ms]
+  Correctas CP-59: Devolución rechazada sin seguro o fuera del plazo [33 ms]
+  Correctas CP-60: Sectores no pueden superar la capacidad del local [14 ms]
+  Correctas CP-61: Preventa rechaza al cliente sin suscripción activa [14 ms]
+  Correctas CP-111: Entrada usada rechazada antes de actualizar las demás [46 ms]
+  Correctas CP-111: Entrada usada revierte también la devolución previa de otra entrada [35 ms]
+  Correctas CP-121: Una suscripción vencida no se renueva al consultar ni abrir su pantalla [71 ms]
+  Correctas CP-122: Agregar seguro a una compra confirmada se rechaza sin modificarla [41 ms]
+  Correctas CP-35: Solo el Administrador accede a reportes [8 ms]
+  Correctas CP-36: RPT-01 cuenta solo entradas confirmadas [45 ms]
+  Correctas CP-37: RPT-05 refleja agotado, espera y devolución [67 ms]
+  Correctas CP-38: Exportación de datos y rechazo de período o reporte inválido [58 ms]
+  Correctas CP-113: Iniciar no pertenece al contrato público de sesión [< 1 ms]
+  Correctas CP-113: La sesión expone solo propiedades de lectura [< 1 ms]
+  Correctas CP-113: Mutar el perfil de entrada no eleva privilegios [< 1 ms]
+  Correctas CP-113: Mutar el ID de entrada no suplanta otra cuenta [< 1 ms]
+  Correctas CP-114: Correo existente e inexistente muestran el mismo rechazo [2 s]
+  Correctas CP-114: El quinto fallo bloquea internamente sin enumerar cuentas [2 s]
+  Correctas CP-114: Una cuenta bloqueada no revela su existencia [2 s]
+  Correctas CP-115: Plata admite descuento inferior al máximo [30 ms]
+  Correctas CP-115: Plata admite descuento igual al máximo [25 ms]
+  Correctas CP-115: Plata rechaza descuento superior al máximo [7 ms]
+  Correctas CP-115: Oro admite descuento inferior al máximo [17 ms]
+  Correctas CP-115: Oro admite descuento igual al máximo [20 ms]
+  Correctas CP-115: Oro rechaza descuento superior al máximo [18 ms]
+  Correctas CP-91: Un cliente no reembolsa la compra de otro [43 ms]
+  Correctas CP-92: Un cliente no consulta el historial de otro [11 ms]
+  Correctas CP-93: Un cliente no elimina eventos [10 ms]
+  Correctas CP-94: Las operaciones protegidas rechazan la ausencia de sesión [723 ms]
+  Correctas CP-95: Cambiar contraseña rechaza la actual incorrecta y suma un intento [809 ms]
+  Correctas CP-96: La cuenta bloqueada no cambia su contraseña [824 ms]
+  Correctas CP-97: Mail inexistente y contraseña actual incorrecta muestran lo mismo [12 ms]
+  Correctas CP-98: Cambiar contraseña invalida la anterior y conserva la sesión [3 s]
+  Correctas CP-106: La búsqueda trata corchetes, porcentajes y guiones bajos como texto [61 ms]
+  Correctas CP-107: Hashes con iteraciones inválidas o desbordadas se rechazan [10 ms]
+  Correctas CP-108: Un hash previo de 100000 verifica y migra a 310000 sin cambiar la contraseña [4 s]
+  Correctas CP-207: El archivo de correo simulado es MIME y contiene el código en el cuerpo [9 ms]
+  Correctas CP-208: El emisor se selecciona según las cinco variables SMTP [1 ms]
+  Correctas CP-167: Una cuenta sin verificar no inicia una compra [6 ms]
+  Correctas CP-168: El alta guarda el código fuera de la aplicación y verifica el correo [1 s]
+  Correctas CP-367: Cuenta que sale del alta puede reenviar un codigo vencido sin cerrar sesion [2 s]
+  Correctas CP-169: Un código de recuperación vencido se rechaza sin cambiar la contraseña [1 s]
+  Correctas CP-170: La recuperación activa cambia la contraseña con el hash del sistema [3 s]
+  Correctas CP-171: SMTP no envía si faltan variables de entorno [< 1 ms]
+  Correctas CP-172: Registro y cambio muestran y exigen la fortaleza mínima [162 ms]
+  Correctas CP-173: La recuperación no muestra el código y permite restablecer desde la pantalla [3 s]
+  Correctas CP-200: Recuperación no enumera correos y la respuesta tarda lo mismo [2 s]
+  Correctas CP-201: Un nuevo código invalida el anterior y solo se usa una vez [4 s]
+  Correctas CP-203: El alta existente y nueva entrega la misma respuesta de verificación [2 s]
+  Correctas CP-174: La sesión avisa y vence por inactividad, y la auditoría queda consultable solo por administración [702 ms]
+  Correctas CP-175: El administrador abre el registro de auditoría desde su pantalla [329 ms]
+  Correctas CP-147: Segundo seguro de la misma entrada se rechaza por UX_Seguros_ID_Entrada [31 ms]
+  Correctas CP-147: Una entrada distinta admite su propio seguro [33 ms]
+  Correctas CP-112: BotonPrimario no serializa estilo en el host de diseño [260 ms]
+  Correctas CP-112: BotonSecundario no serializa estilo en el host de diseño [31 ms]
+  Correctas CP-112: BotonPeligro no serializa estilo en el host de diseño [27 ms]
+  Correctas CP-112: EtiquetaTitulo no serializa estilo en el host de diseño [30 ms]
+  Correctas CP-112: EtiquetaSeccion no serializa estilo en el host de diseño [30 ms]
+  Correctas CP-112: EtiquetaRotulo no serializa estilo en el host de diseño [33 ms]
+  Correctas CP-112: EtiquetaAyuda no serializa estilo en el host de diseño [31 ms]
+  Correctas CP-184: Solicitud pendiente no concede permisos de Organizador [723 ms]
+  Correctas CP-185: CUIT con dígito verificador incorrecto se rechaza [83 ms]
+  Correctas CP-186: CBU con dígito verificador incorrecto se rechaza [11 ms]
+  Correctas CP-187: Cliente no puede aprobar una solicitud [10 ms]
+  Correctas CP-188: Rechazar una solicitud exige motivo [83 ms]
+  Correctas CP-190: Organizador no puede rechazar solicitud de plataforma [10 ms]
+  Correctas CP-191: Teléfono sin verificar impide solicitar perfil Organizador [84 ms]
+  Correctas CP-192: Documentación que no es imagen válida se rechaza [18 ms]
+  Correctas CP-193: Solicitud visible para Cliente y revisión protegida [13 ms]
+  Correctas CP-194: Alias bancario válido se acepta [19 ms]
+  Correctas CP-196: Rechazo con motivo queda auditado [27 ms]
+  Correctas CP-195: Teléfono fuera del formato argentino se rechaza [9 ms]
+  Correctas CP-189: Aprobación promueve a Organizador y audita [30 ms]
+  Correctas CP-202: El código telefónico queda fuera de la interfaz [111 ms]
+  Correctas CP-355: Solicitud de Organizador completa con SMTP configurado usa SMS simulado [17 ms]
+  Correctas CP-356: Envío fallido no persiste el código [1 s]
+  Correctas CP-373: Total y acción del armador visibles a 1200x760 y 1100x720 con eventos de 1 a 4 sectores [3 s]
+  Correctas CP-380: El pago WebView2 en Mi cuenta completa la compra y genera el ticket [1 s]
+  Correctas CP406_AbandonarPagoLiberaCupo (False) [1 s]
+  Correctas CP406_AbandonarPagoLiberaCupo (True) [1 s]
+  Correctas CP-379: Las vistas web no duplican el título de pantalla [1 s]
+  Correctas CP-378: Las vistas de acceso, alta y recuperación muestran ojos accesibles [2 s]
+  Correctas CP-377: Contratar suscripción queda completo a 1200x760 y 1100x720 [1 s]
+  Correctas CP-375: Verificación de correo en Mi cuenta muestra su título y el código dentro de la vista [813 ms]
+  Correctas CP-376: El rechazo por correo sin verificar vuelve al mismo catálogo web [1 s]
+  Correctas CP-116: Botones completos de FrmCompraCliente [228 ms]
+  Correctas CP-116: Botones completos de frmAdministrarEvento [184 ms]
+  Correctas CP-116: Botones completos de frmAgregarEvento [89 ms]
+  Correctas CP-116: Botones completos de frmAgregarSector [45 ms]
+  Correctas CP-116: Botones completos de frmCambiarContraseña [58 ms]
+  Correctas CP-116: Botones completos de frmConfirmacion [56 ms]
+  Correctas CP-116: Botones completos de frmControlIngreso [61 ms]
+  Correctas CP-116: Botones completos de frmCrearUsuario [32 ms]
+  Correctas CP-116: Botones completos de frmEventosCliente [114 ms]
+  Correctas CP-116: Botones completos de frmEventosLocal [122 ms]
+  Correctas CP-116: Botones completos de frmHistorialCliente [122 ms]
+  Correctas CP-116: Botones completos de frmInicio [26 ms]
+  Correctas CP-116: Botones completos de frmListasEspera [28 ms]
+  Correctas CP-116: Botones completos de frmMenuCliente [308 ms]
+  Correctas CP-116: Botones completos de frmMenuAdministrador [263 ms]
+  Correctas CP-116: Botones completos de frmMenuPropietario [234 ms]
+  Correctas CP-116: Botones completos de frmMisLocales [65 ms]
+  Correctas CP-116: Botones completos de frmPago [52 ms]
+  Correctas CP-116: Botones completos de frmRegistrarLocal [48 ms]
+  Correctas CP-116: Botones completos de frmReportes [100 ms]
+  Correctas CP-116: Botones completos de frmRevisarEventos [101 ms]
+  Correctas CP-116: Botones completos de frmAuditoria [87 ms]
+  Correctas CP-116: Botones completos de frmRevisarSolicitudesOrganizador [81 ms]
+  Correctas CP-116: Botones completos de frmSolicitudOrganizador [155 ms]
+  Correctas CP-116: Botones completos de frmSuscripcion [70 ms]
+  Correctas CP-372: El tema oculta el revelado nativo de Edge y reserva un ojo propio de 40 px [7 ms]
+  Correctas CP-163: Botones de tarjeta completos y primario renderizado [20 ms]
+  Correctas CP-163: Botones de ficha completos y primario renderizado [21 ms]
+  Correctas CP-163: Botones de inicio completos y primario renderizado [25 ms]
+  Correctas CP-163: Acción de estado vacío con texto completo [8 ms]
+  Correctas CP-163: Pantalla de auditoria con accion visible [19 ms]
+  Correctas CP-163: Pantalla de revision con boton primario renderizado [46 ms]
+  Correctas CP-206: Visual no tiene acceso al registro de auditoría [17 ms]
+  Correctas CP-158: Portadas determinísticas se pintan sin archivos de imagen [22 ms]
+  Correctas CP-159: TarjetaEvento no serializa estilo [22 ms]
+  Correctas CP-159: PortadaEvento no serializa estilo [17 ms]
+  Correctas CP-159: FichaEvento no serializa estilo [23 ms]
+  Correctas CP-159: InicioCliente no serializa estilo [22 ms]
+  Correctas CP-159: PanelAdministrador no serializa estilo [38 ms]
+  Correctas CP-159: DatoPanel no serializa estilo [20 ms]
+  Correctas CP-159: EstadoVacio no serializa estilo [27 ms]
+  Correctas CP-159: IndicadorFortaleza no serializa estilo [20 ms]
+  Correctas CP-176: La recuperación conserva espacios entre campos al escalar [732 ms]
+  Correctas CP-160: Tarjeta abre ficha y el sector elegido llega al paquete [2 s]
+  Correctas CP-161: Inicio de cliente rechaza datos de otra cuenta [30 ms]
+  Correctas CP-162: Panel contiene seis indicadores y exige administrador [43 ms]
+  Correctas CP-165: Un cliente no alcanza el alta de administradores ni su operación [230 ms]
+  Correctas CP-166: El panel administrador abre el alta protegida y crea otro administrador [992 ms]
+  Correctas CP-211: El menú de Mi cuenta abre el cambio de contraseña con sesión [935 ms]
+  Correctas CP-366: Eventos agotados quedan al final y los disponibles siguen ordenados por fecha [803 ms]
+  Correctas CP-368: Aviso de correo no verificado desplaza el catálogo sin cubrir filtros [321 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 407
+     Correcto: 407
+ Tiempo total: 3,7422 Minutos

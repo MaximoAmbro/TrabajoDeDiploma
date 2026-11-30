@@ -46,7 +46,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-02 | Codex | Prueba automática del respaldo de WebView2 | abierto: CP-359 pasa y `CapturarReforma.ps1` tiene `-Respaldo` (`1897a98`, estaba desde el 26/11). Falta que JC declare 144 DPI como no verificado |
 | T-03 | Codex | **URGENTE, confirmado:** sin las DLL de WebView2 o sin `Newtonsoft.Json.dll`, error en lugar del respaldo | cerrado: verificado sobre el ejecutable el 26/11, las 14 pantallas caen al respaldo |
 | T-04 | Codex | Carpeta de la aplicación para la defensa, completa y comprobada | abierto; ahora `Web\` tiene 27 archivos, no 11 |
-| T-05 | Codex | Lo que la reforma visual dejó declarado como fuera de conformidad | abierto: Codex lista los puntos primero y JC decide (26/11) |
+| T-05 | Codex | Lo que la reforma visual dejó declarado como fuera de conformidad | **cerrado 30/11 por decisión de JC:** sin más cambios. Lo medido pasó; la regla del tercio libre queda afuera |
 | T-06 | Codex | Congelar el código | bloqueado por T-02, T-05, T-22, T-26 a T-29, T-31, T-36 y la decisión de T-37 |
 | T-07 | Claude Code | Las dos filas del catálogo con reglas distintas de su prueba | cerrado (24/11) |
 | T-08 | Codex y Claude Code | Batería final, dos corridas | bloqueado por T-06 |
@@ -70,7 +70,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-26 | Codex | **Para la defensa:** el catálogo y la compra quedan cortados dentro de «Mi cuenta» | abierto, reabierto el 26/11: **la compra desde el menú no se puede terminar** («Continuar al pago» fuera de la ventana) |
 | T-27 | Codex | Vistas web: copiar el encargo de diseño del 26/11 (resumen, selección neutra, muro y velo) | **cerrado 30/11 (`f73472b`):** remedido: el peor texto del panel da 4,51:1, en 4 pantallas y 3 tamaños |
 | T-28 | Codex | **Falla:** en el historial, cada compra ocupa una pantalla entera (A-1) | **cerrado 30/11 (`f73472b`):** dos entradas y «Devolver» juntos, en y = 585, 628 y 662 de 799 |
-| T-29 | Codex | Cuatro hallazgos de una línea de la auditoría visual (M-4, M-5, B-2 y B-3) | a decidir por JC: M-4 y M-5 ya están (`c333776`); quedan B-2 y B-3 (`docs/DECISIONES-PARA-JC-2026-11-30.md`) |
+| T-29 | Codex | Cuatro hallazgos de una línea de la auditoría visual (M-4, M-5, B-2 y B-3) | **abierto para Codex, entra en el congelamiento del 03/12 (JC, 30/11):** hacer B-2 (`align-content: start` en `.tarjeta`) y B-3 (`white-space: pre-line` en el detalle de la revisión), los dos en `Visual/Web/gestion.css`. M-4 y M-5 ya están |
 | T-30 | JC | Decidir M-1 (gráfico de barras), M-3 (más de cuatro trazos violeta) y B-5 (`compra.*` sin uso) | cerrado: `4ee3003` |
 | T-31 | Codex | Corregir identificadores duplicados de pruebas y completar comentarios y matriz | abierto, reabierto el 26/11: la renumeración rompe CP-359 (filtro con el nombre viejo); cierra cuando CP-359 pasa |
 | T-32 | JC | P4, una sola tabla: ¿antes del congelamiento o después de la entrega? | decidido (26/11): entra solo si todo lo demás que bloquea T-06 cierra antes del 29/11 |
@@ -117,12 +117,12 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | **P1, parcial:** en `f73472b` el Esc anda después de hacer clic en la vista, pero no recién abierta: Control de ingreso, Eventos en revisión, Eventos del local y Pago. La causa es T-106 |
 | T-81 | Codex | **P1.** Ficha del evento: con 2 o más sectores «Armar paquete» queda debajo del borde | **cerrado 30/11 (`f73472b`):** «Armar paquete» en y = 675 a 715 de 799 con 1, 2, 3 y 4 sectores (5 eventos) |
 | T-82 | Codex | **P1.** CP-357 falla siempre en `f066baa`: Tab cae en el respaldo mientras carga la vista | **cerrado 30/11 (`f73472b`):** CP-357 pasa en la batería, 403 de 403 |
-| T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | abierto (30/11) |
-| T-84 | Codex | **P2.** Crear administrador: los dos ojos de contraseña salen como un cuadro vacío | abierto (30/11) |
+| T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
+| T-84 | Codex | **P2.** Crear administrador: los dos ojos de contraseña salen como un cuadro vacío | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-85 | Codex | **P2.** «Mis entradas»: dos botones «Devolver», uno web y uno WinForms | **cerrado 30/11 (`f73472b`):** un solo «Devolver» en Mis entradas |
 | T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | abierto (30/11) |
-| T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | abierto (30/11) |
-| T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | abierto (30/11) |
+| T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
+| T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-89 | Codex | **P3.** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
 | T-90 | Codex | **P3.** Los controles del respaldo, tapados, siguen en el árbol de accesibilidad | abierto (30/11) |
 | T-91 | Codex | **P3.** Si Windows cierra la ventana principal sin pasar por la X, el proceso queda vivo | abierto (30/11) |
@@ -144,6 +144,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-107 | Codex | **P2.** Agregar evento, Agregar sector y Registrar local: rectángulos blancos detrás de los rótulos sobre el fondo gris | abierto (30/11, `f73472b`) |
 | T-108 | Codex | **P3.** Los botones del diálogo propio salen con el borde de abajo cortado | abierto (30/11, `f73472b`) |
 | T-109 | Codex | **P3.** Detalles: título «Registrar evento», avisos que tapan campos o duran menos de 3 s, aviso de error en verde, tarjeta que no elige al tocar su cuerpo, CP-403 y CP-404 sin la forma pedida | abierto (30/11, `f73472b`) |
+| T-110 | Codex | **P2.** En un clon limpio, la batería apunta por defecto a la instancia de Máximo: borra y recrea su `BddEventAura_Pruebas` si la alcanza | abierto (30/11). Por `tools/Proyecto.ps1` ya no pasa; falta la guarda en `BaseDePrueba` |
 
 ---
 
@@ -284,6 +285,16 @@ Capturas: `t107-*.png`.
   Reportes tapa las fechas. Sin las DLL de iText, el aviso de error sale en verde.
 - En Mis entradas solo elige el título de la tarjeta, no su cuerpo.
 - CP-404 no lleva `DisplayName` en sus `DataRow` ni las reglas en el comentario; CP-403 tiene un carácter roto.
+
+**T-110 · P2 · La batería y la instancia de Máximo.** `Pruebas/App.config` del repositorio dice
+`Data Source=DESKTOP-5QSNMRE\AMBROMSSQLSERVER`. La guarda de `BaseDePrueba` mira el nombre de la base, no el servidor.
+- **Pasó:** el 30/11, en un clon limpio, la batería intentó conectarse ahí. No la alcanzó.
+- **Hecho (zona de Claude Code):** `tools/ServidorSql.ps1`; `Proyecto.ps1 -Accion Probar` y los siete scripts de `tools/` que
+  heredaban esa cadena usan `EVENTAURA_SQL` o `.\SQLEXPRESS`. El README lo dice. Los `.sql` de `BaseDatos/` no nombran servidor
+  ni base: corren donde uno se conecta.
+- **Falta (zona de Codex):** que `BaseDePrueba.Preparar` use `EVENTAURA_SQL`, si está, y que **se niegue** a correr si el servidor no es
+  local (`.`, `(local)`, `localhost`, `(localdb)`, el nombre del equipo) y la variable no lo pide. Cubre a `vstest` directo y a los once
+  `Pruebas/*.ps1` que copian `Pruebas.dll.config`. El `App.config` no se toca (regla de `CLAUDE.md`).
 
 **Lo que sigue abierto de antes:** T-83 (títulos cortados), T-84, T-86 (catálogo, «Ver entradas» cortado), T-87, T-88.
 
