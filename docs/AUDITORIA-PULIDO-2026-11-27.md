@@ -164,3 +164,46 @@ en `docs/VERIFICACION-MUESTRA-1-2026-11-27.md`.
 
 Las animaciones aprobadas por JC (apertura del modal, estado de éxito, aviso que aparece) entran
 en T-57 (éxito) y en el modal de la suscripción. Hoy, el modal aparece sin transición.
+
+## 6. Segunda pasada, 30/11
+
+Claude Code, misma rúbrica, sobre `b01c347` compilado en un clon limpio, a 1200 × 760 y 96 DPI. Solo las pantallas
+tocadas. Capturas en `docs/verificaciones/verificacion-2026-11-30/` salvo las que dice la columna. **Windows tiene
+apagadas las animaciones en esta PC** (`SPI_GETCLIENTAREAANIMATION` en falso), así que las vistas usan la variante
+reducida: M puntúa la estabilidad de la carga, no las tres animaciones. Ver las animaciones queda pendiente, con JC.
+
+| Pantalla | J | E | T | C | S | M | A | Nota 27/11 | Nota 30/11 | Diferencia | Por qué |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Compra confirmada | 8 | 7 | 7 | 8 | 2 | 5 | 5 | 4,0 | **6,0** | +2,0 | Web, con jerarquía y desglose. Los dos botones no responden (T-79) |
+| Control de ingreso | 6 | 5 | 7 | 8 | 8 | 6 | 5 | 5,0 | **6,5** | +1,5 | Válido y rechazado se distinguen. Sin Esc (T-80) |
+| Revisión de eventos | 6 | 5 | 7 | 7 | 5 | 4 | 5 | 4,0 | **5,5** | +1,5 | Las acciones entraron en la tarjeta. Sin Esc |
+| Mi suscripción | 7 | 7 | 7 | 8 | 7 | 6 | 6 | 6,0 | **7,0** | +1,0 | El círculo no tapa el nombre; Esc y Enter correctos |
+| Mis locales | 6 | 5 | 7 | 7 | 6 | 5 | 5 | 5,0 | **6,0** | +1,0 | Elección visible. Un hueco arriba |
+| Auditoría | 6 | 4 | 6 | 7 | 6 | 5 | 4 | 5,0 | **5,5** | +0,5 | Título y 783 px. Dos barras |
+| Reportes | 6 | 4 | 5 | 5 | 6 | 5 | 5 | 4,5 | **5,0** | +0,5 | Gráfico con alto. El combo violeta y el hueco a la derecha siguen |
+| Crear administrador | 7 | 6 | 6 | 7 | 4 | 3 | 4 | 5,0 | **5,5** | +0,5 | Ojos en vez de la casilla, pero vacíos (T-84) |
+| Ficha del evento | 7 | 5 | 7 | 8 | 6 | 6 | 5 | 6,0 | **6,5** | +0,5 | Web y coherente. «Armar paquete» fuera de la vista (T-81) |
+| Solicitudes | 6 | 5 | 5 | 5 | 5 | 4 | 4 | 5,0 | **5,0** | 0 | La lista sigue con la selección azul de Windows |
+| Pago | 6 | 5 | 6 | 8 | 6 | 5 | 5 | 6,0 | **6,0** | 0 | Sigue sin ocupar el ancho (T-87) |
+| Armador | 8 | 7 | 7 | 8 | 8 | 7 | 6 | 7,5 | **7,5** | 0 | El aviso no empuja nada; el desglose esconde el cargo (T-88) |
+| Catálogo | 8 | 6 | 6 | 8 | 7 | 7 | 6 | 7,5 | **7,0** | −0,5 | El título y «Ver entradas» salen cortados (T-83 y T-86) |
+| Eventos del local | 6 | 5 | 7 | 7 | 1 | 4 | 2 | 5,0 | **4,5** | −0,5 | Bonita, pero no responde (T-78) |
+| Mis entradas | 6 | 5 | 7 | 7 | 5 | 5 | 3 | — | **5,5** | — | Dos «Devolver» (T-85). Codex la está tocando |
+| Listas de espera | 7 | 6 | 6 | 7 | 6 | 3 | 5 | — | **5,5** | — | Selección neutra |
+
+**Lo más grave no lo mide la nota:** dos pantallas subieron de aspecto y dejaron de funcionar (T-78 y T-79).
+
+**`web-design-guidelines`** sobre las vistas tocadas desde el 27/11 (`ficha-evento`, `confirmacion`, `gestion`):
+
+```text
+Visual/Web/ficha-evento.html:14 - <main aria-live="polite">: anuncia la página entera en cada elección de sector
+Visual/Web/ficha-evento.js:6 - replaceChildren al elegir: se pierde el foco del teclado
+Visual/Web/ficha-evento.css:23 - .acciones al final del flujo: queda fuera de la vista con 2+ sectores (T-81)
+Visual/Web/ficha-evento.css - .boton y .boton:disabled repiten los de sistema.css
+Visual/Web/gestion.html:11 - <main aria-live="polite">, igual que la ficha
+Visual/Web/gestion.css:42 - aviso-aparece usa 160ms fijos, no --transicion
+```
+
+Pasan: no hay `transition: all` ni `onclick`; los botones son `<button>`; `prefers-reduced-motion` en ficha y
+confirmación. El `<main>` de la confirmación tiene `aria-label` y el tilde, `role="img"`. **Corrección a la sección 4 del 27/11:**
+no se volvió a revisar el resto de los archivos.

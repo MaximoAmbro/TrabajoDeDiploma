@@ -18,6 +18,26 @@ está hecha y si desentona con las demás. Sirve para decidir qué migrar o rest
 - **Mi script de arranque copiaba el ejecutable una sola vez y lo reusaba.** Esta vez no causó
   nada, pero era un riesgo. Ahora recopia del clon cada vez que abre y anota el hash.
 
+## Actualización del 30/11 (`b01c347`)
+
+Ejecutable compilado en un clon limpio a las 00:46. **Qué cambió de tipo:**
+
+| Pantalla | 27/11 | 30/11 | Estado |
+|---|---|---|---|
+| Ficha del evento | WinForms | **Web** (`ficha-evento.html`) | T-66 hecho; T-81 |
+| Compra confirmada | WinForms | **Web** (`confirmacion.html`) | T-57 hecho; T-79 (P1) |
+| Eventos en revisión | Mixta | **Web** (`gestion.html`) | T-58 hecho; T-80 |
+| Control de ingreso | Mixta | **Web** (`gestion.html`) | T-75 hecho; T-80 |
+| Eventos del local | Web con botones WinForms | **Web** con acciones propias | **T-78 (P0)** |
+| Crear administrador | WinForms con casilla | WinForms con ojos | T-70; T-84 |
+| Listas de espera | WinForms, combo violeta | WinForms, selección neutra | T-71 |
+| Mis entradas | Mixta | Mixta, en curso de Codex | T-67; T-85 |
+| `compra.html` | Muerta | **Borrada** (`7feea25`) | T-74 cerrado |
+
+**Conteo sobre las 36 filas:** web 20 (antes 16), WinForms 13 (antes 15), mixtas 3 (antes 5; Mis entradas y los dos
+Reportes). **Pendientes de migrar o restilizar:** Mis entradas, Reportes, Solicitudes, Administrar evento, Agregar evento
+y sector, Registrar local y Solicitar ser Organizador. Codex tiene sin commitear trabajo en casi todas.
+
 ## Cómo se clasifica
 
 | Columna | Valores |
