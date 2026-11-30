@@ -202,8 +202,7 @@ namespace Visual
                 string destino = mensaje.TryGetValue("destino", out valor) ? Convert.ToString(valor) : string.Empty;
                 if (destino == "alta")
                 {
-                    new frmCrearUsuario().Show();
-                    Hide();
+                    AbrirSecundaria(new frmCrearUsuario());
                 }
                 else if (destino == "recuperar")
                 {
@@ -297,9 +296,7 @@ namespace Visual
         } // Llama frmCambiarContraseña
         private void lblcrearcuenta_Click(object sender, EventArgs e)
         {
-            frmCrearUsuario frm = new frmCrearUsuario();
-            frm.Show();
-            this.Hide();
+            AbrirSecundaria(new frmCrearUsuario());
         } // Llama a frmCrearCuenta
         private void btninicio_Click(object sender, EventArgs e)
         {

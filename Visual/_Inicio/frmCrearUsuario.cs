@@ -530,6 +530,7 @@ namespace Visual
         } // Revisa si los textbox estan vacios
         private Form Cerrar()
         {
+            if (VolverALaVentanaOrigen()) return null;
             if (_altaAdministrador)
             {
                 var menu = Application.OpenForms.OfType<frmMenuAdministrador>().FirstOrDefault();

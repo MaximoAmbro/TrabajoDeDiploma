@@ -79,8 +79,7 @@ namespace Visual
 
         private void Abrir(Form formulario)
         {
-            formulario.Show();
-            Hide();
+            AbrirSecundaria(formulario);
         }
     }
 }
