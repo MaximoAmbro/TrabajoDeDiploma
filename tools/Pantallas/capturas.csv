@@ -1,0 +1,53 @@
+﻿Orden;Archivo;Rol;Pantalla;Estado;Escala;Figura;Pasos
+01;bienvenida;Sin sesión;Bienvenida;Recién abierta;100 %;P1;abrir
+02;acceso;Sin sesión;Acceso;Campos vacíos;100 %;P5, p. 47;clic:Iniciar sesión Ya tengo una cuenta.
+03;alta-datos;Sin sesión;Crear cuenta;Contraseña escrita, con la fortaleza a la vista;100 %;P2, p. 48;pausa:Volver, Crear cuenta, escribir datos inventados y una contraseña fuerte
+04;alta-codigo;Sin sesión;Crear cuenta;Paso del código;100 %;P2;"pausa:Registrar; queda en el paso del código"
+05;recuperar-correo;Sin sesión;Recuperar contraseña;Pedido del código;100 %;P4;pausa:Volver al acceso y abrir la recuperación
+06;recuperar-nueva;Sin sesión;Recuperar contraseña;Código y contraseña nueva;100 %;P4;"pausa:Pedir el código; queda en la contraseña nueva, vacía"
+07;cliente-inicio;Cliente;Inicio;Paula, nivel Plata;100 %;P5;menu:Inicio
+08;catalogo;Cliente;Eventos disponibles;Sin filtros;100 %;P6, P6.1, Figura 1;menu:Eventos disponibles
+09;catalogo-filtrado;Cliente;Eventos disponibles;Filtrado por categoría;100 %;P6;pausa:Elegir la categoría Teatro y buscar
+10;catalogo-agotado;Cliente;Eventos disponibles;Al final, con el agotado a la vista;100 %;P6;pausa:Limpiar el filtro y bajar hasta Clásico Rosarino
+11;ficha;Cliente;Ficha del evento;Duki en Rosario, sin sector elegido;100 %;P7, P7.1;pausa:Ver entradas de Duki en Rosario
+12;ficha-sector;Cliente;Ficha del evento;Sector elegido en el mapa;100 %;P7.2;pausa:Elegir un sector
+13;armador;Cliente;Armado del paquete;Sin entradas;100 %;P8, P8.1;pausa:Armar paquete
+14;armador-paquete;Cliente;Armado del paquete;2 entradas Campo y hospedaje, como el ejemplo de la p. 54;100 %;Figura 2;pausa:2 Campo y el hospedaje de 45.000
+15;armador-resumen;Cliente;Armado del paquete;Resumen con el descuento Plata;100 %;P8.2, Figura 3;pausa:Dejar el resumen y el total a la vista
+16;armador-seguro;Cliente;Armado del paquete;Aviso de que no lleva seguro;100 %;P8;"pausa:Continuar al pago sin seguro; queda el aviso"
+17;pago;Cliente;Pago;Vacío, con la cuenta regresiva de la reserva;100 %;P9, Figura 4a;pausa:Continuar hasta el pago
+18;pago-cargado;Cliente;Pago;Tarjeta de prueba cargada;100 %;Figura 4a;pausa:Cargar la tarjeta de prueba terminada en 4242
+19;confirmada;Cliente;Compra confirmada;Recibo y entradas;100 %;P10, Figura 4b;pausa:Pagar
+20;ticket-pdf;Cliente;Ticket PDF;Primera página, con el QR;100 %;Figura 4b;pausa:Abrir el ticket en el lector de PDF. Después de Enter hay 3 segundos para ponerlo adelante
+21;mis-entradas;Cliente;Mis entradas;Con la compra nueva arriba;100 %;P11, P11.1, P11.2;menu:Mis entradas
+22;devolver;Cliente;Mis entradas;Diálogo de devolución;100 %;P11;"pausa:Devolver; queda el diálogo"
+23;devuelta;Cliente;Mis entradas;Entrada reembolsada;100 %;P11;pausa:Confirmar la devolución
+24;suscripcion;Cliente;Mi suscripción;Sin suscripción;100 %;P12, P12.1;menu:Mi suscripción
+25;suscripcion-confirmar;Cliente;Mi suscripción;Diálogo de contratación;100 %;P12;"pausa:Contratar; queda el diálogo"
+26;suscripcion-activa;Cliente;Mi suscripción;Contratada;100 %;P12;pausa:Confirmar
+27;lista-espera-cliente;Cliente;Armado del paquete;Evento agotado, anotado en la lista;100 %;P8;pausa:Clásico Rosarino, Anotarme en la lista de espera
+28;solicitud;Cliente;Solicitar ser Organizador;Datos del responsable;100 %;P13, P13.1, P13.2;menu:Solicitar ser Organizador
+29;solicitud-local;Cliente;Solicitar ser Organizador;Local y envío;100 %;P13.3 a P13.5;pausa:Cargar datos inventados y bajar hasta el envío
+30;cambiar-clave;Cliente;Cambiar contraseña;Contraseña nueva escrita, con la fortaleza;100 %;P3;pausa:Cerrar la solicitud, Cambiar contraseña y escribir una nueva
+31;sin-verificar;Cliente;Armado del paquete;Cuenta sin verificar: aviso de RN-43 y Verificar correo;100 %;P14;pausa:Cerrar sesión, entrar con la cuenta de la captura 4 y armar un paquete
+32;organizador-inicio;Organizador;Inicio;Con eventos e ingresos del día;100 %;P14, P14.1, P14.2;menu:Inicio
+33;mis-locales;Organizador;Mis locales;Primer local elegido;100 %;P15, P15.1, P15.2;menu:Mis locales
+34;registrar-local;Organizador;Registrar local;Vacío;100 %;P16;pausa:Cerrar Mis locales y abrir Registrar local
+35;eventos-local;Organizador;Eventos del local;Con Publicado y Borrador;100 %;P17, P17.1;pausa:Mis locales, Ver eventos
+36;agregar-evento;Organizador;Agregar evento;Datos cargados;100 %;P18;pausa:Agregar evento con datos inventados y fecha futura
+37;administrar-evento;Organizador;Administrar evento;Preventa y sectores;100 %;P19, P19.1, P19.2;pausa:Guardar y administrar el evento
+38;agregar-sector;Organizador;Agregar sector;Datos cargados;100 %;P20;pausa:Agregar sector
+39;ingreso-valido;Organizador;Control de ingreso;EA-HOY-1-02: ingreso válido;100 %;P21;pausa:Volver al panel, Control de ingreso, Peña de los viernes, EA-HOY-1-02
+40;ingreso-repetido;Organizador;Control de ingreso;EA-HOY-1-02 otra vez: ya ingresó;100 %;P21;pausa:El mismo código otra vez
+41;ingreso-otro;Organizador;Control de ingreso;EA-HOY-2-02: es de otro evento;100 %;P21.1;pausa:EA-HOY-2-02 sobre Peña de los viernes
+42;listas-espera;Organizador;Listas de espera;Clásico Rosarino;100 %;P22, P22.1;pausa:Volver al panel y abrir Listas de espera
+43;reportes;Organizador;Reportes;RPT-01 generado;100 %;P24.1 a P24.5;pausa:Volver al panel, Reportes, generar RPT-01
+44;admin-inicio;Administrador;Panel de plataforma;Indicadores;100 %;P23, P23.1 a P23.4;abrir
+45;reportes-globales;Administrador;Reportes globales;RPT-01 generado;100 %;P24;menu:Reportes globales
+46;crear-administrador;Administrador;Crear administrador;Vacío;100 %;P25;pausa:Volver y abrir Crear administrador
+47;solicitudes;Administrador;Solicitudes;Una pendiente con el documento;100 %;P26, P26.1 a P26.3;"pausa:Volver y abrir Solicitudes; elegir una pendiente"
+48;revision;Administrador;Eventos en revisión;Ciclo de cantautoras del río;100 %;P27, P27.1;pausa:Volver y abrir Eventos en revisión
+49;revision-motivo;Administrador;Eventos en revisión;Rechazo sin motivo: aviso;100 %;P27;pausa:Rechazar sin escribir motivo
+50;auditoria;Administrador;Registro de auditoría;Filtrada por acción;100 %;P28, P28.1, P28.2;pausa:Volver, Registro de auditoría, filtrar por acción
+51;armador-150;Cliente;Armado del paquete;Paquete máximo;150 %;p. 37;pausa:Con Windows al 150 %, armar el paquete máximo
+52;resumen-150;Cliente;Armado del paquete;Final del resumen y Continuar;150 %;p. 37;pausa:Dejar el total y Continuar a la vista
