@@ -66,7 +66,19 @@ namespace Visual.Web
         public Task CapturarAsync(Stream imagen) =>
             navegador.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, imagen);
 
-        public void EnfocarVista() => navegador?.Focus();
+        public void EnfocarVista()
+        {
+            if (navegador == null || !navegador.Focus()) return;
+            _ = navegador.ExecuteScriptAsync(@"(() => {
+                const visible = e => e.getClientRects().length && e.tabIndex >= 0;
+                const campos = [...document.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not(:disabled), textarea:not(:disabled)')];
+                const acciones = [...document.querySelectorAll('button:not(:disabled),a[href],select:not(:disabled)')];
+                const preferido = document.querySelector('[data-foco-inicial]');
+                if (preferido && visible(preferido)) preferido.focus({preventScroll:true});
+                else if (document.activeElement === document.body)
+                    (campos.find(visible) || acciones.find(visible))?.focus({preventScroll:true});
+            })()");
+        }
 
         public Task<string> EjecutarScriptAsync(string script) => navegador.ExecuteScriptAsync(script);
 

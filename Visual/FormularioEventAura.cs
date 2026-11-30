@@ -84,6 +84,8 @@ namespace Visual
                     if (Width > area.Width || Height > area.Height)
                         Size = new System.Drawing.Size(Math.Min(Width, area.Width), Math.Min(Height, area.Height));
                 }
+                if (DescendientesEnOrden(this).OfType<Web.PanelWeb>().Any(p => p.Visible && p.Preparado && p.EnfocarAlPreparar))
+                    return;
                 Control primerCampo = DescendientesEnOrden(this)
                     .FirstOrDefault(c => EsCampoInicial(c) && c.Visible && c.Enabled && c.CanFocus);
                 if (primerCampo != null) primerCampo.Focus();

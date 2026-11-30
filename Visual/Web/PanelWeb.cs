@@ -23,6 +23,8 @@ namespace Visual.Web
             BackColor = Tema.Fondo
         };
 
+        internal bool EnfocarAlPreparar { get; set; } = true;
+
         public bool Preparado { get; private set; }
         internal bool Cargando => cargando;
         public bool InicializacionTerminada => Preparado || fallida;
@@ -92,6 +94,8 @@ namespace Visual.Web
                     Preparado = true;
                     estadoCarga.Dispose();
                     VistaLista?.Invoke();
+                    if (EnfocarAlPreparar && !IsDisposed && Visible && Form.ActiveForm == TopLevelControl)
+                        EnfocarVista();
                 });
                 Vincular("VistaNoDisponible", _ => Desactivar(null));
                 Vincular("Mensaje", valor => Mensaje?.Invoke((string)valor));

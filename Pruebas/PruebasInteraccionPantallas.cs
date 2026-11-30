@@ -299,17 +299,80 @@ namespace Pruebas
             {
                 var tipo = typeof(Visual.FormularioEventAura).Assembly.GetTypes().Single(t => t.Name == nombre);
                 PrepararSesion(tipo);
+                if (nombre == "frmControlIngreso")
+                {
+                    var organizador = Fake.Organizador();
+                    Fake.ComoOrganizador(organizador);
+                    var evento = Fake.EventoPublicadoPara(organizador, 1000m, 10);
+                    Fake.CambiarFechaEvento(evento.Id, DateTime.Now.AddHours(1));
+                }
                 using (var origen = new Form())
                 using (var formulario = (Visual.FormularioEventAura)Activator.CreateInstance(tipo))
                 {
                     PrepararContextoSeleccionado(formulario);
                     formulario.Retorno = origen;
                     InterfazGrupoA.Mostrar(formulario);
+                    ActivarVentana(formulario);
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(formulario, panelNombre);
                     Esperar(() => panel.Preparado, "La vista debe recibir Escape desde el DOM.");
-                    panel.EjecutarScriptAsync("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))");
+                    Esperar(() => Ejecutar(panel, "document.hasFocus()") == "true",
+                        nombre + " debe entregar el foco al documento sin clic previo.");
+                    if (nombre == "frmPago" || nombre == "frmControlIngreso")
+                    {
+                        string campo = nombre == "frmPago" ? "#titular" : "#app input";
+                        Esperar(() => Ejecutar(panel, "document.activeElement.matches('" + campo + "')") == "true",
+                            nombre + " debe enfocar el campo principal.");
+                        EnviarTeclaReal(0x58); // X, como un caracter del lector o del teclado.
+                        Esperar(() => Ejecutar(panel, "document.querySelector('" + campo +
+                            "')?.value.toLowerCase()==='x'") == "true", nombre + " debe recibir lo tecleado en el campo visible.");
+                    }
+                    EnviarTeclaReal(0x1B);
                     Esperar(() => formulario.IsDisposed || !formulario.Visible ||
                         (formulario is Visual.frmPago && formulario.DialogResult == DialogResult.Cancel), nombre + " debe cerrarse con Escape web.");
+                }
+            });
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern uint SendInput(uint count, IntPtr input, int size);
+
+        private static void EnviarTeclaReal(short tecla)
+        {
+            int size = IntPtr.Size == 8 ? 40 : 28;
+            int union = IntPtr.Size == 8 ? 8 : 4;
+            IntPtr entrada = Marshal.AllocHGlobal(size * 2);
+            try
+            {
+                Marshal.Copy(new byte[size * 2], 0, entrada, size * 2);
+                Marshal.WriteInt32(entrada, 1);
+                Marshal.WriteInt16(entrada, union, tecla);
+                Marshal.WriteInt32(entrada, size, 1);
+                Marshal.WriteInt16(entrada, size + union, tecla);
+                Marshal.WriteInt32(entrada, size + union + 4, 2); // KEYEVENTF_KEYUP
+                Assert.AreEqual(2u, SendInput(2, entrada, size));
+            }
+            finally { Marshal.FreeHGlobal(entrada); }
+        }
+
+        // CP-405: Escape real en alta vuelve a la ventana desde la que se abrio.
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "CP-405: Esc en alta web vuelve al acceso")]
+        [DataRow(true, DisplayName = "CP-405: Esc en respaldo de alta vuelve al acceso")]
+        public void CP405_EscapeAltaRestituyeAcceso(bool respaldo)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                using (var acceso = new Visual.frmInicio())
+                {
+                    InterfazGrupoA.Mostrar(acceso);
+                    typeof(Visual.frmInicio).GetMethod("lblcrearcuenta_Click", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(acceso, new object[] { acceso, EventArgs.Empty });
+                    var alta = Application.OpenForms.OfType<Visual.frmCrearUsuario>().Single();
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "altaCuentaWeb");
+                    Esperar(() => panel.InicializacionTerminada, "El alta debe completar la carga.");
+                    if (respaldo) panel.SimularFallaPosteriorALaCarga();
+                    EnviarTeclaReal(0x1B);
+                    Esperar(() => alta.IsDisposed && acceso.Visible, "Esc debe devolver al mismo acceso.");
                 }
             });
         }

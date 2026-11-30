@@ -70,13 +70,14 @@ function dibujarEventosLocal(m) {
   s.append(grilla, acciones); app.append(s);
 }
 function dibujarControlIngreso(m) {
+  const volverAlCodigo = document.activeElement?.hasAttribute("data-foco-inicial");
   app.replaceChildren(); const s = seccion("Control de ingreso");
   if (!m.eventos || !m.eventos.length) s.append(estadoVacio("No hay eventos con ingreso abierto en tus locales.", "Volver al panel", "volver"));
   else {
     const form = nodo("form", "formulario"); const labelEvento = nodo("label", "campo"); labelEvento.append(nodo("span", "encabezado", "Evento"));
     const select = document.createElement("select"); (m.eventos || []).forEach(e => { const o = document.createElement("option"); o.value = e.id; o.textContent = e.nombre; o.selected = e.id === m.seleccionado; select.append(o); }); labelEvento.append(select);
     const labelCodigo = nodo("label", "campo"); labelCodigo.append(nodo("span", "encabezado", "Código del ticket"));
-    const codigo = document.createElement("input"); codigo.autocomplete = "off"; codigo.spellcheck = false; codigo.value = m.codigo || ""; codigo.placeholder = "Escaneá el QR o escribí el código"; labelCodigo.append(codigo);
+    const codigo = document.createElement("input"); codigo.dataset.focoInicial = ""; codigo.autocomplete = "off"; codigo.spellcheck = false; codigo.value = m.codigo || ""; codigo.placeholder = "Escaneá el QR o escribí el código"; labelCodigo.append(codigo);
     const boton = nodo("button", "accion", "Registrar ingreso"); boton.type = "submit";
     form.append(labelEvento, labelCodigo, boton);
     form.addEventListener("submit", e => { e.preventDefault(); enviar({ tipo: "ingreso", id: Number(select.value), codigo: codigo.value }); });
@@ -88,6 +89,7 @@ function dibujarControlIngreso(m) {
     s.append(form, resultado, nodo("p", "secundario dato", m.contador || ""), acciones);
   }
   app.append(s);
+  if (volverAlCodigo) app.querySelector("[data-foco-inicial]")?.focus({preventScroll:true});
 }
 function dibujarAuditoria(m) {
   app.replaceChildren(); const s = seccion("Auditoría");

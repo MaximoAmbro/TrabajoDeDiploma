@@ -15,7 +15,7 @@ namespace Visual
         private readonly Componentes.EtiquetaRotulo etiquetaAccion = new Componentes.EtiquetaRotulo { Text = "Acción", AutoSize = true };
         private bool vistaLista;
         private bool focoInicializado;
-        private readonly Web.PanelWeb auditoriaWeb = new Web.PanelWeb { Name = "auditoriaWeb", Dock = DockStyle.None, Visible = false };
+        private readonly Web.PanelWeb auditoriaWeb = new Web.PanelWeb { Name = "auditoriaWeb", EnfocarAlPreparar = false, Dock = DockStyle.None, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoAuditoriaWeb", AutoSize = true, ForeColor = Tema.TextoSecundario, Text = "Vista web no disponible. Se muestra la tabla de Windows Forms.", Visible = false };
         public frmAuditoria()
         {

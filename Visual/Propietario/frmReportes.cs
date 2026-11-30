@@ -26,7 +26,7 @@ namespace Visual
         private string carpetaExportacion;
         private Componentes.EstadoVacio estadoSinReporte;
         private readonly Web.PanelWeb vistaWeb = new Web.PanelWeb
-            { Name = "reporteWeb", Dock = DockStyle.None, Visible = false };
+            { Name = "reporteWeb", EnfocarAlPreparar = false, Dock = DockStyle.None, Visible = false };
         private readonly Label avisoWeb = new Label
             { Name = "avisoReporteWeb", ForeColor = Tema.TextoSecundario, Visible = false };
 
