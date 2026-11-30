@@ -43,6 +43,9 @@ function dibujar(m) {
   comprar.disabled = !m.puedeComprar;
   comprar.addEventListener("click", () => enviar({ tipo: "comprar" }));
   acciones.append(volver, comprar);
-  principal.append(portada, datos, seccion, acciones); raiz.append(principal);
+  const detalle = crear("div", "detalle-ficha");
+  detalle.append(portada, datos, seccion);
+  principal.append(detalle, acciones);
+  raiz.append(principal);
 }
 EventAuraPuente.alDibujar(dibujar);

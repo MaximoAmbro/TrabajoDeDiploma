@@ -241,6 +241,22 @@ namespace Pruebas
                     Ejecutar(panel, "document.querySelector('.boton-primario').click();true");
                     Esperar(() => sectorComprado.HasValue, "Armar paquete debe mandar a C# el sector elegido.");
                     Assert.AreEqual(sectorEsperado, sectorComprado.Value);
+                    for (int cantidad = 2; cantidad <= 4; cantidad++)
+                    {
+                        Fake.AgregarSector(evento, 25000m + cantidad, 100);
+                        ficha.Cargar(evento);
+                        foreach (Size clienteShell in new[] { new Size(1200, 760), new Size(1100, 720) })
+                        {
+                            // Reserva el lateral y los margenes que deja Mi cuenta al contenido.
+                            host.ClientSize = new Size(clienteShell.Width - 304, clienteShell.Height - 176);
+                            string geometria = "(()=>{const b=document.querySelector('.boton-primario');" +
+                                "const r=b.getBoundingClientRect();return document.querySelectorAll('.sector').length===" +
+                                cantidad + "&&r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth})()";
+                            Esperar(() => Ejecutar(panel, geometria) == "true",
+                                clienteShell + " / " + cantidad + " sectores: Armar paquete debe entrar sin desplazar.");
+                            PruebasInteraccionPantallas.CapturarSiSeSolicito(host, "Ficha-" + clienteShell.Width + "-" + cantidad);
+                        }
+                    }
                 }
             });
         }
