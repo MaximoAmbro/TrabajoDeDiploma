@@ -33,16 +33,19 @@ public static class Guarda {
     var b = Screen.FromHandle(h).Bounds; return r.L <= b.Left && r.T <= b.Top && r.Rr >= b.Right && r.B >= b.Bottom;
   }
   static void Falla(string s) { throw new InvalidOperationException("ESCRITORIO: " + s); }
+  // El ultimo envio propio queda en un archivo: otro proceso de la misma verificacion lo reconoce.
+  static readonly string Huella = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "eventaura-guarda.txt");
+  static bool Propia() { try { return unchecked((int)(Ultima() - uint.Parse(System.IO.File.ReadAllText(Huella)))) <= 0 && Inactivo() < 1800; } catch { return false; } }
   public static void Ajena() {
     if (!activo) {
       int espera; if (!int.TryParse(Environment.GetEnvironmentVariable("EA_INACTIVO"), out espera)) espera = 180;
-      if (Inactivo() < espera) Falla("hubo actividad hace " + Inactivo() + " s");
+      if (!Propia() && Inactivo() < espera) Falla("hubo actividad hace " + Inactivo() + " s");
       activo = true; propio = unchecked((uint)Environment.TickCount + Margen); return;
     }
     if (unchecked((int)(Ultima() - propio)) > 0) Falla("actividad ajena desde el ultimo envio");
   }
   public static void Frente() { IntPtr h = GetForegroundWindow(); if (!EsMia(h)) Falla("al frente esta " + Nombre(h)); }
-  static void Marca() { Thread.Sleep(60); propio = unchecked((uint)Environment.TickCount + Margen); }
+  static void Marca() { Thread.Sleep(60); propio = unchecked((uint)Environment.TickCount + Margen); try { System.IO.File.WriteAllText(Huella, propio.ToString()); } catch { } }
   public static void Clic(int x, int y) {
     Ajena(); Frente(); var p = new P { X = x, Y = y };
     IntPtr h = GetAncestor(WindowFromPoint(p), 2); if (!EsMia(h)) Falla("el punto " + x + "," + y + " es de " + Nombre(h));
@@ -71,7 +74,7 @@ public static class Guarda {
       for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) if ((7.5 - i) * (7.5 - i) + (7.5 - j) * (7.5 - j) > 49)
         for (int q = 0; q < 4; q++) {
           int x = (q & 1) == 0 ? i : m.Width - 1 - i, y = (q & 2) == 0 ? j : m.Height - 1 - j;
-          m.SetPixel(x, y, m.GetPixel((q & 1) == 0 ? 9 : m.Width - 10, (q & 2) == 0 ? 9 : m.Height - 10));
+          m.SetPixel(x, y, (q & 2) == 0 ? m.GetPixel(m.Width / 2, 4) : m.GetPixel((q & 1) == 0 ? 9 : m.Width - 10, m.Height - 10));
         }
       Limpia(l, t, d, b); m.Save(ruta);
     }
