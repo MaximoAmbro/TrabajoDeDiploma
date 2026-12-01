@@ -1,4 +1,4 @@
-﻿param([string]$Clon='C:\EA\g',[string]$Salida='C:\EA\seg\escritorio.csv',[string[]]$Roles=@('pre','cli','org','adm'))
+﻿param([string]$Clon='<TRABAJO>\g',[string]$Salida='<TRABAJO>\seg\escritorio.csv',[string[]]$Roles=@('pre','cli','org','adm'))
 # Convenciones de escritorio por pantalla: foco inicial, recorrido con Tab, tamano minimo, maximizar y restaurar,
 # blancos de menos de 24 px, controles sin nombre para UI Automation y Esc.
 . "$PSScriptRoot\Comun.ps1"; $env:EA_CLON=$Clon
@@ -30,10 +30,10 @@ function Medir($nombre,[bool]$tamano=$true){
 function Ir($n,$y,$accion){ try { if((Nom) -notmatch '(^| / )(Mi cuenta|Organizador|Administración de plataforma)$' -or (Nom) -match 'Eventos del local|Mis locales'){ Entrar $script:m1 $script:c1 }; IrMenu $y; if($accion){ & $accion } ; Medir $n; $a=Nom; Teclas '{ESC}'; Start-Sleep 2; "   Esc: $a -> $(Nom)" } catch { "FALLO ir ${n}: $($_.Exception.Message)"; if("$($_.Exception.InnerException.Message)$($_.Exception.Message)" -match 'ESCRITORIO: (actividad|hubo|al frente|hay un)'){ throw } } }
 try {
 if($Roles -contains 'pre'){ Nueva; Medir 'Bienvenida'; Pulsar 'Iniciar sesión Ya tengo una cuenta.' 0 3; Medir 'Acceso'; Pulsar '¿La olvidaste?' 0 3; Medir 'Recuperar'; Teclas '{ESC}'; Start-Sleep 2; Pulsar 'Crear una' 0 3; Medir 'Alta' }
-if($Roles -contains 'cli'){ $script:m1='plata@eventaura.com'; $script:c1='Cliente123'; Entrar 'plata@eventaura.com' 'Cliente123'; Medir 'Cliente inicio'; Ir 'Catalogo' 179; Ir 'Ficha' 179 { Boton 'Ver entradas' 3 }; Ir 'Mis entradas' 251; Ir 'Mi suscripcion' 291; Ir 'Solicitar Organizador' 363; Ir 'Cambiar contrasena' 403
+if($Roles -contains 'cli'){ $script:m1='plata@eventaura.com'; $script:c1='<CLAVE>'; Entrar 'plata@eventaura.com' '<CLAVE>'; Medir 'Cliente inicio'; Ir 'Catalogo' 179; Ir 'Ficha' 179 { Boton 'Ver entradas' 3 }; Ir 'Mis entradas' 251; Ir 'Mi suscripcion' 291; Ir 'Solicitar Organizador' 363; Ir 'Cambiar contrasena' 403
   Armador; Medir 'Armador'; Pago; Medir 'Pago' }
-if($Roles -contains 'org'){ $script:m1='organizador@eventaura.com'; $script:c1='Cliente123'; Entrar 'organizador@eventaura.com' 'Cliente123'; Medir 'Organizador inicio'; Ir 'Mis locales' 187; Ir 'Eventos del local' 187 { Boton 'Ver eventos' 3 }; Ir 'Registrar local' 227; Ir 'Control de ingreso' 299; Ir 'Listas de espera' 339; Ir 'Reportes org' 411
-  Entrar 'organizador@eventaura.com' 'Cliente123'; IrMenu 187; Boton 'Ver eventos' 3; Boton 'Agregar evento' 3; Medir 'Agregar evento'; Teclas '{ESC}'; Start-Sleep 2; Boton 'Administrar evento' 3; Medir 'Administrar evento'; Boton 'Agregar sector' 3; Medir 'Agregar sector' }
-if($Roles -contains 'adm'){ $script:m1='admin@eventaura.com'; $script:c1='Admin1234'; Entrar 'admin@eventaura.com' 'Admin1234'; Medir 'Panel de plataforma'; Ir 'Reportes globales' 187; Ir 'Crear administrador' 227; Ir 'Auditoria' 267; Ir 'Solicitudes' 339; Ir 'Eventos en revision' 379 }
+if($Roles -contains 'org'){ $script:m1='organizador@eventaura.com'; $script:c1='<CLAVE>'; Entrar 'organizador@eventaura.com' '<CLAVE>'; Medir 'Organizador inicio'; Ir 'Mis locales' 187; Ir 'Eventos del local' 187 { Boton 'Ver eventos' 3 }; Ir 'Registrar local' 227; Ir 'Control de ingreso' 299; Ir 'Listas de espera' 339; Ir 'Reportes org' 411
+  Entrar 'organizador@eventaura.com' '<CLAVE>'; IrMenu 187; Boton 'Ver eventos' 3; Boton 'Agregar evento' 3; Medir 'Agregar evento'; Teclas '{ESC}'; Start-Sleep 2; Boton 'Administrar evento' 3; Medir 'Administrar evento'; Boton 'Agregar sector' 3; Medir 'Agregar sector' }
+if($Roles -contains 'adm'){ $script:m1='admin@eventaura.com'; $script:c1='<CLAVE>'; Entrar 'admin@eventaura.com' '<CLAVE>'; Medir 'Panel de plataforma'; Ir 'Reportes globales' 187; Ir 'Crear administrador' 227; Ir 'Auditoria' 267; Ir 'Solicitudes' 339; Ir 'Eventos en revision' 379 }
 } catch { "PARO: $($_.Exception.Message) / $($_.Exception.InnerException.Message) en $($_.InvocationInfo.ScriptLineNumber)" }
 Cerrar-Propios $B

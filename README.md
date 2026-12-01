@@ -86,7 +86,7 @@ la ruta.
 ### 4. Apuntar la aplicación a tu servidor
 
 La cadena de conexión del repositorio apunta a la instancia de Máximo
-(`DESKTOP-5QSNMRE\AMBROMSSQLSERVER`). **Si tu instancia es otra**, después de compilar abrí
+(`<INSTANCIA>`). **Si tu instancia es otra**, después de compilar abrí
 `Visual\bin\Debug\Visual.exe.config` con el Bloc de notas y, en `connectionString`, cambiá
 `Data Source=` por tu instancia (por ejemplo `.\SQLEXPRESS`). No edites `Visual/App.config`:
 guarda la configuración de cada máquina y no se publica (ver `CLAUDE.md`).

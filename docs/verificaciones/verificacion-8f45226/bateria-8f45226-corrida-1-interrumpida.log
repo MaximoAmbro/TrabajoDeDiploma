@@ -3,15 +3,15 @@ HEAD 8f452266a9a40ed06a4ab936124a1eb2932087e4
 inicio 2026-12-01 13:08:07
 
   Determinando los proyectos que se van a restaurar...
-C:\EA\n4\Visual\Visual.csproj : warning NU1903: El paquete "System.Security.Cryptography.Pkcs" 8.0.1 tiene una vulnerabilidad de gravedad high conocida, https://github.com/advisories/GHSA-846f-f764-76mx [C:\EA\n4\SistemaEntradas.sln]
-C:\EA\n4\Visual\Visual.csproj : warning NU1902: El paquete "System.Security.Cryptography.Pkcs" 8.0.1 tiene una vulnerabilidad de gravedad moderate conocida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [C:\EA\n4\SistemaEntradas.sln]
+<TRABAJO>\n4\Visual\Visual.csproj : warning NU1903: El paquete "System.Security.Cryptography.Pkcs" 8.0.1 tiene una vulnerabilidad de gravedad high conocida, https://github.com/advisories/GHSA-846f-f764-76mx [<TRABAJO>\n4\SistemaEntradas.sln]
+<TRABAJO>\n4\Visual\Visual.csproj : warning NU1902: El paquete "System.Security.Cryptography.Pkcs" 8.0.1 tiene una vulnerabilidad de gravedad moderate conocida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [<TRABAJO>\n4\SistemaEntradas.sln]
   4 de 5 proyectos están actualizados para la restauración.
-  Entidades -> C:\EA\n4\Entidade\bin\Debug\netstandard2.0\Entidades.dll
-  Datos -> C:\EA\n4\Datos\bin\Debug\netstandard2.0\Datos.dll
-  Repositorio -> C:\EA\n4\Repo\bin\Debug\netstandard2.0\Repositorio.dll
-  Visual -> C:\EA\n4\Visual\bin\Debug\Visual.exe
-  Pruebas -> C:\EA\n4\Pruebas\bin\Debug\net48\Pruebas.dll
-Servidor de las pruebas: .\SQLEXPRESS
+  Entidades -> <TRABAJO>\n4\Entidade\bin\Debug\netstandard2.0\Entidades.dll
+  Datos -> <TRABAJO>\n4\Datos\bin\Debug\netstandard2.0\Datos.dll
+  Repositorio -> <TRABAJO>\n4\Repo\bin\Debug\netstandard2.0\Repositorio.dll
+  Visual -> <TRABAJO>\n4\Visual\bin\Debug\Visual.exe
+  Pruebas -> <TRABAJO>\n4\Pruebas\bin\Debug\net48\Pruebas.dll
+Servidor de las pruebas: <INSTANCIA>
 Versión 17.14.0 (x64) de VSTest
 
 Iniciando la ejecución de pruebas, espere...
@@ -204,13 +204,13 @@ Iniciando la ejecución de pruebas, espere...
   Mensaje de error:
    Error de Assert.IsTrue. Primer plano ajeno a EventAura. No se envio ninguna entrada.
   Seguimiento de la pila:
-     en Pruebas.PruebasInteraccionPantallas.ExigirVentanaEventAura(Form objetivo) en C:\EA\n4\Pruebas\PruebasInteraccionPantallas.cs:línea 408
-   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass17_0.<CP405_EscapeAltaRestituyeAcceso>b__0() en C:\EA\n4\Pruebas\PruebasInteraccionPantallas.cs:línea 461
-   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\n4\Pruebas\InterfazGrupoA.cs:línea 30
+     en Pruebas.PruebasInteraccionPantallas.ExigirVentanaEventAura(Form objetivo) en <TRABAJO>\n4\Pruebas\PruebasInteraccionPantallas.cs:línea 408
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass17_0.<CP405_EscapeAltaRestituyeAcceso>b__0() en <TRABAJO>\n4\Pruebas\PruebasInteraccionPantallas.cs:línea 461
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en <TRABAJO>\n4\Pruebas\InterfazGrupoA.cs:línea 30
 --- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
    en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
-   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\n4\Pruebas\InterfazGrupoA.cs:línea 46
-   en Pruebas.PruebasInteraccionPantallas.CP405_EscapeAltaRestituyeAcceso(Boolean respaldo) en C:\EA\n4\Pruebas\PruebasInteraccionPantallas.cs:línea 443
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <TRABAJO>\n4\Pruebas\InterfazGrupoA.cs:línea 46
+   en Pruebas.PruebasInteraccionPantallas.CP405_EscapeAltaRestituyeAcceso(Boolean respaldo) en <TRABAJO>\n4\Pruebas\PruebasInteraccionPantallas.cs:línea 443
 
   Correctas CP-405: Esc en respaldo de alta vuelve al acceso [648 ms]
   Correctas CP-408: Cerrar Mi cuenta desde cualquier seccion termina el proceso [12 s]
@@ -446,7 +446,7 @@ Iniciando la ejecución de pruebas, espere...
   Correctas CP-368: Aviso de correo no verificado desplaza el catálogo sin cubrir filtros [277 ms]
 
 powershell.exe : No se pudo ejecutar la serie de pruebas.
-En C:\EA\carga\Cola.ps1: 15 Carácter: 5
+En <TRABAJO>\carga\Cola.ps1: 15 Carácter: 5
 +     & powershell @args2 2>&1 | Out-File $salida -Append -Encoding utf ...
 +     ~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException

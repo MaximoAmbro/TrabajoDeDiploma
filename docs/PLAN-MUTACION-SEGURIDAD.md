@@ -259,7 +259,7 @@ Quedan «a confirmar» solo porque todavía no se corrieron: el código ya está
 2. **Configuración local:** copiar el `Pruebas/App.config` de JC a la copia. La copia nunca se
    commitea.
    - **Por qué es imprescindible:** el árbol de trabajo nace del commit, y en el commit la cadena
-     es la de Máximo: `Data Source=DESKTOP-5QSNMRE\AMBROMSSQLSERVER; Initial
+     es la de Máximo: `Data Source=<INSTANCIA>; Initial
      Catalog=BddEventAura_Pruebas` (leído el 14/11 con `git show HEAD:Pruebas/App.config`).
      `skip-worktree` protege solo el archivo del árbol principal, no la copia.
    - **Qué pasaría sin el paso:** lo más probable es que la conexión falle, porque esa máquina no

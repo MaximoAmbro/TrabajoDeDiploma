@@ -19,14 +19,14 @@
    cuentas sin PBKDF2 = 0
    iteraciones = 310000
    cuentas con el hash y la sal de otra = 69
-   clave «Cliente123» = ACEPTADA, puntaje 4
-   clave «Admin1234» = ACEPTADA, puntaje 4
+   clave «<CLAVE>» = ACEPTADA, puntaje 4
+   clave «<CLAVE>» = ACEPTADA, puntaje 4
    clave «Password1» = ACEPTADA, puntaje 4
    clave «Abcdefg1» = ACEPTADA, puntaje 4
    clave «12345678a» EXC RN-47: La contraseña no alcanza la fortaleza mínima. Sumá variedad de mayúsculas, minúsculas, números o símbolos.
    clave «aaaaaaa1» EXC RN-47: La contraseña no alcanza la fortaleza mínima. Sumá variedad de mayúsculas, minúsculas, números o símbolos.
    clave «Aaaaaaa1» = ACEPTADA, puntaje 4
    clave «Eventaura1» = ACEPTADA, puntaje 4
-   clave «Rosario#Demo2026» = ACEPTADA, puntaje 5
+   clave «<CLAVE>» = ACEPTADA, puntaje 5
 
 rechazadas 0  PASAN 0

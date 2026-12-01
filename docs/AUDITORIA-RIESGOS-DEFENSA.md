@@ -44,7 +44,7 @@ sobre el `Visual.exe` real, con capturas de pantalla y el registro
 | 1.3 | La base existe pero vacía (no se corrió `01`) | Igual que 1.1, sin espera. El cartel de «base desactualizada» **no** aparece: solo controla de la migración 04 en adelante | **EJECUTADO** | Ídem |
 | 1.4 | El usuario de Windows no tiene permiso en SQL Server (autenticación integrada) | Igual que 1.2: la excepción es la misma | **DEDUCIDO** | En la hoja: correr un `SELECT` en la base con ese usuario antes de abrir la aplicación |
 | 1.5 | Falta `Visual.exe.config` | La pantalla de inicio sale sin mensaje y con la contraseña a la vista. Al entrar, «Ocurrió un error inesperado…», no el mensaje de la base | **EJECUTADO** | Llevar la carpeta entera |
-| 1.6 | La cadena apunta a la PC de Máximo (el `App.config` del repositorio dice `DESKTOP-5QSNMRE\AMBROMSSQLSERVER`) | Como 1.1 | **CÓDIGO** | En la hoja: editar `Visual.exe.config` con el nombre de la instancia de la PC de la defensa |
+| 1.6 | La cadena apunta a la PC de Máximo (el `App.config` del repositorio dice `<INSTANCIA>`) | Como 1.1 | **CÓDIGO** | En la hoja: editar `Visual.exe.config` con el nombre de la instancia de la PC de la defensa |
 | 1.7 | SQL Server 2016 o anterior | El reporte RPT-02 usa `STRING_AGG` (SQL Server 2017 o posterior). El panel del Administrador corre los cinco reportes al entrar, así que fallaría ahí con el mensaje de la base | **CÓDIGO**. Solo está probado sobre 2022 (16.0.1000.6) | En la hoja: SQL Server 2017 o posterior, o LocalDB 2017 o posterior con `(localdb)\MSSQLLocalDB` |
 
 ## 2. La base

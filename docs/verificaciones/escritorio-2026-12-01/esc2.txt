@@ -1,5 +1,5 @@
 ﻿arranca 13:33:26
-clon C:\EA\n4
+clon <TRABAJO>\n4
 Locales tras nada | foco  [ControlType.Document] «EventAura» id=RootWebArea | Esc: Mis locales -> Organizador
 Locales tras tab26 | foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Ver eventos» id=16257570 | Esc: Mis locales -> Organizador
 Locales tras tab3 | foco  [ControlType.Edit] «Nombre del local Fila 0, Sin orden.» id=4251442863 | Esc: Mis locales -> Organizador

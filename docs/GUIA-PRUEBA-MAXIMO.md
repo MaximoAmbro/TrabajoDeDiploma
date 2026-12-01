@@ -30,7 +30,7 @@ cambiá `Community` por la tuya. Requisitos y detalles, en el `README.md`.
 
 ## 3. Armar la base y apuntar la aplicación
 
-Cambiá `.\SQLEXPRESS` por tu instancia (la de Máximo es `DESKTOP-5QSNMRE\AMBROMSSQLSERVER`):
+Cambiá `.\SQLEXPRESS` por tu instancia (la de tu PC; la de Máximo está en `Visual/App.config`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1 -Servidor '.\SQLEXPRESS'

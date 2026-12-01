@@ -1,8 +1,8 @@
-﻿. "$PSScriptRoot\Comun.ps1"; $env:EA_CLON='C:\EA\g'
+﻿. "$PSScriptRoot\Comun.ps1"; $env:EA_CLON='<TRABAJO>\g'
 $log="$env:LOCALAPPDATA\EventAura\errores.log"
 try {
  Sql "UPDATE Parametros SET Valor='2' WHERE Clave='SESION_INACTIVIDAD_MIN'; UPDATE Parametros SET Valor='30' WHERE Clave='SESION_AVISO_SEG'"
- foreach($c in @(@('plata@eventaura.com','Cliente123'),@('organizador@eventaura.com','Cliente123'),@('admin@eventaura.com','Admin1234'))){
+ foreach($c in @(@('plata@eventaura.com','<CLAVE>'),@('organizador@eventaura.com','<CLAVE>'),@('admin@eventaura.com','<CLAVE>'))){
   Entrar $c[0] $c[1]; $ini=Get-Date; $n="$(Nom)"; $aviso=''
   while(((Get-Date)-$ini).TotalSeconds -lt 150){ Start-Sleep 5; $p.Refresh(); if($p.HasExited){ break }; $t=Nom; if($t -ne $n){ break }; if(-not $aviso){ try { $aviso=((Ver 60) -match 'inactividad') -join ' ' } catch {} } }
   $p.Refresh(); "$($c[0]): a los $([int]((Get-Date)-$ini).TotalSeconds) s; aviso: $aviso; proceso terminado=$($p.HasExited); ventanas: $(if(-not $p.HasExited){Nom})"

@@ -11,7 +11,7 @@ El repositorio es público. Claude Code miró cada imagen y buscó en el histori
 
 ## 2. Otra cosa que sí estaba publicada
 **Catorce capturas mostraban el escritorio completo** (diez de `carga-2026-11-27/antes`, en `6207f1b`, y cuatro `rn52-*` de `guion-2026-11-27`, en `492513e`):
-las terminales de Claude Code y de Codex con su texto, la barra de tareas con los programas abiertos y la ruta `C:\Users\JUANCR~1`. Se leyeron seis a
+las terminales de Claude Code y de Codex con su texto, la barra de tareas con los programas abiertos y la ruta `%USERPROFILE%`. Se leyeron seis a
 tamaño completo y las otras ocho en miniatura: son comandos y mensajes de trabajo del proyecto. No se vieron contraseñas, correos personales ni mensajes de
 terceros. **Siguen en el historial de git** (los commits viejos); en la rama ya no están.
 
@@ -23,7 +23,7 @@ terceros. **Siguen en el historial de git** (los commits viejos); en la rama ya 
 | Aviso de la barra de tareas sobre la ventana («Grupo \| Claude…», «Acceso Rápido - Opera») y franjas | 16 | Recorte de abajo y de los bordes |
 | Franjas de 1 a 7 px con otra ventana detrás (texto de terminal), borde invisible de Windows | 169 | Recorte de los bordes y esquinas rellenas |
 | Borde de 1 px y esquinas, con restos de texto de otra ventana en algunas; incluye 49 de las 50 del documento | 97 | Recorte de 2 px y esquinas rellenas |
-| Ruta con el usuario de Windows (`C:\Users\JUAN CRUZ`), dentro de la aplicación | 3 (contadas arriba) | Renglón tapado |
+| Ruta con el usuario de Windows (`%USERPROFILE%`), dentro de la aplicación | 3 (contadas arriba) | Renglón tapado |
 | Sin nada ajeno | 52 | Sin cambios |
 
 Miradas: **348** en `docs/` (246 de `docs/verificaciones/`, 50 del documento y 52 de otras), **35** diagramas, **656** fuera de `docs/`. Modificadas: **296**.
