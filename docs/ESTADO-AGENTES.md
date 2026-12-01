@@ -28,7 +28,7 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 | **Claude Code** | Verificó `8f45226` ejecutando (T-117 a T-119 y el pulido cierran), 417 de 417, repitió los seis renglones del congelamiento, auditoría de seguridad y de escritorio, y la guía para probar `muestra-2`. **No creó `muestra-3`: hay dos P1** |
 | **JC** | Pasarle a Codex T-126 y T-120. Decidir T-128 (pagar un evento suspendido), T-133, el parámetro de T-123 y lo de base de datos de T-129 (SEG-22 y SEG-23). Revisar T-02. Hacer `docs/PROCEDIMIENTO-150.md`. Probar `muestra-2` con Máximo (`docs/GUIA-PRUEBA-MAXIMO.md`). Borrar `C:\EA` y los temporales. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
 | **Congelamiento** | `muestra-2` (`7cc5c99`), 15 sí y 0 no, con dos P1 encontrados después. `muestra-3`, pendiente de T-120 y T-126. Definitivo: **05/12** |
-| **Ramas** | `JC`, publicada en `origin/JC`; último tag, `muestra-2` |
+| **Ramas** | `JC`: lo posterior a `5f71ccc` (código de Codex y documentos) está **sin publicar**; el push iba con `muestra-3`. Último tag, `muestra-2` |
 
 ---
 
