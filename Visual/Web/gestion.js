@@ -104,14 +104,34 @@ function dibujarRevision(m) {
   app.replaceChildren(); const s = seccion("Revisión de eventos"); const layout = nodo("div", "revision"); const lista = nodo("div", "grilla");
   (m.eventos || []).forEach(e => { const b = nodo("button", "tarjeta seleccionable" + (e.id === m.seleccionado ? " activa" : "")); b.type = "button";
     b.addEventListener("click", () => enviar({ tipo: "revision", id: e.id })); b.append(nodo("strong", "dato", e.nombre), nodo("span", "secundario", e.fecha)); lista.append(b); });
-  if (!m.eventos || !m.eventos.length) lista.append(estadoVacio("No hay eventos pendientes de revisión.", "Actualizar", "actualizar"));
+  if (!m.eventos || !m.eventos.length) {
+    const vacio = estadoVacio("No hay eventos pendientes de revisión.", null, null);
+    const acciones = nodo("div", "accionesRevision");
+    const actualizar = nodo("button", "accion", "Actualizar");
+    actualizar.type = "button";
+    actualizar.addEventListener("click", () => enviar({ tipo: "actualizar" }));
+    const cerrar = nodo("button", "accion accion-neutra", "Cerrar");
+    cerrar.type = "button";
+    cerrar.id = "accion-revision-cerrar";
+    cerrar.addEventListener("click", () => enviar({ tipo: "cerrar" }));
+    acciones.append(actualizar, cerrar);
+    vacio.append(acciones);
+    s.append(vacio);
+    app.append(s);
+    return;
+  }
   const detalle = nodo("article", "tarjeta detalleRevision"); detalle.append(nodo("h3", "dato", m.nombre || "Elegí un evento"), nodo("p", "secundario", m.detalle || ""));
-  detalle.append(nodo("label", "campo", "Motivo del rechazo (obligatorio)")); const motivo = document.createElement("textarea"); motivo.value = m.motivo || "";
+  const etiqueta = nodo("label", "campo", "Motivo del rechazo (obligatorio)");
+  etiqueta.htmlFor = "motivo-revision";
+  const motivo = document.createElement("textarea");
+  motivo.id = etiqueta.htmlFor;
+  motivo.value = m.motivo || "";
+  detalle.append(etiqueta);
   motivo.addEventListener("input", () => enviar({ tipo: "motivoRevision", texto: motivo.value })); detalle.append(motivo);
   const acciones = nodo("div", "accionesRevision");
   [["Aprobar y publicar", "aprobar", "accion"], ["Rechazar y devolver", "rechazar", "accion accion-neutra"], ["Cerrar", "cerrar", "accion accion-neutra"]].forEach(([texto, accion, clase]) => {
     const b = nodo("button", clase, texto); b.id = "accion-revision-" + accion; b.type = "button"; b.disabled = accion !== "cerrar" && !m.seleccionado;
-    b.addEventListener("click", () => enviar({ tipo: "accionRevision", accion, id: m.seleccionado, motivo: motivo.value })); acciones.append(b);
+    b.addEventListener("click", () => enviar(accion === "cerrar" ? { tipo: "cerrar" } : { tipo: "accionRevision", accion, id: m.seleccionado, motivo: motivo.value })); acciones.append(b);
   });
   detalle.append(acciones); layout.append(lista, detalle); s.append(layout); app.append(s);
 }
