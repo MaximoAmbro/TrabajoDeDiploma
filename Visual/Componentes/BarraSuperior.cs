@@ -13,7 +13,8 @@ namespace Visual.Componentes
         public BarraSuperior()
         {
             InitializeComponent();
-            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             Font = Tema.Ayuda; BackColor = Tema.LateralFondo; ForeColor = Tema.LateralTexto;
             TabStop = false;
             AccessibleName = "EventAura";

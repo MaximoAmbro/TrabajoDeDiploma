@@ -1061,6 +1061,49 @@ namespace Pruebas
             });
         }
 
+        // CP-428: Windows debe borrar la identidad anterior cuando cambia de ancho la barra.
+        [TestMethod("CP-428: Cambiar el ancho de Organizador no deja dos identidades pintadas")]
+        public void CP428_IdentidadNoQuedaPintadaAlAgrandar()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                using (var menu = new Visual.frmMenuPropietario { IDUsuario = organizador.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    Rectangle area = Screen.FromControl(menu).WorkingArea;
+                    menu.Location = new Point(area.Left + 16, area.Top + 16);
+                    menu.ClientSize = new Size(1000, 720);
+                    ActivarVentana(menu);
+                    var barra = menu.Controls.OfType<Visual.Componentes.BarraSuperior>().Single();
+                    int izquierda = barra.Width - 240;
+                    barra.Refresh();
+                    menu.ClientSize = new Size(1200, 720);
+                    Application.DoEvents();
+                    using (var crecida = CapturarFranjaIdentidad(menu, barra, izquierda))
+                    {
+                        barra.Refresh();
+                        using (var repintada = CapturarFranjaIdentidad(menu, barra, izquierda))
+                        {
+                            bool igual = Enumerable.Range(0, crecida.Height).All(y =>
+                                Enumerable.Range(0, crecida.Width).All(x => crecida.GetPixel(x, y) == repintada.GetPixel(x, y)));
+                            Assert.IsTrue(igual, "La barra conserva píxeles que desaparecen recién al repintarla completa.");
+                        }
+                    }
+                }
+            });
+        }
+
+        private static Bitmap CapturarFranjaIdentidad(Form menu, Control barra, int izquierda)
+        {
+            ExigirVentanaEventAura(menu);
+            var bitmap = new Bitmap(220, barra.Height);
+            using (var grafico = Graphics.FromImage(bitmap))
+                grafico.CopyFromScreen(barra.PointToScreen(new Point(izquierda, 0)), Point.Empty, bitmap.Size);
+            return bitmap;
+        }
+
         // CP-421: el rótulo nativo reserva el alto de su fuente con descendentes.
         [TestMethod("CP-421: El título Reportes globales cabe entero en el shell")]
         public void CP421_TituloShellSinRecorte()
