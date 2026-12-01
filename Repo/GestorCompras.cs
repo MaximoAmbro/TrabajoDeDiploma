@@ -135,6 +135,16 @@ namespace Negocio
                 throw new ReglaNegocioException("RN-15",
                     "Venció el plazo de la reserva y se liberó el cupo. Volvé a armar la compra.");
             }
+            // RN-09: una reserva no habilita el cobro de un evento retirado de la venta.
+            var entradas = RepositorioEntradas.Instance.ObtenerPorCompra(actual.Id)
+                .Where(e => e.Estado == EstadoEntrada.Pendiente).ToList();
+            if (entradas.Count == 0 || entradas.Select(e => e.IdEvento).Distinct().Any(id =>
+                RepositorioEventos.Instance.ObtenerPorId(id)?.Estado != GestorEventos.EstadoPublicado))
+            {
+                Liberar(c);
+                throw new ReglaNegocioException("RN-09",
+                    "El evento ya no está disponible para la venta. Se liberó tu reserva y no se realizó ningún cobro.");
+            }
             if (!actual.ReservaVence.HasValue)
             {
                 // Reintento después de un rechazo: el cupo se había devuelto (RN-32).
@@ -170,9 +180,6 @@ namespace Negocio
                 return false;
             }
 
-            List<Entrada> entradas = RepositorioEntradas.Instance.ObtenerPorCompra(actual.Id)
-                .Where(e => e.Estado == EstadoEntrada.Pendiente)
-                .ToList();
             foreach (Entrada entrada in entradas)
             {
                 entrada.CodigoQR = GeneradorQR.Instance.NuevoCodigo();

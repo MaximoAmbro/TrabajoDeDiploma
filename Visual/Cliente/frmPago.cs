@@ -173,7 +173,7 @@ namespace Visual
                 tmrReserva.Stop();
                 procesandoPago = false;
                 btnPagar.Enabled = true;
-                cerrada = ex.Regla == "RN-15";
+                cerrada = ex.Regla == "RN-15" || ex.Regla == "RN-09";
                 Avisos.Regla("Pago", ex);
                 if (cerrada) Terminar(DialogResult.Abort);
                 else ActualizarModeloPago();

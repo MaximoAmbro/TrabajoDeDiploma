@@ -1015,6 +1015,52 @@ namespace Pruebas
             });
         }
 
+        // CP-427: suspender el evento durante la reserva debe impedir el pago y liberar el cupo.
+        [TestMethod("CP-427: Pago de evento suspendido no registra cobro y libera la reserva")]
+        public void CP427_ReservaDeEventoSuspendido()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var propietario = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(propietario, 25000m, 12);
+                int sector = evento.Sectores.Single().Id;
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var compra = GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 2, false), cliente);
+                int Reservadas() => Fake.Escalar<int>("SELECT CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", sector);
+                int Pagos() => Fake.Escalar<int>("SELECT COUNT(*) FROM Pagos WHERE ID_Compra=@Id", "@Id", compra.Id);
+                using (var pago = new Visual.frmPago { Compra = compra })
+                {
+                    InterfazGrupoA.Mostrar(pago);
+                    ActivarVentana(pago);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "No se abrió Pago.");
+                    Assert.AreEqual(2, Reservadas());
+                    Fake.ComoOrganizador(propietario);
+                    GestorEventos.Instance.Suspender(evento.Id);
+                    Fake.ComoCliente(cliente);
+                    ActivarVentana(pago);
+                    Esperar(() => GetForegroundWindow() == pago.Handle, "Pago debe quedar en primer plano.");
+                    void Escribir(string selector, string texto)
+                    {
+                        ClicWebReal(web, selector);
+                        foreach (char c in texto) EnviarTeclaReal((short)c, unicode: true);
+                    }
+                    var tarjeta = Fake.Tarjeta();
+                    Escribir("#titular", tarjeta.Titular);
+                    Escribir("#numero", tarjeta.Numero);
+                    Escribir("#vencimiento", tarjeta.Vencimiento);
+                    Escribir("#cvv", tarjeta.Cvv);
+                    ClicWebReal(web, "#pagar");
+                    Esperar(() => Reservadas() == 0 || Pagos() > 0, "Pago no respondió.");
+                    Assert.AreEqual(0, Pagos(), "Un evento suspendido no debe registrar cobros.");
+                    Assert.AreEqual(0, Reservadas());
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID=@Id AND ReservaVence IS NULL",
+                        "@Id", compra.Id));
+                }
+            });
+        }
+
         // CP-421: el rótulo nativo reserva el alto de su fuente con descendentes.
         [TestMethod("CP-421: El título Reportes globales cabe entero en el shell")]
         public void CP421_TituloShellSinRecorte()
