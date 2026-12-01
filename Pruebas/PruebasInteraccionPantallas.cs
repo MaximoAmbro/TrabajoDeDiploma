@@ -747,6 +747,8 @@ namespace Pruebas
                         {
                             var inicioWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(bienvenida, "bienvenidaWeb");
                             Esperar(() => inicioWeb.Visible && inicioWeb.Preparado, "No cargó la bienvenida.");
+                            bienvenida.Activate();
+                            Esperar(() => GetForegroundWindow() == bienvenida.Handle, "La bienvenida no tomó el primer plano.");
                             ClicWebReal(inicioWeb, "[data-destino=acceso]");
                             Esperar(() => Application.OpenForms.OfType<Visual.frmInicio>().Any(f => f.Visible),
                                 "La bienvenida no abrió el acceso.");
