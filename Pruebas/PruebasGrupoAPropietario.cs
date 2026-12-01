@@ -115,6 +115,12 @@ namespace Pruebas
                     while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
                     Assert.IsTrue(script.IsCompleted, "WebView2 debe responder la medida de la etiqueta.");
                     Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "La etiqueta de estado debe verse completa en la tarjeta.");
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "B2-EventosDelLocal");
+                    var etiquetas = web.EjecutarScriptAsync("(()=>{const tarjeta=document.querySelector('.eventos-local .tarjeta');return getComputedStyle(tarjeta).alignContent})()");
+                    var relojCss = System.Diagnostics.Stopwatch.StartNew();
+                    while (!etiquetas.IsCompleted && relojCss.ElapsedMilliseconds < 3000) Application.DoEvents();
+                    Assert.IsTrue(etiquetas.IsCompleted);
+                    Assert.AreEqual("\"start\"", etiquetas.Result, "Las etiquetas no deben estirarse al igualar el alto de las tarjetas.");
                     void Pulsar(string texto, Func<bool> resultado)
                     {
                         string selector = "Array.from(document.querySelectorAll('.acciones-gestion button'))";

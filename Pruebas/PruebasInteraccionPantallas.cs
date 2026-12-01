@@ -723,6 +723,9 @@ namespace Pruebas
                     Assert.AreEqual("true", Ejecutar(panel,
                         "(()=>{const a=document.querySelector('#app'),r=a.getBoundingClientRect();return !!a.querySelector('#accion-revision-aprobar')&&!!a.querySelector('#accion-revision-rechazar')&&!!a.querySelector('#accion-revision-cerrar')&&!!a.querySelector('textarea')&&r.height<=innerHeight})()"),
                         "Título de sección, motivo y acciones deben estar dentro del área web visible.");
+                    CapturarSiSeSolicito(form, "B3-Revision");
+                    Assert.AreEqual("\"pre-line\"", Ejecutar(panel, "getComputedStyle(document.querySelector('.detalleRevision p')).whiteSpace"),
+                        "El detalle debe conservar los saltos de linea enviados por el formulario.");
                     Assert.IsFalse(InterfazGrupoA.ControlDe<Button>(form, "btnCerrarRevision").Visible,
                         "Las acciones WinForms no deben quedar flotando debajo de la vista web.");
                 }
