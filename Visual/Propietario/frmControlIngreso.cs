@@ -75,10 +75,10 @@ namespace Visual
                 ultimoIngresoValido = resultado.Valido;
                 if (resultado.Motivo != MotivoIngreso.NoAutorizado) ActualizarContador();
                 txtCodigo.Clear();
-                ActualizarModeloIngreso();
-                txtCodigo.Focus();
+                ActualizarModeloIngreso(enfocarCodigo: true);
+                if (!ingresoWeb.Preparado) txtCodigo.Focus();
             }
-            catch (ReglaNegocioException ex) { Avisos.Regla("Control de ingreso", ex); ActualizarModeloIngreso(); }
+            catch (ReglaNegocioException ex) { Avisos.Regla("Control de ingreso", ex); ActualizarModeloIngreso(enfocarCodigo: true); }
         }
 
         private void AjustarWebIngreso()
@@ -103,12 +103,12 @@ namespace Visual
             if (web) ingresoWeb.BringToFront(); else avisoWeb.BringToFront();
         }
 
-        private void ActualizarModeloIngreso()
+        private void ActualizarModeloIngreso(bool enfocarCodigo = false)
         {
             var eventos = cmbEventos.Items.Cast<Evento>().Select(e => new { id = e.Id, nombre = e.Nombre }).ToArray();
             Evento seleccionado = cmbEventos.SelectedItem as Evento;
             ingresoWeb.Actualizar(new { vista = "controlIngreso", eventos, seleccionado = seleccionado?.Id,
-                codigo = txtCodigo.Text, resultado = lblResultado.Text,
+                codigo = txtCodigo.Text, enfocarCodigo, resultado = lblResultado.Text,
                 resultadoValido = ultimoIngresoValido, contador = lblContador.Text });
         }
 
