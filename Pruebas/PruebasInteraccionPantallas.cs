@@ -724,6 +724,97 @@ namespace Pruebas
             }
         }
 
+        // CP-413: RN-46 con WebView2 y el bucle principal real de WinForms.
+        [DataTestMethod]
+        [DataRow(true, DisplayName = "CP-413: Mouse y teclado en WebView2 mantienen la sesión")]
+        [DataRow(false, DisplayName = "CP-413: La inactividad vuelve al acceso y conserva el bucle principal")]
+        public void CP413_SesionInactivaEnAplicacion(bool usarWeb)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var sesion = GestorSesion.Instance;
+                Exception error = null;
+                bool termino = false;
+                using (var bienvenida = new Visual.frmBienvenida())
+                {
+                    var control = Activator.CreateInstance(typeof(Visual.ControlSesionInactiva), true);
+                    var reloj = (System.Windows.Forms.Timer)typeof(Visual.ControlSesionInactiva)
+                        .GetField("reloj", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(control);
+                    bienvenida.Shown += (s, e) => bienvenida.BeginInvoke((Action)(() =>
+                    {
+                        try
+                        {
+                            var inicioWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(bienvenida, "bienvenidaWeb");
+                            Esperar(() => inicioWeb.Visible && inicioWeb.Preparado, "No cargó la bienvenida.");
+                            ClicWebReal(inicioWeb, "[data-destino=acceso]");
+                            Esperar(() => Application.OpenForms.OfType<Visual.frmInicio>().Any(f => f.Visible),
+                                "La bienvenida no abrió el acceso.");
+                            var acceso = Application.OpenForms.OfType<Visual.frmInicio>().Single();
+                            var accesoWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
+                            Esperar(() => accesoWeb.Visible && accesoWeb.Preparado, "No cargó el acceso.");
+                            ClicWebReal(accesoWeb, "#mail");
+                            foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
+                            ClicWebReal(accesoWeb, "#contrasena");
+                            foreach (char c in "Cliente123") EnviarTeclaReal((short)c, unicode: true);
+                            ClicWebReal(accesoWeb, "#entrar");
+                            Esperar(() => Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
+                                "El acceso no abrió la cuenta de Cliente.");
+                            var menu = Application.OpenForms.OfType<Visual.frmMenuCliente>().Single(f => f.Visible);
+                            Assert.AreEqual(cliente.Id, sesion.UsuarioActual.Id);
+                            var eventos = InterfazGrupoA.ControlDe<Button>(menu, "btnEventos");
+                            ClicReal(eventos.PointToScreen(new Point(eventos.Width / 2, eventos.Height / 2)));
+                            Esperar(() => Descendientes(menu).OfType<Visual.Web.PanelWeb>()
+                                .Any(p => p.Name == "catalogoWeb" && p.Visible && p.Preparado), "No cargó el catálogo.");
+                            var catalogo = Descendientes(menu).OfType<Visual.Web.PanelWeb>().Single(p => p.Name == "catalogoWeb");
+                            var tiempo = Stopwatch.StartNew();
+                            Esperar(() => tiempo.ElapsedMilliseconds > 1200, "No se asentó el último input.");
+                            int minutos = GestorParametros.Instance.ObtenerEntero("SESION_INACTIVIDAD_MIN");
+                            if (usarWeb)
+                            {
+                                DateTime anterior = DateTime.Now.AddMinutes(-minutos).AddSeconds(3);
+                                sesion.RegistrarActividad(anterior);
+                                ClicWebReal(catalogo, "#catalogo");
+                                Esperar(() => sesion.UltimaActividadEl > anterior || !sesion.HaySesion,
+                                    "No se observó el clic real dentro de WebView2.");
+                                Assert.IsTrue(sesion.HaySesion, "El clic dentro del catálogo debe conservar la sesión.");
+                                anterior = sesion.UltimaActividadEl.Value;
+                                EnviarTeclaReal(0x09); // Tab dentro de WebView2.
+                                Esperar(() => sesion.UltimaActividadEl > anterior,
+                                    "Tab dentro del catálogo debe reiniciar el plazo.");
+                            }
+                            else
+                            {
+                                sesion.RegistrarActividad(DateTime.Now.AddMinutes(-minutos).AddSeconds(-1));
+                                Esperar(() => !sesion.HaySesion || bienvenida.IsDisposed, "No se cerró la sesión vencida.");
+                                Assert.IsFalse(bienvenida.IsDisposed, "Cerrar la bienvenida termina Application.Run.");
+                                Assert.IsTrue(Application.MessageLoop && !Process.GetCurrentProcess().HasExited,
+                                    "El proceso y su bucle principal deben seguir vivos.");
+                                Assert.IsFalse(sesion.HaySesion);
+                                var nuevoAcceso = Application.OpenForms.OfType<Visual.frmInicio>().SingleOrDefault(f => f.Visible);
+                                Assert.IsTrue(nuevoAcceso != null && acceso.IsDisposed && menu.IsDisposed,
+                                    "Debe quedar visible solo un acceso limpio.");
+                                Assert.IsTrue(Descendientes(nuevoAcceso).Any(c => c.Visible && c.Text.Contains("por inactividad")),
+                                    "El acceso debe mostrar el motivo del cierre.");
+                            }
+                            termino = true;
+                        }
+                        catch (Exception ex) { error = ex; }
+                        finally { Application.ExitThread(); }
+                    }));
+                    try { Application.Run(bienvenida); }
+                    finally
+                    {
+                        reloj.Stop();
+                        reloj.Dispose();
+                        sesion.Cerrar();
+                    }
+                }
+                if (error != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+                Assert.IsTrue(termino, "El bucle terminó antes de completar el recorrido.");
+            });
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()

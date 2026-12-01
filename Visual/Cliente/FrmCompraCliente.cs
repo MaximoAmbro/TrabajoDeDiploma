@@ -1077,7 +1077,7 @@ namespace Visual
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (e.CloseReason == CloseReason.UserClosing && !PaqueteVacio())
+            if (e.CloseReason == CloseReason.UserClosing && !ControlSesionInactiva.CerrandoPorInactividad && !PaqueteVacio())
             {
                 DialogResult respuesta = DialogoEventAura.Confirmar(this,
                     "Cerrar la compra", "Si cerrás la ventana se descarta el paquete que armaste. ¿Querés cerrar?",

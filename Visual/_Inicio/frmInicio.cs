@@ -159,9 +159,11 @@ namespace Visual
         {
             Padding = Padding.Empty;
             foreach (Control control in Controls)
-                if (control != _accesoWeb) control.Visible = false;
+                if (control != _accesoWeb && control.Name != ControlSesionInactiva.AvisoVencida)
+                    control.Visible = false;
             _accesoWeb.Visible = true;
             _accesoWeb.BringToFront();
+            Controls[ControlSesionInactiva.AvisoVencida]?.BringToFront();
         }
 
         private void MostrarRespaldoAcceso()

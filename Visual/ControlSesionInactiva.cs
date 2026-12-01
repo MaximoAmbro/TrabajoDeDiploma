@@ -1,19 +1,40 @@
 using System;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Negocio;
 
 namespace Visual
 {
-    internal sealed class ControlSesionInactiva : IMessageFilter
+    internal sealed class ControlSesionInactiva
     {
         private static ControlSesionInactiva instancia;
         private readonly Timer reloj = new Timer { Interval = 1000 };
         private bool avisoMostrado;
+        private uint ultimaEntrada;
+        private readonly uint idProceso;
+
+        private const string AvisoPrevio = "avisoVencimientoSesion";
+        internal const string AvisoVencida = "avisoSesionVencida";
+        internal static bool CerrandoPorInactividad { get; private set; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct UltimoInput { public uint Tamano; public uint Instante; }
+
+        [DllImport("user32.dll")]
+        private static extern bool GetLastInputInfo(ref UltimoInput entrada);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr ventana, out uint proceso);
 
         private ControlSesionInactiva()
         {
-            Application.AddMessageFilter(this);
+            using (var proceso = System.Diagnostics.Process.GetCurrentProcess())
+                idProceso = (uint)proceso.Id;
+            LeerInput();
             reloj.Tick += (s, e) => Revisar();
             reloj.Start();
         }
@@ -23,38 +44,69 @@ namespace Visual
             if (instancia == null) instancia = new ControlSesionInactiva();
         }
 
-        public bool PreFilterMessage(ref Message m)
+        private bool LeerInput()
         {
-            if (m.Msg == 0x0200 || m.Msg == 0x0201 || m.Msg == 0x0204 || m.Msg == 0x0100 || m.Msg == 0x0101)
-            {
-                GestorSesion.Instance.RegistrarActividad();
-                avisoMostrado = false;
-            }
-            return false;
+            var entrada = new UltimoInput { Tamano = (uint)Marshal.SizeOf(typeof(UltimoInput)) };
+            if (!GetLastInputInfo(ref entrada) || entrada.Instante == ultimaEntrada) return false;
+            ultimaEntrada = entrada.Instante;
+            return true;
         }
 
         private void Revisar()
         {
+            if (CerrandoPorInactividad) return;
             var sesion = GestorSesion.Instance;
-            var ventana = Application.OpenForms.Cast<Form>().FirstOrDefault(f => !f.IsDisposed && f.Visible);
+            IntPtr activa = GetForegroundWindow();
+            var ventanas = Application.OpenForms.Cast<Form>().Where(f => !f.IsDisposed && f.Visible).ToArray();
+            var ventana = ventanas.FirstOrDefault(f => f.IsHandleCreated && f.Handle == activa)
+                ?? ventanas.FirstOrDefault();
+            if (LeerInput() && GetWindowThreadProcessId(activa, out uint proceso) != 0 && proceso == idProceso)
+            {
+                sesion.RegistrarActividad();
+                if (avisoMostrado)
+                    foreach (var abierta in ventanas)
+                        abierta.Controls[AvisoPrevio]?.Dispose();
+                avisoMostrado = false;
+            }
             if (sesion.UsuarioActual == null || ventana == null) { avisoMostrado = false; return; }
             DateTime ahora = DateTime.Now;
             if (sesion.DebeCerrarPorInactividad(ahora))
             {
-                sesion.Cerrar();
-                avisoMostrado = false;
-                var login = Application.OpenForms.Cast<Form>().OfType<frmInicio>().FirstOrDefault();
-                if (login == null) { login = new frmInicio(); login.Show(); } else { login.Show(); login.BringToFront(); }
-                foreach (Form form in Application.OpenForms.Cast<Form>().Where(f => f != login).ToArray()) form.Close();
-                AvisosEnPantalla.Mostrar(login ?? Application.OpenForms.Cast<Form>().FirstOrDefault(), "Cerramos tu sesión por inactividad. Volvé a ingresar para seguir.", true);
+                VolverAlAcceso(sesion);
                 return;
             }
             if (!avisoMostrado && sesion.DebeAvisarInactividad(ahora))
             {
                 avisoMostrado = true;
                 int segundos = GestorParametros.Instance.ObtenerEntero("SESION_AVISO_SEG");
-                AvisosEnPantalla.Mostrar(ventana, "Tu sesión se cerrará por inactividad dentro de " + segundos + " segundos. Usá la pantalla para continuar.");
+                AvisosEnPantalla.Mostrar(ventana, "Tu sesión se cerrará por inactividad dentro de " + segundos +
+                    " segundos. Usá la pantalla para continuar.", duracionMs: segundos * 1000, nombreAviso: AvisoPrevio);
             }
+        }
+
+        private void VolverAlAcceso(GestorSesion sesion)
+        {
+            var abiertas = Application.OpenForms.Cast<Form>().ToArray();
+            var bienvenida = abiertas.OfType<frmBienvenida>().FirstOrDefault();
+            var acceso = new frmInicio { Retorno = bienvenida };
+            CerrandoPorInactividad = true;
+            try
+            {
+                acceso.Show();
+                if (bienvenida != null) bienvenida.Hide();
+                foreach (var formulario in abiertas.OfType<FormularioEventAura>())
+                    formulario.Retorno = null;
+                foreach (var formulario in abiertas.Reverse())
+                    if (formulario != bienvenida && !formulario.IsDisposed) formulario.Close();
+            }
+            finally
+            {
+                sesion.Cerrar();
+                avisoMostrado = false;
+                CerrandoPorInactividad = false;
+            }
+            AvisosEnPantalla.Mostrar(acceso, "Cerramos tu sesión por inactividad. Volvé a ingresar para seguir.",
+                error: true, duracionMs: 10000, nombreAviso: AvisoVencida);
         }
     }
 }
