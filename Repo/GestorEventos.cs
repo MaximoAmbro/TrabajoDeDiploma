@@ -92,7 +92,7 @@ namespace Negocio
             List<Sector> sectores = RepositorioSectores.Instance.ObtenerPorEvento(idEvento);
             if (!sectores.Any(s => s != null && s.Capacidad > 0))
                 throw new ReglaNegocioException("RN-06", "No se puede publicar el evento: necesita al menos un sector con capacidad mayor que cero.");
-            VerificarCapacidadLocal(evento.IdLocal, 0, sectores.Sum(s => s.Capacidad));
+            VerificarCapacidadLocal(evento.IdLocal, 0, sectores.Sum(s => (long)s.Capacidad));
             string nuevoEstado = RepositorioEventos.Instance.OrganizadorYaTuvoEventoAprobado(GestorSesion.Instance.UsuarioActual.Id)
                 ? EstadoPublicado : EstadoEnRevision;
             if (!RepositorioEventos.Instance.ActualizarEstadoSiEs(idEvento, EstadoBorrador, nuevoEstado))
@@ -205,9 +205,9 @@ namespace Negocio
         }
 
         // RN-07
-        public int CapacidadTotal(int idEvento)
+        public long CapacidadTotal(int idEvento)
         {
-            return Sectores(idEvento).Sum(s => s.Capacidad);
+            return Sectores(idEvento).Sum(s => (long)s.Capacidad);
         }
 
         // RN-09: solo eventos Publicado con fecha posterior a la actual. Borrador y Suspendido
@@ -281,7 +281,7 @@ namespace Negocio
             }
             RequerirEventoPropio(idEvento);
             List<Sector> actuales = Sectores(idEvento);
-            VerificarCapacidadLocal(evento.IdLocal, actuales.Sum(x => x.Capacidad), s.Capacidad);
+            VerificarCapacidadLocal(evento.IdLocal, actuales.Sum(x => (long)x.Capacidad), s.Capacidad);
 
             s.IdEvento = idEvento;
             // Cargar un sector nunca publica: la transición es explícita por RN-06.
@@ -323,7 +323,7 @@ namespace Negocio
 
         // RN-38: la suma de capacidades de los sectores no supera la capacidad del local.
         // Si en el futuro se modifica la capacidad de un sector, pasar como ocupada la suma sin ese sector.
-        private static void VerificarCapacidadLocal(int idLocal, int capacidadOcupada, int capacidadNueva)
+        private static void VerificarCapacidadLocal(int idLocal, long capacidadOcupada, long capacidadNueva)
         {
             Local local = RepositorioLocales.Instance.ObtenerPorId(idLocal);
             if (local == null)
@@ -332,7 +332,7 @@ namespace Negocio
             }
             if (capacidadOcupada + capacidadNueva > local.Capacidad)
             {
-                int disponible = Math.Max(0, local.Capacidad - capacidadOcupada);
+                long disponible = Math.Max(0L, local.Capacidad - capacidadOcupada);
                 throw new ReglaNegocioException("RN-38",
                     $"La capacidad de los sectores superaría la del local ({local.Capacidad}). " +
                     $"Capacidad disponible para este evento: {disponible}.");
@@ -400,6 +400,8 @@ namespace Negocio
             {
                 throw new ArgumentException("La capacidad y el precio del sector no pueden ser negativos.");
             }
+            if (s.Capacidad > GestorLocales.CapacidadMaxima)
+                throw new ReglaNegocioException("RN-38", GestorLocales.MensajeCapacidadMaxima);
         }
 
     }

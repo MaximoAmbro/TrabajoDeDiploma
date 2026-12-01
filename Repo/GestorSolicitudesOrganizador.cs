@@ -84,6 +84,8 @@ namespace Negocio
             if (!CuitValido(solicitud.Cuit)) throw new ReglaNegocioException("RN-52", "El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador.");
             if (!CbuAliasValido(solicitud.CbuAlias)) throw new ReglaNegocioException("RN-52", "Ingresá un CBU válido de 22 dígitos o un alias bancario de 6 a 20 caracteres.");
             if (solicitud.Capacidad <= 0) throw new ReglaNegocioException("RN-50", "La capacidad del local debe ser mayor que cero.");
+            if (solicitud.Capacidad > GestorLocales.CapacidadMaxima)
+                throw new ReglaNegocioException("RN-50", GestorLocales.MensajeCapacidadMaxima);
             if (solicitud.Documentacion == null || solicitud.Documentacion.Length == 0 || solicitud.Documentacion.Length > 512 * 1024 || !CabeceraImagenValida(solicitud.Documentacion))
                 throw new ReglaNegocioException("RN-52", "Adjuntá una imagen PNG o JPEG válida, comprimida y de hasta 512 KB.");
             var codigo = RepositorioCodigosCorreo.Instance.Ultimo(usuario.Id, GestorCodigosCorreo.PropositoTelefonoOrganizador);
@@ -114,6 +116,9 @@ namespace Negocio
             GestorSesion.Instance.RequerirAdministrador();
             if (string.IsNullOrWhiteSpace(motivo)) throw new ReglaNegocioException("RN-53", "Escribí el motivo de la aprobación.");
             if (motivo.Trim().Length > 200) throw new ReglaNegocioException("RN-53", "El motivo no puede superar los 200 caracteres.");
+            var solicitud = RepositorioSolicitudesOrganizador.Instance.Obtener(id);
+            if (solicitud != null && solicitud.Capacidad > GestorLocales.CapacidadMaxima)
+                throw new ReglaNegocioException("RN-50", GestorLocales.MensajeCapacidadMaxima);
             RepositorioSolicitudesOrganizador.Instance.Aprobar(id, GestorSesion.Instance.UsuarioActual.Id, motivo.Trim());
         }
 

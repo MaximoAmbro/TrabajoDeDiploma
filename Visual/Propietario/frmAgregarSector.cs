@@ -104,6 +104,12 @@ namespace Visual.Vendedor
                 ValidacionCampo.Mostrar(txtCapacidad, "Usá un número entero para la capacidad."); txtCapacidad.Focus();
                 return false;
             }
+            if (capacidad > GestorLocales.CapacidadMaxima)
+            {
+                ValidacionCampo.Mostrar(txtCapacidad, GestorLocales.MensajeCapacidadMaxima);
+                txtCapacidad.Focus();
+                return false;
+            }
             decimal precio;
             string textoPrecio = txtPrecio.Text.Trim().Replace(',', '.');
             if (!decimal.TryParse(textoPrecio, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out precio))

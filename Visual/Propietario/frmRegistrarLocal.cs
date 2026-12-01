@@ -53,6 +53,13 @@ namespace Visual
                 return;
             }
 
+            if (capacidad > GestorLocales.CapacidadMaxima)
+            {
+                ValidacionCampo.Mostrar(txtCapacidad, GestorLocales.MensajeCapacidadMaxima);
+                txtCapacidad.Focus();
+                return;
+            }
+
             Local local = new Local
             {
                 Nombre = txtNombre.Text,
@@ -69,7 +76,7 @@ namespace Visual
                 if (ex.Message.IndexOf("nombre", StringComparison.OrdinalIgnoreCase) >= 0)
                     ValidacionCampo.Mostrar(txtNombre, "Escribí el nombre del local.");
                 else if (ex.Message.IndexOf("capacidad", StringComparison.OrdinalIgnoreCase) >= 0)
-                    ValidacionCampo.Mostrar(txtCapacidad, "La capacidad no puede ser negativa.");
+                    ValidacionCampo.Mostrar(txtCapacidad, ex.Message);
                 else Avisos.Informativo(this, ex.Message);
                 return;
             }

@@ -42,9 +42,9 @@ namespace Datos
                 "       SUM(en.CantidadVendida * en.Precio) " +
                 "         / NULLIF(SUM(en.CantidadVendida), 0) AS TicketPromedio, " +
                 "       CAST(100.0 * ISNULL(SUM(en.CantidadVendida), 0) " +
-                "         / NULLIF((SELECT SUM(s.Capacidad) FROM Sectores s WHERE s.EventoID = e.ID), 0) " +
+                "         / NULLIF((SELECT SUM(CONVERT(bigint, s.Capacidad)) FROM Sectores s WHERE s.EventoID = e.ID), 0) " +
                 "         AS DECIMAL(5,1)) AS PorcOcupacion, " +
-                "       ISNULL((SELECT SUM(s.Capacidad) FROM Sectores s WHERE s.EventoID = e.ID), 0) AS Capacidad " +
+                "       ISNULL((SELECT SUM(CONVERT(bigint, s.Capacidad)) FROM Sectores s WHERE s.EventoID = e.ID), 0) AS Capacidad " +
                 "FROM   Eventos e " +
                 "LEFT JOIN Entradas en ON en.ID_Evento = e.ID AND en.Estado = 'Confirmada' " +
                 "WHERE  e.Fecha BETWEEN @Desde AND @Hasta " +
@@ -190,7 +190,7 @@ namespace Datos
                 "    SELECT e.Nombre AS Evento, " +
                 "           CAST(CASE WHEN " + RepositorioEventos.CondicionAgotado("e.ID") + " THEN 1 ELSE 0 END AS BIT) AS Agotado, " +
                 "           (SELECT COUNT(*) FROM ListaEspera le WHERE le.ID_Evento = e.ID) AS Inscriptos, " +
-                "           ISNULL((SELECT SUM(s.Capacidad) FROM Sectores s WHERE s.EventoID = e.ID), 0) AS Capacidad " +
+                "           ISNULL((SELECT SUM(CONVERT(bigint, s.Capacidad)) FROM Sectores s WHERE s.EventoID = e.ID), 0) AS Capacidad " +
                 "    FROM Eventos e " +
                 "    WHERE e.Fecha BETWEEN @Desde AND @Hasta " +
                 "      AND (@IdEvento IS NULL OR e.ID = @IdEvento) " +

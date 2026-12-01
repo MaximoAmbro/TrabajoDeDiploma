@@ -45,7 +45,7 @@ namespace Negocio
             DataTable crudo = repo.DemandaInsatisfecha(InicioRango, FinRango, IdEvento, SoloAgotados, IdOrganizador);
             ticketPromedio = repo.TicketPromedio(InicioRango, FinRango, IdOrganizador);
 
-            DataTable tabla = NuevaTabla(typeof(string), typeof(string), typeof(int), typeof(int), typeof(decimal));
+            DataTable tabla = NuevaTabla(typeof(string), typeof(string), typeof(int), typeof(long), typeof(decimal));
             Formatear(tabla, 2, FormatoEntero);
             Formatear(tabla, 3, FormatoEntero);
             Formatear(tabla, 4, FormatoPorcentaje);
@@ -55,11 +55,11 @@ namespace Negocio
             {
                 decimal i = Numero(fila["Inscriptos"]), c = Numero(fila["Capacidad"]);
                 tabla.Rows.Add(fila["Evento"], Convert.ToBoolean(fila["Agotado"]) ? EstadoAgotado : EstadoConCupo,
-                               (int)i, (int)c, Porcentaje(i, c));
+                               (int)i, (long)c, Porcentaje(i, c));
                 inscriptos += i;
                 capacidad += c;
             }
-            AgregarTotales(tabla, "TOTAL", "—", (int)inscriptos, (int)capacidad, Porcentaje(inscriptos, capacidad));
+            AgregarTotales(tabla, "TOTAL", "—", (int)inscriptos, (long)capacidad, Porcentaje(inscriptos, capacidad));
             return tabla;
         }
 

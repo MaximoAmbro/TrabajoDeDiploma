@@ -44,6 +44,12 @@ namespace Negocio
             return RepositorioLocales.Instance.ObtenerPorPropietario(GestorSesion.Instance.UsuarioActual.Id);
         }
 
+        public const int CapacidadMaxima = 1000000;
+
+        public static string MensajeCapacidadMaxima =>
+            "La capacidad no puede superar " +
+            CapacidadMaxima.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("es-AR")) + ".";
+
         // Devuelve el Id generado.
         public int Registrar(Local l)
         {
@@ -60,6 +66,9 @@ namespace Negocio
             {
                 throw new ArgumentException("La capacidad del local no puede ser negativa.");
             }
+
+            if (l.Capacidad > CapacidadMaxima)
+                throw new ArgumentException(MensajeCapacidadMaxima);
 
             l.IdPropietario = GestorSesion.Instance.UsuarioActual.Id;
 

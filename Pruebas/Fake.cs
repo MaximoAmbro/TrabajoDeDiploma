@@ -377,7 +377,7 @@ namespace Pruebas
             Ejecutar("UPDATE Sectores SET CupoLiberadoEl=DATEADD(MINUTE,-60,GETDATE()) WHERE ID=@ID", "@ID", idSector);
         }
 
-        private static void Ejecutar(string consulta, params object[] parametros)
+        internal static void Ejecutar(string consulta, params object[] parametros)
         {
             using (SqlConnection conexion = Conexion.Instance.Crear())
             using (SqlCommand comando = Comando(consulta, conexion, parametros))
@@ -387,7 +387,7 @@ namespace Pruebas
             }
         }
 
-        private static T Escalar<T>(string consulta, params object[] parametros)
+        internal static T Escalar<T>(string consulta, params object[] parametros)
         {
             using (SqlConnection conexion = Conexion.Instance.Crear())
             using (SqlCommand comando = Comando(consulta, conexion, parametros))

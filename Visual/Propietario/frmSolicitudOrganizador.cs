@@ -15,7 +15,7 @@ namespace Visual
         private readonly TextBox codigo = Campo();
         private readonly TextBox local = Campo();
         private readonly TextBox direccion = Campo();
-        private readonly NumericUpDown capacidad = new NumericUpDown { Minimum = 1, Maximum = 1000000, Value = 500 };
+        private readonly NumericUpDown capacidad = new NumericUpDown { Minimum = 1, Maximum = GestorLocales.CapacidadMaxima, Value = 500 };
         private readonly TextBox cbu = Campo();
         private readonly Label archivo = new Label { AutoSize = true, Text = "No seleccionaste documentación." };
         private byte[] imagen;

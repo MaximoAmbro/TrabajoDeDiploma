@@ -815,6 +815,104 @@ namespace Pruebas
             });
         }
 
+        // CP-414: el tope se respeta al registrar un local desde la interfaz y desde Negocio.
+        [TestMethod("CP-414: Una capacidad extrema no se persiste al registrar un local")]
+        public void CP414_TopeCapacidadAlRegistrar()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                string nombre = "Local " + Guid.NewGuid().ToString("N");
+                using (var local = new Visual.frmRegistrarLocal { IDUsuario = organizador.Id })
+                {
+                    InterfazGrupoA.Mostrar(local);
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtNombre"), nombre);
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtDireccion"), "Calle");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtAltura"), "123");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtCapacidad"), "2147483647");
+                    var registrar = InterfazGrupoA.ControlDe<Button>(local, "btnregistrarse");
+                    ClicReal(registrar.PointToScreen(new Point(registrar.Width / 2, registrar.Height / 2)));
+                    Application.DoEvents();
+                    try
+                    {
+                        Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Locales WHERE PropietarioID=@Id",
+                            "@Id", organizador.Id), "La interfaz no debe guardar una capacidad fuera del tope.");
+                        Assert.ThrowsException<ArgumentException>(() => GestorLocales.Instance.Registrar(
+                            new Entidades.Local { Nombre = nombre, Direccion = "Calle 123", Capacidad = int.MaxValue }));
+                        Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Locales WHERE PropietarioID=@Id",
+                            "@Id", organizador.Id), "Negocio tampoco debe guardar el local.");
+                    }
+                    finally
+                    {
+                        foreach (var menu in Application.OpenForms.OfType<Visual.frmMenuPropietario>().ToArray()) menu.Close();
+                        Fake.Ejecutar("DELETE FROM Locales WHERE PropietarioID=@Id", "@Id", organizador.Id);
+                    }
+                }
+            });
+        }
+
+        private static void EscribirReal(TextBox campo, string texto)
+        {
+            ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
+            foreach (char letra in texto) EnviarTeclaReal((short)letra, unicode: true);
+            Application.DoEvents();
+            Assert.AreEqual(texto, campo.Text, campo.Name);
+        }
+
+        // CP-415: RN-38 en un local antiguo y reportes con capacidades históricas superiores a int.
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "CP-415: Un local antiguo no permite superar su capacidad total")]
+        [DataRow(true, DisplayName = "CP-415: El panel y RPT-01 admiten sectores históricos de gran capacidad")]
+        public void CP415_CapacidadesHistoricas(bool reporte)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                Fake.CambiarCapacidadDeLocal(evento.IdLocal, int.MaxValue);
+                try
+                {
+                    Fake.Ejecutar("INSERT INTO Sectores (EventoID, Nombre, Precio, Capacidad) VALUES (@Id, 'Campo', 1000, 950000)",
+                        "@Id", evento.Id);
+                    if (!reporte)
+                    {
+                        Fake.Ejecutar("UPDATE Sectores SET Capacidad=2147000000 WHERE EventoID=@Id", "@Id", evento.Id);
+                        var error = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.AgregarSector(
+                            evento.Id, new Entidades.Sector { Nombre = "Platea", Precio = 1000m, Capacidad = 950000 }));
+                        StringAssert.Contains(error.Message, "capacidad");
+                        Assert.AreEqual(2147000000L, Fake.Escalar<long>(
+                            "SELECT SUM(CONVERT(bigint, Capacidad)) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                        return;
+                    }
+
+                    Fake.Ejecutar("UPDATE Sectores SET Capacidad=2000000000 WHERE EventoID=@Id; " +
+                        "INSERT INTO Sectores (EventoID, Nombre, Precio, Capacidad) VALUES (@Id, 'Platea', 1000, 2000000000)",
+                        "@Id", evento.Id);
+                    Assert.AreEqual(4000000000L, Fake.Escalar<long>(
+                        "SELECT SUM(CONVERT(bigint, Capacidad)) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                    Fake.ComoAdministrador();
+                    var gestor = GestorReportes.Instance;
+                    var datos = gestor.Ejecutar(gestor.Crear("RPT-01", evento.Fecha.AddDays(-1), evento.Fecha.AddDays(1)));
+                    Assert.IsTrue(datos.Rows.Cast<System.Data.DataRow>().Any(f => Convert.ToString(f[0]) == evento.Nombre));
+                    using (var menu = new Visual.frmMenuAdministrador())
+                    {
+                        InterfazGrupoA.Mostrar(menu);
+                        var web = Descendientes(menu).OfType<Visual.Web.PanelWeb>().Single(p => p.Name == "panelAdministradorWeb");
+                        Esperar(() => web.Visible && web.Preparado, "El panel debe renderizar con las filas antiguas.");
+                        Assert.AreEqual("true", Ejecutar(web, "document.body.innerText.includes('Entradas vendidas')"));
+                    }
+                }
+                finally
+                {
+                    Fake.Ejecutar("DELETE FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id);
+                    Fake.CambiarCapacidadDeLocal(evento.IdLocal, 100000);
+                    GestorSesion.Instance.Cerrar();
+                }
+            });
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()
