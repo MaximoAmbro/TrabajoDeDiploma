@@ -374,6 +374,8 @@ namespace Pruebas
                     void Escanear(string codigo)
                     {
                         foreach (char letra in codigo) EnviarTeclaReal((short)letra, unicode: true);
+                        Esperar(() => Ejecutar(panel, "document.querySelector('#app input').value === " +
+                            Newtonsoft.Json.JsonConvert.SerializeObject(codigo)) == "true", "El QR debe llegar entero por teclado.");
                         EnviarTeclaReal(0x0D);
                     }
                     Escanear(codigos[0]);
@@ -739,6 +741,8 @@ namespace Pruebas
                     InterfazGrupoA.Mostrar(ventana);
                     var panel = Descendientes(ventana).OfType<Visual.Web.PanelWeb>().Single();
                     Esperar(() => panel.Preparado && panel.Visible, "No cargó el documento.");
+                    ActivarVentana(ventana);
+                    Esperar(() => GetForegroundWindow() == ventana.Handle, "El documento no tomó el primer plano.");
                     bool desdeNativo = false;
                     int reingresos = 0;
                     for (int i = 0; i < 28 && reingresos < 2; i++)
@@ -792,28 +796,28 @@ namespace Pruebas
                             ActivarVentana(acceso);
                             var accesoWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
                             Esperar(() => accesoWeb.Visible && accesoWeb.Preparado, "No cargó el acceso.");
-                            ClicWebReal(accesoWeb, "#mail");
-                            foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
-                            ClicWebReal(accesoWeb, "#contrasena");
-                            foreach (char c in "Cliente123") EnviarTeclaReal((short)c, unicode: true);
                             ActivarVentana(acceso);
+                            ClicWebReal(accesoWeb, "#mail");
+                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"mail\"", "Foco en correo.");
+                            foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
+                            Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#mail').value === " +
+                                Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail)) == "true", "El acceso debe recibir el correo.");
+                            ClicWebReal(accesoWeb, "#contrasena");
+                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"contrasena\"", "Foco en contraseña.");
+                            foreach (char c in "Cliente123") EnviarTeclaReal((short)c, unicode: true);
                             Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#contrasena').value === 'Cliente123'") == "true",
                                 "El acceso debe recibir la contraseña.");
                             EnviarTeclaReal(0x0d);
-                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"mail\"", "Foco en correo.");
                             Esperar(() => Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
-                            Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#mail').value === " +
-                                Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail)) == "true", "El acceso debe recibir el correo.");
                                 "El acceso no abrió la cuenta de Cliente.");
-                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"contrasena\"", "Foco en contraseña.");
                             var menu = Application.OpenForms.OfType<Visual.frmMenuCliente>().Single(f => f.Visible);
                             Assert.AreEqual(cliente.Id, sesion.UsuarioActual.Id);
+                            ActivarVentana(menu);
+                            Esperar(() => GetForegroundWindow() == menu.Handle, "Mi cuenta no tomó el primer plano.");
                             var eventos = InterfazGrupoA.ControlDe<Button>(menu, "btnEventos");
                             ClicReal(eventos.PointToScreen(new Point(eventos.Width / 2, eventos.Height / 2)));
                             Esperar(() => Descendientes(menu).OfType<Visual.Web.PanelWeb>()
                                 .Any(p => p.Name == "catalogoWeb" && p.Visible && p.Preparado), "No cargó el catálogo.");
-                            ActivarVentana(menu);
-                            Esperar(() => GetForegroundWindow() == menu.Handle, "Mi cuenta no tomó el primer plano.");
                             var catalogo = Descendientes(menu).OfType<Visual.Web.PanelWeb>().Single(p => p.Name == "catalogoWeb");
                             var tiempo = Stopwatch.StartNew();
                             Esperar(() => tiempo.ElapsedMilliseconds > 1200, "No se asentó el último input.");
@@ -875,6 +879,8 @@ namespace Pruebas
                 using (var local = new Visual.frmRegistrarLocal { IDUsuario = organizador.Id })
                 {
                     InterfazGrupoA.Mostrar(local);
+                    ActivarVentana(local);
+                    Esperar(() => GetForegroundWindow() == local.Handle, "Registrar local debe quedar en primer plano.");
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtNombre"), nombre);
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtDireccion"), "Calle");
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(local, "txtAltura"), "123");
@@ -903,6 +909,8 @@ namespace Pruebas
         private static void EscribirReal(TextBox campo, string texto)
         {
             ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
+            Esperar(() => campo.Focused, "El clic debe enfocar " + campo.Name);
+            campo.SelectAll();
             foreach (char letra in texto) EnviarTeclaReal((short)letra, unicode: true);
             Esperar(() => campo.Text == texto, "El campo debe recibir el texto escrito: " + campo.Name);
         }
@@ -919,8 +927,6 @@ namespace Pruebas
                 Fake.ComoOrganizador(organizador);
                 var evento = Fake.EventoBorradorSinSectores(organizador);
                 Fake.CambiarCapacidadDeLocal(evento.IdLocal, int.MaxValue);
-            Esperar(() => campo.Focused, "El clic debe enfocar " + campo.Name);
-            campo.SelectAll();
                 try
                 {
                     Fake.Ejecutar("INSERT INTO Sectores (EventoID, Nombre, Precio, Capacidad) VALUES (@Id, 'Campo', 1000, 950000)",
@@ -973,6 +979,8 @@ namespace Pruebas
                     InterfazGrupoA.Mostrar(acceso);
                     var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
                     Esperar(() => web.Visible && web.Preparado, "No cargó el acceso.");
+                    ActivarVentana(acceso);
+                    Esperar(() => GetForegroundWindow() == acceso.Handle, "El acceso debe quedar en primer plano.");
                     ClicWebReal(web, "#mail");
                     Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"mail\"",
                         "El clic debe enfocar el correo.");
@@ -1014,6 +1022,8 @@ namespace Pruebas
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, nombreWeb);
                     var grilla = InterfazGrupoA.ControlDe<DataGridView>(ventana, nombreGrilla);
                     Esperar(() => panel.Visible && panel.Preparado, "No cargó la lista web.");
+                    ActivarVentana(ventana);
+                    Esperar(() => GetForegroundWindow() == ventana.Handle, "La lista no tomó el primer plano.");
                     for (int i = 0; i < 12; i++)
                     {
                         EnviarTeclaReal(0x09);
@@ -1205,27 +1215,6 @@ namespace Pruebas
             });
         }
 
-        // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
-        [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
-        public void CP369_AyudaYFormatoDePago()
-        {
-            using (var pago = new Visual.frmPago())
-            {
-                var vencimiento = InterfazGrupoA.ControlDe<TextBox>(pago, "txtVencimiento");
-                vencimiento.Text = "1229";
-                Assert.AreEqual("12/29", vencimiento.Text);
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "13 a 19 dígitos");
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
-            }
-        }
-
-        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
-        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
-        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
-        {
-            InterfazGrupoA.EnSta(() =>
-            {
         // CP-426: el reenvío público tiene la misma respuesta y no intenta iniciar sesión.
         [DataTestMethod]
         [DataRow(true, DisplayName = "CP-426: Reenviar en el alta no revela una cuenta existente ni registra un fallo")]
@@ -1278,6 +1267,27 @@ namespace Pruebas
             });
         }
 
+        // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
+        [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
+        public void CP369_AyudaYFormatoDePago()
+        {
+            using (var pago = new Visual.frmPago())
+            {
+                var vencimiento = InterfazGrupoA.ControlDe<TextBox>(pago, "txtVencimiento");
+                vencimiento.Text = "1229";
+                Assert.AreEqual("12/29", vencimiento.Text);
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "13 a 19 dígitos");
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
+            }
+        }
+
+        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
+        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
+        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
                 Fake.Limpiar();
                 var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
                 Fake.ComoCliente(cliente);
