@@ -42,10 +42,11 @@ namespace Pruebas
             // También para los hilos STA creados por los casos: una excepción hace
             // fallar el caso, nunca abre el diálogo modal del framework.
             ConfigurarErroresDePrueba();
-            if (Environment.GetEnvironmentVariable("EVENTAURA_CP199_HIJO") == "1") return;
+            string cadena = CadenaDePrueba();
+            if (Environment.GetEnvironmentVariable("EVENTAURA_CP199_HIJO") == "1" ||
+                Environment.GetEnvironmentVariable("EVENTAURA_CP408_SECCION") != null) return;
             EnviadorSimulado.DirectorioBandeja = Path.Combine(RaizDelRepositorio(), "TestResults", "BandejaSimulada");
             EnviadorSimulado.LimpiarBandeja();
-            string cadena = CadenaDePrueba();
             string nombre = new SqlConnectionStringBuilder(cadena).InitialCatalog;
 
             // La guarda va ANTES de tocar nada: nunca se borra la base de desarrollo.
@@ -124,7 +125,25 @@ namespace Pruebas
             {
                 throw new InvalidOperationException($"Falta la cadena «{NombreCadena}» en el App.config de Pruebas.");
             }
+            ValidarServidorLocal(config.ConnectionString, Environment.GetEnvironmentVariable("EVENTAURA_SQL"));
             return config.ConnectionString;
+        }
+
+        internal static void ValidarServidorLocal(string cadena, string servidorSolicitado)
+        {
+            string esperado = string.IsNullOrWhiteSpace(servidorSolicitado) ? @".\SQLEXPRESS" : servidorSolicitado.Trim();
+            var sql = new SqlConnectionStringBuilder(cadena);
+            bool Local(string servidor) => Regex.IsMatch(servidor,
+                @"^(?:\.(?:\\[A-Za-z0-9_]+)?|\(localdb\)\\[A-Za-z0-9_]+)$", RegexOptions.IgnoreCase);
+            if (!Local(esperado) || !Local(sql.DataSource) ||
+                !string.Equals(sql.DataSource, esperado, StringComparison.OrdinalIgnoreCase) ||
+                !string.IsNullOrWhiteSpace(sql.FailoverPartner) || !string.IsNullOrWhiteSpace(sql.AttachDBFilename))
+            {
+                throw new InvalidOperationException(
+                    @"Las pruebas requieren SQL local: .\SQLEXPRESS o una instancia local de EVENTAURA_SQL. " +
+                    "La cadena compilada debe coincidir y no puede tener servidor alternativo ni archivo adjunto. " +
+                    "Corregi la configuracion con tools/Proyecto.ps1 -Accion Probar. No se abrio ninguna conexion.");
+            }
         }
 
         // Sube desde la carpeta del binario hasta la que contiene SistemaEntradas.sln: no depende

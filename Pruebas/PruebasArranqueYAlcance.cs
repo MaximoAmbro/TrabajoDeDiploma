@@ -44,6 +44,19 @@ namespace Pruebas
             }
         }
 
+        [TestMethod("CP-409: La guarda rechaza instancias SQL ajenas antes de conectar")]
+        public void CP409_ServidorDePruebasDebeSerLocal()
+        {
+            BaseDePrueba.ValidarServidorLocal(@"Data Source=.\SQLEXPRESS;Initial Catalog=BddEventAura_Pruebas", null);
+            Assert.ThrowsException<InvalidOperationException>(() =>
+                BaseDePrueba.ValidarServidorLocal(@"Data Source=servidor-ajeno\SQLEXPRESS;Initial Catalog=BddEventAura_Pruebas",
+                    @"servidor-ajeno\SQLEXPRESS"));
+            Assert.ThrowsException<InvalidOperationException>(() =>
+                BaseDePrueba.ValidarServidorLocal(@"Data Source=.\Otra;Initial Catalog=BddEventAura_Pruebas", null));
+            Assert.ThrowsException<InvalidOperationException>(() =>
+                BaseDePrueba.ValidarServidorLocal(@"Data Source=.\SQLEXPRESS;Failover Partner=servidor-ajeno;Initial Catalog=BddEventAura_Pruebas", null));
+        }
+
         // CP-381 — T-65: no matar procesos preexistentes por nombre.
         [TestMethod("CP-381: Los runners no cierran procesos ajenos")]
         public void CP381_NoCierraProcesosAjenos()

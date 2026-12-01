@@ -197,7 +197,7 @@ namespace Visual
         public static bool DebeTerminarAplicacion(Form cerrado, CloseReason motivo, IEnumerable<Form> abiertos)
         {
             return motivo == CloseReason.UserClosing &&
-                   !abiertos.Any(f => f != cerrado && !f.IsDisposed && f.Visible);
+                   !abiertos.Any(f => f != cerrado && f.TopLevel && !f.IsDisposed && f.Visible);
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
