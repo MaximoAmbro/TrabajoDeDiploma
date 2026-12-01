@@ -17,18 +17,15 @@ try {
         }
         if (-not $vstest) { throw 'No se encuentra vstest.console.exe. Instale las herramientas de pruebas de Visual Studio.' }
         . (Join-Path $PSScriptRoot 'ServidorSql.ps1')
-        # Las configuraciones copiadas junto a los binarios, nunca los App.config. La de Visual.exe la usa CP-209
-        # y se restaura al terminar: quien corre las pruebas sigue abriendo la aplicación contra su servidor.
-        $cfg = (Resolve-Path '.\Pruebasin\Debug
-et48\Pruebas.dll.config').Path
+        $cfg = (Resolve-Path '.\Pruebas\bin\Debug\net48\Pruebas.dll.config').Path
         [IO.File]::WriteAllText($cfg, (Apuntar-Servidor ([IO.File]::ReadAllText($cfg))))
-        $app = (Resolve-Path '.\Visualin\Debug\Visual.exe.config').Path
-        $original = [IO.File]::ReadAllBytes($app)
         "Servidor de las pruebas: $(Servidor-Pruebas)"
+        # CP-209 abre Visual.exe: también apunta al servidor local, y su configuración se restaura al terminar.
+        $app = (Resolve-Path '.\Visual\bin\Debug\Visual.exe.config').Path
+        $original = [IO.File]::ReadAllBytes($app)
         try {
             [IO.File]::WriteAllText($app, (Apuntar-Servidor ([IO.File]::ReadAllText($app))))
-            & $vstest .\Pruebasin\Debug
-et48\Pruebas.dll '/Logger:console;verbosity=normal'
+            & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll '/Logger:console;verbosity=normal'
             $salida = $LASTEXITCODE
         } finally { [IO.File]::WriteAllBytes($app, $original) }
         exit $salida
