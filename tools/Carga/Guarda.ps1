@@ -81,10 +81,10 @@ public static class Guarda {
   }
   // Para capturar: toda la superficie (salvo el borde) tiene que ser de la aplicacion.
   public static void Limpia(int l, int t, int r, int b) {
-    Ajena(); Frente();
+    Ajena(); Frente(); int mio = Pid(GetForegroundWindow());   // por numero de proceso: preguntar el nombre en cada punto tarda segundos y los avisos se borran
     for (int x = l + 14; x < r - 14; x += 24) for (int y = t + 14; y < b - 14; y += 24) {
       IntPtr h = GetAncestor(WindowFromPoint(new P { X = x, Y = y }), 2);
-      if (!EsMia(h)) Falla("la captura tendria una ventana de " + Nombre(h) + " en " + x + "," + y);
+      if (Pid(h) != mio) Falla("la captura tendria una ventana de " + Nombre(h) + " en " + x + "," + y);
     }
   }
 }

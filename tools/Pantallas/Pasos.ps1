@@ -75,7 +75,7 @@ $Pasos = @{
   23 = { $h = @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.Name -match "^(Devolver|Sí|Aceptar|Confirmar)" -and -not $_.Current.IsOffscreen }); Traer; Clic $h[-1]; Start-Sleep 4 }
   25 = { Boton 'Contratar' 3 }
   26 = { BotonQue '^(Confirmar|Contratar|Sí)' 4 -1 }
-  27 = { Lateral 179; Buscar-Evento 'sico Rosa'; Boton 'Ver como tabla' 2; Boton 'Comprar' 4; BotonQue '^Anotarme' 3 }
+  27 = { Lateral 179; Buscar-Evento 'sico Rosa'; Boton 'Ver entradas' 3; Boton 'Ver lista de espera' 4; BotonQue '^Anotarme' 3 }
   29 = { Nativo 0 'Lucía Prueba'; Nativo 1 '27000000046'; Nativo 2 '3415551234'; Nativo 4 'Sala de prueba'; Nativo 5 'Mitre 100, Rosario' }
   30 = { Cerrar-Secundaria; Lateral 403; $c3 = Campos (Raiz); Clic $c3[1]; Texto 'Cliente123'; Clic $c3[2]; Texto 'Rosario-2026!'; Start-Sleep 1 }
   31 = { Arrancar $Base $mailNuevo 'Rosario-2026!' 1200 760; Lateral 179; Buscar-Evento 'Duki'; Boton 'Ver entradas' 3; Boton 'Armar paquete' 1 }
