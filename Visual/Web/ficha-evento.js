@@ -39,8 +39,10 @@ function dibujar(m) {
   const acciones = crear("footer", "acciones");
   const volver = crear("button", "boton boton-secundario", "Volver a eventos"); volver.type = "button";
   volver.addEventListener("click", () => enviar({ tipo: "volver" }));
-  const comprar = crear("button", "boton boton-primario", "Armar paquete"); comprar.type = "button";
-  comprar.disabled = !m.puedeComprar;
+  const haySectores = (m.sectores || []).length > 0;
+  const comprar = crear("button", "boton boton-primario", !m.puedeComprar && haySectores ? "Ver lista de espera" : "Armar paquete");
+  comprar.type = "button";
+  comprar.disabled = !haySectores;
   comprar.addEventListener("click", () => enviar({ tipo: "comprar" }));
   acciones.append(volver, comprar);
   const detalle = crear("div", "detalle-ficha");

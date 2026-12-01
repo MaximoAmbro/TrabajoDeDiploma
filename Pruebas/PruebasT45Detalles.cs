@@ -152,6 +152,37 @@ namespace Pruebas
                     };
                     foreach (var vista in vistas)
                     {
+        [TestMethod("CP-407: Desde una ficha agotada se puede entrar a la lista de espera")]
+        public void CP407_FichaAgotadaConduceAListaEspera()
+        {
+            EnSta(() =>
+            {
+                var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var evento = Fake.EventoPublicado(25000m, 0);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    Mostrar(menu);
+                    ControlDe<Button>(menu, "btnEventos").PerformClick();
+                    var catalogo = ControlDe<Visual.Web.PanelWeb>(menu, "catalogoWeb");
+                    EsperarVistaWeb(catalogo);
+                    EjecutarVistaWeb(catalogo, "document.querySelector('[data-evento=\"" + evento.Id + "\"] .accion').click();true");
+                    var ficha = EsperarValor(() => menu.Controls.Find("fichaEventoWeb", true).OfType<Visual.Web.PanelWeb>().FirstOrDefault(),
+                        "Debe abrir la ficha del evento agotado.");
+                    EsperarVistaWeb(ficha);
+                    Assert.AreEqual("true", EjecutarVistaWeb(ficha,
+                        "(()=>{const b=document.querySelector('.boton-primario');return !b.disabled&&b.textContent.includes('lista de espera')})()"));
+                    EjecutarVistaWeb(ficha, "document.querySelector('.boton-primario').click();true");
+                    var armador = EsperarValor(() => menu.Controls.Find("resumenCompraWeb", true).OfType<Visual.Web.PanelWeb>().FirstOrDefault(),
+                        "La ficha debe permitir llegar a la lista de espera.");
+                    EsperarVistaWeb(armador);
+                    EjecutarVistaWeb(armador, "[...document.querySelectorAll('button')].find(b=>b.textContent==='Anotarme en la lista de espera').click();true");
+                    EsperarValor(() => GestorListaEspera.Instance.EstaInscripto(evento.Id, cliente.Id) ? armador : null,
+                        "La inscripcion debe quedar registrada en la base.");
+                }
+            });
+        }
+
                         EjecutarVistaWeb(web, "window.eventAuraDibujar({vista:'" + vista.Id + "'});'rendered'");
                         string estado = EjecutarVistaWeb(web,
                             "(()=>{const t=[...document.querySelectorAll('#app h1,#app h2')].map(x=>x.textContent.trim());" +
