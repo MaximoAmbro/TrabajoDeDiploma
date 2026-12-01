@@ -308,6 +308,14 @@ CREATE TABLE Auditoria (
     Resultado VARCHAR(200) NOT NULL
 );
 CREATE INDEX IX_Auditoria_Fecha_Accion ON Auditoria(Fecha DESC, Accion);
+GO
+-- RN-45: la auditoría solo admite altas. Ni la aplicación ni la cuenta de conexión la editan o la borran.
+CREATE TRIGGER dbo.TR_Auditoria_SoloAltas ON dbo.Auditoria INSTEAD OF UPDATE, DELETE AS
+BEGIN
+    SET NOCOUNT ON;
+    THROW 51171, 'La auditoría no se puede modificar ni borrar.', 1;
+END;
+GO
 
 IF OBJECT_ID('dbo.SolicitudesOrganizador','U') IS NULL
 CREATE TABLE dbo.SolicitudesOrganizador (
