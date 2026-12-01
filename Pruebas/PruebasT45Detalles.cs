@@ -172,7 +172,8 @@ namespace Pruebas
                     EsperarVistaWeb(ficha);
                     Assert.AreEqual("true", EjecutarVistaWeb(ficha,
                         "(()=>{const b=document.querySelector('.boton-primario');return !b.disabled&&b.textContent.includes('lista de espera')})()"));
-                    EjecutarVistaWeb(ficha, "document.querySelector('.boton-primario').click();true");
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(menu, "FichaAgotada");
+                    PruebasInteraccionPantallas.ClicWebReal(ficha, ".boton-primario");
                     var armador = EsperarValor(() => menu.Controls.Find("resumenCompraWeb", true).OfType<Visual.Web.PanelWeb>().FirstOrDefault(),
                         "La ficha debe permitir llegar a la lista de espera.");
                     EsperarVistaWeb(armador);

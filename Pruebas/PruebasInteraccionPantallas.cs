@@ -337,11 +337,7 @@ namespace Pruebas
                     }
                     if (nombre == "frmControlIngreso")
                     {
-                        string coordenadas = Ejecutar(panel, "(()=>{const b=document.querySelector('button[type=submit]');" +
-                            "b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2].join(',')})()");
-                        var partes = coordenadas.Trim('"').Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-                        double escala = formulario.DeviceDpi / 96d;
-                        ClicReal(panel.PointToScreen(new Point((int)(partes[0] * escala), (int)(partes[1] * escala))));
+                        ClicWebReal(panel, "button[type=submit]");
                         Esperar(() => Ejecutar(panel, "document.querySelector('#app input').value===''") == "true",
                             "El clic debe tramitar el codigo ingresado.");
                         EnviarTeclaReal(0x58);
@@ -422,6 +418,17 @@ namespace Pruebas
         [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
         [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point punto);
         [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr ventana, uint tipo);
+
+        internal static void ClicWebReal(Visual.Web.PanelWeb panel, string selector)
+        {
+            string coordenadas = Ejecutar(panel, "(()=>{const b=document.querySelector(" +
+                Newtonsoft.Json.JsonConvert.SerializeObject(selector) +
+                ");b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2].join(',')})()");
+            var partes = coordenadas.Trim('"').Split(',')
+                .Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            double escala = panel.DeviceDpi / 96d;
+            ClicReal(panel.PointToScreen(new Point((int)(partes[0] * escala), (int)(partes[1] * escala))));
+        }
 
         private static void ClicReal(Point punto)
         {
