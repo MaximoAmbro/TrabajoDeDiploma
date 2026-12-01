@@ -31,7 +31,25 @@ namespace Pruebas {
         C<Button>(pago,"btnPagar").PerformClick();return;
        }
        var conf=Application.OpenForms.OfType<Visual.frmConfirmacion>().FirstOrDefault();
-       if(etapa==1&&conf!=null&&conf.Visible){etapa=2;Guardar(conf,Path.Combine(salida,"u09-confirmacion.png"));conf.Close();}
+       if(etapa==1&&conf!=null&&conf.Visible)
+       {
+        etapa=2;
+        // La evidencia publica conserva el destino comprensible y el nombre del PDF.
+        var ubicacion = C<TextBox>(conf, "txtCarpeta");
+        var archivos = C<ListBox>(conf, "lstArchivos");
+        Assert.IsTrue(archivos.Items.Cast<object>().All(item =>
+            Convert.ToString(item) == Path.GetFileName(Convert.ToString(item))),
+            "La captura no debe incluir rutas de archivos.");
+        string ubicacionOriginal = ubicacion.Text;
+        try
+        {
+         ubicacion.Text = "Guardadas en Documentos.";
+         PruebasInteraccionPantallas.ExigirVentanaEventAura(conf);
+         Guardar(conf, Path.Combine(salida,"u09-confirmacion.png"));
+        }
+        finally { ubicacion.Text = ubicacionOriginal; }
+        conf.Close();
+       }
       }catch(Exception ex){error=ex;reloj.Stop();foreach(Form modal in Application.OpenForms.Cast<Form>().Where(f=>f!=form).ToArray())modal.Dispose();}
      };
      try{
