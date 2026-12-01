@@ -557,8 +557,7 @@ namespace Pruebas
                 return;
             }
 
-            string vstest = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
-                "Microsoft Visual Studio", "2022", "BuildTools", "Common7", "IDE", "CommonExtensions", "Microsoft", "TestWindow", "vstest.console.exe");
+            string vstest = RequerirVstest(BuscarVstest());
             foreach (string boton in new[] { "btnInicio", "btnEventos", "btnHistorial", "btnSuscripcion", "btnCambiarContrasena" })
             {
                 var inicio = new ProcessStartInfo(vstest, "\"" + typeof(BaseDePrueba).Assembly.Location +
@@ -577,6 +576,46 @@ namespace Pruebas
                     Assert.AreEqual(0, hijo.ExitCode, boton + Environment.NewLine + salida.Result + error.Result);
                 }
             }
+        }
+
+        private static IEnumerable<string> BuscarVstest()
+        {
+            foreach (string carpeta in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+                if (!string.IsNullOrWhiteSpace(carpeta)) yield return Path.Combine(carpeta.Trim('"'), "vstest.console.exe");
+
+            string vswhere = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                "Microsoft Visual Studio", "Installer", "vswhere.exe");
+            if (!File.Exists(vswhere)) yield break;
+            var inicio = new ProcessStartInfo(vswhere,
+                @"-prerelease -products * -requires Microsoft.Component.MSBuild -find **\vstest.console.exe")
+                { UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true };
+            using (var busqueda = Process.Start(inicio))
+            {
+                var salida = busqueda.StandardOutput.ReadToEndAsync();
+                if (!busqueda.WaitForExit(8000))
+                {
+                    busqueda.Kill();
+                    busqueda.WaitForExit();
+                    yield break;
+                }
+                if (busqueda.ExitCode == 0)
+                    foreach (string ruta in salida.Result.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                        yield return ruta.Trim();
+            }
+        }
+
+        private static string RequerirVstest(IEnumerable<string> candidatos)
+        {
+            string vstest = candidatos.FirstOrDefault(File.Exists);
+            if (vstest == null)
+                Assert.Inconclusive("CP-408 necesita vstest.console.exe en PATH o en una instalacion de Visual Studio con MSBuild. No se encontro un ejecutor compatible.");
+            return vstest;
+        }
+
+        [TestMethod("CP-411: Sin ejecutor disponible CP-408 queda no concluyente")]
+        public void CP411_FaltaVstestEsNoConcluyente()
+        {
+            Assert.ThrowsException<AssertInconclusiveException>(() => RequerirVstest(Array.Empty<string>()));
         }
 
         // CP-401 — T-70: el alta de administrador reemplaza la casilla por ojos accesibles.
