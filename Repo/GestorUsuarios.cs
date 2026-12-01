@@ -96,12 +96,10 @@ namespace Negocio
                 throw fallo;
             }
 
-            if (usuario.IntentosFallidos != 0 || usuario.BloqueadoHasta.HasValue)
-            {
-                RepositorioUsuarios.Instance.ActualizarIntentos(usuario.Id, 0, null);
-                usuario.IntentosFallidos = 0;
-                usuario.BloqueadoHasta = null;
-            }
+            if (!RepositorioUsuarios.Instance.ReiniciarIntentosSinBloqueoActivo(usuario.Id, DateTime.Now))
+                throw CredencialIncorrecta();
+            usuario.IntentosFallidos = 0;
+            usuario.BloqueadoHasta = null;
 
             usuario.Contraseña = null;   // el hash no sale de esta capa
             if (iniciarSesion) GestorSesion.Instance.Iniciar(usuario);
@@ -256,11 +254,8 @@ namespace Negocio
             int intentosMax = GestorParametros.Instance.ObtenerEntero("LOGIN_INTENTOS_MAX");
             int bloqueoMinutos = GestorParametros.Instance.ObtenerEntero("LOGIN_BLOQUEO_MIN");
 
-            // Si había un bloqueo y ya venció, la cuenta empieza a contar de nuevo.
-            int intentos = usuario.BloqueadoHasta.HasValue ? 1 : usuario.IntentosFallidos + 1;
-            DateTime? bloqueadoHasta = intentos >= intentosMax ? ahora.AddMinutes(bloqueoMinutos) : (DateTime?)null;
-
-            RepositorioUsuarios.Instance.ActualizarIntentos(usuario.Id, intentos, bloqueadoHasta);
+            var (intentos, bloqueadoHasta) = RepositorioUsuarios.Instance.AcumularIntentoFallido(
+                usuario.Id, intentosMax, ahora, ahora.AddMinutes(bloqueoMinutos));
 
             if (bloqueadoHasta.HasValue)
             {

@@ -27,6 +27,32 @@ namespace Pruebas
         [TestCleanup]
         public void Terminar() { GestorSesion.Instance.Cerrar(); Fake.Limpiar(); }
 
+        // CP-422: los intentos simultáneos no pisan el contador de RN-04.
+        [TestMethod("CP-422: Intentos incorrectos simultáneos bloquean la cuenta")]
+        public void CP422_IntentosConcurrentes()
+        {
+            var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+            var gestor = GestorUsuarios.Instance;
+            using (var comienzo = new System.Threading.ManualResetEventSlim())
+            {
+                var intentos = Enumerable.Range(0, 12).Select(n =>
+                    System.Threading.Tasks.Task.Factory.StartNew(() =>
+                    {
+                        comienzo.Wait();
+                        Assert.ThrowsException<ReglaNegocioException>(() => gestor.Autenticar(cliente.Mail, "Incorrecta123"));
+                    }, System.Threading.CancellationToken.None, System.Threading.Tasks.TaskCreationOptions.LongRunning,
+                        System.Threading.Tasks.TaskScheduler.Default)).ToArray();
+                comienzo.Set();
+                Assert.IsTrue(System.Threading.Tasks.Task.WaitAll(intentos, TimeSpan.FromSeconds(25)),
+                    "Los intentos concurrentes no terminaron.");
+            }
+            int limite = GestorParametros.Instance.ObtenerEntero("LOGIN_INTENTOS_MAX");
+            Assert.AreEqual(limite, Fake.Escalar<int>("SELECT IntentosFallidos FROM Usuario WHERE ID=@Id", "@Id", cliente.Id));
+            Assert.AreEqual(1, Fake.Escalar<int>(
+                "SELECT COUNT(*) FROM Usuario WHERE ID=@Id AND BloqueadoHasta>GETDATE()", "@Id", cliente.Id));
+            Assert.ThrowsException<ReglaNegocioException>(() => gestor.Autenticar(cliente.Mail, "Cliente123"));
+        }
+
         // CP-91 — RF-08, RN-41 propuesta: el dueño se relee, aun si el objeto se falsifica.
         [TestMethod("CP-91: Un cliente no reembolsa la compra de otro")]
         public void ReembolsoAjeno()

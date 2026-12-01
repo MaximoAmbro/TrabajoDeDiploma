@@ -167,6 +167,46 @@ namespace Datos
             }
         }
 
+        public (int Intentos, DateTime? BloqueadoHasta) AcumularIntentoFallido(int idUsuario, int maximo, DateTime ahora, DateTime hasta)
+        {
+            const string consulta = @"
+UPDATE u WITH (UPDLOCK)
+SET IntentosFallidos = siguiente.Intentos,
+    BloqueadoHasta = CASE WHEN u.BloqueadoHasta > @Ahora THEN u.BloqueadoHasta
+                          WHEN siguiente.Intentos >= @Maximo THEN @Hasta ELSE NULL END
+OUTPUT inserted.IntentosFallidos, inserted.BloqueadoHasta
+FROM dbo.Usuario AS u
+CROSS APPLY (VALUES (CASE WHEN u.BloqueadoHasta > @Ahora THEN u.IntentosFallidos
+                         WHEN u.BloqueadoHasta IS NOT NULL THEN 1
+                         WHEN u.IntentosFallidos >= @Maximo - 1 THEN @Maximo
+                         ELSE u.IntentosFallidos + 1 END)) AS siguiente(Intentos)
+WHERE u.ID = @ID";
+            using (SqlConnection conexion = AbrirConexion())
+            using (SqlCommand comando = CrearComando(conexion, consulta))
+            {
+                AgregarParametro(comando, "@ID", idUsuario);
+                AgregarParametro(comando, "@Maximo", maximo);
+                AgregarParametro(comando, "@Ahora", ahora);
+                AgregarParametro(comando, "@Hasta", hasta);
+                using (SqlDataReader lector = comando.ExecuteReader())
+                    return lector.Read() ? (lector.GetInt32(0), LeerFechaNula(lector, "BloqueadoHasta")) : (0, null);
+            }
+        }
+
+        public bool ReiniciarIntentosSinBloqueoActivo(int idUsuario, DateTime ahora)
+        {
+            const string consulta =
+                "UPDATE dbo.Usuario SET IntentosFallidos = 0, BloqueadoHasta = NULL " +
+                "WHERE ID = @ID AND (BloqueadoHasta IS NULL OR BloqueadoHasta <= @Ahora)";
+            using (SqlConnection conexion = AbrirConexion())
+            using (SqlCommand comando = CrearComando(conexion, consulta))
+            {
+                AgregarParametro(comando, "@ID", idUsuario);
+                AgregarParametro(comando, "@Ahora", ahora);
+                return comando.ExecuteNonQuery() == 1;
+            }
+        }
+
         // RN-04
         public void ActualizarIntentos(int idUsuario, int intentosFallidos, DateTime? bloqueadoHasta)
         {
