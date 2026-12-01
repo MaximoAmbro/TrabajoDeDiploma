@@ -41,7 +41,7 @@ namespace Visual
             {
                 Tema.EstiloSelector(desde);
                 Tema.EstiloSelector(hasta);
-                Tema.EstiloSelector(accion);
+                Tema.EstiloSelector(accion, seleccionNeutra: true);
                 vistaLista = true;
                 AjustarGeometria();
                 Cargar();
@@ -66,7 +66,7 @@ namespace Visual
             FormatearColumnas();
             tabla.Visible = filas.Count > 0;
             estadoVacio.Visible = filas.Count == 0;
-            auditoriaWeb.Actualizar(new { vista = "auditoria", filas = filas.Select(f => new
+            auditoriaWeb.Actualizar(new { vista = "auditoria", tituloNativo = true, filas = filas.Select(f => new
                 { fecha = f.Fecha.ToString("dd/MM/yyyy HH:mm"), correo = f.UsuarioMail, accion = f.Accion,
                   entidad = f.Entidad, resultado = f.Resultado }).ToArray() });
             ActualizarVistaAuditoria();
@@ -127,7 +127,8 @@ namespace Visual
             int separacion = Px(Tema.Espacio.L);
             int anchoFecha = Px(160);
             ColocarTitulo(titulo);
-            int arriba = titulo.Bottom + separacion + etiquetaDesde.Height + Px(Tema.Espacio.XS) + avisoWeb.Height + Px(Tema.Espacio.S);
+            int arriba = titulo.Bottom + separacion + etiquetaDesde.Height + Px(Tema.Espacio.XS);
+            if (avisoWeb.Visible) arriba += avisoWeb.Height + Px(Tema.Espacio.S);
             desde.SetBounds(margen, arriba, anchoFecha, Px(Tema.AltoCampo));
             hasta.SetBounds(desde.Right + separacion, arriba, anchoFecha, Px(Tema.AltoCampo));
             buscar.Location = new Point(ClientSize.Width - buscar.Width - margen, arriba);
@@ -148,9 +149,13 @@ namespace Visual
         private void ActualizarVistaAuditoria()
         {
             bool web = auditoriaWeb.Preparado;
-            titulo.Visible = !web;
             auditoriaWeb.Visible = web;
-            avisoWeb.Visible = auditoriaWeb.InicializacionTerminada && !web;
+            bool mostrarAviso = auditoriaWeb.InicializacionTerminada && !web;
+            if (avisoWeb.Visible != mostrarAviso)
+            {
+                avisoWeb.Visible = mostrarAviso;
+                AjustarGeometria();
+            }
             tabla.Visible = !web && tabla.Rows.Count > 0;
             if (estadoVacio != null) estadoVacio.Visible = !web && tabla.Rows.Count == 0;
             if (web) auditoriaWeb.BringToFront(); else avisoWeb.BringToFront();

@@ -92,7 +92,7 @@ function dibujarControlIngreso(m) {
   if (volverAlCodigo) app.querySelector("[data-foco-inicial]")?.focus({preventScroll:true});
 }
 function dibujarAuditoria(m) {
-  app.replaceChildren(); const s = seccion("Auditoría");
+  app.replaceChildren(); const s = m.tituloNativo ? nodo("section", "seccion") : seccion("Auditoría");
   const tabla = nodo("table", "tabla"); const head = document.createElement("thead"); const hr = document.createElement("tr");
   ["Fecha y hora", "Correo", "Acción", "Qué se modificó", "Resultado"].forEach(x => hr.append(nodo("th", "", x))); head.append(hr); tabla.append(head);
   const body = document.createElement("tbody"); (m.filas || []).forEach(f => { const tr = document.createElement("tr");

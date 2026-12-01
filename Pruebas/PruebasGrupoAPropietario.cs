@@ -177,11 +177,16 @@ namespace Pruebas
                     var espera = System.Diagnostics.Stopwatch.StartNew();
                     while (!web.InicializacionTerminada && espera.Elapsed < TimeSpan.FromSeconds(20)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
                     Assert.IsTrue(web.Preparado && web.Visible, "Auditoría debe mostrar su vista web.");
-                    var script = web.EjecutarScriptAsync("(()=>{const h=document.querySelector('#app h2');return !!h&&h.textContent==='Auditoría'&&parseFloat(getComputedStyle(h).fontSize)>=18})()");
+                    var titulo = System.Linq.Enumerable.Single(
+                        System.Linq.Enumerable.OfType<Visual.Componentes.EtiquetaTitulo>(form.Controls));
+                    Assert.AreEqual("Auditoría", titulo.Text);
+                    Assert.IsTrue(titulo.Visible && titulo.Font.SizeInPoints >= 18 && titulo.Bottom <= web.Top,
+                        "El título nativo debe destacar y quedar encima del contenido.");
+                    var script = web.EjecutarScriptAsync("document.querySelector('#app h2') === null");
                     var esperaScript = System.Diagnostics.Stopwatch.StartNew();
                     while (!script.IsCompleted && esperaScript.Elapsed < TimeSpan.FromSeconds(5)) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
                     Assert.IsTrue(script.IsCompleted, "WebView2 debe responder el tamaño del título.");
-                    Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "El título debe destacar a primera vista.");
+                    Assert.AreEqual("true", (script.GetAwaiter().GetResult() ?? string.Empty).Trim('"'), "La vista web no debe duplicar el título.");
                 }
             });
         }
