@@ -36,7 +36,7 @@ Los botones dicen la acción en lugar de «Sí» y «No». Cuando la acción no 
 opción segura: en la baja de la suscripción, Enter no confirma. Escape cierra solo el diálogo.
 
 **Teclado.** El recorrido se puede hacer con el teclado, y el elemento con foco tiene un anillo visible de 2 píxeles.
-[[DATO: confirmar Escape en todas las ventanas; al 30/11, sobre `6261e43`, no respondía en Mis locales, Mis entradas y el armador (T-80)]]
+Escape vuelve a la pantalla anterior, y en el armador pregunta antes de descartar el paquete; se comprobó con teclado real sobre el código congelado.
 
 **Movimiento.** Se usa para explicar un cambio, no como adorno. Las transiciones duran 120 milisegundos y ninguna
 animación pasa de 300. Son pocas: la aparición de los avisos, el diálogo de la suscripción, la marca de la compra

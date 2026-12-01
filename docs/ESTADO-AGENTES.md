@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **30/11/2026, 22:45**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
+Última actualización: **01/12/2026, 02:50**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,12 +23,12 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó su tanda (`30289d6` a `6261e43`) y creó `.codex-listo`. Sin cambios sin commitear. Claude Code corrió la batería que le faltaba: **407 de 407** |
-| **Codex, al volver** | 1) **T-80**: Esc en Mis locales, Mis entradas y armador, con una sola corrección; sumar Mis locales a CP-404. 2) **T-29**: B-2 y B-3. 3) **T-114, si JC lo autoriza.** 4) T-110 (guarda del servidor en `BaseDePrueba`), T-111 a T-113 y T-115, si JC los autoriza. Al terminar, **batería completa sobre el último commit**. Borrar `.codex-listo` al empezar y escribir el lock antes de abrir ventanas |
-| **Claude Code** | Verificó `6261e43`, revisó las pruebas nuevas, tomó las 50 capturas y apuntó las herramientas a un servidor local. Al volver Codex: verificar T-80 y lo que entre, repetir la batería y las capturas |
-| **JC** | Decidir T-02 y si entran T-114 y T-110 a T-113 (`docs/DECISIONES-PARA-JC-2026-11-30.md`); hacer `docs/PROCEDIMIENTO-150.md`; borrar `C:\EA` y los temporales. Rearmar `BddEventAura_Demostracion` el día que la muestre. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | **03/12.** Al 30/11: 13 sí y 2 no, y dos P1 (T-80 y T-114) |
-| **Ramas** | `JC`, publicada en `origin/JC`. **`muestra-2` no existe:** la batería da 100 %, pero hay dos P1 |
+| **Codex** | Terminó (`d2efea2` a `49e4976`) y creó `.codex-listo`. **El código está congelado: no se toca `Visual/`, `Repo/`, `Datos/` ni `Pruebas/` sin que JC lo pida** |
+| **Codex, al volver** | Nada asignado. Abiertos, fuera de `muestra-2`: **T-118 (P2)**, T-116, T-117 y T-119 (P3), y los que JC dejó afuera. Si algo entra, hay que repetir la batería y hacer un tag nuevo |
+| **Claude Code** | Verificó `49e4976` ejecutando, 414 de 414, creó `muestra-2` y revisó las capturas publicadas (`docs/REVISION-CAPTURAS-2026-12-01.md`) |
+| **JC** | Revisar lo decidido por delegación (T-02) y si T-118 entra; hacer `docs/PROCEDIMIENTO-150.md`; decidir si se reescribe el historial por las catorce capturas de escritorio; actualizar el README (407 → 414); borrar `C:\EA` y los temporales. Rearmar `BddEventAura_Demostracion` el día que la muestre. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | **Hecho: `muestra-2`, 01/12.** 15 sí y 0 no; sin P0 ni P1 |
+| **Ramas** | `JC`, publicada en `origin/JC` con `muestra-2` (`7cc5c99`) |
 
 ---
 

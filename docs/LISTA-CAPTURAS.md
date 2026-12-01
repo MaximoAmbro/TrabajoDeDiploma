@@ -97,8 +97,8 @@ el instructivo suma cuatro figuras. Acá se agrega un estado por regla que el le
 (el aviso del seguro, el ingreso repetido, el rechazo sin motivo). La correspondencia con cada figura se
 revisa al pegarlas: los números P de la lista de Máximo pueden correrse.
 
-**Comprobado el 30/11 sobre `6261e43`:** el script tomó las **50 del 100 %** contra la aplicación; están en `docs/capturas/final/`. **Son de prueba hasta
-congelar:** si cambia el código, se vuelven a tomar con los comandos de abajo. Las 2 del 150 % las hace JC: `docs/PROCEDIMIENTO-150.md`.
+**Definitivas, sobre `muestra-2` (`7cc5c99`), 01/12, 02:39 a 02:47:** las **50 del 100 %**, en una sola corrida, en `docs/capturas/final/`. Claude Code las miró una por
+una: ninguna muestra otra ventana, la barra de tareas ni un aviso ajeno. Si cambia el código, se vuelven a tomar con los comandos de abajo. Las 2 del 150 % las hace JC: `docs/PROCEDIMIENTO-150.md`.
 
 ```powershell
 $env:EA_CLON = 'C:\ruta\al\clon\limpio\compilado'
@@ -110,12 +110,12 @@ powershell -ExecutionPolicy Bypass -File tools\Pantallas\Tomar.ps1 -Auto -Base B
   adelante hay otra ventana. Sin `-Auto` se detiene como antes (ese modo no se corrió). `-Rol Cliente` hace un solo perfil.
 - La base se rearma **una vez, antes de empezar**, y nunca entre perfiles: la captura 31 usa la cuenta que crea la 4.
 - El ticket (20) lo dibuja `Ticket.py` desde el PDF, sin abrir un lector. Necesita pymupdf.
-- Cómo se corrió: un perfil por vez, desde una copia de `tools/`. El Organizador y la 31 se repitieron después de corregir un paso; por eso tienen dos
-  renglones en `registro.txt`. La pasada completa de una sola vez no se hizo.
+- Una primera pasada completa, a las 02:23, se descartó: la comprobación de la superficie tardaba y el aviso de la 49 se borraba antes de la captura. Se aceleró la guarda.
 
 **Para mirar al pegarlas:**
 - 14 a 16 muestran la página abajo, para que se vea el hospedaje; la 15 no volvió al principio. La 17 agrega el seguro, para poder devolver en la 22.
-- 27: se llega por «Ver como tabla», por T-114.
+- 27: se llega desde la ficha, por «Ver lista de espera».
 - 35: la semilla no tiene eventos en Borrador; se ven solo publicados.
 - 36: la fecha es la que propone la pantalla.
-- 28 y 29: rectángulos blancos (T-115). 46: ojos vacíos (T-84). Títulos cortados en varias (T-83). 23 y 49: restos de dibujo (T-116).
+- 29: sin CBU. 30: solo la contraseña nueva, sin repetirla. 46: ojos vacíos (T-84). Títulos cortados en varias (T-83). 32 y 44: el nombre aparece dos veces en el encabezado (T-89).
+- 12: barra horizontal en la ficha; 23 y 49: restos de dibujo (T-116, fuera del congelamiento).

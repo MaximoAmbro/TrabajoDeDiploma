@@ -12,6 +12,7 @@ se vuelven a mirar sobre el código congelado. Fuentes: `docs/04-casos-prueba.md
 | 30/11, madrugada | `b01c347` (código `f066baa`) | 397 de 398; falla CP-357 |
 | 30/11, 11:37 | `f73472b` | 403 de 403 |
 | 30/11, 20:30 | `6261e43` | 407 de 407 |
+| 01/12, 02:15 | `7cc5c99` (`muestra-2`) | 414 de 414 |
 | Código congelado | [[DATO: commit]] | [[DATO: N de N]] |
 
 ## Texto para el documento
@@ -19,7 +20,7 @@ se vuelven a mirar sobre el código congelado. Fuentes: `docs/04-casos-prueba.md
 ### Resultados de las pruebas
 
 **Pruebas automáticas.** La batería tiene [[DATO: casos; contar sobre el código congelado]] casos de prueba, que suman [[DATO:
-ejecuciones; 407 el 30/11]] ejecuciones, porque algunos se repiten con datos o pantallas distintos. Son pruebas de
+ejecuciones; 414 el 01/12, `muestra-2`]] ejecuciones, porque algunos se repiten con datos o pantallas distintos. Son pruebas de
 integración: trabajan sobre una base SQL Server que se crea de cero en cada corrida, y las de interfaz abren los
 formularios reales. La última corrida, sobre el código que se entrega ([[DATO: commit]]), dio [[DATO: N de N]].
 
@@ -62,5 +63,5 @@ estuviera, pero no lo usaban. Se corrigió, y CP-395 ahora toca cada botón y
 mira su efecto. En la ronda siguiente, con 403 de 403, el recorrido volvió a encontrar lo que la batería no veía: al
 cancelar el pago, la pantalla decía que liberaba la reserva y la base la conservaba. Se corrigió, y las pruebas nuevas usan el
 teclado real o consultan la base. Para comprobar que servían, se corrieron también sobre la versión con los defectos: las diez fallaron. Aun así, el recorrido
-siguiente encontró que desde las tarjetas no se llegaba a la lista de espera de un evento agotado. [[DATO: estado de T-80 y T-114]] Por
+siguiente encontró que desde las tarjetas no se llegaba a la lista de espera de un evento agotado. También se corrigió y se volvió a comprobar en la aplicación antes de congelar el código. Por
 eso se conservan las dos verificaciones.

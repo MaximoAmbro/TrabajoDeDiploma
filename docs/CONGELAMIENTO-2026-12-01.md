@@ -1,11 +1,19 @@
-# Congelamiento del código: 01/12/2026, corrido al 03/12/2026
+# Congelamiento del código: CONGELADO el 01/12/2026 con `muestra-2`
 
 Lista para mirar el **30/11**. Cada renglón se contesta con **sí** o **no**, sin interpretar. Se congela
 el 01/12 solo si los quince dicen sí. Con un solo no, no se congela, y JC decide qué hacer.
 
 Escrita por Claude Code el 26/11 a pedido de JC. Los tickets están en `docs/TICKETS.md`.
 
-## Estado al 30/11, 22:40
+## Congelado: 01/12/2026, 02:20
+
+**`muestra-2` = `7cc5c992d5d778715787f2b40395d630e744031b`.** El último commit que toca código es `49e4976`; después hay `tools/` y `docs/`.
+**15 sí y 0 no.** Batería desde un clon limpio y contra `.\SQLEXPRESS`: **414 de 414** (`docs/verificaciones/verificacion-2026-12-01/`). **P0: ninguno. P1: ninguno.**
+Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52 se repitió desde cada pantalla. Nuevos, fuera de `muestra-2`: T-117 (P3), **T-118 (P2)** y T-119 (P3).
+Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
+Los renglones 3, 4, 6, 6a, 6b y 6c no se repitieron: valen con su fecha. 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
+
+## Estado al 30/11, 22:40 (antecedente)
 
 Claude Code, sobre `6261e43`, ejecutando la aplicación desde un clon limpio. **No se congela: 13 sí y 2 no** (renglones 11 y 12).
 Son quince renglones: 12 numerados y tres con letra. **Batería: 407 de 407. P0: ninguno. P1 abiertos: dos.** `muestra-2` no se creó.
@@ -46,8 +54,8 @@ leyendo el código ni el reporte de Codex. Se usa el método de `docs/VERIFICACI
 | # | Ticket | Se mira así | ¿Sí? |
 |---|---|---|---|
 | 7 | T-31 | CP-359 **pasa**. **Sí**: pasa sola y en la batería del HEAD (30/11) |
-| 8 | T-06 | Hay un registro de batería completa en `TestResults/` que cumple tres cosas: **cero fallas**, el hash anotado es igual a `git rev-parse HEAD`, y se corrió después del último commit que toca `Visual/`, `Repo/`, `Datos/` o `Pruebas/`. **Sí:** 407 de 407 sobre `6261e43`, en un clon limpio y contra `.\SQLEXPRESS`; registro en `docs/verificaciones/verificacion-2026-11-30-c/`. Los commits posteriores son de `docs/`, `tools/` y `README.md` |
-| 9 | — | Cada prueba nueva desde el 24/11 tiene su fila en `docs/04-casos-prueba.md`, y ningún `CP-xx` se repite en los `[TestMethod]`. **Sí** sobre `6261e43`: CP-404 reescrita, CP-405 y CP-406 registradas, sin números repetidos |
+| 8 | T-06 | Hay un registro de batería completa en `TestResults/` que cumple tres cosas: **cero fallas**, el hash anotado es igual a `git rev-parse HEAD`, y se corrió después del último commit que toca `Visual/`, `Repo/`, `Datos/` o `Pruebas/`. **Sí:** 414 de 414 sobre `7cc5c99`, en un clon limpio y contra `.\SQLEXPRESS`; registro en `docs/verificaciones/verificacion-2026-12-01/`. El último commit de código es `49e4976` |
+| 9 | — | Cada prueba nueva desde el 24/11 tiene su fila en `docs/04-casos-prueba.md`, y ningún `CP-xx` se repite en los `[TestMethod]`. **Sí** sobre `49e4976`: CP-407 a CP-409 registradas, sin números repetidos |
 
 **C. Decisiones de JC, anotadas en `docs/TICKETS.md`.** Cuando la decisión es hacer algo, ese algo cuenta
 recién cuando está hecho y comprobado como en A.
@@ -55,7 +63,7 @@ recién cuando está hecho y comprobado como en A.
 | # | Ticket | Se mira así | ¿Sí? |
 |---|---|---|---|
 | 10 | T-05 | Codex entregó la lista de puntos, JC decidió cuáles entran, y los que entran están hechos. **Sí:** JC lo cerró el 30/11 sin más cambios |
-| 11 | T-37 y T-29 | Está anotado: si el alta y la recuperación avisan sin la vista web, y si los cuatro hallazgos de T-29 entran. Si entran, están hechos. **No:** T-37 hecho. De T-29, JC decidió hacer B-2 y B-3; faltan en `gestion.css` (Codex) |
+| 11 | T-37 y T-29 | Está anotado: si el alta y la recuperación avisan sin la vista web, y si los cuatro hallazgos de T-29 entran. Si entran, están hechos. **Sí:** T-37 y T-29 hechos; B-2 y B-3, comprobados en la aplicación (`49e4976`) |
 | 12 | T-02 | O bien `CapturarReforma.ps1` tiene el parámetro del respaldo y se corrió a 144 DPI, o bien JC anotó que los dos quedan declarados como no hechos. **Sí:** el parámetro `-Respaldo` existe (`1897a98`) y el respaldo a 144 DPI queda declarado **no verificado**; T-02 se cierra así. Decidida por delegación el 01/12; JC la revisa |
 
 **Y además**, que no es una condición más: `git status` muestra limpias `Visual/`, `Repo/`, `Datos/` y

@@ -1,0 +1,233 @@
+﻿Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la ejecuci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-395: Eventos del local muestra estados completos en toda la grilla [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <"start">, pero es <"normal">. Las etiquetas no deben estirarse al igualar el alto de las tarjetas.
+  Seguimiento de la pila:
+     en Pruebas.PruebasGrupoAPropietario.<>c.<CP395_EventosDelLocalSinCorteInferior>b__3_0() en C:\EA\mut2\Pruebas\PruebasGrupoAPropietario.cs:l├¡nea 123
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasGrupoAPropietario.CP395_EventosDelLocalSinCorteInferior() en C:\EA\mut2\Pruebas\PruebasGrupoAPropietario.cs:l├¡nea 94
+
+  Correctas CP404_EscapeWebCierraPantalla ("frmEventosLocal","eventosLocalWeb") [639 ms]
+  Con error CP404_EscapeWebCierraPantalla ("frmControlIngreso","controlIngresoWeb") [20 s]
+  Mensaje de error:
+   Error de Assert.Fail. El siguiente escaneo debe quedar en el campo del codigo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 576
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass10_0.<CP404_EscapeWebCierraPantalla>b__0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 344
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP404_EscapeWebCierraPantalla(String nombre, String panelNombre) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 301
+
+  Correctas CP404_EscapeWebCierraPantalla ("frmRevisarEventos","revisionEventosWeb") [585 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmPago","pagoWeb") [759 ms]
+  Con error CP404_EscapeWebCierraPantalla ("frmMisLocales","localesWeb") [20 s]
+  Mensaje de error:
+   Error de Assert.Fail. frmMisLocales debe cerrarse con Escape web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 576
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass10_0.<CP404_EscapeWebCierraPantalla>b__0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 348
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP404_EscapeWebCierraPantalla(String nombre, String panelNombre) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 301
+
+  Con error CP404_EscapeWebCierraPantalla ("frmHistorialCliente","historialWeb") [20 s]
+  Mensaje de error:
+   Error de Assert.Fail. frmHistorialCliente debe cerrarse con Escape web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 576
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass10_0.<CP404_EscapeWebCierraPantalla>b__0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 348
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP404_EscapeWebCierraPantalla(String nombre, String panelNombre) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 301
+
+  Con error CP404_EscapeWebCierraPantalla ("FrmCompraCliente","resumenCompraWeb") [20 s]
+  Mensaje de error:
+   Error de Assert.Fail. FrmCompraCliente debe cerrarse con Escape web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 576
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass10_0.<CP404_EscapeWebCierraPantalla>b__0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 348
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP404_EscapeWebCierraPantalla(String nombre, String panelNombre) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 301
+
+  Correctas CP-405: Esc en alta web vuelve al acceso [694 ms]
+  Con error CP-405: Esc en respaldo de alta vuelve al acceso [20 s]
+  Mensaje de error:
+   Error de Assert.Fail. El respaldo debe recuperar el foco nativo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 576
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass16_0.<CP405_EscapeAltaRestituyeAcceso>b__0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 415
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP405_EscapeAltaRestituyeAcceso(Boolean respaldo) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 401
+
+  Con error CP-408: Cerrar Mi cuenta desde cualquier seccion termina el proceso [10 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. btnEventos
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la ejecuci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-408: Cerrar Mi cuenta desde cualquier seccion termina el proceso [7 s]
+  Mensaje de error:
+   Error de Assert.IsNull. Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: El proceso quedo sin terminar desde btnEventos
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass23_3.<CP408_CerrarMiCuentaTerminaProceso>b__1(Object s, EventArgs e) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 506
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass23_0.<CP408_CerrarMiCuentaTerminaProceso>b__0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 511
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP408_CerrarMiCuentaTerminaProceso() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 472
+
+
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 7,7684 Segundos
+No se pudo ejecutar la serie de pruebas.
+
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.CP408_CerrarMiCuentaTerminaProceso() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 535
+
+  Con error CP-391: Revisi├│n de eventos muestra t├¡tulo, motivo y acciones dentro de la vista web [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <"pre-line">, pero es <"normal">. El detalle debe conservar los saltos de linea enviados por el formulario.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP391_RevisionCompletaEnWeb>b__33_0() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 742
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasInteraccionPantallas.CP391_RevisionCompletaEnWeb() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 722
+
+  Con error CP-357: Teclado y geometr├¡a de las 26 ventanas reales [12 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <2>. Interacci├│n real defectuosa: frmMenuCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Escape en Mi cuenta no debe cerrar sesion.
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:l├¡nea 60
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:l├¡nea 56
+   en Pruebas.PruebasInteraccionPantallas.VerificarTeclas(Form formulario, Type tipo) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1335
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass43_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1103; frmSolicitudOrganizador | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. frmSolicitudOrganizador. debe integrar su fondo con el contenedor.
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:l├¡nea 60
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:l├¡nea 56
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass43_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1087
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.CP357_InteraccionRealDeLasPantallas() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1130
+
+  Mensajes de salida est├índar:
+ frmAdministrarEvento | foco/tab nativo: OK (6 controles) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarEvento | foco/tab nativo: OK (6 controles) | Enter: btnRegistrar; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarSector | foco/tab nativo: OK (4 controles) | Enter: btnregistrarse; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAuditoria | foco/tab nativo: OK (3 controles) | Enter: buscarAuditoria; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmBienvenida | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmCambiarContrase├▒a | foco DOM: OK (INPUT#mail; 9 controles tabulables) | Enter: btnconfirmar; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ FrmCompraCliente | foco DOM: OK (BUTTON#; 6 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmConfirmacion | foco DOM: OK (BUTTON#aceptar; 1 controles tabulables) | Enter: btnAceptar; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedDialog)
+ frmControlIngreso | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: btnRegistrar (deshabilitado por falta de selecci├│n/contexto); Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmCrearUsuario | foco DOM: OK (INPUT#; 4 controles tabulables) | Enter: btnregistrarse; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmEventosCliente | foco/tab nativo: OK (10 controles) | Enter: btnBuscar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmEventosLocal | foco DOM: OK (BUTTON#; 5 controles tabulables) | Enter: btnAgregarEvento; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmHistorialCliente | foco DOM: OK (BUTTON#; 2 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmInicio | foco DOM: OK (BUTTON#; 7 controles tabulables) | Enter: btninicio; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmListasEspera | foco/tab nativo: OK (2 controles) | Enter: sin acci├│n predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuAdministrador | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnCerrarSesion | ventana: OK (96 DPI; Sizable)
+ frmMenuCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Escape en Mi cuenta no debe cerrar sesion.
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:l├¡nea 60
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:l├¡nea 56
+    en Pruebas.PruebasInteraccionPantallas.VerificarTeclas(Form formulario, Type tipo) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1335
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass43_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1103
+ frmMenuPropietario | foco: btnInicio | Enter: sin acci├│n predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMisLocales | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: btnEventosLocal; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmPago | foco DOM: OK (INPUT#titular; 6 controles tabulables) | Enter: btnPagar; Esc: btnCancelar | ventana: OK (96 DPI; FixedDialog)
+ frmRegistrarLocal | foco/tab nativo: OK (5 controles) | Enter: btnregistrarse; Esc: lblyatengocuen | ventana: OK (96 DPI; FixedSingle)
+ frmReportes | foco/tab nativo: OK (6 controles) | Enter: btnGenerar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmRevisarEventos | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnCerrarRevision | ventana: OK (96 DPI; Sizable)
+ frmRevisarSolicitudesOrganizador | foco/tab nativo: OK (3 controles) | Enter: ; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmSolicitudOrganizador | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. frmSolicitudOrganizador. debe integrar su fondo con el contenedor.
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:l├¡nea 60
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:l├¡nea 56
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass43_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1087
+ frmSuscripcion | foco DOM: OK (INPUT#; 3 controles tabulables) | Enter no enviado: abrir├¡a confirmaci├│n modal; pendiente de port├│n humano; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ 
+ 
+ Mensajes de TestContext:
+ frmAdministrarEvento | foco/tab nativo: OK (6 controles) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarEvento | foco/tab nativo: OK (6 controles) | Enter: btnRegistrar; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarSector | foco/tab nativo: OK (4 controles) | Enter: btnregistrarse; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAuditoria | foco/tab nativo: OK (3 controles) | Enter: buscarAuditoria; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmBienvenida | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmCambiarContrase├▒a | foco DOM: OK (INPUT#mail; 9 controles tabulables) | Enter: btnconfirmar; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ FrmCompraCliente | foco DOM: OK (BUTTON#; 6 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmConfirmacion | foco DOM: OK (BUTTON#aceptar; 1 controles tabulables) | Enter: btnAceptar; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedDialog)
+ frmControlIngreso | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: btnRegistrar (deshabilitado por falta de selecci├│n/contexto); Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmCrearUsuario | foco DOM: OK (INPUT#; 4 controles tabulables) | Enter: btnregistrarse; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmEventosCliente | foco/tab nativo: OK (10 controles) | Enter: btnBuscar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmEventosLocal | foco DOM: OK (BUTTON#; 5 controles tabulables) | Enter: btnAgregarEvento; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmHistorialCliente | foco DOM: OK (BUTTON#; 2 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmInicio | foco DOM: OK (BUTTON#; 7 controles tabulables) | Enter: btninicio; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmListasEspera | foco/tab nativo: OK (2 controles) | Enter: sin acci├│n predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuAdministrador | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnCerrarSesion | ventana: OK (96 DPI; Sizable)
+ frmMenuCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Escape en Mi cuenta no debe cerrar sesion.
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:l├¡nea 60
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:l├¡nea 56
+    en Pruebas.PruebasInteraccionPantallas.VerificarTeclas(Form formulario, Type tipo) en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1335
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass43_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1103
+ frmMenuPropietario | foco: btnInicio | Enter: sin acci├│n predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMisLocales | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: btnEventosLocal; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmPago | foco DOM: OK (INPUT#titular; 6 controles tabulables) | Enter: btnPagar; Esc: btnCancelar | ventana: OK (96 DPI; FixedDialog)
+ frmRegistrarLocal | foco/tab nativo: OK (5 controles) | Enter: btnregistrarse; Esc: lblyatengocuen | ventana: OK (96 DPI; FixedSingle)
+ frmReportes | foco/tab nativo: OK (6 controles) | Enter: btnGenerar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmRevisarEventos | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acci├│n predeterminada; Esc: btnCerrarRevision | ventana: OK (96 DPI; Sizable)
+ frmRevisarSolicitudesOrganizador | foco/tab nativo: OK (3 controles) | Enter: ; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmSolicitudOrganizador | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. frmSolicitudOrganizador. debe integrar su fondo con el contenedor.
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:l├¡nea 60
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:l├¡nea 56
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass43_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\mut2\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1087
+ frmSuscripcion | foco DOM: OK (INPUT#; 3 controles tabulables) | Enter no enviado: abrir├¡a confirmaci├│n modal; pendiente de port├│n humano; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+
+
+  Correctas CP406_AbandonarPagoLiberaCupo (False,False) [1 s]
+  Correctas CP406_AbandonarPagoLiberaCupo (True,False) [1 s]
+  Con error CP406_AbandonarPagoLiberaCupo (False,True) [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. No apareci├│ el aviso en pantalla esperado: se descarta el paquete
+  Seguimiento de la pila:
+     en Pruebas.DialogosPrueba.Comprobar(Action accion, DialogoEsperado[] esperados) en C:\EA\mut2\Pruebas\DialogosPrueba.cs:l├¡nea 141
+   en Pruebas.PruebasT45Detalles.<>c__DisplayClass5_0.<CP406_AbandonarPagoLiberaCupo>b__0() en C:\EA\mut2\Pruebas\PruebasT45Detalles.cs:l├¡nea 124
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasT45Detalles.CP406_AbandonarPagoLiberaCupo(Boolean viaMenu, Boolean dobleEscape) en C:\EA\mut2\Pruebas\PruebasT45Detalles.cs:l├¡nea 99
+
+  Con error CP-407: Desde una ficha agotada se puede entrar a la lista de espera [875 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <true>, pero es <false>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasT45Detalles.<>c.<CP407_FichaAgotadaConduceAListaEspera>b__6_0() en C:\EA\mut2\Pruebas\PruebasT45Detalles.cs:l├¡nea 173
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 30
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\mut2\Pruebas\InterfazGrupoA.cs:l├¡nea 46
+   en Pruebas.PruebasT45Detalles.CP407_FichaAgotadaConduceAListaEspera() en C:\EA\mut2\Pruebas\PruebasT45Detalles.cs:l├¡nea 158
+
+
+Pruebas totales: 17
+     Correcto: 6
+     Incorrecto: 11
+ Tiempo total: 2,2859 Minutos
