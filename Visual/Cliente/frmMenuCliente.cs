@@ -256,6 +256,18 @@ namespace Visual
             else { ActualizarActivo(inicioCliente); MarcarEstadoAtras(); }
         }
 
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData != Keys.Escape) return base.ProcessCmdKey(ref msg, keyData);
+            if (paginaActual is Componentes.HostFormularioCliente host)
+            {
+                if (host.Pantalla is frmPago pago) pago.CancelarPago();
+                else if (host.Pantalla is FrmCompraCliente armador) armador.VolverDesdeArmador();
+                else VolverPagina();
+            }
+            return true;
+        }
+
         internal void CerrarSesion()
         {
             LiberarPagoDe(paginaActual);

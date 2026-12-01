@@ -42,7 +42,7 @@ namespace Visual
                 AvisosEnPantalla.Mostrar(this, "Vista web no disponible.", nombreAviso: "avisoPagoWeb");
             };
             pagoWeb.Mensaje += RecibirMensajePago;
-            pagoWeb.Escape += () => btnCancelar_Click(this, EventArgs.Empty);
+            pagoWeb.Escape += CancelarPago;
             txtVencimiento.TextChanged += txtVencimiento_TextChanged;
             txtTitular.AccessibleName = lblTitular.Text;
             txtNumero.AccessibleName = lblNumero.Text;
@@ -213,9 +213,11 @@ namespace Visual
             ActualizarModeloPago();
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
+        private void btnCancelar_Click(object sender, EventArgs e) => CancelarPago();
+
+        internal void CancelarPago()
         {
-            Terminar(DialogResult.Cancel);
+            if (Visible && !cerrada) Terminar(DialogResult.Cancel);
         }
 
         private void AjustarPagoWeb()

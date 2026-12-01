@@ -1057,8 +1057,11 @@ namespace Visual
             return new DeviceRgb(color.R, color.G, color.B);
         }
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
-        private void btnVolver_Click(object sender, EventArgs e)
+        private void btnVolver_Click(object sender, EventArgs e) => VolverDesdeArmador();
+
+        internal void VolverDesdeArmador()
         {
+            if (!Visible || compraEnCurso) return;
             if (!PaqueteVacio())
             {
                 DialogResult respuesta = DialogoEventAura.Confirmar(this,

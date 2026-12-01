@@ -91,9 +91,10 @@ namespace Pruebas
 
         // CP-406: abandonar Pago devuelve el cupo que figura en la base.
         [DataTestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public void CP406_AbandonarPagoLiberaCupo(bool viaMenu)
+        [DataRow(false, false)]
+        [DataRow(true, false)]
+        [DataRow(false, true)]
+        public void CP406_AbandonarPagoLiberaCupo(bool viaMenu, bool dobleEscape)
         {
             EnSta(() =>
             {
@@ -114,7 +115,30 @@ namespace Pruebas
                     var web = ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
                     EsperarVistaWeb(web);
                     Assert.AreEqual(19, GestorPaquetes.Instance.DisponiblesDe(sector));
-                    if (viaMenu) ControlDe<Button>(menu, "btnInicio").PerformClick();
+                    if (dobleEscape)
+                    {
+                        EsperarValor(() => EjecutarVistaWeb(web, "document.hasFocus()") == "true" ? web : null,
+                            "Pago debe tener el foco antes de enviar Escape.");
+                        PruebasInteraccionPantallas.EnviarTeclaReal(0x1B);
+                        EsperarValor(() => !pago.Visible ? menu : null, "El primer Escape debe volver al armador.");
+                        DialogosPrueba.Comprobar(() =>
+                        {
+                            PruebasInteraccionPantallas.EnviarTeclaReal(0x1B);
+                            var reloj = System.Diagnostics.Stopwatch.StartNew();
+                            while (reloj.ElapsedMilliseconds < 500)
+                            {
+                                Application.DoEvents();
+                                System.Threading.Thread.Sleep(10);
+                            }
+                        }, new DialogoEsperado
+                        {
+                            Titulo = "Volver al listado", Texto = "se descarta el paquete",
+                            Respuesta = DialogResult.No
+                        });
+                        Assert.IsTrue(menu.Visible && paquete.Visible && GestorSesion.Instance.UsuarioActual?.Id == cliente.Id,
+                            "Dos Escape no deben cerrar la sesion ni descartar el paquete.");
+                    }
+                    else if (viaMenu) ControlDe<Button>(menu, "btnInicio").PerformClick();
                     else EjecutarVistaWeb(web, "document.querySelector('#cancelar').click();true");
                     EsperarValor(() => !pago.Visible || pago.IsDisposed ? menu : null, "Debe salir de Pago.");
                     Application.DoEvents();
@@ -128,30 +152,6 @@ namespace Pruebas
             });
         }
 
-        // CP-379 — RNF-02: cada estado web expone un único título de pantalla y, en Mi cuenta, lo aporta el shell.
-        [TestMethod("CP-379: Las vistas web no duplican el título de pantalla")]
-        public void CP379_TitulosDeLasVistasNoSeDuplican()
-        {
-            EnSta(() =>
-            {
-                using (var formulario = new Form())
-                using (var web = new Visual.Web.PanelWeb { Bounds = new System.Drawing.Rectangle(0, 0, 1100, 640) })
-                {
-                    formulario.Controls.Add(web);
-                    Mostrar(formulario);
-                    web.Cargar("gestion.html");
-                    EsperarVistaWeb(web);
-                    var vistas = new[]
-                    {
-                        new { Id = "historial", Titulo = "Compras recientes" },
-                        new { Id = "locales", Titulo = "Mis locales" },
-                        new { Id = "eventosLocal", Titulo = "Eventos del local" },
-                        new { Id = "controlIngreso", Titulo = "Control de ingreso" },
-                        new { Id = "auditoria", Titulo = "Auditoría" },
-                        new { Id = "revisionEventos", Titulo = "Revisión de eventos" }
-                    };
-                    foreach (var vista in vistas)
-                    {
         [TestMethod("CP-407: Desde una ficha agotada se puede entrar a la lista de espera")]
         public void CP407_FichaAgotadaConduceAListaEspera()
         {
@@ -183,6 +183,30 @@ namespace Pruebas
             });
         }
 
+        // CP-379 — RNF-02: cada estado web expone un único título de pantalla y, en Mi cuenta, lo aporta el shell.
+        [TestMethod("CP-379: Las vistas web no duplican el título de pantalla")]
+        public void CP379_TitulosDeLasVistasNoSeDuplican()
+        {
+            EnSta(() =>
+            {
+                using (var formulario = new Form())
+                using (var web = new Visual.Web.PanelWeb { Bounds = new System.Drawing.Rectangle(0, 0, 1100, 640) })
+                {
+                    formulario.Controls.Add(web);
+                    Mostrar(formulario);
+                    web.Cargar("gestion.html");
+                    EsperarVistaWeb(web);
+                    var vistas = new[]
+                    {
+                        new { Id = "historial", Titulo = "Compras recientes" },
+                        new { Id = "locales", Titulo = "Mis locales" },
+                        new { Id = "eventosLocal", Titulo = "Eventos del local" },
+                        new { Id = "controlIngreso", Titulo = "Control de ingreso" },
+                        new { Id = "auditoria", Titulo = "Auditoría" },
+                        new { Id = "revisionEventos", Titulo = "Revisión de eventos" }
+                    };
+                    foreach (var vista in vistas)
+                    {
                         EjecutarVistaWeb(web, "window.eventAuraDibujar({vista:'" + vista.Id + "'});'rendered'");
                         string estado = EjecutarVistaWeb(web,
                             "(()=>{const t=[...document.querySelectorAll('#app h1,#app h2')].map(x=>x.textContent.trim());" +
