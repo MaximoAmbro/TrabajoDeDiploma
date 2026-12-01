@@ -43,7 +43,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | ID | Dueño | Qué | Estado |
 |---|---|---|---|
 | T-01 | Codex | Terminar y commitear la tanda visual en curso (gráficos y disponibilidad) | cerrado: `ff79658` (24/11) |
-| T-02 | Codex | Prueba automática del respaldo de WebView2 | abierto: CP-359 pasa y `CapturarReforma.ps1` tiene `-Respaldo` (`1897a98`, estaba desde el 26/11). Falta que JC declare 144 DPI como no verificado |
+| T-02 | Codex | Prueba automática del respaldo de WebView2 | **cerrado 01/12, decidida por delegación; JC la revisa:** CP-359 pasa, `CapturarReforma.ps1` tiene `-Respaldo` (`1897a98`) y el respaldo a 144 DPI queda declarado **no verificado** |
 | T-03 | Codex | **URGENTE, confirmado:** sin las DLL de WebView2 o sin `Newtonsoft.Json.dll`, error en lugar del respaldo | cerrado: verificado sobre el ejecutable el 26/11, las 14 pantallas caen al respaldo |
 | T-04 | Codex | Carpeta de la aplicación para la defensa, completa y comprobada | abierto; ahora `Web\` tiene 27 archivos, no 11 |
 | T-05 | Codex | Lo que la reforma visual dejó declarado como fuera de conformidad | **cerrado 30/11 por decisión de JC:** sin más cambios. Lo medido pasó; la regla del tercio libre queda afuera |
@@ -144,13 +144,13 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-107 | Codex | **P2.** Agregar evento, Agregar sector y Registrar local: rectángulos blancos detrás de los rótulos sobre el fondo gris | **cerrado 30/11 (`6261e43`):** las tres ventanas, sin rectángulos |
 | T-108 | Codex | **P3.** Los botones del diálogo propio salen con el borde de abajo cortado | abierto (30/11, `f73472b`) |
 | T-109 | Codex | **P3.** Detalles: título «Registrar evento», avisos que tapan campos o duran menos de 3 s, aviso de error en verde, tarjeta que no elige al tocar su cuerpo, CP-403 y CP-404 sin la forma pedida | abierto (30/11, `f73472b`) |
-| T-110 | Codex | **P2.** En un clon limpio, la batería apunta por defecto a la instancia de Máximo: borra y recrea su `BddEventAura_Pruebas` si la alcanza | abierto (30/11). Por `tools/Proyecto.ps1` ya no pasa; falta la guarda en `BaseDePrueba` |
-| T-111 | Codex | **P2.** La X de «Mi cuenta» desde cualquier sección que no sea Inicio deja el proceso vivo, sin ninguna ventana | abierto (30/11). Ya pasaba en `f73472b` |
-| T-112 | Codex | **P2.** Dos Esc en el Pago cierran la sesión sin preguntar y se pierde el paquete: el foco vuelve a «Inicio», y ahí Esc es «Cerrar sesión» | abierto (30/11). Ya pasaba en `f73472b` |
-| T-113 | Codex | **P2.** Control de ingreso: después de tocar «Registrar ingreso» con el mouse, el escaneo siguiente se pierde | abierto (30/11, resto de T-106) |
-| T-114 | Codex | **P1.** Evento agotado: desde las tarjetas no se llega a la lista de espera (RF-10). La ficha web deshabilita «Armar paquete»; solo se llega por «Ver como tabla» → Comprar | abierto (30/11). Entró con `b47f824` (27/11) |
-| T-115 | Codex | **P2.** Solicitar ser Organizador: rectángulos blancos detrás de los rótulos, como T-107, y «DATOS DEL LOCA» cortado | abierto (30/11) |
-| T-116 | Codex | **P3.** Ficha: aparece una barra horizontal al elegir un sector o con un aviso arriba; restos de dibujo a la izquierda de Mis entradas y de la revisión después de un diálogo o un aviso | abierto (30/11) |
+| T-110 | Codex | **P2.** En un clon limpio, la batería apunta por defecto a la instancia de Máximo: borra y recrea su `BddEventAura_Pruebas` si la alcanza | **entra al congelamiento (01/12)**; abierto (30/11). Por `tools/Proyecto.ps1` ya no pasa; falta la guarda en `BaseDePrueba` |
+| T-111 | Codex | **P2.** La X de «Mi cuenta» desde cualquier sección que no sea Inicio deja el proceso vivo, sin ninguna ventana | **entra al congelamiento (01/12)**; abierto (30/11). Ya pasaba en `f73472b` |
+| T-112 | Codex | **P2.** Dos Esc en el Pago cierran la sesión sin preguntar y se pierde el paquete: el foco vuelve a «Inicio», y ahí Esc es «Cerrar sesión» | **entra al congelamiento (01/12)**; abierto (30/11). Ya pasaba en `f73472b` |
+| T-113 | Codex | **P2.** Control de ingreso: después de tocar «Registrar ingreso» con el mouse, el escaneo siguiente se pierde | **entra al congelamiento (01/12)**; abierto (30/11, resto de T-106) |
+| T-114 | Codex | **P1.** Evento agotado: desde las tarjetas no se llega a la lista de espera (RF-10). La ficha web deshabilita «Armar paquete»; solo se llega por «Ver como tabla» → Comprar | **entra al congelamiento (01/12)**; abierto (30/11). Entró con `b47f824` (27/11) |
+| T-115 | Codex | **P2.** Solicitar ser Organizador: rectángulos blancos detrás de los rótulos, como T-107, y «DATOS DEL LOCA» cortado | **entra al congelamiento (01/12)**; abierto (30/11) |
+| T-116 | Codex | **P3.** Ficha: aparece una barra horizontal al elegir un sector o con un aviso arriba; restos de dibujo a la izquierda de Mis entradas y de la revisión después de un diálogo o un aviso | abierto (30/11); **fuera del congelamiento** |
 
 ---
 

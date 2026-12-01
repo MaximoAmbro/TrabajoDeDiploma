@@ -1,6 +1,11 @@
 # Para que decida JC (30/11/2026)
 
-## Lo que falta decidir (30/11, noche)
+## Decidido por delegación el 01/12 (JC lo revisa)
+- **T-02: se cierra.** El respaldo a 144 DPI queda declarado «no verificado»: era la recomendación de más abajo.
+- **Entran al congelamiento:** T-114, y como P2 T-110 a T-113 y T-115. **Quedan afuera:** T-116, T-108, T-109, T-92, T-83, T-84, T-87 y T-88.
+- **El congelamiento es `muestra-2`**: ocurre cuando se crea el tag.
+
+## Lo que faltaba decidir (30/11, noche; ya está arriba)
 - **T-114 (P1), lista de espera.** No está en la lista del congelamiento. **Recomendación: que entre**, con T-80. Es RF-10 y son dos líneas.
 - **T-111, T-112 y T-113 (P2).** Una línea cada uno. Recomendación: T-112 y T-113 junto con T-80; T-111, declarado si no hay tiempo.
 - **T-110 (P2), la batería y la instancia de Máximo.** Por `Proyecto.ps1` ya no puede pasar. Recomendación: la guarda, que es solo de `Pruebas/`.

@@ -21,7 +21,8 @@ T-103, T-104, T-105, T-106, T-107 y T-86 cerraron. P2 nuevos: T-110 a T-113 y T-
 **Decisiones de JC (30/11):** el congelamiento pasa al **03/12** y entran solo T-103 a T-107, T-80 y T-86. T-83, T-84, T-87 y T-88 quedan como mejoras futuras.
 T-05 se cierra sin más cambios. De T-29 se hacen B-2 y B-3 (Codex). 144 DPI: no verificado hasta que JC lo haga (`docs/PROCEDIMIENTO-150.md`).
 
-**Falta decidir:** T-02 y si T-114 entra, que no estaba en la lista. Recomiendo que entre. T-111 a T-113 son de una línea cada uno y tampoco están en la lista.
+**Decisiones delegadas por JC (01/12):** T-114 entra, y como P2 entran T-110, T-111, T-112, T-113 y T-115. Quedan afuera T-116, T-108, T-109, T-92, T-83, T-84, T-87 y T-88.
+T-02: decidida por delegación; JC la revisa (renglón 12). **El congelamiento ocurre cuando Claude Code crea el tag `muestra-2`**, no en una fecha.
 
 ## Las quince condiciones
 
@@ -55,7 +56,7 @@ recién cuando está hecho y comprobado como en A.
 |---|---|---|---|
 | 10 | T-05 | Codex entregó la lista de puntos, JC decidió cuáles entran, y los que entran están hechos. **Sí:** JC lo cerró el 30/11 sin más cambios |
 | 11 | T-37 y T-29 | Está anotado: si el alta y la recuperación avisan sin la vista web, y si los cuatro hallazgos de T-29 entran. Si entran, están hechos. **No:** T-37 hecho. De T-29, JC decidió hacer B-2 y B-3; faltan en `gestion.css` (Codex) |
-| 12 | T-02 | O bien `CapturarReforma.ps1` tiene el parámetro del respaldo y se corrió a 144 DPI, o bien JC anotó que los dos quedan declarados como no hechos. **No:** 144 DPI está declarado «no verificado» hasta que JC lo haga; T-02 sigue pendiente de su decisión |
+| 12 | T-02 | O bien `CapturarReforma.ps1` tiene el parámetro del respaldo y se corrió a 144 DPI, o bien JC anotó que los dos quedan declarados como no hechos. **Sí:** el parámetro `-Respaldo` existe (`1897a98`) y el respaldo a 144 DPI queda declarado **no verificado**; T-02 se cierra así. Decidida por delegación el 01/12; JC la revisa |
 
 **Y además**, que no es una condición más: `git status` muestra limpias `Visual/`, `Repo/`, `Datos/` y
 `Pruebas/`, salvo los dos `App.config` protegidos. Si no, el hash del renglón 8 no es el código que se entrega.
