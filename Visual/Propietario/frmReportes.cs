@@ -56,7 +56,7 @@ namespace Visual
                 if (TopLevel) Disposicion.AjustarAreaVisible(this);
                 Disposicion.LimitarAncho(lblLectura);
                 foreach (Control selector in new Control[] { cmbReporte, cmbFiltro, dtpDesde, dtpHasta, dtpCorte })
-                    Tema.EstiloSelector(selector);
+                    Tema.EstiloSelector(selector, seleccionNeutra: true);
                 ColocarRotulo(lblReporte, cmbReporte);
                 ColocarRotulo(lblFiltro, cmbFiltro);
                 ColocarRotulo(lblDesde, dtpDesde);
@@ -232,30 +232,29 @@ namespace Visual
             if (dgvReporte == null || btnExportar == null || btnVolver == null) return;
             int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
             int separacion = Disposicion.Pixeles(this, Tema.Espacio.S);
-            if (!TopLevel)
-            {
-                barraSuperior.Visible = label1.Visible = false;
-                int ancho = ClientSize.Width - 2 * margen;
-                int periodo = Math.Max(1, ancho / 4);
-                int selector = Math.Max(1, ancho - 2 * (periodo + separacion));
-                int y = lblReporte.Height + separacion;
-                cmbReporte.SetBounds(margen, y, selector, cmbReporte.Height);
-                dtpDesde.SetBounds(cmbReporte.Right + separacion, y, periodo, dtpDesde.Height);
-                dtpHasta.SetBounds(dtpDesde.Right + separacion, y, periodo, dtpHasta.Height);
-                int fila = cmbReporte.Bottom + lblFiltro.Height + 2 * separacion;
-                cmbFiltro.SetBounds(margen, fila, selector, cmbFiltro.Height);
-                dtpCorte.Bounds = cmbFiltro.Bounds;
-                btnGenerar.Location = new Point(ClientSize.Width - margen - btnGenerar.Width, fila);
-                chkSoloAgotados.SetBounds(cmbFiltro.Right + separacion, fila, Math.Max(1, btnGenerar.Left - cmbFiltro.Right - 2 * separacion), btnGenerar.Height);
-                ColocarRotulo(lblReporte, cmbReporte);
-                ColocarRotulo(lblDesde, dtpDesde);
-                ColocarRotulo(lblHasta, dtpHasta);
-                ColocarRotulo(lblFiltro, cmbFiltro);
-                dgvReporte.Top = btnGenerar.Bottom + separacion;
-                dgvReporte.Left = btnVolver.Left = margen;
-                dgvReporte.Width = ancho;
-                btnExportar.Left = ClientSize.Width - margen - btnExportar.Width;
-            }
+            if (!TopLevel) barraSuperior.Visible = label1.Visible = false;
+            int ancho = ClientSize.Width - 2 * margen;
+            int periodo = Math.Max(1, ancho / 4);
+            int selector = Math.Max(1, ancho - 2 * (periodo + separacion));
+            int y = (TopLevel ? label1.Bottom + separacion : 0) + lblReporte.Height + separacion;
+            cmbReporte.SetBounds(margen, y, selector, cmbReporte.Height);
+            dtpDesde.SetBounds(cmbReporte.Right + separacion, y, periodo, dtpDesde.Height);
+            dtpHasta.SetBounds(dtpDesde.Right + separacion, y, periodo, dtpHasta.Height);
+            int fila = cmbReporte.Bottom + lblFiltro.Height + 2 * separacion;
+            cmbFiltro.SetBounds(margen, fila, selector, cmbFiltro.Height);
+            dtpCorte.Bounds = cmbFiltro.Bounds;
+            btnGenerar.Location = new Point(ClientSize.Width - margen - btnGenerar.Width, fila);
+            chkSoloAgotados.SetBounds(cmbFiltro.Right + separacion, fila, Math.Max(1, btnGenerar.Left - cmbFiltro.Right - 2 * separacion), btnGenerar.Height);
+            ColocarRotulo(lblReporte, cmbReporte);
+            ColocarRotulo(lblDesde, dtpDesde);
+            ColocarRotulo(lblHasta, dtpHasta);
+            ColocarRotulo(lblFiltro, cmbFiltro);
+            dgvReporte.Top = btnGenerar.Bottom + separacion;
+            dgvReporte.Left = btnVolver.Left = margen;
+            dgvReporte.Width = ancho;
+            lblLectura.Left = margen;
+            lblLectura.Width = ancho;
+            btnExportar.Left = ClientSize.Width - margen - btnExportar.Width;
             int acciones = Math.Min(btnExportar.Height, btnVolver.Height);
             int pie = ClientSize.Height - margen - acciones;
             btnExportar.Top = btnVolver.Top = pie;

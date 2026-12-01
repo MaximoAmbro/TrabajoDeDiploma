@@ -242,7 +242,7 @@ namespace Visual
                 fila.MinimumHeight = grilla.RowTemplate.Height;
         }
 
-        internal static void EstiloSelector(Control selector)
+        internal static void EstiloSelector(Control selector, bool seleccionNeutra = false)
         {
             selector.Font = Cuerpo;
             selector.ForeColor = Texto;
@@ -250,13 +250,14 @@ namespace Visual
             selector.MinimumSize = new Size(0, alto);
             selector.Height = alto;
             if (selector is ComboBox combo)
-                PrepararCombo(combo, alto);
+                PrepararCombo(combo, alto, seleccionNeutra);
             DibujarMarcoDeCampo(selector);
         }
 
-        private static void PrepararCombo(ComboBox combo, int alto)
+        private static void PrepararCombo(ComboBox combo, int alto, bool seleccionNeutra = false)
         {
             if (combo.DrawMode == DrawMode.OwnerDrawVariable) return;
+            if (seleccionNeutra) combosNeutros.GetValue(combo, _ => new object());
             if (combo.DrawMode != DrawMode.OwnerDrawFixed)
             {
                 combo.FlatStyle = FlatStyle.Flat;
@@ -264,7 +265,8 @@ namespace Visual
                 combo.DrawItem += (s, e) =>
                 {
                     bool seleccionado = (e.State & DrawItemState.Selected) != 0;
-                    using (var fondo = new SolidBrush(seleccionado ? Primario : Superficie))
+                    Color colorSeleccion = combosNeutros.TryGetValue(combo, out _) ? Texto : Primario;
+                    using (var fondo = new SolidBrush(seleccionado ? colorSeleccion : Superficie))
                         e.Graphics.FillRectangle(fondo, e.Bounds);
                     if (e.Index < 0) return;
                     string texto = combo.GetItemText(combo.Items[e.Index]);
@@ -293,6 +295,7 @@ namespace Visual
             contenedor.Invalidate(Rectangle.Inflate(campo.Bounds, 1, 1));
         }
 
+        private static readonly ConditionalWeakTable<ComboBox, object> combosNeutros = new ConditionalWeakTable<ComboBox, object>();
         private static readonly ConditionalWeakTable<Control, object> marcosDeCampos = new ConditionalWeakTable<Control, object>();
         private static readonly ConditionalWeakTable<DataGridView, object> grillasPreparadas = new ConditionalWeakTable<DataGridView, object>();
         private static readonly Dictionary<string, Font> fuentesNormalizadas = new Dictionary<string, Font>();
