@@ -249,11 +249,7 @@ namespace Visual
                         return;
                     }
                     if (_verificacionSesion) GestorCodigosCorreo.Instance.EnviarVerificacion(id, _mailPendiente);
-                    else
-                    {
-                        var usuario = GestorUsuarios.Instance.Autenticar(_mailPendiente, _contrasenaPendiente ?? string.Empty);
-                        GestorCodigosCorreo.Instance.EnviarVerificacion(usuario.Id, _mailPendiente);
-                    }
+                    else GestorCodigosCorreo.Instance.ReenviarVerificacion(_mailPendiente);
                     _proximoReenvioCorreo = DateTime.UtcNow.AddSeconds(30);
                     _altaWeb.Actualizar(EstadoPasoCorreo());
                     return;
@@ -479,12 +475,17 @@ namespace Visual
                 if (DateTime.UtcNow < _proximoReenvioCorreo) { estado.Text = "Esperá antes de pedir otro código."; return; }
                 try
                 {
-                    int id = desdeSesion ? (GestorSesion.Instance.UsuarioActual?.Id ?? 0) : GestorUsuarios.Instance.Autenticar(correo, _contrasenaPendiente ?? string.Empty).Id;
-                    if (id <= 0) throw new InvalidOperationException("La sesión ya no está disponible. Volvé a iniciar sesión.");
-                    GestorCodigosCorreo.Instance.EnviarVerificacion(id, correo);
+                    if (desdeSesion)
+                    {
+                        int id = GestorSesion.Instance.UsuarioActual?.Id ?? 0;
+                        if (id <= 0) throw new InvalidOperationException("La sesión ya no está disponible. Volvé a iniciar sesión.");
+                        GestorCodigosCorreo.Instance.EnviarVerificacion(id, correo);
+                    }
+                    else GestorCodigosCorreo.Instance.ReenviarVerificacion(correo);
                     _proximoReenvioCorreo = DateTime.UtcNow.AddSeconds(30);
                     segundos = 30; reenviar.Enabled = false; actualizarEspera(); reloj.Start();
-                    estado.Text = "Enviamos un código nuevo.";
+                    estado.Text = desdeSesion ? "Enviamos un código nuevo."
+                        : "Si la cuenta está pendiente de verificación, vas a recibir un código.";
                 }
                 catch (Exception ex) { estado.Text = ManejadorErrores.MensajeParaUsuario(ex); }
             };

@@ -21,6 +21,24 @@ namespace Negocio
             Emitir(idUsuario, correo, "Verificacion");
         }
 
+        public void ReenviarVerificacion(string correo)
+        {
+            var reloj = Stopwatch.StartNew();
+            try
+            {
+                string destino = (correo ?? string.Empty).Trim();
+                var usuario = destino.Length == 0 ? null : RepositorioUsuarios.Instance.ObtenerPorMail(destino);
+                if (usuario != null && !RepositorioUsuarios.Instance.CorreoVerificado(usuario.Id))
+                    Emitir(usuario.Id, usuario.Mail, "Verificacion");
+            }
+            catch (Exception error)
+            {
+                // La respuesta pública tampoco distingue fallos del proveedor de correo.
+                Trace.TraceError("Error al reenviar verificación: " + error.GetType().FullName);
+            }
+            finally { CompletarEsperaPublica(reloj); }
+        }
+
         public void SolicitarRecuperacion(string correo)
         {
             var reloj = Stopwatch.StartNew();
@@ -39,11 +57,13 @@ namespace Negocio
                 GestorAuditoria.Instance.Registrar("Código de recuperación emitido", "Usuario", usuario?.Id,
                     usuario == null ? "Señuelo sin cuenta asociada" : "Correcto", usuario?.Id, destino);
             }
-            finally
-            {
-                int restante = EsperaMinimaRecuperacionMs - (int)reloj.ElapsedMilliseconds;
-                if (restante > 0) Thread.Sleep(restante);
-            }
+            finally { CompletarEsperaPublica(reloj); }
+        }
+
+        private static void CompletarEsperaPublica(Stopwatch reloj)
+        {
+            int restante = EsperaMinimaRecuperacionMs - (int)reloj.ElapsedMilliseconds;
+            if (restante > 0) Thread.Sleep(restante);
         }
 
         public void ConfirmarVerificacion(string correo, string codigo)

@@ -893,8 +893,7 @@ namespace Pruebas
         {
             ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
             foreach (char letra in texto) EnviarTeclaReal((short)letra, unicode: true);
-            Application.DoEvents();
-            Assert.AreEqual(texto, campo.Text, campo.Name);
+            Esperar(() => campo.Text == texto, "El campo debe recibir el texto escrito: " + campo.Name);
         }
 
         // CP-415: RN-38 en un local antiguo y reportes con capacidades históricas superiores a int.
@@ -909,6 +908,8 @@ namespace Pruebas
                 Fake.ComoOrganizador(organizador);
                 var evento = Fake.EventoBorradorSinSectores(organizador);
                 Fake.CambiarCapacidadDeLocal(evento.IdLocal, int.MaxValue);
+            Esperar(() => campo.Focused, "El clic debe enfocar " + campo.Name);
+            campo.SelectAll();
                 try
                 {
                     Fake.Ejecutar("INSERT INTO Sectores (EventoID, Nombre, Precio, Capacidad) VALUES (@Id, 'Campo', 1000, 950000)",
@@ -1214,6 +1215,58 @@ namespace Pruebas
         {
             InterfazGrupoA.EnSta(() =>
             {
+        // CP-426: el reenvío público tiene la misma respuesta y no intenta iniciar sesión.
+        [DataTestMethod]
+        [DataRow(true, DisplayName = "CP-426: Reenviar en el alta no revela una cuenta existente ni registra un fallo")]
+        [DataRow(false, DisplayName = "CP-426: Reenviar en un alta nueva muestra la misma respuesta")]
+        public void CP426_ReenvioPublicoUniforme(bool cuentaExistente)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                string mail = Fake.MailNuevo();
+                if (cuentaExistente)
+                {
+                    var existente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    Fake.Ejecutar("UPDATE Usuario SET CorreoVerificado=1 WHERE ID=@Id", "@Id", existente.Id);
+                    mail = existente.Mail;
+                }
+                using (var alta = new Visual.frmCrearUsuario())
+                {
+                    InterfazGrupoA.Mostrar(alta);
+                    ActivarVentana(alta);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "altaCuentaWeb");
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == alta.Handle,
+                        "El alta debe quedar lista en el primer plano.");
+                    web.SimularFallaPosteriorALaCarga();
+                    var registrar = InterfazGrupoA.ControlDe<Button>(alta, "btnregistrarse");
+                    Esperar(() => registrar.Visible, "No se abrió el respaldo de alta.");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "txtNombre"), "Acceso");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "txtApellido"), "Uniforme");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "txtmail"), mail);
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtPassword"), "OtraClave123");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtConfirmpassword"), "OtraClave123");
+                    ClicReal(registrar.PointToScreen(new Point(registrar.Width / 2, registrar.Height / 2)));
+                    Esperar(() => Descendientes(alta).Any(c => c.Name == "btnReenviarCorreo" && c.Visible),
+                        "El alta no llegó al paso de correo.");
+                    var reenviar = InterfazGrupoA.ControlDe<Button>(alta, "btnReenviarCorreo");
+                    var espera = Stopwatch.StartNew();
+                    while (espera.Elapsed < TimeSpan.FromSeconds(35) && !reenviar.Enabled)
+                    {
+                        Application.DoEvents();
+                        Thread.Sleep(100);
+                    }
+                    Assert.IsTrue(reenviar.Enabled, "No terminó la espera de reenvío.");
+                    ActivarVentana(alta);
+                    ClicReal(reenviar.PointToScreen(new Point(reenviar.Width / 2, reenviar.Height / 2)));
+                    var estado = InterfazGrupoA.ControlDe<Label>(alta, "estadoVerificacion");
+                    Esperar(() => estado.Text.Length > 0, "El reenvío no respondió.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT IntentosFallidos FROM Usuario WHERE Mail=@Mail", "@Mail", mail));
+                    Assert.IsFalse(GestorSesion.Instance.HaySesion, "Un reenvío público no inicia sesión.");
+                    Assert.AreEqual("Si la cuenta está pendiente de verificación, vas a recibir un código.", estado.Text);
+                }
+            });
+        }
+
                 Fake.Limpiar();
                 var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
                 Fake.ComoCliente(cliente);
