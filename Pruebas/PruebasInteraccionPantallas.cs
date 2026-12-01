@@ -1035,6 +1035,75 @@ namespace Pruebas
             });
         }
 
+        // CP-424: el actor y el administrador creado quedan identificados en la auditoría.
+        [TestMethod("CP-424: Crear administrador desde la pantalla deja una auditoría")]
+        public void CP424_AuditoriaDeAltaPrivilegiada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                int actor = GestorSesion.Instance.UsuarioActual.Id;
+                string mail = Fake.MailNuevo();
+                using (var menu = new Visual.frmMenuAdministrador())
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    var item = InterfazGrupoA.ControlDe<Button>(menu, "btnCrearAdministrador");
+                    ClicReal(item.PointToScreen(new Point(item.Width / 2, item.Height / 2)));
+                    Esperar(() => Application.OpenForms.OfType<Visual.frmCrearUsuario>().Any(f => f.Visible),
+                        "No se abrió el alta de administrador.");
+                    using (var alta = Application.OpenForms.OfType<Visual.frmCrearUsuario>().Single(f => f.Visible))
+                    {
+                        EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "txtmail"), mail);
+                        EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "txtNombre"), "Caso");
+                        EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "txtApellido"), "Auditoria");
+                        EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtPassword"), "ClaveSegura123");
+                        EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtConfirmpassword"), "ClaveSegura123");
+                        var registrar = InterfazGrupoA.ControlDe<Button>(alta, "btnregistrarse");
+                        ClicReal(registrar.PointToScreen(new Point(registrar.Width / 2, registrar.Height / 2)));
+                        Esperar(() => menu.Visible, "El alta no volvió al panel.");
+                    }
+                    int creado = Fake.Escalar<int>("SELECT ID FROM Usuario WHERE Mail=@Mail AND TipoUsuario='Administrador'", "@Mail", mail);
+                    Assert.IsTrue(creado > 0);
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE Accion='Crear administrador' " +
+                        "AND UsuarioID=@Actor AND Entidad='Usuario' AND EntidadID=@Creado",
+                        "@Actor", actor, "@Creado", creado));
+                }
+            });
+        }
+
+        // CP-425: un QR rechazado deja el motivo, pero no el código ingresado.
+        [TestMethod("CP-425: QR rechazado deja motivo en auditoría sin incluir el código")]
+        public void CP425_AuditoriaDeQrRechazado()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 5);
+                Fake.CambiarFechaEvento(evento.Id, DateTime.Now.AddMinutes(-1));
+                const string codigo = "NO-ES-UN-QR";
+                using (var ventana = new Visual.frmControlIngreso())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "controlIngresoWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó Control de ingreso.");
+                    ClicWebReal(panel, "#app input");
+                    Esperar(() => Ejecutar(panel, "document.hasFocus() && document.activeElement.matches('#app input')") == "true",
+                        "El clic debe enfocar el escaneo.");
+                    foreach (char letra in codigo) EnviarTeclaReal((short)letra, unicode: true);
+                    EnviarTeclaReal(0x0d);
+                    Esperar(() => Ejecutar(panel, "!!document.querySelector('.resultado-rechazo')") == "true",
+                        "El ingreso no mostró el rechazo.");
+                    Assert.AreEqual(0, GestorIngresos.Instance.Contar(evento.Id));
+                    string resultado = Fake.Escalar<string>("SELECT TOP (1) Resultado FROM Auditoria WHERE " +
+                        "UsuarioID=@Actor AND EntidadID=@Id AND Accion='Control de ingreso' ORDER BY ID DESC",
+                        "@Actor", organizador.Id, "@Id", evento.Id);
+                    StringAssert.Contains(resultado, "Inexistente");
+                    Assert.IsFalse(resultado.Contains(codigo));
+                }
+            });
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()

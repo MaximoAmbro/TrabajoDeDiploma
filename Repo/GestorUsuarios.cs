@@ -134,7 +134,8 @@ namespace Negocio
         public void CrearAdministrador(string mail, string pwd, string nombre, string apellido)
         {
             GestorSesion.Instance.RequerirAdministrador();
-            Registrar(mail, pwd, nombre, apellido, TipoAdministrador);
+            int id = Registrar(mail, pwd, nombre, apellido, TipoAdministrador);
+            GestorAuditoria.Instance.Registrar("Crear administrador", "Usuario", id);
         }
 
         internal int Registrar(string mail, string pwd, string nombre, string apellido, string tipoUsuario)

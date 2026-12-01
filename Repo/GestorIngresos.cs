@@ -31,21 +31,28 @@ namespace Negocio
             codigo = (codigo ?? "").Trim();
             Entrada entrada = RepositorioEntradas.Instance.PorCodigo(codigo);
             ResultadoIngreso rechazo = RechazoDe(entrada, idEvento);
-            if (rechazo != null) return rechazo;
+            if (rechazo != null) return RegistrarRechazo(idEvento, rechazo);
             Evento evento = RepositorioEventos.Instance.ObtenerPorId(idEvento);
             int antes = GestorParametros.Instance.ObtenerEntero("INGRESO_HORAS_ANTES");
             int despues = GestorParametros.Instance.ObtenerEntero("INGRESO_HORAS_DESPUES");
             if (evento == null || evento.Estado != GestorEventos.EstadoPublicado ||
                 ahora < evento.Fecha.AddHours(-antes) || ahora > evento.Fecha.AddHours(despues))
-                return Resultado(MotivoIngreso.FueraDeHorario, "Fuera del horario de ingreso o evento no disponible.");
+                return RegistrarRechazo(idEvento,
+                    Resultado(MotivoIngreso.FueraDeHorario, "Fuera del horario de ingreso o evento no disponible."));
             if (RepositorioEntradas.Instance.RegistrarIngreso(codigo, idEvento, ahora))
             {
                 GestorAuditoria.Instance.Registrar("Control de ingreso", "Evento", idEvento, "Correcto");
                 return Resultado(MotivoIngreso.Valido, "Ingreso válido. Bienvenido.", ahora);
             }
             // Otra puerta pudo registrar o reembolsar la entrada entre la lectura y el UPDATE.
-            return RechazoDe(RepositorioEntradas.Instance.PorCodigo(codigo), idEvento)
-                ?? Resultado(MotivoIngreso.NoConfirmado, "La entrada cambió. Volvé a escanear.");
+            return RegistrarRechazo(idEvento, RechazoDe(RepositorioEntradas.Instance.PorCodigo(codigo), idEvento)
+                ?? Resultado(MotivoIngreso.NoConfirmado, "La entrada cambió. Volvé a escanear."));
+        }
+
+        private static ResultadoIngreso RegistrarRechazo(int idEvento, ResultadoIngreso rechazo)
+        {
+            GestorAuditoria.Instance.Registrar("Control de ingreso", "Evento", idEvento, "Rechazado: " + rechazo.Motivo);
+            return rechazo;
         }
 
         public int Contar(int idEvento)
