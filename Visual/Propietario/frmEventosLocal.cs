@@ -186,7 +186,11 @@ namespace Visual.Vendedor
         private void AjustarWebEventos()
         {
             if (eventosWeb == null || IsDisposed) return;
-            eventosWeb.Bounds = dgvEventos.Bounds;
+            int arriba = label2.Top;
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+            eventosWeb.SetBounds(dgvEventos.Left, arriba,
+                Math.Max(1, ClientSize.Width - dgvEventos.Left - margen),
+                Math.Max(1, ClientSize.Height - arriba - margen));
             avisoWeb.Location = new Point(dgvEventos.Left, Math.Max(0, dgvEventos.Top - avisoWeb.Height));
         }
 
