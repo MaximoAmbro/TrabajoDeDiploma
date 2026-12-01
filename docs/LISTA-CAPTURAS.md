@@ -97,5 +97,25 @@ el instructivo suma cuatro figuras. Acá se agrega un estado por regla que el le
 (el aviso del seguro, el ingreso repetido, el rechazo sin motivo). La correspondencia con cada figura se
 revisa al pegarlas: los números P de la lista de Máximo pueden correrse.
 
-**Sin comprobar:** el script no se corrió contra la aplicación, porque Codex tenía el escritorio. Se
-revisó su sintaxis y la lectura de la lista. Las coordenadas del menú son las de `tools/Carga/`.
+**Comprobado el 30/11 sobre `6261e43`:** el script tomó las **50 del 100 %** contra la aplicación; están en `docs/capturas/final/`. **Son de prueba hasta
+congelar:** si cambia el código, se vuelven a tomar con los comandos de abajo. Las 2 del 150 % las hace JC: `docs/PROCEDIMIENTO-150.md`.
+
+```powershell
+$env:EA_CLON = 'C:\ruta\al\clon\limpio\compilado'
+powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1 -Base BddEventAura_Capturas_Demostracion
+powershell -ExecutionPolicy Bypass -File tools\Pantallas\Tomar.ps1 -Auto -Base BddEventAura_Capturas_Demostracion
+```
+
+- **`-Auto` hace solo los pasos «pausa:»** (`Pasos.ps1`), unos 10 minutos. No toques nada mientras corre: se niega a guardar si
+  adelante hay otra ventana. Sin `-Auto` se detiene como antes (ese modo no se corrió). `-Rol Cliente` hace un solo perfil.
+- La base se rearma **una vez, antes de empezar**, y nunca entre perfiles: la captura 31 usa la cuenta que crea la 4.
+- El ticket (20) lo dibuja `Ticket.py` desde el PDF, sin abrir un lector. Necesita pymupdf.
+- Cómo se corrió: un perfil por vez, desde una copia de `tools/`. El Organizador y la 31 se repitieron después de corregir un paso; por eso tienen dos
+  renglones en `registro.txt`. La pasada completa de una sola vez no se hizo.
+
+**Para mirar al pegarlas:**
+- 14 a 16 muestran la página abajo, para que se vea el hospedaje; la 15 no volvió al principio. La 17 agrega el seguro, para poder devolver en la 22.
+- 27: se llega por «Ver como tabla», por T-114.
+- 35: la semilla no tiene eventos en Borrador; se ven solo publicados.
+- 36: la fecha es la que propone la pantalla.
+- 28 y 29: rectángulos blancos (T-115). 46: ojos vacíos (T-84). Títulos cortados en varias (T-83). 23 y 49: restos de dibujo (T-116).
