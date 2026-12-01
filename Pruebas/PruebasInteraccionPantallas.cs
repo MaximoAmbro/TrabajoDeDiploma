@@ -351,6 +351,47 @@ namespace Pruebas
             });
         }
 
+        [TestMethod("CP-410: Un envio vacio limpia el resultado y admite el siguiente escaneo")]
+        public void CP410_EscanearDespuesDeEnviarVacio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.Organizador();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 10);
+                Fake.ComoCliente(cliente);
+                var compra = Fake.CompraConfirmada(cliente, evento, 2, false);
+                var codigos = GestorCompras.Instance.EntradasDe(compra).Select(e => e.CodigoQR).ToArray();
+                Fake.CambiarFechaEvento(evento.Id, DateTime.Now.AddMinutes(-1));
+                Fake.ComoOrganizador(organizador);
+                using (var formulario = new Visual.frmControlIngreso())
+                {
+                    InterfazGrupoA.Mostrar(formulario);
+                    ActivarVentana(formulario);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(formulario, "controlIngresoWeb");
+                    Esperar(() => panel.Preparado && Ejecutar(panel, "document.hasFocus() && document.activeElement.matches('#app input')") == "true",
+                        "El campo de escaneo debe recibir el foco inicial.");
+                    void Escanear(string codigo)
+                    {
+                        foreach (char letra in codigo) EnviarTeclaReal((short)letra, unicode: true);
+                        EnviarTeclaReal(0x0D);
+                    }
+                    Escanear(codigos[0]);
+                    Esperar(() => GestorIngresos.Instance.Contar(evento.Id) == 1 &&
+                        Ejecutar(panel, "!!document.querySelector('.resultado-ok')") == "true",
+                        "El primer escaneo debe registrarse y mostrar el resultado.");
+                    ClicWebReal(panel, "button[type=submit]");
+                    Esperar(() => Ejecutar(panel,
+                        "document.activeElement.matches('#app input') && !document.querySelector('.resultado-ok')") == "true",
+                        "Registrar vacio debe limpiar el resultado anterior y reenfocar el codigo.");
+                    Assert.AreEqual(1, GestorIngresos.Instance.Contar(evento.Id));
+                    Escanear(codigos[1]);
+                    Esperar(() => GestorIngresos.Instance.Contar(evento.Id) == 2,
+                        "El segundo escaneo debe quedar registrado en SQL.");
+                }
+            });
+        }
+
         [DllImport("user32.dll", SetLastError = true)]
         private static extern uint SendInput(uint count, IntPtr input, int size);
 
@@ -373,7 +414,7 @@ namespace Pruebas
             SendKeys.SendWait(tecla);
         }
 
-        internal static void EnviarTeclaReal(short tecla)
+        internal static void EnviarTeclaReal(short tecla, bool unicode = false)
         {
             int size = IntPtr.Size == 8 ? 40 : 28;
             int union = IntPtr.Size == 8 ? 8 : 4;
@@ -382,10 +423,11 @@ namespace Pruebas
             {
                 Marshal.Copy(new byte[size * 2], 0, entrada, size * 2);
                 Marshal.WriteInt32(entrada, 1);
-                Marshal.WriteInt16(entrada, union, tecla);
+                Marshal.WriteInt16(entrada, union + (unicode ? 2 : 0), tecla);
+                if (unicode) Marshal.WriteInt32(entrada, union + 4, 4);
                 Marshal.WriteInt32(entrada, size, 1);
-                Marshal.WriteInt16(entrada, size + union, tecla);
-                Marshal.WriteInt32(entrada, size + union + 4, 2); // KEYEVENTF_KEYUP
+                Marshal.WriteInt16(entrada, size + union + (unicode ? 2 : 0), tecla);
+                Marshal.WriteInt32(entrada, size + union + 4, unicode ? 6 : 2); // KEYEVENTF_KEYUP
                 ExigirVentanaEventAura();
                 Assert.AreEqual(2u, SendInput(2, entrada, size));
             }

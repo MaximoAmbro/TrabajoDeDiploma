@@ -66,7 +66,17 @@ namespace Visual
         private void Registrar(object sender, EventArgs e)
         {
             Evento evento = cmbEventos.SelectedItem as Evento;
-            if (evento == null || string.IsNullOrWhiteSpace(txtCodigo.Text)) return;
+            if (evento == null) return;
+            if (string.IsNullOrWhiteSpace(txtCodigo.Text))
+            {
+                txtCodigo.Clear();
+                ultimoIngresoValido = null;
+                lblResultado.Text = "Escaneá una entrada.";
+                lblResultado.ForeColor = Tema.Texto;
+                ActualizarModeloIngreso(enfocarCodigo: true);
+                if (!ingresoWeb.Preparado) txtCodigo.Focus();
+                return;
+            }
             try
             {
                 ResultadoIngreso resultado = GestorIngresos.Instance.Registrar(txtCodigo.Text, evento.Id);
