@@ -1,0 +1,13 @@
+﻿arranca 13:29:36
+--- 3 exportar sin itext
+dll itext: 0
+powershell.exe : fatal: not a git repository (or any of the parent directories): .git
+En C:\EA\carga\Cola.ps1: 15 Carácter: 5
++     & powershell @args2 2>&1 | Out-File $salida -Append -Encoding utf ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+mensaje:   [Text] Falta un archivo necesario para generar el PDF. Repará la carpeta de EventAura y volvé a exportar.   [Pane] Exportar PDF
+registro sin renglones de carga: 7242 -> 7242; bytes 1925732 -> 1925732
+termina 13:30:11

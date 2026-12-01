@@ -1,0 +1,12 @@
+bienvenida 1200x760: 28 textos, peor 4.51 «Espectáculos de Rosario» ; por debajo del minimo: 0 
+bienvenida 1366x768: 28 textos, peor 4.51 «Espectáculos de Rosario» ; por debajo del minimo: 0 
+bienvenida 1920x1080: 28 textos, peor 4.51 «Espectáculos de Rosario» ; por debajo del minimo: 0 
+acceso 1200x760: 25 textos, peor 4.51 «Una sola cuenta» ; por debajo del minimo: 0 
+acceso 1366x768: 25 textos, peor 4.51 «Una sola cuenta» ; por debajo del minimo: 0 
+acceso 1920x1080: 25 textos, peor 4.51 «Una sola cuenta» ; por debajo del minimo: 0 
+alta-cuenta 1200x760: 28 textos, peor 4.51 «Crear cuenta» ; por debajo del minimo: 0 
+alta-cuenta 1366x768: 28 textos, peor 4.51 «Crear cuenta» ; por debajo del minimo: 0 
+alta-cuenta 1920x1080: 28 textos, peor 4.51 «Crear cuenta» ; por debajo del minimo: 0 
+recuperar-clave 1200x760: 19 textos, peor 4.51 «Recuperar el acceso» ; por debajo del minimo: 0 
+recuperar-clave 1366x768: 19 textos, peor 4.51 «Recuperar el acceso» ; por debajo del minimo: 0 
+recuperar-clave 1920x1080: 19 textos, peor 4.51 «Recuperar el acceso» ; por debajo del minimo: 0 

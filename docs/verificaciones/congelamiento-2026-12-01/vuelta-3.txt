@@ -1,0 +1,16 @@
+﻿arranca 13:14:37
+--- 6c ojos recuperar
+links:   [Pane] EventAura · Iniciar sesión   [Pane] EventAura · Iniciar sesión: contenido web   [Document] EventAura · Iniciar sesión   [Text] Iniciar sesión   [Button] Iniciar sesión
+todos: ControlType.Button ¿La olvidaste? fuera=False y=544
+recuperar: ojos 2
+--- 3 exportar sin itext
+dll itext: 0
+powershell.exe : fatal: not a git repository (or any of the parent directories): .git
+En C:\EA\carga\Cola.ps1: 15 Carácter: 5
++     & powershell @args2 2>&1 | Out-File $salida -Append -Encoding utf ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: not a gi...ectories): .git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+FALLO 3 exportar sin itext: Excepción al llamar a "Clic" con los argumentos "2": "ESCRITORIO: el punto 0,0 es de claude" / ESCRITORIO: el punto 0,0 es de claude l.32
+termina 13:15:26

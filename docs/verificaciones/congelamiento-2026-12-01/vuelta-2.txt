@@ -1,0 +1,16 @@
+﻿arranca 12:48:04
+--- 6a correo sin verificar, sin cerrar la sesion
+verificado al crear: False
+aviso:   [Text] Verificá tu correo antes de iniciar una compra.   [Pane] Verificar correo
+controles:   [Pane] Verificar correo   [Pane] EventAura · Crear cuenta   [Pane] EventAura · Crear cuenta: contenido web   [Edit] Código de verificación   [Button] Volver a eventos   [Button] Confirmar correo   [Button] Reenviar código   [Pane] Inicio   [Pane] Eventos disponibles   [Pane] Mis entradas   [Pane] Mi suscripción   [Pane] Solicitar ser Organizador   [Pane] Cambiar contraseña   [Pane] Cerrar sesión
+pantalla:   [Text] Verificar correo   [Pane] Verificar correo   [Text] Código de verificación   [Edit] Código de verificación   [Text] Podés pedir otro código en 26 s.   [Button] Reenviar código
+el mas reciente es de esta cuenta: True
+verificado: True; pantalla:   [Text] Correo verificado. Ya podés iniciar la compra.
+mismo proceso: True vivo
+--- 6a compra en la misma sesion
+compra: Confirmada 337 vivo
+--- 6c ojos recuperar
+links:   [Pane] EventAura · Iniciar sesión   [Pane] EventAura · Iniciar sesión: contenido web   [Document] EventAura · Iniciar sesión   [Text] Iniciar sesión   [Button] Iniciar sesión
+FALLO 6c ojos recuperar: No apareció «Recuperarla» /  l.28
+--- 3 exportar sin itext
+dll itext: 0

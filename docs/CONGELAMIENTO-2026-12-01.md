@@ -11,7 +11,32 @@ Escrita por Claude Code el 26/11 a pedido de JC. Los tickets están en `docs/TIC
 **15 sí y 0 no.** Batería desde un clon limpio y contra `.\SQLEXPRESS`: **414 de 414** (`docs/verificaciones/verificacion-2026-12-01/`). **P0: ninguno. P1: ninguno.**
 Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52 se repitió desde cada pantalla. Nuevos, fuera de `muestra-2`: T-117 (P3), **T-118 (P2)** y T-119 (P3).
 Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
-Los renglones 3, 4, 6, 6a, 6b y 6c no se repitieron: valen con su fecha. 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
+Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** y siguen en sí (abajo). 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
+
+## `muestra-3`: no se creó (01/12)
+
+Candidato: `8f45226` (último código, `2900801`: T-117, T-118, T-119 y el pulido de Codex). **Batería: 417 de 417** en un clon limpio, en una corrida (14:09); dos corridas
+anteriores dieron 416 porque otra ventana tomó el frente y la prueba se negó a enviar teclas (`docs/verificaciones/verificacion-8f45226/`).
+**P0: ninguno. P1: dos, T-120 y T-126,** que ya estaban en `muestra-2`. La condición de JC era 100 % **y** ningún P0 ni P1, así que no hay tag.
+Cuando Codex cierre los dos: verificar ejecutando, batería y `muestra-3`. El congelamiento definitivo es el 05/12.
+
+## Segunda vuelta de los renglones 3, 4, 6, 6a, 6b y 6c: 01/12, sobre `muestra-2`
+
+Claude Code, ejecutando el `Visual.exe` de un clon limpio del tag (`7cc5c99`, producto `49e4976`), base `BddEventAura_T56_Demostracion`, 96 DPI.
+Salidas en `docs/verificaciones/congelamiento-2026-12-01/`. **Los seis siguen en sí.**
+
+| # | Qué se midió | Resultado |
+|---|---|---|
+| 3 | Copia sin `itext*.dll` (0 archivos), Reportes globales, **Exportar PDF** | «Falta un archivo necesario para generar el PDF. Repará la carpeta de EventAura y volvé a exportar.» `errores.log`: 1.925.732 bytes antes y después |
+| 4 | Área cliente de Reportes | Organizador 1100 × **720** (ventana 759). Administrador, dentro del panel, 1184 × **721** |
+| 6 | Texto sobre la foto, sin ventana, 4 pantallas de entrada y 3 tamaños | Peor texto **4,51:1** en las doce; ninguno por debajo |
+| 6a | Cuenta nueva sin verificar | Aviso de RN-43, **Verificar correo**, código, «Correo verificado. Ya podés iniciar la compra.» y compra **Confirmada** (EA-000337), en el mismo proceso |
+| 6b | Recorrido del pago, dos veces seguidas | EA-000335 y EA-000336, Confirmadas. El proceso sigue; registro de cierres 3 → 3 |
+| 6c | Ojos, cambio de contraseña, suscripción, armador y agotados | Ojos: acceso 1, alta 2, recuperación 2, cambio 3; casillas 0. Cambio dentro de «Mi cuenta». Suscripción y armador web. El único agotado, último de los 25 |
+
+**Pero apareció algo que esas condiciones no miraban:** la auditoría de seguridad encontró dos P1 en `muestra-2`, **T-120** y **T-126**
+(`docs/AUDITORIA-SEGURIDAD-2026-12-01.md`). T-126 toca el renglón 6b: la aplicación se cierra sola al vencer la inactividad, y es compatible con T-38.
+**`muestra-2` sigue siendo el tag que era, con dos P1 conocidos después.**
 
 ## Estado al 30/11, 22:40 (antecedente)
 

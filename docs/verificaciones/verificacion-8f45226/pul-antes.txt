@@ -1,0 +1,27 @@
+﻿arranca 12:56:53
+--- T118 ingreso
+foco  [ControlType.Edit] «CÓDIGO DEL TICKET» id=
+1) escaneo:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 base=1
+2) clic vacio:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 foco accion [ControlType.Button] «Registrar ingreso» id=
+3) escaneo siguiente:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 base=0
+4) Enter vacio:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 foco accion [ControlType.Button] «Registrar ingreso» id=
+5) codigo y clic:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 base=0
+6) tres clics vacios y repetido:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 foco accion [ControlType.Button] «Registrar ingreso» id=
+7) espacios:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 foco accion [ControlType.Button] «Registrar ingreso» id=
+Esc: Organizador
+--- Eventos del local
+Esc: Organizador
+--- Reportes org
+Esc: Organizador
+--- Reportes adm
+--- Auditoria
+titulos:   [Text] Auditoría
+Esc: Administración de plataforma
+--- Solicitudes
+Esc: Administración de plataforma
+Esc: Administración de plataforma
+--- Revision
+Esc: Administración de plataforma
+botones:   [Button] Actualizar   [Button] Aprobar y publicar   [Button] Rechazar y devolver   [Button] Cerrar
+Cerrar: Eventos en revisión / Administración de plataforma
+termina 12:59:15

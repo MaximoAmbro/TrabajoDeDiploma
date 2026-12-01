@@ -1,0 +1,18 @@
+// Mide sin ventana, sobre los archivos del clon de muestra-2: contraste del texto sobre la foto y tamano de los blancos.
+const [pw, web] = process.argv.slice(2); const { chromium } = require(pw); const http = require('http'), fs = require('fs'), path = require('path');
+const tipos = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript' };
+const s = http.createServer((q,r)=>{ const f=path.join(web, path.basename(q.url.split('?')[0])); if(!fs.existsSync(f)){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':tipos[path.extname(f)]||'application/octet-stream'}); r.end(fs.readFileSync(f)); }).listen(8971);
+(async()=>{
+ const b = await chromium.launch({ channel:'msedge', headless:true });
+ for (const pag of ['bienvenida','acceso','alta-cuenta','recuperar-clave']) for (const [w,h] of [[1200,760],[1366,768],[1920,1080]]) {
+  const c = await b.newContext({ viewport:{width:w,height:h}, reducedMotion:'reduce', bypassCSP:true }); const p = await c.newPage(); await p.goto('http://localhost:8971/'+pag+'.html'); await p.waitForTimeout(700);
+  // oculta solo el texto, captura el fondo real y calcula contra el peor pixel del rectangulo de cada texto
+  const textos = await p.evaluate(()=>{ const out=[]; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode()){ const t=n.textContent.trim(); if(!t) continue; const e=n.parentElement; const cs=getComputedStyle(e); if(parseFloat(cs.fontSize)>100||e.getBoundingClientRect().width<3||e.getBoundingClientRect().height<3||cs.clip!=='auto'||cs.clipPath!=='none'||cs.visibility==='hidden'||cs.display==='none'||e.closest('.maqueta')) continue; const g=document.createRange(); g.selectNodeContents(n); for(const r of g.getClientRects()) if(r.width>2&&r.height>2&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth) out.push({t:t.slice(0,40),c:cs.color,s:parseFloat(cs.fontSize),b:+cs.fontWeight,x:r.x,y:r.y,w:r.width,h:r.height}); } return out; });
+  await p.addStyleTag({content:'*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}.maqueta{display:none!important}'}); await p.waitForTimeout(250);
+  const png = (await p.screenshot()).toString('base64');
+  const res = await p.evaluate(async({png,textos})=>{ const im=new Image(); im.src='data:image/png;base64,'+png; await im.decode(); const k=document.createElement('canvas'); k.width=im.width;k.height=im.height; const x=k.getContext('2d'); x.drawImage(im,0,0); const L=c=>{const f=v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4};return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2])}; return textos.map(t=>{ const m=t.c.match(/[\d.]+/g).map(Number); const a=m.length>3?m[3]:1; const d=x.getImageData(Math.floor(t.x),Math.floor(t.y),Math.max(1,Math.ceil(t.w)),Math.max(1,Math.ceil(t.h))).data; let peor=99; for(let i=0;i<d.length;i+=4){ const f=[d[i],d[i+1],d[i+2]]; const ct=[0,1,2].map(j=>m[j]*a+f[j]*(1-a)); const l1=L(ct),l2=L(f); const r=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05); if(r<peor)peor=r;} return {...t,peor}; }); },{png,textos});
+  const malos = res.filter(r=>r.peor<((r.s>=24||(r.s>=18.66&&r.b>=700))?3:4.5)); const osc=res.filter(r=>r.x<w*0.45); const min=res.reduce((a,r)=>r.peor<a.peor?r:a);
+  console.log(`${pag} ${w}x${h}: ${res.length} textos, peor ${min.peor.toFixed(2)} «${min.t}» ; por debajo del minimo: ${malos.length} ${malos.slice(0,6).map(r=>r.peor.toFixed(2)+' «'+r.t+'» '+r.s+'px').join(' | ')}`); await c.close();
+ }
+ await b.close(); s.close();
+})().catch(e=>{console.error(e);process.exit(1)});

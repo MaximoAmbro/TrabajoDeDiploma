@@ -1,0 +1,27 @@
+﻿arranca 13:02:30
+--- T118 ingreso
+foco  [ControlType.Edit] «CÓDIGO DEL TICKET» id=
+1) escaneo:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 5 base=1
+2) clic vacio:   [Text] Escaneá una entrada.   [Text] Ingresos registrados: 5 foco  [ControlType.Edit] «CÓDIGO DEL TICKET» id=
+3) escaneo siguiente:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 6 base=1
+4) Enter vacio:   [Text] Escaneá una entrada.   [Text] Ingresos registrados: 6 foco  [ControlType.Edit] «CÓDIGO DEL TICKET» id=
+5) codigo y clic:   [Text] Ingreso válido. Bienvenido.   [Text] Ingresos registrados: 7 base=1
+6) tres clics vacios y repetido:   [Text] La entrada ya ingresó el 01/12/2026 13:03:11.   [Text] Ingresos registrados: 7 foco  [ControlType.Edit] «CÓDIGO DEL TICKET» id=
+7) espacios:   [Text] Escaneá una entrada.   [Text] Ingresos registrados: 7 foco  [ControlType.Edit] «CÓDIGO DEL TICKET» id=
+Esc: Organizador
+--- Eventos del local
+Esc: Organizador
+--- Reportes org
+Esc: Organizador
+--- Reportes adm
+--- Auditoria
+titulos: 
+Esc: Administración de plataforma
+--- Solicitudes
+Esc: Administración de plataforma
+Esc: Administración de plataforma
+--- Revision
+Esc: Administración de plataforma
+botones:   [Button] Actualizar   [Button] Cerrar
+Cerrar: Administración de plataforma
+termina 13:04:52

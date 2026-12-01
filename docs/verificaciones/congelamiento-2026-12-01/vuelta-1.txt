@@ -1,0 +1,35 @@
+﻿arranca 12:30:48
+--- 6a correo sin verificar, sin cerrar la sesion
+verificado al crear: False
+aviso:   [Text] Verificá tu correo antes de iniciar una compra.   [Pane] Verificar correo
+controles:   [Pane] Verificar correo   [Pane] EventAura · Crear cuenta   [Pane] EventAura · Crear cuenta: contenido web   [Edit] Código de verificación   [Button] Volver a eventos   [Button] Confirmar correo   [Button] Reenviar código   [Pane] Inicio   [Pane] Eventos disponibles   [Pane] Mis entradas   [Pane] Mi suscripción   [Pane] Solicitar ser Organizador   [Pane] Cambiar contraseña   [Pane] Cerrar sesión
+pantalla:   [Text] Verificar correo   [Pane] Verificar correo   [Text] Código de verificación   [Edit] Código de verificación   [Text] Podés pedir otro código en 26 s.   [Button] Reenviar código
+el mas reciente es de esta cuenta: True
+FALLO 6a correo sin verificar, sin cerrar la sesion: Excepción al llamar a "Clic" con los argumentos "2": "ESCRITORIO: el punto 0,0 es de claude" / ESCRITORIO: el punto 0,0 es de claude l.32
+--- 6a compra en la misma sesion
+FALLO 6a compra en la misma sesion: No apareció «Agregar una entrada» /  l.28
+--- 6b recorrido del pago, dos veces
+vuelta 1 : Confirmada EA-000335 vivo
+vuelta 2 : Confirmada EA-000336 vivo
+registro: 3 -> 3; vivo
+--- 6c armador
+armador web:   [Button] Agregar una entrada   [Button] Agregar una entrada   [Button] Continuar al pago
+--- 6c agotados al final
+posiciones: Duki en Rosario@y2214 Agotado@y3096 Clásico Rosarino@y3205 Duki en Rosario@y1975 Duki en Rosario@y2087 Clásico Rosarino@y2941 Clásico Rosarino@y3053 Agotado@y3148
+tarjetas: 50
+--- 6c suscripcion web
+  [RadioButton] Mensual por mes   [Text] Mensual   [RadioButton] Anual por año   [Text] Anual   [Button] Contratar
+--- 6c cambiar contrasena dentro de Mi cuenta
+ventanas: Mi cuenta ; ojos: 3 ; casillas: 0
+--- 6c ojos en acceso, alta y recuperacion
+acceso: ojos 1 (Button)
+tras tocar:   [Button] Ocultar contraseña
+alta: ojos 2 (Button)
+volvio a Iniciar sesión
+--- 6c ojos recuperar
+FALLO 6c ojos recuperar: No apareció «Recuperarla» /  l.28
+--- 4 alto de Reportes
+Reportes del Organizador (Reportes): cliente 1100x720, ventana 1116x759
+Reportes del Administrador (Administración de plataforma): cliente 1184x721
+--- 3 exportar sin itext
+dll itext: 0
