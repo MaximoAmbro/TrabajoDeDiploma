@@ -107,8 +107,9 @@ namespace Visual
             int ancho = Math.Max(1, ventana.ClientSize.Width - izquierda - margen);
             titulo.AutoSize = false;
             titulo.TextAlign = ContentAlignment.MiddleLeft;
-            titulo.SetBounds(izquierda, arriba + margen, ancho, Px(Tema.Espacio.XXL));
-            int inicio = titulo.Bottom + Px(Tema.Espacio.XL);
+            titulo.SetBounds(izquierda, arriba + margen, ancho, Math.Max(Px(Tema.Espacio.XXL), titulo.PreferredHeight));
+            int inicio = Math.Max(titulo.Bottom + Px(Tema.Espacio.M),
+                titulo.Top + Px(Tema.Espacio.XXL + Tema.Espacio.XL));
             Control aviso = ventana.Controls["avisoClienteEnLinea"];
             if (aviso != null && aviso.Visible)
             {

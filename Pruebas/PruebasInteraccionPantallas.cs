@@ -1015,6 +1015,26 @@ namespace Pruebas
             });
         }
 
+        // CP-421: el rótulo nativo reserva el alto de su fuente con descendentes.
+        [TestMethod("CP-421: El título Reportes globales cabe entero en el shell")]
+        public void CP421_TituloShellSinRecorte()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var menu = new Visual.frmMenuAdministrador())
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    var item = InterfazGrupoA.ControlDe<Button>(menu, "btnReportesGlobales");
+                    ClicReal(item.PointToScreen(new Point(item.Width / 2, item.Height / 2)));
+                    var titulo = menu.Controls.OfType<Visual.Componentes.EtiquetaTitulo>().Single();
+                    Esperar(() => titulo.Text == "Reportes globales", "No se abrieron los reportes globales.");
+                    Assert.IsTrue(titulo.Height >= titulo.PreferredHeight,
+                        $"El título usa {titulo.Height} px y su altura preferida es {titulo.PreferredHeight} px.");
+                }
+            });
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()
