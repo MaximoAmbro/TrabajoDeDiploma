@@ -16,10 +16,10 @@ for ($vuelta = 1; $vuelta -le $Vueltas; $vuelta++) {
     $et = Etapas $l $nombre $(if ($vuelta -eq 1) { $Salida } else { $null })
     $fila = Resumir $l $nombre $(if ($vuelta -eq 1) { $Salida } else { $null })
     $fila | Add-Member Tramos $et; $filas += $fila
-    [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 3
+    [Guarda]::Teclas('{ESC}'); Start-Sleep 3
     if ($p.HasExited) { throw "La aplicación se cerró después de $it" }
     $abiertas = @(Ventanas $p).Count
-    if ($abiertas -gt 1) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2 }
+    if ($abiertas -gt 1) { [Guarda]::Teclas('{ESC}'); Start-Sleep 2 }
   }
 }
 $filas

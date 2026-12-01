@@ -1,14 +1,6 @@
 ﻿# Funciones de UI Automation para manejar el Visual.exe real sin tocar su código.
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
-Add-Type @"
-using System; using System.Runtime.InteropServices;
-public static class Raton {
-  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
-  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
-  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-  public static void Clic(int x, int y) { SetCursorPos(x, y); mouse_event(2,0,0,0,UIntPtr.Zero); mouse_event(4,0,0,0,UIntPtr.Zero); }
-}
-"@
+. "$PSScriptRoot\Guarda.ps1"
 $script:UAE = [System.Windows.Automation.AutomationElement]
 $script:UPC = [System.Windows.Automation.PropertyCondition]
 $script:TS = [System.Windows.Automation.TreeScope]
@@ -37,12 +29,12 @@ function Buscar($raiz, $nombre, $seg = 15) {
 }
 function Clic($e) {
     $r = $e.Current.BoundingRectangle
-    [Raton]::Clic([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2))
+    [Guarda]::Clic([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2))
 }
 function Escribir($e, $texto) {
     Clic $e; Start-Sleep -Milliseconds 250
-    [System.Windows.Forms.SendKeys]::SendWait('^a'); [System.Windows.Forms.SendKeys]::SendWait('{DEL}')
-    [System.Windows.Forms.SendKeys]::SendWait(($texto -replace '([+^%~(){}\[\]])', '{$1}'))
+    [Guarda]::Teclas('^a'); [Guarda]::Teclas('{DEL}')
+    [Guarda]::Teclas(($texto -replace '([+^%~(){}\[\]])', '{$1}'))
 }
 function Campos($raiz) {
     @($raiz.FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))) | Where-Object { -not $_.Current.IsOffscreen -and $_.Current.BoundingRectangle.Width -gt 0 }
@@ -52,6 +44,7 @@ function Volcar($raiz, $max = 80) {
 }
 function Capturar($w, $ruta) {
     $r = $w.Current.BoundingRectangle
+    [Guarda]::Limpia([int]$r.X, [int]$r.Y, [int]($r.X + $r.Width), [int]($r.Y + $r.Height))
     $bmp = New-Object System.Drawing.Bitmap ([int]$r.Width), ([int]$r.Height)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.CopyFromScreen([int]$r.X, [int]$r.Y, 0, 0, $bmp.Size)

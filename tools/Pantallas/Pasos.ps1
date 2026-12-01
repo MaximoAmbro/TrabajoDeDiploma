@@ -21,15 +21,9 @@ public static class Vent{
 [void][Vent]::SetProcessDPIAware()
 function Arriba { [Vent]::De($p.Id)[0] }
 function Raiz { $UAE::FromHandle((Arriba)) }
-function Mia { if (-not ([Vent]::De($p.Id) -contains [Vent]::GetForegroundWindow())) { throw 'La ventana del frente no es la de la aplicación.' } }
-function Traer {
-  if ([Vent]::De($p.Id) -contains [Vent]::GetForegroundWindow()) { return }
-  [void][Vent]::SetForegroundWindow((Arriba)); Start-Sleep -Milliseconds 400
-  # Windows puede negar el cambio de ventana; con Alt lo permite. Solo si hizo falta: Alt se come el Esc siguiente.
-  if (-not ([Vent]::De($p.Id) -contains [Vent]::GetForegroundWindow())) { [Win]::keybd_event(0x12,0,0,[UIntPtr]::Zero); [Win]::keybd_event(0x12,0,2,[UIntPtr]::Zero); [void][Vent]::SetForegroundWindow((Arriba)); Start-Sleep -Milliseconds 400 }
-  Mia
-}
-function Tecla($t) { Mia; [System.Windows.Forms.SendKeys]::SendWait($t); Start-Sleep -Milliseconds 700 }
+function Mia { [Guarda]::Frente() }
+function Traer { [Guarda]::Traer((Arriba)) }
+function Tecla($t) { [Guarda]::Teclas($t); Start-Sleep -Milliseconds 700 }
 function Texto($t) { Tecla ($t -replace '([+^%~(){}\[\]])', '{$1}') }
 function Tocar($n, $seg = 3, $i = 0) { Traer; Clic @(Buscar (Raiz) $n)[$i]; Start-Sleep $seg }
 function Visible($n) { @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::NameProperty, $n))) | Where-Object { -not $_.Current.IsOffscreen }) }
@@ -42,7 +36,7 @@ function Nativo($i, $t) {
   Traer; $e = @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.ClassName -match '\.EDIT\.' -and -not $_.Current.IsOffscreen } | Sort-Object { $_.Current.BoundingRectangle.Y }, { $_.Current.BoundingRectangle.X })
   Clic $e[$i]; Start-Sleep -Milliseconds 200; Tecla '^a'; Texto $t
 }
-function Lateral($y, $seg = 4) { Traer; $r = (Raiz).Current.BoundingRectangle; [Raton]::Clic([int]$r.X + 110, [int]$r.Y + $y); Start-Sleep $seg }
+function Lateral($y, $seg = 4) { Traer; $r = (Raiz).Current.BoundingRectangle; [Guarda]::Clic([int]$r.X + 110, [int]$r.Y + $y); Start-Sleep $seg }
 function Arrancar($base, $mail, $clave, $ancho, $alto) {
   & "$carga\Abrir.ps1" -Base $base | Out-Host
   $script:p = Get-Process -Id (Get-Content "$carga\pid.txt"); Start-Sleep 2; Traer
@@ -56,6 +50,7 @@ function Guardar($ruta, [bool]$principal) {
   Traer   # falla si otra ventana quedó adelante: nunca se guarda lo que no es de la aplicación
   $h = if ($principal) { [Vent]::De($p.Id)[-1] } else { Arriba }
   $r = New-Object Vent+R; [void][Vent]::DwmGetWindowAttribute($h, 9, [ref]$r, 16)
+  [Guarda]::Limpia($r.L, $r.T, $r.Rr, $r.B)
   $bmp = New-Object System.Drawing.Bitmap ($r.Rr - $r.L), ($r.B - $r.T)
   $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($r.L, $r.T, 0, 0, $bmp.Size); $bmp.Save($ruta); $g.Dispose(); $bmp.Dispose()
 }

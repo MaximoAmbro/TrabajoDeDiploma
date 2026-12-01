@@ -43,3 +43,12 @@ medirlas de nuevo.
 
 **Procesos:** `Abrir.ps1` anota en `pids-<base>.txt` el PID y la hora de inicio de cada `Visual.exe` que
 lanza, y solo cierra esos. Para cerrar al terminar: `. .\Procesos.ps1; Cerrar-Propios <base>`.
+
+## Guarda del escritorio
+
+`Uia.ps1` carga `Guarda.ps1`. Todo clic, tecla y captura pasa por ahí: si al frente no hay un `Visual.exe`, si el punto
+del clic es de otro programa, o si alguien usó el mouse o el teclado desde el último envío, lanza «ESCRITORIO:» y no
+envía nada. El primer envío exige 180 segundos sin actividad (`EA_INACTIVO` lo cambia). No simula Alt ni le saca el
+frente a un programa a pantalla completa. Antes de confiar en ella, comprobá que `[Guarda]` existe: el 01/12 falló al
+crearse, el script siguió con el código viejo y un clic de prueba cayó en otra aplicación. Por eso se carga con
+`$ErrorActionPreference = 'Stop'` y ya no queda otra función que haga clic.

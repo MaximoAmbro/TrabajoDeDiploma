@@ -25,7 +25,7 @@ $w = (Ventanas $p | Where-Object { $_.Current.Name })[0]
 if ($Mail) {
   if ($w.Current.Name -eq 'Bienvenida') { Clic (Buscar $w 'Iniciar sesión Ya tengo una cuenta.')[0]; Start-Sleep 4; $w = (Ventanas $p)[0] }
   Frente $p
-  $cs = Campos $w; Escribir $cs[0] $Mail; Escribir $cs[1] $Clave; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 8
+  $cs = Campos $w; Escribir $cs[0] $Mail; Escribir $cs[1] $Clave; [Guarda]::Teclas('{ENTER}'); Start-Sleep 8
   for ($i = 0; $i -lt 40 -and -not ((Ventanas $p) | Where-Object { $_.Current.Name -and $_.Current.Name -ne 'Iniciar sesión' }); $i++) { Start-Sleep -Milliseconds 500 }
   $w = (Ventanas $p)[0]; "tras entrar: " + $w.Current.Name
   Tamano $p $Ancho $Alto

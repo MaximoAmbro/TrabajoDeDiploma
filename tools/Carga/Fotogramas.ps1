@@ -9,6 +9,7 @@ public static class Grabador {
   [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
   [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
   [DllImport("user32.dll")] static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
   static byte[] Pixeles(Bitmap b) {
     var d = b.LockBits(new Rectangle(0,0,b.Width,b.Height), ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
     var a = new byte[d.Stride * b.Height]; Marshal.Copy(d.Scan0, a, 0, a.Length); b.UnlockBits(d); return a;
@@ -26,6 +27,8 @@ public static class Grabador {
     };
     sw.Start(); capturar(); capturar();
     double cero = sw.Elapsed.TotalMilliseconds;
+    // Misma regla que Guarda.ps1: si al frente no hay un Visual.exe, no se envía nada.
+    uint q; GetWindowThreadProcessId(GetForegroundWindow(), out q); if (Process.GetProcessById((int)q).ProcessName != "Visual") throw new InvalidOperationException("ESCRITORIO: al frente no está EventAura");
     if (tecla == 0) { SetCursorPos(x, y); mouse_event(2,0,0,0,UIntPtr.Zero); mouse_event(4,0,0,0,UIntPtr.Zero); }
     else { keybd_event((byte)tecla,0,0,UIntPtr.Zero); keybd_event((byte)tecla,0,2,UIntPtr.Zero); }
     while (sw.Elapsed.TotalMilliseconds - cero < ms) { double antes = sw.Elapsed.TotalMilliseconds; capturar(); int resto = 25 - (int)(sw.Elapsed.TotalMilliseconds - antes); if (resto > 0) System.Threading.Thread.Sleep(resto); }
