@@ -95,13 +95,13 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-51 | Codex | **P2.** «Cancelar suscripción»: Enter confirma la cancelación; PA-12 pedía «No» por defecto | **cerrado 30/11:** Enter real deja la suscripción activa |
 | T-52 | Codex, decide JC | **P2.** La X de una ventana secundaria del Administrador o del Organizador cierra toda la aplicación, sin preguntar | **cerrado 30/11 (`f73472b`):** la X vuelve al origen en las 10 ventanas que siguen siendo ventana (Reportes globales ahora va dentro del panel) y solo la principal cierra la app. El Esc sigue en T-80. **Repetido 01/12 (`49e4976`), X con el mouse desde cada pantalla:** 10 de Cliente, 9 de Organizador, 7 de Administrador y 4 antes de ingresar: vuelve al origen o termina el proceso |
 | T-53 | Codex | **P2.** Armador: el aviso del seguro empuja «Continuar al pago» debajo del borde | **cerrado 30/11:** con el aviso, «Continuar» en y = 624 a 665 de 759, en 5 eventos |
-| T-54 | Codex | **P2.** Alta de cuenta a 1100 × 720: «Volver» y «Crear cuenta» quedan cortados | abierto (27/11) |
+| T-54 | Codex | **P2.** Alta de cuenta a 1100 × 720: «Volver» y «Crear cuenta» quedan cortados | **cerrado 01/12 (`64573ae`):** a 1100 × 720, «Volver» y «Crear cuenta» terminan en y = 622 de 730 |
 | T-55 | Codex | **P3.** Detalles del Administrador y del Organizador (motivo que queda escrito, avisos que tapan, sector sin aviso, Enter en verificar correo) | abierto (27/11) |
 | T-56 | Claude Code | **P2.** Semilla de demostración: ningún evento en revisión ni con ingreso abierto hoy; no se pueden mostrar esas dos pantallas | **cerrado el 27/11:** la semilla suma 2 eventos con el ingreso abierto y 2 en revisión, con fechas relativas, y 4 comprobaciones nuevas. Verificado en la aplicación: ingreso válido, repetido y de otro evento; los dos en «Eventos en revisión» |
 | T-57 a T-64 | Codex | Las 8 brechas más grandes de la auditoría de pulido (`docs/AUDITORIA-PULIDO-2026-11-27.md`) | abierto (27/11) |
 | T-65 | Codex | Los scripts de prueba matan solo sus propios procesos (decisión de JC, 27/11) | **cerrado 30/11:** un `Visual.exe` ajeno siguió vivo mientras corrían CP-156, CP-209, CP-359, CP-360 y CP-381 |
-| T-66 | Codex | **P1.** Ficha del evento en WinForms entre el catálogo y el armador, que son web | **en revisión 30/11:** la ficha es web; queda T-81 |
-| T-67 | Codex | **P1.** «Mis entradas» mixta: hueco de 170 px arriba, botones WinForms, «1 entradas», sin detalle visible al elegir | abierto (27/11, inventario) |
+| T-66 | Codex | **P1.** Ficha del evento en WinForms entre el catálogo y el armador, que son web | **cerrado 01/12:** la ficha es web y T-81 cerró el 30/11; esta fila había quedado sin actualizar |
+| T-67 | Codex | **P1.** «Mis entradas» mixta: hueco de 170 px arriba, botones WinForms, «1 entradas», sin detalle visible al elegir | **cerrado 01/12:** «Mis entradas» es web, sin el hueco y con un solo «Devolver» (T-85); esta fila había quedado sin actualizar |
 | T-68 | Codex | **P2.** «Administrar evento» en WinForms | abierto (27/11, inventario) |
 | T-69 | Codex | **P2.** «Agregar evento» y «Agregar sector» en WinForms | abierto (27/11, inventario) |
 | T-70 | Codex | **P2.** «Crear administrador» en WinForms, con la casilla «Mostrar contraseña» que T-43 sacó de la web | **en revisión 30/11:** hay ojos, pero sin ícono (T-84) |
@@ -111,19 +111,19 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-74 | Codex | **P3.** `Visual/Web/compra.html` no la carga nadie y enlaza `tema.css` en vez de `sistema.css` | **cerrado:** `7feea25` |
 | T-75 | Codex | **P2.** «Control de ingreso» mixta: «Volver» WinForms a media altura y el mismo estilo para un ingreso válido y uno rechazado | **cerrado 30/11:** válido en verde, repetido, otro evento e inexistente en rojo; «Volver al panel» en la vista |
 | T-76 | Codex | **P1.** Toda vista web tarda ~2,1 s y mientras tanto muestra el respaldo WinForms y, en tres, un rectángulo negro (~2 s, 20 a 41 % de la ventana) | **cerrado 30/11:** 2110–2580 ms → 133–588 ms, sin negro. Administrador remedido en `f73472b`: 56 a 267 ms |
-| T-77 | Codex | **P2.** «Solicitar ser Organizador»: los errores salen en el shell, detrás del diálogo modal, y duran 3 s; el usuario no ve nada | abierto (27/11) |
+| T-77 | Codex | **P2.** «Solicitar ser Organizador»: los errores salen en el shell, detrás del diálogo modal, y duran 3 s; el usuario no ve nada | **abierto, reproducido 01/12 sobre `64573ae`:** CUIT inválido y «Enviar solicitud»: en el diálogo no aparece ningún mensaje. **Frena `muestra-3`** si JC mantiene «ningún P2 abierto» |
 | T-78 | Codex | **P0.** «Eventos del local»: Volver, Eliminar, Administrar y Agregar evento no responden, ni Esc | **cerrado 30/11 (`f73472b`):** Volver, Eliminar (cancelar y confirmar), Suspender, Administrar y Agregar responden, comprobado en la base. El Esc recién abierta, en T-80 |
 | T-79 | Codex | **P1.** Compra confirmada: «Abrir carpeta» y «Volver a eventos» no responden | **cerrado 30/11 (`f73472b`):** «Abrir carpeta» abre el Explorador en la carpeta de los tickets y «Volver a eventos» vuelve (EA-000329) |
 | T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | **cerrado 01/12 (`49e4976`):** Esc anda recién abiertas, sin tocar nada: Mis locales (3 de 3), Mis entradas, armador (pregunta antes de descartar) y las demás. Con teclado real |
 | T-81 | Codex | **P1.** Ficha del evento: con 2 o más sectores «Armar paquete» queda debajo del borde | **cerrado 30/11 (`f73472b`):** «Armar paquete» en y = 675 a 715 de 799 con 1, 2, 3 y 4 sectores (5 eventos) |
 | T-82 | Codex | **P1.** CP-357 falla siempre en `f066baa`: Tab cae en el respaldo mientras carga la vista | **cerrado 30/11 (`f73472b`):** CP-357 pasa en la batería, 403 de 403 |
-| T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
+| T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | **cerrado 01/12 (`0159779`):** lo arregló T-132, que es el mismo defecto y Claude Code abrió de nuevo por error |
 | T-84 | Codex | **P2.** Crear administrador: los dos ojos de contraseña salen como un cuadro vacío | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-85 | Codex | **P2.** «Mis entradas»: dos botones «Devolver», uno web y uno WinForms | **cerrado 30/11 (`f73472b`):** un solo «Devolver» en Mis entradas |
 | T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | **cerrado 30/11 (`6261e43`):** «Ver entradas» en y = 616–657; la vista termina en 677 |
 | T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
-| T-89 | Codex | **P2 (era P3, 01/12).** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
+| T-89 | Codex | **P2 (era P3, 01/12).** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | **cerrado 01/12 (`c9e3f8c`):** cuatro anchos, maximizar y restaurar; un solo nombre; `docs/verificaciones/verificacion-64573ae/` |
 | T-90 | Codex | **P3.** Los controles del respaldo, tapados, siguen en el árbol de accesibilidad | abierto (30/11) |
 | T-91 | Codex | **P3.** Si Windows cierra la ventana principal sin pasar por la X, el proceso queda vivo | abierto (30/11) |
 | T-92 | Codex | **P2.** T-76: esquema claro, reputación apagada y motor en espera más de 1 s (receta) | **parcial:** esquema claro y reputación apagada, hechos (`a070d56`). El motor en espera dura 3 s, no los 60 pedidos: quien lee más de 3 s vuelve a arrancar en frío. Sigue en P3 |
@@ -151,27 +151,52 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-114 | Codex | **P1.** Evento agotado: desde las tarjetas no se llega a la lista de espera (RF-10). La ficha web deshabilita «Armar paquete»; solo se llega por «Ver como tabla» → Comprar | **cerrado 01/12 (`49e4976`):** tarjeta → ficha → «Ver lista de espera» → «Anotarme»: 3 → 4 inscriptos en la base |
 | T-115 | Codex | **P2.** Solicitar ser Organizador: rectángulos blancos detrás de los rótulos, como T-107, y «DATOS DEL LOCA» cortado | **cerrado 01/12 (`49e4976`):** sin rectángulos y «DATOS DEL LOCAL» entero |
 | T-116 | Codex | **P3.** Ficha: aparece una barra horizontal al elegir un sector o con un aviso arriba; restos de dibujo a la izquierda de Mis entradas y de la revisión después de un diálogo o un aviso | abierto (30/11); **fuera del congelamiento** |
-| T-117 | Codex, decide JC | **P3.** `Pruebas/`: dos `u09-confirmacion.png` muestran la ruta con el usuario de Windows; «Juan Cruz» es el nombre de un usuario de prueba en varias capturas. El repositorio es público | **cerrado 01/12 (`8c291e9`):** las dos capturas, sin la ruta; 0 textos de `Pruebas/` con ella. «Juan Cruz» como usuario de prueba: decide JC |
+| T-117 | Codex, decide JC | **P3.** `Pruebas/`: dos `u09-confirmacion.png` muestran la ruta con el usuario de Windows; «Juan Cruz» es el nombre de un usuario de prueba en varias capturas. El repositorio es público | **cerrado 01/12 (`8c291e9`):** las dos capturas, sin la ruta; 0 textos de `Pruebas/` con ella. «Juan Cruz» ya no está en ninguna semilla; en `CapturasTandaVisual.cs:69` (la herramienta de capturas) pasó a «Lucía Prueba» por decisión de JC. No lo usa ninguna comprobación |
 | T-118 | Codex | **P2.** Control de ingreso: «Registrar ingreso» con el campo vacío deja el foco en el botón; el escaneo siguiente se pierde (0 en la base) y en pantalla sigue «Ingreso válido. Bienvenido.» del anterior. Resto de T-113. Arreglo: devolver el foco al código también cuando no hay nada que registrar | **cerrado 01/12 (`ea53a37`):** clic vacío, Enter vacío, tres clics y espacios devuelven el foco y borran el resultado; el escaneo siguiente queda en la base (0 → 1). El mismo recorrido sobre `muestra-2` falla |
 | T-119 | Codex | **P3.** CP-408 busca `vstest` solo en `Microsoft Visual Studio\2022\BuildTools`: en una PC sin las Build Tools 2022 (¿la de Máximo?) falla sin que haya defecto | **cerrado 01/12 (`2b37bb6`):** busca en PATH y con `vswhere` en cualquier edición; si no hay, queda no concluyente (CP-411). Acá encuentra cuatro. No probado en una PC sin Build Tools |
-| T-120 | Codex | **P1.** Seguridad SEG-01: un Organizador con un local de capacidad enorme deja vacío el panel del Administrador y hace fallar RPT-01 global (desborde de `int`) | abierto (01/12) |
-| T-121 | Codex | **P2.** SEG-02: `GestorCompras.Iniciar` usa precio, nivel y cantidades del objeto que recibe; fuera de la interfaz se compra a $ 1 | abierto (01/12) |
-| T-122 | Codex | **P2.** SEG-03: el contador de intentos (RN-04) se pierde con intentos simultáneos: 24 malos, sin bloqueo | abierto (01/12) |
-| T-123 | Codex, parámetro JC | **P2.** SEG-04: los códigos de recuperación y verificación no tienen límite de pedidos | abierto (01/12) |
-| T-124 | Codex | **P2.** SEG-05: crear un administrador y los QR rechazados no quedan en la auditoría | abierto (01/12) |
-| T-125 | Codex | **P2.** SEG-06: WebView2 guarda y ofrece los mails y nombres escritos por otros usuarios | abierto (01/12) |
-| T-126 | Codex | **P1.** SEG-07: usar las vistas web no cuenta como actividad (RN-46) y, al vencer, la aplicación **se cierra entera** en lugar de volver al acceso | abierto (01/12) |
-| T-127 | Codex | **P2.** SEG-08: «Reenviar código» del alta revela si el mail ya tiene cuenta y le suma un intento fallido | abierto (01/12) |
-| T-128 | Codex, decide JC | **P2.** SEG-09: se puede pagar un evento suspendido después de reservar | abierto (01/12) |
-| T-129 | Codex, partes JC | **P3.** SEG-10 a SEG-23: validaciones (CBU de ceros, CUIT, mail, largos), sesión, registro y auditoría | abierto (01/12) |
-| T-130 | Codex | **P2.** Teclado: Tab entra a controles tapados (Eventos del local, Mis locales y las tarjetas del Catálogo); en Eventos del local, con el foco ahí, **Esc no responde**. También en `muestra-2` | abierto (01/12); `docs/AUDITORIA-PULIDO-2026-11-27.md`, sección 7 |
-| T-131 | Codex | **P2.** Teclado: cuando Tab sale de una vista web no puede volver; en Reportes y Auditoría no se llega al gráfico ni a la tabla | abierto (01/12) |
-| T-132 | Codex | **P2.** Los títulos del shell cortan las letras que bajan («Pago», «Reportes globales»): `Disposicion.cs:110` fija 32 px | abierto (01/12) |
-| T-133 | Codex, decide JC | **P3.** «Mi cuenta» y «Organizador» no se agrandan ni maximizan | abierto (01/12) |
+| T-120 | Codex | **P1.** Seguridad SEG-01: un Organizador con un local de capacidad enorme deja vacío el panel del Administrador y hace fallar RPT-01 global (desborde de `int`) | **cerrado 01/12 (`feee1ee`):** local de 2.147.483.647 y de 1.000.001, y sector de 2.000.000.000, rechazados en pantalla y sin fila en la base; con el extremo puesto por SQL, el panel y los cinco reportes muestran datos; `docs/verificaciones/verificacion-64573ae/` |
+| T-121 | Codex | **P2.** SEG-02: `GestorCompras.Iniciar` usa precio, nivel y cantidades del objeto que recibe; fuera de la interfaz se compra a $ 1 | **cerrado 01/12 (`8068a68`):** ocho paquetes alterados rechazados, con compras, entradas, reservas y pagos iguales antes y después; precio, servicio y nivel alterados se ignoran y se graban los de la base; `docs/verificaciones/verificacion-64573ae/` |
+| T-122 | Codex | **P2.** SEG-03: el contador de intentos (RN-04) se pierde con intentos simultáneos: 24 malos, sin bloqueo | **cerrado 01/12 (`e0b8409`):** 24 simultáneos quedan en 5 y bloquean 15 min; en pantalla, bloquea al quinto y la clave buena no entra; `docs/verificaciones/verificacion-64573ae/` |
+| T-123 | Codex, parámetro JC | **P2.** SEG-04: los códigos de recuperación y verificación no tienen límite de pedidos | **cerrado 01/12 (`732ab87`):** al sexto pedido no hay código nuevo (pantalla y 20 simultáneos); el quinto sigue sirviendo y a la hora se vuelve a emitir. El tope está en el código: T-141; `docs/verificaciones/verificacion-64573ae/` |
+| T-124 | Codex | **P2.** SEG-05: crear un administrador y los QR rechazados no quedan en la auditoría | **cerrado 01/12 (`e37a92c`):** el alta en pantalla deja actor y cuenta creada; tres QR rechazados dejan el motivo y ninguno el código (auditoría y `errores.log`); `docs/verificaciones/verificacion-64573ae/` |
+| T-125 | Codex | **P2.** SEG-06: WebView2 guarda y ofrece los mails y nombres escritos por otros usuarios | **cerrado 01/12 (`41ea5e5`):** con el perfil real, sin lista sobre la contraseña; en el disco, 0 valores de autocompletado (había 22) y 0 contraseñas; `docs/verificaciones/verificacion-64573ae/` |
+| T-126 | Codex | **P1.** SEG-07: usar las vistas web no cuenta como actividad (RN-46) y, al vencer, la aplicación **se cierra entera** en lugar de volver al acceso | **cerrado 01/12 (`5c1da75`, `fb5431e`, `64573ae`):** 150 a 206 s de clics solo en la vista web y la sesión sigue; sin tocar nada, avisa, vuelve al acceso con el motivo, campos vacíos y el proceso vivo, en los tres perfiles y con el Pago abierto (la reserva se libera); `docs/verificaciones/verificacion-64573ae/` |
+| T-127 | Codex | **P2.** SEG-08: «Reenviar código» del alta revela si el mail ya tiene cuenta y le suma un intento fallido | **cerrado 01/12 (`1a54aa1`):** recorrido **web** completo con cuenta nueva, existente y pendiente: mismo texto, 0 intentos sumados; el código reenviado verifica la cuenta; `docs/verificaciones/verificacion-64573ae/` |
+| T-128 | Codex, decide JC | **P2.** SEG-09: se puede pagar un evento suspendido después de reservar | **cerrado 01/12 (`8d6b45b`):** recorrido **web**: pagos 349 → 349, reserva 1 → 0. El aviso no dice la causa: T-139; `docs/verificaciones/verificacion-64573ae/` |
+| T-129 | Codex, partes JC | **P3.** SEG-10 a SEG-23: validaciones (CBU de ceros, CUIT, mail, largos), sesión, registro y auditoría | **parcial 01/12:** SEG-22 y SEG-23 hechos por Claude Code en `BaseDatos/` (abajo). SEG-10 a SEG-21, abiertos, de Codex |
+| T-130 | Codex | **P2.** Teclado: Tab entra a controles tapados (Eventos del local, Mis locales y las tarjetas del Catálogo); en Eventos del local, con el foco ahí, **Esc no responde**. También en `muestra-2` | **cerrado 01/12 (`3e02f2f`):** Eventos del local con 3, 8 y 26 Tab: Esc vuelve; Mis locales y Catálogo, sin paradas tapadas. Queda el Armador: T-140; `docs/verificaciones/verificacion-64573ae/` |
+| T-131 | Codex | **P2.** Teclado: cuando Tab sale de una vista web no puede volver; en Reportes y Auditoría no se llega al gráfico ni a la tabla | **parcial 01/12 (`a46376f`, `8af1de5`, `4272140`):** se vuelve a la vista y se llega al gráfico, la tabla y el estado vacío de Auditoría. **Pero dejó inalcanzable el menú lateral: T-138**; `docs/verificaciones/verificacion-64573ae/` |
+| T-132 | Codex | **P2.** Los títulos del shell cortan las letras que bajan («Pago», «Reportes globales»): `Disposicion.cs:110` fija 32 px | **cerrado 01/12 (`0159779`):** «Pago», «Reportes globales» y «Eventos disponibles», enteros; `docs/verificaciones/verificacion-64573ae/` |
+| T-133 | Codex, decide JC | **P3.** «Mi cuenta» y «Organizador» no se agrandan ni maximizan | abierto, **decidido 01/12 por delegación: entra como P3**, con el mínimo de 1000 × 680 que ya usa el panel del Administrador (recomendación de la auditoría). Es `Visual/`: lo hace Codex |
 | T-134 | Codex | **P3.** Control de ingreso y Mis locales: 100 px vacíos arriba | abierto (01/12) |
 | T-135 | Codex | **P3.** Solicitar ser Organizador: rótulos y campos desalineados | abierto (01/12) |
 | T-136 | Codex | **P3.** Foco inicial en el documento o en el título en seis pantallas | abierto (01/12) |
 | T-137 | Codex | **P3.** Enlaces de 19 a 21 px, sin letras de acceso y sin contraste alto | abierto (01/12) |
+| T-138 | Codex | **P2.** Regresión de T-131: en «Mi cuenta» y en Reportes, **con Tab ni con Shift+Tab se llega al menú lateral** (Mi suscripción, Mis entradas, Cambiar contraseña, Catálogo, Ficha, Armador, Pago). Solo se sale con Esc | abierto (01/12); **frena `muestra-3`** |
+| T-139 | Codex | **P3.** Pago de un evento suspendido: no cobra y libera, pero dice «La reserva venció o cambió. Volvé a armar la compra desde eventos.» en lugar del mensaje de RN-09 | abierto (01/12) |
+| T-140 | Codex | **P3.** Armador: tres controles tapados en el recorrido de Tab («¿Cómo funcionan los niveles?», «Ver servicios» y el mapa). Ya estaba en `8f45226` | abierto (01/12) |
+| T-141 | Codex | **P3.** El tope de 5 códigos por hora está escrito en `GestorCodigosCorreo.cs`: `CLAUDE.md` pide leerlo de `Parametros`. Cuando se haga, agregar también la comprobación del disparador de auditoría en `VerificadorEsquema` y numerar el script (CP-197) | abierto (01/12) |
+| T-142 | Codex | **P3.** Agregar sector: el mensaje de la capacidad tapa el rótulo «Precio» | abierto (01/12) |
+| T-143 | Codex | **P3.** Solicitudes con la imagen dañada (puesta por SQL): no se cierra, pero la vista previa queda en blanco y dice «imagen validada» | abierto (01/12) |
+
+---
+
+## Verificación de `64573ae`, 01/12
+
+Claude Code, ejecutando sobre un clon limpio; detalle en `docs/verificaciones/verificacion-64573ae/`.
+
+**T-138 · P2 · El menú lateral quedó fuera del alcance de Tab.** Pasos: como Paula, Mi suscripción, Tab 30 veces: solo «Mensual» y «Contratar». Con Shift+Tab, igual. Lo mismo en
+Mis entradas (60), Cambiar contraseña (30), Catálogo (70), Ficha, Armador y Pago, y en Reportes globales del Administrador. El panel del Administrador, que no es una pantalla hospedada, sí llega.
+En `8f45226`, con el mismo recorrido, Mi suscripción llega en 3 Tab y Mis entradas en 6. Esc vuelve a Inicio.
+- **Causa (leída):** `Form.ProcessTabKey` recorre en círculo los controles del formulario hospedado (`HostFormularioCliente`, `TopLevel = false`). Antes `PanelWeb` no era parada y el foco subía al menú;
+  desde `a46376f`, `TabStop = true` (`PanelWeb.cs`) y el círculo se cierra adentro. Catálogo y Reportes ya lo tenían antes por sus filtros nativos (Reportes se midió el 01/12).
+- **Cambio mínimo:** en `FormularioEventAura`, si `!TopLevel`, redefinir `ProcessTabKey`: `SelectNextControl(ActiveControl, forward, true, true, false)`; si no hay siguiente, pasar el foco al control que sigue al host en la ventana principal.
+- **Prueba que hoy falla:** con Tab real desde Mi suscripción y desde Mis entradas, en menos de 60 pulsaciones el foco tiene que estar en «Inicio» del menú lateral, y con Shift+Tab también.
+
+**SEG-22 (hecho).** `01-esquema.sql` crea `TR_Auditoria_SoloAltas`: `UPDATE` y `DELETE` sobre `Auditoria` fallan con «La auditoría no se puede modificar ni borrar.», también con la cuenta de conexión. Para una base
+que ya existe, `BaseDatos/opcional-auditoria-solo-altas.sql`. **Por qué sin número:** CP-197 exige que todo script numerado esté en `VerificadorEsquema` (`Datos/`, de Codex): T-141. Ninguna prueba ni pantalla borra auditoría.
+**SEG-23 (hecho, opcional).** `BaseDatos/opcional-rol-minimo.sql` crea el rol `eventaura_app` con lo que usa `Datos/`. Probado con un usuario sin cuenta: lee y escribe lo necesario; no puede modificar `Auditoria`, `Pagos` ni
+`Parametros`, vaciar, quitar el disparador ni borrar tablas. **No verificado:** la aplicación corriendo con una cuenta de Windows dentro del rol (exige crear otra cuenta de Windows).
 
 ---
 
@@ -202,7 +227,7 @@ Eventos disponibles, Ver entradas, y tocar la ficha cada 10 s. A los 88 s avisa 
 
 ## Verificación del 30/11 sobre `b01c347` (tickets T-78 a T-102)
 
-Claude Code, sin JC, sobre un clon limpio en `C:\EA\head` (`b01c347`; último código, `f066baa`). Ventana de 1200 × 760,
+Claude Code, sin JC, sobre un clon limpio en `<TRABAJO>\head` (`b01c347`; último código, `f066baa`). Ventana de 1200 × 760,
 96 DPI, base `BddEventAura_T56_Demostracion`. Capturas en `docs/verificaciones/verificacion-2026-11-30/`.
 
 **T-78 · P0 · «Eventos del local» no responde.** Con la vista web no hace nada: **Volver, Eliminar,
@@ -277,7 +302,7 @@ pasan en `f066baa`: la batería completa da 397 de 398, con solo CP-357 (T-82). 
 
 ## Segunda verificación del 30/11 sobre `f73472b` (T-103 a T-109)
 
-Claude Code, sin JC, sobre un clon limpio en `C:\EA\fin`. Área cliente de «Mi cuenta» de 1200 × 760, 96 DPI, base
+Claude Code, sin JC, sobre un clon limpio en `<TRABAJO>\fin`. Área cliente de «Mi cuenta» de 1200 × 760, 96 DPI, base
 `BddEventAura_T56_Demostracion`. Evidencia en `docs/verificaciones/verificacion-2026-11-30-b/`. Batería: **403 de 403**
 (`bateria-f73472b.log`).
 
@@ -339,7 +364,7 @@ Capturas: `t107-*.png`.
 - CP-404 no lleva `DisplayName` en sus `DataRow` ni las reglas en el comentario; CP-403 tiene un carácter roto.
 
 **T-110 · P2 · La batería y la instancia de Máximo.** `Pruebas/App.config` del repositorio dice
-`Data Source=DESKTOP-5QSNMRE\AMBROMSSQLSERVER`. La guarda de `BaseDePrueba` mira el nombre de la base, no el servidor.
+`Data Source=<INSTANCIA>`. La guarda de `BaseDePrueba` mira el nombre de la base, no el servidor.
 - **Pasó:** el 30/11, en un clon limpio, la batería intentó conectarse ahí. No la alcanzó.
 - **Hecho (zona de Claude Code):** `tools/ServidorSql.ps1`; `Proyecto.ps1 -Accion Probar` y los siete scripts de `tools/` que
   heredaban esa cadena usan `EVENTAURA_SQL` o `.\SQLEXPRESS`. El README lo dice. Los `.sql` de `BaseDatos/` no nombran servidor

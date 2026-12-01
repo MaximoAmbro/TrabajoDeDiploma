@@ -1,0 +1,61 @@
+﻿arranca 18:21:56
+--- D1 18:21:57
+  recorrido Armador C:\EA\n5
+    0 Document «EventAura · Armá tu paquete» 300,185 896x584
+    1 Button «Agregar una entrada» 502,594 41x39
+    2 Button «Quitar una entrada» 594,594 41x39
+    3 Button «Agregar una entrada» 747,594 40x39
+    4 CheckBox «Seguro de entrada Devolución hasta 48 h antes» 337,683 13x14
+    5 List «Desglose del paquete» 846,247 286x115
+    6 Button «Continuar al pago» 846,488 286x41
+    7 Button «Volver a eventos» 846,540 97x40
+    8 Button «¿Cómo funcionan los niveles?» 958,540 174x40
+    9 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    10 Pane «Ver servicios» 560,326 160x36
+    11 Text «Mapa orientativo de sectores» 340,370 380x144
+    12 Button «Agregar una entrada» 502,411 41x39
+    13 Button «Quitar una entrada» 594,411 41x39
+    14 Button «Agregar una entrada» 747,411 40x39
+    15 CheckBox «Seguro de entrada Devolución hasta 48 h antes» 337,683 13x14
+    16 List «Desglose del paquete» 846,247 286x115
+    17 Button «Continuar al pago» 846,488 286x41
+    18 Button «Volver a eventos» 846,540 97x40
+    19 Button «¿Cómo funcionan los niveles?» 958,540 174x40
+    20 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    21 Pane «Ver servicios» 560,326 160x36
+    22 Text «Mapa orientativo de sectores» 340,370 380x144
+    23 Button «Agregar una entrada» 502,411 41x39
+    24 Button «Quitar una entrada» 594,411 41x39
+    25 Button «Agregar una entrada» 747,411 40x39
+  Esc: Mi cuenta -> Volver al listado / Mi cuenta
+  recorrido Armador C:\EA\n4
+    0 Document «EventAura · Armá tu paquete» 300,185 896x584
+    1 Button «Agregar una entrada» 502,594 41x39
+    2 Button «Quitar una entrada» 594,594 41x39
+    3 Button «Agregar una entrada» 747,594 40x39
+    4 CheckBox «Seguro de entrada Devolución hasta 48 h antes» 337,683 13x14
+    5 List «Desglose del paquete» 846,247 286x115
+    6 Button «Continuar al pago» 846,488 286x41
+    7 Button «Volver a eventos» 846,540 97x40
+    8 Button «¿Cómo funcionan los niveles?» 958,540 174x40
+    9 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    10 Pane «Ver servicios» 560,326 160x36
+    11 Text «Mapa orientativo de sectores» 340,370 380x144
+    12 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    13 Pane «Ver servicios» 560,326 160x36
+    14 Text «Mapa orientativo de sectores» 340,370 380x144
+    15 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    16 Pane «Ver servicios» 560,326 160x36
+    17 Text «Mapa orientativo de sectores» 340,370 380x144
+    18 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    19 Pane «Ver servicios» 560,326 160x36
+    20 Text «Mapa orientativo de sectores» 340,370 380x144
+    21 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    22 Pane «Ver servicios» 560,326 160x36
+    23 Text «Mapa orientativo de sectores» 340,370 380x144
+    24 Pane «¿Cómo funcionan los niveles?» 524,275 164x15
+    25 Pane «Ver servicios» 560,326 160x36
+  Esc: Mi cuenta -> Volver al listado / Mi cuenta
+  Suscripcion Esc: foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=57872268   [Text] Fidelidad · 3 compras para Oro
+  Inicio tras Esc con {TAB} x14 : menu lateral en 0 ; distintos 14 ; ultimos Pane «Ver entradas»@316,618 > Pane «Ver entradas»@606,618 > Pane «Ver entradas»@896,618 > Pane «Ver entradas»@316,733
+termina 18:24:13

@@ -1,0 +1,182 @@
+﻿arranca 17:27:08
+--- T126 cliente 17:27:08
+  206 s de clics dentro de la vista web: vivo, Mi cuenta, 
+  a los 115 s | aviso previo: True | proceso vivo | ventanas: Iniciar sesión
+  texto:   [Text] Cerramos tu sesión por inactividad. Volvé a ingresar para seguir.   [Pane] EventAura · Iniciar sesión   [Pane] EventAura · Iniciar sesión: contenido web   [Document] EventAura · Iniciar sesión   [Text] Iniciar sesión   [Button] Iniciar sesión
+  campos: Mail=0; Contraseña=0
+--- T126 vuelve a entrar 17:33:01
+  tras volver a entrar: Mi cuenta vivo
+--- T126 organizador 17:33:12
+  155 s de clics dentro de la vista web: vivo, Mis locales, 
+  a los 114 s | aviso previo: True | proceso vivo | ventanas: Iniciar sesión
+  texto:   [Text] Cerramos tu sesión por inactividad. Volvé a ingresar para seguir.   [Pane] EventAura · Iniciar sesión   [Pane] EventAura · Iniciar sesión: contenido web   [Document] EventAura · Iniciar sesión   [Text] Iniciar sesión   [Button] Iniciar sesión
+  campos: Mail=0; Contraseña=0
+--- T126 administrador 17:38:09
+  155 s de clics dentro de la vista web: vivo, Eventos en revisión / Administración de plataforma, 
+  a los 114 s | aviso previo: True | proceso vivo | ventanas: Iniciar sesión
+  texto:   [Text] Cerramos tu sesión por inactividad. Volvé a ingresar para seguir.   [Pane] EventAura · Iniciar sesión   [Pane] EventAura · Iniciar sesión: contenido web   [Document] EventAura · Iniciar sesión   [Text] Iniciar sesión   [Button] Iniciar sesión
+  campos: Mail=0; Contraseña=0
+--- T126 con el pago abierto 17:43:05
+  reserva: Preferencial=0 General=1
+  a los 121 s | aviso previo: True | proceso vivo | ventanas: Iniciar sesión
+  texto:   [Text] Cerramos tu sesión por inactividad. Volvé a ingresar para seguir.   [Pane] EventAura · Iniciar sesión   [Pane] EventAura · Iniciar sesión: contenido web   [Document] EventAura · Iniciar sesión   [Text] Iniciar sesión   [Button] Iniciar sesión
+  campos: Mail=0; Contraseña=0
+  reserva al vencer: Preferencial=0 General=0
+--- T125 acceso con el perfil real 17:45:48
+  sobre la contraseña: ControlType.Edit «Contraseña»
+FALLO T125 acceso con el perfil real: No se puede indizar en una matriz nula. /  l.26
+--- T120 interfaz 17:46:23
+  campos 4
+  local:  ; en la base: 0
+  sector:   [Text] La capacidad no puede superar 1.000.000. ; en la base: 0
+--- T120 panel con el extremo 17:47:51
+  panel:   [Text] Ventas por evento   [Button] Entradas por evento
+  RPT-01: 
+--- T122 interfaz 17:48:29
+  intento 1 :   [Text] Mail o contraseña incorrectos. | base 1 libre
+  intento 2 :  | base 1 libre
+  intento 3 :   [Text] Mail o contraseña incorrectos. | base 2 libre
+  intento 4 :   [Text] Mail o contraseña incorrectos. | base 3 libre
+  intento 5 :   [Text] Mail o contraseña incorrectos. | base 4 libre
+  con la buena: Mi cuenta 
+--- T123 interfaz 17:49:33
+  pedido 1 : filas 1 |   [ListItem] La pantalla no dice si la cuenta existeLa respuesta es la misma para cualquier correo: así nadie puede averiguar quién tiene cuenta.   [Text] La pantalla no dice si la cuenta existe   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.
+  pedido 2 : filas 2 |   [ListItem] La pantalla no dice si la cuenta existeLa respuesta es la misma para cualquier correo: así nadie puede averiguar quién tiene cuenta.   [Text] La pantalla no dice si la cuenta existe   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.
+  pedido 3 : filas 3 |   [ListItem] La pantalla no dice si la cuenta existeLa respuesta es la misma para cualquier correo: así nadie puede averiguar quién tiene cuenta.   [Text] La pantalla no dice si la cuenta existe   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.
+  pedido 4 : filas 4 |   [ListItem] La pantalla no dice si la cuenta existeLa respuesta es la misma para cualquier correo: así nadie puede averiguar quién tiene cuenta.   [Text] La pantalla no dice si la cuenta existe   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.
+  pedido 5 : filas 5 |   [ListItem] La pantalla no dice si la cuenta existeLa respuesta es la misma para cualquier correo: así nadie puede averiguar quién tiene cuenta.   [Text] La pantalla no dice si la cuenta existe   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.
+  pedido 6 : filas 5 |   [ListItem] La pantalla no dice si la cuenta existeLa respuesta es la misma para cualquier correo: así nadie puede averiguar quién tiene cuenta.   [Text] La pantalla no dice si la cuenta existe   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.
+--- T124 administrador 17:51:10
+  creado: 1; auditoria 1 -> 2 ; admin@eventaura.com -> 76 correcto
+--- T124 qr 17:51:57
+  pantalla:   [Text] El código no existe.
+  auditoria: Control de ingreso / Rechazado: Inexistente ; con el codigo: 0 ; en errores.log: 0
+--- T127 web 17:52:28
+  nuevo | pantalla: de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.   [Text] Código de verificación   [Edit] Código de verifica | fallidos 0 -> 0 | codigos 1 -> 2
+  el .eml es del nuevo: True
+  confirma con el codigo REENVIADO: verificado=True |   [ListItem] 4✓Listo   [ListItem] ✓Correo verificadonuevo175228@x.com   [Text] Correo verificado
+  existente | pantalla: de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.   [Text] Código de verificación   [Edit] Código de verifica | fallidos 0 -> 0 | codigos 1 -> 1
+  pendiente1 | pantalla: de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.   [Text] Código de verificación   [Edit] Código de verifica | fallidos 0 -> 0 | codigos 1 -> 2
+  pendiente2 | pantalla: de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.   [Text] Código de verificación   [Edit] Código de verifica | fallidos 0 -> 0 | codigos 3 -> 4
+  textos iguales nuevo/existente: True ; nuevo/pendiente: True
+--- T128 web 17:57:14
+  en pago:   [Text] Reserva: 09:56   [Text] Titular (como figura en la tarjeta)   [Edit] Titular (como figura en la tarjeta) | reserva Preferencial=0 General=1
+  pantalla:   [Text] Eventos disponibles   [Pane] Eventos disponibles   [Button] Preferencial $ 9.000 2 disponibles   [Text] 2 disponibles   [Button] General $ 6.500 170 disponibles   [Text] 170 disponibles   [Pane] Eventos disponibles
+  pagos 349 -> 349 ; confirmadas 980 -> 980 ; reserva Preferencial=0 General=0 ; ultima compra Pendiente vivo
+--- T130 eventos 17:58:06
+  Eventos tras 3 Tab | foco tarjeta seleccionable [ControlType.Button] «Guitarras del litoral 18/12/2026 21:00 Publicado» id= | Esc: Eventos del local -> Mis locales
+  Eventos tras 8 Tab | foco tarjeta seleccionable [ControlType.Button] «Milonga de los andenes 01/11/2026 22:00 Publicado» id= | Esc: Eventos del local -> Mis locales
+  Eventos tras 26 Tab | foco accion accion-neutra [ControlType.Button] «Volver» id= | Esc: Eventos del local -> Mis locales
+--- T130 recorridos 17:59:58
+  recorrido Mis locales
+    0 Button «Galpón 11 Estévez Boero 980, Rosario Capacida» 454,358 502x101
+    1 Button «Galpón 17 Estévez Boero 600, Rosario Capacida» 964,358 502x101
+    2 Pane «Volver» 434,819 160x36
+    3 Pane «Ver eventos» 602,819 160x36
+    4 Button «Galpón 11 Estévez Boero 980, Rosario Capacida» 454,358 502x101
+    5 Button «Galpón 17 Estévez Boero 600, Rosario Capacida» 964,358 502x101
+    6 Pane «Volver» 434,819 160x36
+    7 Pane «Ver eventos» 602,819 160x36
+    8 Button «Galpón 11 Estévez Boero 980, Rosario Capacida» 454,358 502x101
+    9 Button «Galpón 17 Estévez Boero 600, Rosario Capacida» 964,358 502x101
+    10 Pane «Volver» 434,819 160x36
+    11 Pane «Ver eventos» 602,819 160x36
+    12 Button «Galpón 11 Estévez Boero 980, Rosario Capacida» 454,358 502x101
+    13 Button «Galpón 17 Estévez Boero 600, Rosario Capacida» 964,358 502x101
+  recorrido Catalogo
+    0 Pane «» 364,268 232x18
+    1 ComboBox «Todas» 612,261 128x32
+    2 Pane «1/12/2026» 748,261 144x32
+    3 Pane «Buscar» 356,305 160x36
+    4 Pane «Limpiar» 524,305 160x36
+    5 Button «Ver entradas» 349,616 126x41
+    6 Button «Ver entradas» 626,616 127x41
+    7 Button «Ver entradas» 904,616 127x41
+    8 Button «Ver entradas» 349,494 126x41
+    9 Button «Ver entradas» 626,494 127x41
+    10 Button «Ver entradas» 904,494 127x41
+    11 Button «Ver entradas» 349,495 126x40
+    12 Button «Ver entradas» 626,495 127x40
+    13 Button «Ver entradas» 904,495 127x40
+    14 Button «Ver entradas» 349,494 126x41
+    15 Button «Ver entradas» 626,494 127x41
+    16 Button «Ver entradas» 904,494 127x41
+    17 Button «Ver entradas» 349,494 126x41
+    18 Button «Ver entradas» 626,494 127x41
+    19 Button «Ver entradas» 904,494 127x41
+--- T131 suscripcion 18:01:04
+  recorrido Suscripcion
+    0 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    1 Button «Contratar» 1048,542 108x41
+    2 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    3 Button «Contratar» 1048,542 108x41
+    4 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    5 Button «Contratar» 1048,542 108x41
+    6 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    7 Button «Contratar» 1048,542 108x41
+    8 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    9 Button «Contratar» 1048,542 108x41
+    10 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    11 Button «Contratar» 1048,542 108x41
+    12 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    13 Button «Contratar» 1048,542 108x41
+    14 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    15 Button «Contratar» 1048,542 108x41
+    16 RadioButton «Mensual $ 9.000 por mes» 362,292 18x19
+    17 Button «Contratar» 1048,542 108x41
+--- T131 reportes 18:01:38
+  recorrido Reportes globales
+    0 ComboBox «RPT-01 · Ventas por evento» 332,208 392x32
+    1 Pane «1/10/2026» 732,208 204x32
+    2 Pane «1/12/2026» 944,208 204x32
+    3 ComboBox «Hasta» 332,271 392x32
+    4 Pane «Generar» 988,271 160x36
+    5 Button «Entradas por evento» 341,324 137x40
+    6 Button «Por categoría» 481,324 97x40
+    7 Button «Por fecha de evento» 581,324 136x40
+    8 Group «Tabla del reporte» 332,395 801x259
+    9 Pane «Volver» 332,662 160x36
+    10 Pane «Exportar PDF» 988,662 160x36
+    11 ComboBox «RPT-01 · Ventas por evento» 332,208 392x32
+    12 Pane «1/10/2026» 732,208 204x32
+    13 Pane «1/12/2026» 944,208 204x32
+    14 ComboBox «Hasta» 332,271 392x32
+    15 Pane «Generar» 988,271 160x36
+    16 Button «Entradas por evento» 341,324 137x40
+    17 Button «Por categoría» 481,324 97x40
+    18 Button «Por fecha de evento» 581,324 136x40
+    19 Group «Tabla del reporte» 332,395 801x259
+    20 Pane «Volver» 332,662 160x36
+    21 Pane «Exportar PDF» 988,662 160x36
+--- T131 auditoria 18:02:12
+  recorrido Auditoria con filas
+    0 Pane «1/11/2026» 102,175 160x32
+    1 Pane «1/12/2026» 278,175 160x32
+    2 ComboBox «Todas» 454,175 508x32
+    3 Pane «Buscar» 978,175 160x36
+    4 Table «Movimientos de auditoría» 114,235 997x5436
+    5 Pane «1/11/2026» 102,175 160x32
+    6 Pane «1/12/2026» 278,175 160x32
+    7 ComboBox «Todas» 454,175 508x32
+    8 Pane «Buscar» 978,175 160x36
+    9 Table «Movimientos de auditoría» 114,235 997x5436
+    10 Pane «1/11/2026» 102,175 160x32
+    11 Pane «1/12/2026» 278,175 160x32
+  vacio:   [Text] No hay movimientos con estos filtros.
+  recorrido Auditoria vacia
+    0 Pane «Buscar» 978,175 160x36
+    1 Group «No hay movimientos con estos filtros.» 114,247 1012x70
+    2 Pane «20/12/2026» 102,175 160x32
+    3 Pane «21/12/2026» 278,175 160x32
+    4 ComboBox «Todas» 454,175 508x32
+    5 Pane «Buscar» 978,175 160x36
+    6 Group «No hay movimientos con estos filtros.» 114,247 1012x70
+    7 Pane «20/12/2026» 102,175 160x32
+    8 Pane «21/12/2026» 278,175 160x32
+    9 ComboBox «Todas» 454,175 508x32
+    10 Pane «Buscar» 978,175 160x36
+    11 Group «No hay movimientos con estos filtros.» 114,247 1012x70
+  Esc: Auditoría / Administración de plataforma -> Administración de plataforma
+--- T132 titulos 18:02:57
+--- T89 redimensionar 18:04:35
+termina 18:05:06

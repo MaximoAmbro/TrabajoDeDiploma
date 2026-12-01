@@ -1,0 +1,52 @@
+﻿arranca 18:24:57
+--- E1 listas y registrar 18:24:58
+  listas: Listas de espera |   [Text] 3 inscripto(s), 0 con suscripción. Los suscriptores van primero; dentro de cada grupo, por orden de inscripción.   [Header] Inscripto el   [Edit] Inscripto el Fila 0   [Edit] Inscripto el Fila 1   [Edit] Inscripto el Fila 2   [ComboBox] Listas de espera   [Text] Listas de espera   [Text] Listas de espera
+  recorrido Listas de espera
+    0 ComboBox «Listas de espera» 564,437 792x25
+    1 Edit «Posición Fila 0» 564,504 97x32
+    2 Pane «Volver» 1188,717 160x36
+    3 ComboBox «Listas de espera» 564,437 792x25
+    4 Edit «Posición Fila 0» 564,504 97x32
+    5 Pane «Volver» 1188,717 160x36
+    6 ComboBox «Listas de espera» 564,437 792x25
+    7 Edit «Posición Fila 0» 564,504 97x32
+  Esc: Listas de espera -> Organizador
+  recorrido Registrar local
+    0 Pane «» 784,481 656x32
+    1 Pane «» 784,545 320x32
+    2 Pane «» 1120,545 320x32
+    3 Pane «» 784,609 320x32
+    4 Pane «Volver» 1120,673 320x36
+    5 Pane «Registrar local» 784,673 320x36
+    6 Pane «» 784,481 656x32
+    7 Pane «» 784,545 320x32
+  Esc: Registrar local -> Organizador
+--- E2 imagen rota 18:25:40
+  solicitud 0:   [Text] Responsable: Bruno Bronce
+CUIT: 20000000044
+Teléfono: +5493410000101
+Local: Espacio Ribera
+Dirección: Bv. Oroño 1450, Rosario
+Capacidad: 150
+CBU / alias: espacio.ribera.demo
+Documentación adjunta: imagen validada.
+  solicitud 1:   [Text] Responsable: Malena Ríos
+CUIT: 27000000022
+Teléfono: +5493410000102
+Local: Patio de la Siesta
+Dirección: Córdoba 3150, Rosario
+Capacidad: 120
+CBU / alias: patio.siesta.demo
+Documentación adjunta: imagen validada.
+  solicitud 2:   [Text] Responsable: Malena Ríos
+CUIT: 27000000022
+Teléfono: +5493410000102
+Local: Patio de la Siesta
+Dirección: Córdoba 3150, Rosario
+Capacidad: 120
+CBU / alias: patio.siesta.demo
+Documentación adjunta: imagen validada.
+  proceso vivo; Solicitudes de Organizador / Administración de plataforma
+2026-12-01T18:26:10.7298242-03:00 System.ArgumentException
+2026-12-01T18:26:13.0822157-03:00 System.ArgumentException
+termina 18:26:17

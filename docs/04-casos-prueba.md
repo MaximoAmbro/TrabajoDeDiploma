@@ -405,8 +405,25 @@ sección 0).
 | CP-410 | PruebasInteraccionPantallas | Control de ingreso: escaneo, «Registrar ingreso» con el campo vacío (clic real) y otro escaneo (interfaz y base) | El vacío borra el resultado anterior, el foco vuelve al código y el segundo escaneo queda en la base | RF-07 | RN-18 | T-118 |
 | CP-411 | PruebasInteraccionPantallas | Ningún `vstest.console.exe` entre los candidatos | CP-408 queda no concluyente, no falla | RNF-02 | — | T-119 |
 | CP-412 | PruebasInteraccionPantallas | Aviso, modal y compra confirmada, con y sin movimiento reducido emulado en WebView2 | 160, 180 y 240 ms; con movimiento reducido, sin animación | RNF-03 | — | Tres animaciones aprobadas |
+| CP-413 | PruebasInteraccionPantallas | Inactividad: mouse y teclado dentro de WebView2, y vencimiento (2 filas, interfaz) | La actividad web conserva la sesión; al vencer vuelve al acceso y la aplicación sigue | RF-17 | RN-46 | T-126 |
+| CP-414 | PruebasInteraccionPantallas | Registrar local con capacidad extrema (interfaz y base) | No se guarda | RF-02 | RN-38 | T-120 |
+| CP-415 | PruebasInteraccionPantallas | Local y sectores históricos de capacidad enorme, puestos por SQL (2 filas) | No deja superar el local; el panel y RPT-01 muestran datos | RF-11 | RN-38 | T-120 |
+| CP-416 | PruebasCompra | Compra con precio y nivel alterados en el paquete (base) | Se graban los de la base | RF-06 | RN-16, RN-22 | T-121 |
+| CP-417 | PruebasCompra | Compra con un renglón de cantidad negativa | Se rechaza antes de reservar | RF-06 | RN-12 | T-121 |
+| CP-418 | PruebasInteraccionPantallas | Acceso, escribir el mail (interfaz) | Autocompletado y guardado de contraseñas apagados | RNF-04 | — | T-125 |
+| CP-419 | PruebasInteraccionPantallas | Tab y Esc en Mis locales y Eventos del local (2 filas, interfaz) | No pisa la grilla tapada y Esc vuelve | RNF-03 | — | T-130 |
+| CP-420 | PruebasInteraccionPantallas | Tab desde los filtros nativos: Reportes, Auditoría con filas y vacía (3 filas, interfaz) | Entra al documento y sigue el ciclo | RNF-03 | — | T-131 |
+| CP-421 | PruebasInteraccionPantallas | Título «Reportes globales» en el shell | Su alto alcanza el preferido | RNF-03 | — | T-132 |
+| CP-422 | PruebasSeguridad | Contraseñas incorrectas simultáneas (base) | La cuenta queda en 5 y bloqueada | RF-01 | RN-04 | T-122 |
+| CP-423 | PruebasSeguridad | Seis pedidos de recuperación en una hora (base) | El sexto no emite | RF-15 | RN-44 | T-123 |
+| CP-424 | PruebasInteraccionPantallas | Crear administrador desde la pantalla (interfaz y base) | La auditoría guarda actor y cuenta creada | RF-16 | RN-45 | T-124 |
+| CP-425 | PruebasInteraccionPantallas | QR inexistente en Control de ingreso (interfaz y base) | Guarda el motivo y no el código | RF-07, RF-16 | RN-18, RN-45 | T-124 |
+| CP-426 | PruebasInteraccionPantallas | Reenviar código en el alta, cuenta existente y nueva, en el respaldo WinForms (2 filas) | Misma respuesta y ningún intento sumado | RF-14 | RN-44 | T-127 |
+| CP-427 | PruebasInteraccionPantallas | Pago de un evento suspendido (interfaz y base) | Cero pagos y cero reservadas | RF-06 | RN-09 | T-128 |
+| CP-428 | PruebasInteraccionPantallas | Cambiar el ancho de Organizador (interfaz) | Los píxeles del encabezado son los del repintado completo | RNF-03 | — | T-89 |
 
 **Notas de lectura:**
+- **Octava revisión contra el código, 01/12 (`64573ae`):** CP-413 a CP-428 nuevas y CP-420 con una fila más. RF y reglas de las nuevas los asignó Claude Code. CP-357 no se relajó: pasó a Tab y Esc reales, y ahora falla si el ciclo de Tab no se completa. **No ven:** CP-420, que el menú lateral siga al alcance (T-138); CP-426, el recorrido web (se verificó a mano).
 - **Séptima revisión contra el código, 01/12 (`49e4976`):** CP-407 a CP-409 nuevas; CP-404 y CP-406, más filas. CP-395 mira además que la etiqueta no se estire (B-2) y CP-391, los saltos de línea (B-3). RF y reglas de las tres nuevas los asignó Claude Code (T-109).
   **Fallan con el defecto:** sobre el producto de `6261e43`, 11 de 17 ejecuciones: CP-391, CP-395, CP-357, CP-407, CP-408, CP-404 (4 de 7), CP-405 (respaldo) y CP-406 (dos Escape). Las 6 que pasan son las de defectos ya cerrados. CP-409 no se puede correr contra el producto viejo: prueba la guarda nueva.
   **No ven:** CP-404, el clic con el campo vacío (T-118); CP-407, el evento con solo algunos sectores agotados; CP-408, la ficha, el armador, el Pago ni las ventanas de Organizador y Administrador, y depende de las Build Tools 2022 (T-119); CP-391 y CP-395 miran el estilo calculado, no los píxeles.

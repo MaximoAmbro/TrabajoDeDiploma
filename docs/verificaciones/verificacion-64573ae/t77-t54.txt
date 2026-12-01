@@ -1,0 +1,6 @@
+﻿arranca 18:27:40
+--- F1 solicitar 18:27:40
+  tras enviar: Solicitar perfil de Organizador / Mi cuenta |   [Text] Responsable · nombre completo   [Text] CUIT (11 dígitos)
+--- F2 alta chica 18:28:16
+  alta: Volver y=622; Crear cuenta y=622 ventana hasta 730
+termina 18:28:32

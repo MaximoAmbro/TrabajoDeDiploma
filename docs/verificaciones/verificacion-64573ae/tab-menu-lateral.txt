@@ -1,0 +1,25 @@
+﻿arranca 18:11:57
+--- B125 18:11:58
+  vuelta 1: sobre la contraseña, ControlType.Edit «Contraseña»
+  entra: Mi cuenta
+FALLO B125: Excepción al llamar a "Clic" con los argumentos "2": "ESCRITORIO: el punto 0,0 es de cmd" / ESCRITORIO: el punto 0,0 es de cmd l.32
+--- C131 cliente 18:12:56
+  Catalogo con {TAB} x70 : menu lateral en -1 ; distintos 17 ; ultimos Button «Ver entradas»@904,495 > Button «Ver entradas»@349,619 > Pane «Volver»@356,687 > Pane «Ver como tabla»@524,687
+  Catalogo con +{TAB} x12 : menu lateral en -1 ; distintos 9 ; ultimos Button «Ver entradas»@626,495 > Button «Ver entradas»@349,495 > Button «Ver entradas»@904,494 > Button «Ver entradas»@626,494
+  Mis entradas con {TAB} x60 : menu lateral en -1 ; distintos 10 ; ultimos Button «Guitarras del litoral»@624,197 > Button «Hamlet en la costanera»@891,197 > Button «Fiesta de los Galpones»@357,346 > Button «Volver»@969,702
+  Mis entradas con +{TAB} x12 : menu lateral en -1 ; distintos 8 ; ultimos Button «Guitarras del litoral»@624,197 > Button «Cuarteto del centro»@357,197 > Button «Volver»@969,702 > Button «Fiesta de los Galpones»@357,346
+  Mi suscripcion con {TAB} x30 : menu lateral en -1 ; distintos 2 ; ultimos RadioButton «Mensual $ 9.000 por mes»@362,292 > Button «Contratar»@1048,542
+  Mi suscripcion con +{TAB} x12 : menu lateral en -1 ; distintos 2 ; ultimos RadioButton «Mensual $ 9.000 por mes»@362,292 > Button «Contratar»@1048,542
+  Cambiar contrasena con {TAB} x30 : menu lateral en -1 ; distintos 9 ; ultimos Edit «Confirmar contraseña nueva»@364,642 > Button «Mostrar contraseña»@740,642 > Button «Volver»@565,714 > Button «Confirmar»@669,714
+  Cambiar contrasena con +{TAB} x12 : menu lateral en -1 ; distintos 9 ; ultimos Button «Mostrar contraseña»@740,514 > Edit «Contraseña nueva»@364,514 > Button «Mostrar contraseña»@740,416 > Edit «Contraseña actual»@364,416
+--- C131 compra 18:17:42
+  Ficha con {TAB} x24 : menu lateral en -1 ; distintos 4 ; ultimos Button «Preferencial $ 9.000 2 disponi»@657,504 > Button «General $ 6.500 169 disponible»@901,504 > Button «Volver a eventos»@344,685 > Button «Armar paquete»@992,685
+  Armador con {TAB} x40 : menu lateral en -1 ; distintos 10 ; ultimos Pane «Ver servicios»@560,326 > Text «Mapa orientativo de sectores»@340,370 > Button «Agregar una entrada»@502,411 > Button «Agregar una entrada»@747,411
+  Pago con {TAB} x24 : menu lateral en -1 ; distintos 6 ; ultimos Edit «Vencimiento (MM/AA)»@357,639 > Edit «Código de seguridad»@664,639 > Button «Cancelar pago»@357,695 > Button «Pagar»@660,695
+--- C131 adm 18:19:25
+  Panel con {TAB} x30 : menu lateral en 3 ; distintos 11 ; ultimos Pane «Solicitudes de organizador»@28,329 > Pane «Eventos en revisión»@28,369 > Pane «Cambiar contraseña»@28,441 > Pane «Cerrar sesión»@28,481
+  Reportes con {TAB} x40 : menu lateral en -1 ; distintos 11 ; ultimos Button «Por fecha de evento»@581,324 > Group «Tabla del reporte»@332,395 > Pane «Volver»@332,662 > Pane «Exportar PDF»@988,662
+--- C131 comparacion 8f45226 18:20:11
+  Mi suscripcion (8f45226) con {TAB} x30 : menu lateral en 3 ; distintos 11 ; ultimos Pane «Solicitar ser Organizador»@28,353 > Pane «Cambiar contraseña»@28,393 > Pane «Cerrar sesión»@28,433 > Pane «Mi suscripción»@300,185
+  Mis entradas (8f45226) con {TAB} x60 : menu lateral en 6 ; distintos 14 ; ultimos Pane «Solicitar ser Organizador»@28,353 > Pane «Cambiar contraseña»@28,393 > Pane «Cerrar sesión»@28,433 > Pane «Mis entradas»@300,185
+termina 18:21:09

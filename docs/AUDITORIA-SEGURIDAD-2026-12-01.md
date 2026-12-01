@@ -15,6 +15,11 @@ limpio. No se tocó `Visual/`, `Repo/` ni `Datos/`. Complementa `AUDITORIA-SEGUR
   puede ejecutar código propio contra los `.dll` también puede abrir la base. Por eso **lo que no se alcanza desde la interfaz
   no pasa de P2**, aunque el efecto sea grave.
 
+## Estado después del arreglo (01/12, `64573ae`)
+
+**Los dos P1 y los siete P2 cierran, verificados ejecutando** (`docs/TICKETS.md`, «Verificación de `64573ae`»). SEG-22 y SEG-23, hechos en `BaseDatos/`. SEG-10 a SEG-21 siguen abiertos (P3).
+Lo que sigue describe `muestra-2`, antes del arreglo.
+
 ## Resumen
 
 | Severidad | Cantidad | Cuáles |

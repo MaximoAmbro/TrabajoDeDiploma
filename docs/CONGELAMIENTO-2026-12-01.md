@@ -13,7 +13,11 @@ Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52
 Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
 Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** y siguen en sí (abajo). 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
 
-## `muestra-3`: no se creó (01/12)
+## `muestra-3`, segundo intento (01/12, `64573ae`): no se creó
+
+T-120 a T-128, T-130, T-132 y T-89 cierran. **Quedan T-77 (P2, del 27/11, reproducido hoy) y T-138 (P2, nuevo):** el arreglo de T-131 dejó inalcanzable el menú lateral con el teclado. Los dos los arregla Codex. Aparte, son P2 «de inventario» sin decisión: T-68, T-69, T-71 y T-73 (pantallas que siguen en Windows Forms): decide JC. Batería: ver `docs/04-casos-prueba.md`.
+
+## `muestra-3`, primer intento (01/12): no se creó
 
 Candidato: `8f45226` (último código, `2900801`: T-117, T-118, T-119 y el pulido de Codex). **Batería: 417 de 417** en un clon limpio, en una corrida (14:09); dos corridas
 anteriores dieron 416 porque otra ventana tomó el frente y la prueba se negó a enviar teclas (`docs/verificaciones/verificacion-8f45226/`).

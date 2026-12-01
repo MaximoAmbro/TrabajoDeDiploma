@@ -1,0 +1,24 @@
+﻿arranca 18:06:12
+--- B120 local 18:06:13
+  2147483647 :   [Text] La capacidad no puede superar 1.000.000. ; en la base: 0
+  1000001 :   [Text] La capacidad no puede superar 1.000.000. ; en la base: 0
+--- B122 18:07:06
+  envio 1:   [Text] Mail o contraseña incorrectos. | base 1 libre
+  envio 2:   [Text] Mail o contraseña incorrectos. | base 2 libre
+  envio 3:   [Text] Mail o contraseña incorrectos. | base 3 libre
+  envio 4:   [Text] Mail o contraseña incorrectos. | base 4 libre
+  envio 5:   [Text] Mail o contraseña incorrectos. | base 5 bloqueada 15 min
+  con la buena: Iniciar sesión   [Text] Mail o contraseña incorrectos.
+--- B125 18:08:24
+  vuelta 1: sobre la contraseña, ControlType.Edit «Contraseña»
+  entra: Mi cuenta
+FALLO B125: No se puede indizar en una matriz nula. /  l.48
+--- C131 cliente 18:09:10
+FALLO C131 cliente: El término 'Llega' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e inténtelo de nuevo. /  l.49
+--- C131 compra 18:09:38
+FALLO C131 compra: El término 'Llega' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e inténtelo de nuevo. /  l.50
+--- C131 adm 18:10:09
+FALLO C131 adm: El término 'Llega' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e inténtelo de nuevo. /  l.51
+--- C131 comparacion 8f45226 18:10:33
+FALLO C131 comparacion 8f45226: El término 'Llega' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e inténtelo de nuevo. /  l.52
+termina 18:11:02

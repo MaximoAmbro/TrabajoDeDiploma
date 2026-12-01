@@ -1,0 +1,90 @@
+﻿
+### sesion organizador@eventaura.com (Organizador)
+rechaza T-120 local de 1.000.001 -> ArgumentException: La capacidad no puede superar 1.000.000.
+rechaza T-120 local de int.MaxValue -> ArgumentException: La capacidad no puede superar 1.000.000.
+   T-120 local de 1.000.000 = True
+
+### sesion organizador@eventaura.com (Organizador)
+extremo puesto por SQL
+rechaza T-120 sector de 2.000.000.000 -> RN-38: La capacidad no puede superar 1.000.000.
+rechaza T-120 sector chico en el local ya excedido -> RN-38: La capacidad de los sectores superaría la del local (2147483647). Capacidad disponible para este evento: 0.
+   CapacidadTotal = 4000000000
+rechaza publicar el desbordado -> RN-38: La capacidad de los sectores superaría la del local (2147483647). Capacidad disponible para este evento: 2147483647.
+
+### sesion admin@eventaura.com (Administrador)
+   RPT-01 = 43 filas; ultima TOTAL DEL PERÍODO | — | 980 | 22241500,00 | 22695,408163265306122448979592 | 0,0
+   RPT-02 = 6 filas; ultima TOTAL | — | 980 | 24573500,00 | 100
+   RPT-03 = 4 filas; ultima TOTAL | — | 0 | 0 |  | 
+   RPT-04 = 4 filas; ultima TOTAL SUSCRIPTOS | 0 | 61 usuarios | 0 | 0,00
+   RPT-05 = 2 filas; ultima TOTAL | — | 3 | 6 | 50
+
+### sesion organizador@eventaura.com (Organizador)
+   RPT-01 = 16 filas; ultima TOTAL DEL PERÍODO | — | 219 | 5122000,00 | 23388,127853881278538812785388 | 0,0
+   RPT-02 = 6 filas; ultima TOTAL | — | 219 | 5583000,00 | 100
+   RPT-03 = 4 filas; ultima TOTAL | — | 0 | 0 |  | 
+   RPT-04 = 4 filas; ultima TOTAL SUSCRIPTOS | 0 | 38 usuarios | 0 | 0,00
+   RPT-05 = 2 filas; ultima TOTAL | — | 3 | 6 | 50
+
+### sesion admin@eventaura.com (Administrador)
+   con el extremo PUBLICADO, RPT-01 = 43 filas
+   con el extremo PUBLICADO, RPT-02 = 6 filas
+   con el extremo PUBLICADO, RPT-03 = 4 filas
+   con el extremo PUBLICADO, RPT-04 = 4 filas
+   con el extremo PUBLICADO, RPT-05 = 2 filas
+
+### sesion plata@eventaura.com (Cliente)
+   catalogo con el extremo publicado = 26
+   sector disponible = 2000000000
+
+### sesion plata@eventaura.com (Cliente)
+rechaza T-121 cantidad -1 -> RN-12: Cada sector debe tener una cantidad positiva de entradas.
+rechaza T-121 cantidad 0 -> RN-12: Cada sector debe tener una cantidad positiva de entradas.
+rechaza T-121 cantidad -2147483648 -> RN-12: Cada sector debe tener una cantidad positiva de entradas.
+rechaza T-121 cantidad 2147483647 -> RN-12: Se pueden comprar como máximo 6 entradas por operación.
+rechaza T-121 cantidad 7 -> RN-12: Se pueden comprar como máximo 6 entradas por operación.
+rechaza T-121 tres y menos dos -> RN-12: Cada sector debe tener una cantidad positiva de entradas.
+rechaza T-121 dos de 4 en el mismo sector -> RN-12: Se pueden comprar como máximo 6 entradas por operación.
+rechaza T-121 servicio ajeno -> RN-14: Un servicio del paquete ya no está habilitado para este evento.
+   antes   compras=316 entradas=980 reservadas=0 pagos=349
+   despues compras=316 entradas=980 reservadas=0 pagos=349  iguales=True
+   T-121 precio alterado a 1 = base 50000,00 precio por entrada 25000,00 (sector 25000,00) servicios 45000,00 (real 45000,00) nivel Plata (real Plata)
+   T-121 precio alterado a -100 = base 50000,00 precio por entrada 25000,00 (sector 25000,00) servicios 45000,00 (real 45000,00) nivel Plata (real Plata)
+   T-121 precio alterado a 0 = base 50000,00 precio por entrada 25000,00 (sector 25000,00) servicios 45000,00 (real 45000,00) nivel Plata (real Plata)
+   antes pagos=0 reservadas=2 | despues pagos=0 reservadas=0 estado Pendiente
+rechaza T-128 pagar con el evento suspendido -> RN-09: El evento ya no está disponible para la venta. Se liberó tu reserva y no se realizó ningún cobro.
+-- T-122
+   24 en paralelo = 5 / bloqueada 15 min
+   intento 1: 1 libre
+   intento 2: 2 libre
+   intento 3: 3 libre
+   intento 4: 4 libre
+   intento 5: 5 bloqueada
+rechaza con la clave buena, bloqueada -> RN-04: Mail o contraseña incorrectos.
+   vencido el bloqueo, clave buena = True
+   contador = 0
+-- T-123
+   pedido 1: filas 1
+   pedido 2: filas 2
+   pedido 3: filas 3
+   pedido 4: filas 4
+   pedido 5: filas 5
+   pedido 6: filas 5
+   pedido 7: filas 5
+   el quinto codigo sigue sirviendo despues del sexto y septimo = si
+   verificacion por reenvio, filas (1 del alta) = 5
+   pasada la hora, filas = 6
+   pedidos simultaneos (20 en 6 hilos) = 5
+-- T-127 negocio
+   tiempos: verificada 1008, inexistente 1001, pendiente 1008 ms; fallos 0 -> 0
+-- T-124
+
+### sesion admin@eventaura.com (Administrador)
+   alta de administrador = Crear administrador / actor admin@eventaura.com / entidad 75 (es el nuevo: si)
+
+### sesion organizador@eventaura.com (Organizador)
+   QR EA-NO-EXISTE = Control de ingreso / Rechazado: Inexistente
+   QR EA-HOY-1-01 = Control de ingreso / Rechazado: YaUsado
+   QR EA-HOY-2-02 = Control de ingreso / Rechazado: OtroEvento
+   renglones de auditoria con un QR = 0
+
+rechazadas 15  PASAN 0

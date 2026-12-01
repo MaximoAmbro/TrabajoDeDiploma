@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **01/12/2026, 14:45**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
+Última actualización: **01/12/2026, 18:40**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,11 +23,11 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó T-117, T-118, T-119 y el pulido (`ea53a37` a `2900801`) y creó `.codex-listo` |
-| **Codex, al volver** | **Primero los dos P1: T-126 (la inactividad cierra la aplicación) y T-120 (desborde de capacidad).** Después, T-125, T-127, T-130, T-131, T-132 y T-89. Detalle en `docs/AUDITORIA-SEGURIDAD-2026-12-01.md` y `docs/AUDITORIA-PULIDO-2026-11-27.md`, sección 7 |
-| **Claude Code** | Verificó `8f45226` ejecutando (T-117 a T-119 y el pulido cierran), 417 de 417, repitió los seis renglones del congelamiento, auditoría de seguridad y de escritorio, y la guía para probar `muestra-2`. **No creó `muestra-3`: hay dos P1** |
-| **JC** | Pasarle a Codex T-126 y T-120. Decidir T-128 (pagar un evento suspendido), T-133, el parámetro de T-123 y lo de base de datos de T-129 (SEG-22 y SEG-23). Revisar T-02. Hacer `docs/PROCEDIMIENTO-150.md`. Probar `muestra-2` con Máximo (`docs/GUIA-PRUEBA-MAXIMO.md`). Borrar `C:\EA` y los temporales. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | `muestra-2` (`7cc5c99`), 15 sí y 0 no, con dos P1 encontrados después. `muestra-3`, pendiente de T-120 y T-126. Definitivo: **05/12** |
+| **Codex** | Terminó la tanda de seguridad (`5c1da75` a `64573ae`) y creó `.codex-listo` |
+| **Codex, al volver** | **T-138 y T-77 (P2): frenan `muestra-3`.** Después, P3: T-139 a T-143, T-133 a T-137 y SEG-10 a SEG-21 (T-129) |
+| **Claude Code** | Verificó `64573ae` ejecutando: cierran T-89, T-120 a T-128, T-130 y T-132; T-131, parcial. Hizo SEG-22, SEG-23 y la limpieza para publicar. **No creó `muestra-3` ni publicó: T-138 y T-77** |
+| **JC** | Pasarle a Codex T-138 y T-77. Decidir si T-68, T-69, T-71 y T-73 (P2 de inventario) quedan afuera. Revisar T-02. Hacer `docs/PROCEDIMIENTO-150.md`. Probar `muestra-2` con `docs/GUIA-PRUEBA-MAXIMO.md`. Borrar la carpeta de trabajo y las bases `_T22_` y `_T56_Demostracion`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | `muestra-2` (`7cc5c99`). `muestra-3`, pendiente de T-138 y T-77. Definitivo: **05/12** |
 | **Ramas** | `JC`: lo posterior a `5f71ccc` (código de Codex y documentos) está **sin publicar**; el push iba con `muestra-3`. Último tag, `muestra-2` |
 
 ---
