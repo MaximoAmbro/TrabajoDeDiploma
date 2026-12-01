@@ -69,7 +69,8 @@ namespace Visual.Web
 
         public void EnfocarVista()
         {
-            if (navegador == null || !navegador.Focus()) return;
+            if (navegador == null) return;
+            navegador.Focus();
             _ = navegador.ExecuteScriptAsync(@"(() => {
                 const visible = e => e.getClientRects().length && e.tabIndex >= 0;
                 const campos = [...document.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not(:disabled), textarea:not(:disabled)')];

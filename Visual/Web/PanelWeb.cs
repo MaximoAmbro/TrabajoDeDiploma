@@ -71,7 +71,8 @@ namespace Visual.Web
         protected override void OnGotFocus(EventArgs e)
         {
             base.OnGotFocus(e);
-            if (Preparado) EnfocarVista();
+            if (Preparado && IsHandleCreated)
+                BeginInvoke((Action)(() => { if (!IsDisposed && Focused) EnfocarVista(); }));
         }
 
         public void Cargar(string archivo)
