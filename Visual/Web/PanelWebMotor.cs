@@ -21,6 +21,7 @@ namespace Visual.Web
         private static readonly object bloqueoEntorno = new object();
         [ThreadStatic] private static Task<CoreWebView2Environment> entorno;
         [ThreadStatic] private static string perfilWebPrueba;
+        [ThreadStatic] private static Task limpiezaAutocompletado;
         [ThreadStatic] private static System.Collections.Generic.Stack<PanelWebMotor> motoresEnEspera;
         private WebView2 navegador;
         private Uri pagina;
@@ -116,6 +117,8 @@ namespace Visual.Web
                     core.Settings.AreDevToolsEnabled = false;
                     core.Settings.AreDefaultContextMenusEnabled = false;
                     core.Settings.AreBrowserAcceleratorKeysEnabled = false;
+                    core.Settings.IsGeneralAutofillEnabled = false;
+                    core.Settings.IsPasswordAutosaveEnabled = false;
                     core.NavigationStarting += (s, e) =>
                     {
                         e.Cancel = pagina == null || e.Uri != pagina.AbsoluteUri;
@@ -149,11 +152,27 @@ namespace Visual.Web
                     };
                     eventosCoreVinculados = true;
                 }
-                core.Navigate(pagina.AbsoluteUri);
+                if (limpiezaAutocompletado == null)
+                    limpiezaAutocompletado = LimpiarAutocompletado(core.Profile);
+                await limpiezaAutocompletado;
+                if (!IsDisposed && !fallida && pagina != null) core.Navigate(pagina.AbsoluteUri);
             }
             catch (Exception error)
             {
                 Desactivar(error);
+            }
+        }
+
+        private static async Task LimpiarAutocompletado(CoreWebView2Profile perfil)
+        {
+            try
+            {
+                await perfil.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.GeneralAutofill |
+                    CoreWebView2BrowsingDataKinds.PasswordAutosave);
+            }
+            catch (Exception error)
+            {
+                ManejadorErrores.Registrar(error);
             }
         }
 

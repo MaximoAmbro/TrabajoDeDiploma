@@ -915,6 +915,36 @@ namespace Pruebas
             });
         }
 
+        // CP-418: el acceso real no usa el historial de formularios del perfil WebView2.
+        [TestMethod("CP-418: El correo del acceso no activa autocompletado de otros usuarios")]
+        public void CP418_AccesoSinAutocompletado()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                using (var acceso = new Visual.frmInicio())
+                {
+                    InterfazGrupoA.Mostrar(acceso);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "No cargó el acceso.");
+                    ClicWebReal(web, "#mail");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"mail\"",
+                        "El clic debe enfocar el correo.");
+                    EnviarTeclaReal((short)'o', unicode: true);
+                    EnviarTeclaReal((short)'r', unicode: true);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#mail').value") == "\"or\"",
+                        "No se recibieron las teclas reales en el correo.");
+                    const BindingFlags privado = BindingFlags.NonPublic | BindingFlags.Instance;
+                    object motor = typeof(Visual.Web.PanelWeb).GetField("motor", privado).GetValue(web);
+                    object navegador = motor.GetType().GetField("navegador", privado).GetValue(motor);
+                    object core = navegador.GetType().GetProperty("CoreWebView2").GetValue(navegador);
+                    object ajustes = core.GetType().GetProperty("Settings").GetValue(core);
+                    Assert.AreEqual(false, ajustes.GetType().GetProperty("IsGeneralAutofillEnabled").GetValue(ajustes),
+                        "WebView2 no debe ofrecer correos que guardó otro usuario.");
+                    Assert.AreEqual(false, ajustes.GetType().GetProperty("IsPasswordAutosaveEnabled").GetValue(ajustes));
+                }
+            });
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()
