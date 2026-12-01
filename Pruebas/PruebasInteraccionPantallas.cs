@@ -724,6 +724,41 @@ namespace Pruebas
             }
         }
 
+        // CP-420: Tab puede recorrer filtros nativos, entrar al documento y seguir el ciclo.
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "CP-420: Tab entra al gráfico en Reportes")]
+        [DataRow(true, DisplayName = "CP-420: Tab entra a la tabla de Auditoría")]
+        public void CP420_TabEntraAlDocumentoDesdeFiltros(bool auditoria)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                GestorAuditoria.Instance.Registrar("Movimiento CP-420", "Prueba", null);
+                using (Form ventana = auditoria ? (Form)new Visual.frmAuditoria() : new Visual.frmReportes())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = Descendientes(ventana).OfType<Visual.Web.PanelWeb>().Single();
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó el documento.");
+                    bool desdeNativo = false;
+                    int reingresos = 0;
+                    for (int i = 0; i < 28 && reingresos < 2; i++)
+                    {
+                        if (!panel.ContainsFocus) desdeNativo = true;
+                        EnviarTeclaReal(0x09);
+                        Application.DoEvents();
+                        string objetivo = auditoria ? "TABLE" : "BUTTON";
+                        if (desdeNativo && Ejecutar(panel,
+                            "document.hasFocus() && document.activeElement.tagName === '" + objetivo + "'") == "true")
+                        {
+                            reingresos++;
+                            desdeNativo = false;
+                        }
+                    }
+                    Assert.AreEqual(2, reingresos, "Tab debe entrar y volver al contenido web desde WinForms.");
+                }
+            });
+        }
+
         // CP-413: RN-46 con WebView2 y el bucle principal real de WinForms.
         [DataTestMethod]
         [DataRow(true, DisplayName = "CP-413: Mouse y teclado en WebView2 mantienen la sesión")]
@@ -945,41 +980,6 @@ namespace Pruebas
             });
         }
 
-        // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
-        [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
-        public void CP369_AyudaYFormatoDePago()
-        {
-            using (var pago = new Visual.frmPago())
-            {
-                var vencimiento = InterfazGrupoA.ControlDe<TextBox>(pago, "txtVencimiento");
-                vencimiento.Text = "1229";
-                Assert.AreEqual("12/29", vencimiento.Text);
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "13 a 19 dígitos");
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
-            }
-        }
-
-        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
-        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
-        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
-        {
-            InterfazGrupoA.EnSta(() =>
-            {
-                Fake.Limpiar();
-                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
-                Fake.ComoCliente(cliente);
-                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
-                {
-                    InterfazGrupoA.Mostrar(form);
-                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
-                    Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
-                    Ejecutar(panel, "document.querySelector('#contratar').click();true");
-                    Assert.AreEqual("true", Ejecutar(panel, "document.querySelector('#confirmacion').open"),
-                        "Contratar debe abrir el diálogo web.");
-                    Ejecutar(panel, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));true");
-                    Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
-                        "Escape debe cerrar el diálogo.");
         // CP-419: la lista de respaldo no recibe Tab cuando la vista web la reemplaza.
         [DataTestMethod]
         [DataRow("localesWeb", "dgvLocales", DisplayName = "CP-419: Tab no pisa la grilla cubierta de Mis locales")]
@@ -1015,6 +1015,41 @@ namespace Pruebas
             });
         }
 
+        // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
+        [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
+        public void CP369_AyudaYFormatoDePago()
+        {
+            using (var pago = new Visual.frmPago())
+            {
+                var vencimiento = InterfazGrupoA.ControlDe<TextBox>(pago, "txtVencimiento");
+                vencimiento.Text = "1229";
+                Assert.AreEqual("12/29", vencimiento.Text);
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "13 a 19 dígitos");
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
+            }
+        }
+
+        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
+        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
+        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
+                    Ejecutar(panel, "document.querySelector('#contratar').click();true");
+                    Assert.AreEqual("true", Ejecutar(panel, "document.querySelector('#confirmacion').open"),
+                        "Contratar debe abrir el diálogo web.");
+                    Ejecutar(panel, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));true");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
+                        "Escape debe cerrar el diálogo.");
                     Assert.IsTrue(form.Visible, "Escape no debe disparar la navegación de la pantalla de suscripción.");
                     Assert.IsFalse(Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
                         "Escape del modal no debe abrir ni volver a Inicio.");

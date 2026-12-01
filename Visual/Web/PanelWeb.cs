@@ -68,6 +68,12 @@ namespace Visual.Web
             Controls.Add(estadoCarga);
         }
 
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            if (Preparado) EnfocarVista();
+        }
+
         public void Cargar(string archivo)
         {
             if (motor != null || fallida) return;
@@ -92,6 +98,7 @@ namespace Visual.Web
                 {
                     cargando = false;
                     Preparado = true;
+                    TabStop = true;
                     estadoCarga.Dispose();
                     VistaLista?.Invoke();
                     if (EnfocarAlPreparar && !IsDisposed && IsHandleCreated)
@@ -164,6 +171,7 @@ namespace Visual.Web
             cargando = false;
             fallida = true;
             Preparado = false;
+            TabStop = false;
             Hide();
             VistaNoDisponible?.Invoke();
         }
