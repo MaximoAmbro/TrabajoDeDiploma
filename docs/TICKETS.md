@@ -123,7 +123,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | **cerrado 30/11 (`6261e43`):** «Ver entradas» en y = 616–657; la vista termina en 677 |
 | T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
-| T-89 | Codex | **P3.** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
+| T-89 | Codex | **P2 (era P3, 01/12).** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
 | T-90 | Codex | **P3.** Los controles del respaldo, tapados, siguen en el árbol de accesibilidad | abierto (30/11) |
 | T-91 | Codex | **P3.** Si Windows cierra la ventana principal sin pasar por la X, el proceso queda vivo | abierto (30/11) |
 | T-92 | Codex | **P2.** T-76: esquema claro, reputación apagada y motor en espera más de 1 s (receta) | **parcial:** esquema claro y reputación apagada, hechos (`a070d56`). El motor en espera dura 3 s, no los 60 pedidos: quien lee más de 3 s vuelve a arrancar en frío. Sigue en P3 |
@@ -151,9 +151,52 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-114 | Codex | **P1.** Evento agotado: desde las tarjetas no se llega a la lista de espera (RF-10). La ficha web deshabilita «Armar paquete»; solo se llega por «Ver como tabla» → Comprar | **cerrado 01/12 (`49e4976`):** tarjeta → ficha → «Ver lista de espera» → «Anotarme»: 3 → 4 inscriptos en la base |
 | T-115 | Codex | **P2.** Solicitar ser Organizador: rectángulos blancos detrás de los rótulos, como T-107, y «DATOS DEL LOCA» cortado | **cerrado 01/12 (`49e4976`):** sin rectángulos y «DATOS DEL LOCAL» entero |
 | T-116 | Codex | **P3.** Ficha: aparece una barra horizontal al elegir un sector o con un aviso arriba; restos de dibujo a la izquierda de Mis entradas y de la revisión después de un diálogo o un aviso | abierto (30/11); **fuera del congelamiento** |
-| T-117 | Codex, decide JC | **P3.** `Pruebas/`: dos `u09-confirmacion.png` muestran la ruta con el usuario de Windows; «Juan Cruz» es el nombre de un usuario de prueba en varias capturas. El repositorio es público | abierto (01/12), fuera del congelamiento; `docs/REVISION-CAPTURAS-2026-12-01.md` |
-| T-118 | Codex | **P2.** Control de ingreso: «Registrar ingreso» con el campo vacío deja el foco en el botón; el escaneo siguiente se pierde (0 en la base) y en pantalla sigue «Ingreso válido. Bienvenido.» del anterior. Resto de T-113. Arreglo: devolver el foco al código también cuando no hay nada que registrar | abierto (01/12), **fuera de `muestra-2`**; `t113-3.png` en `docs/verificaciones/verificacion-2026-12-01/` |
-| T-119 | Codex | **P3.** CP-408 busca `vstest` solo en `Microsoft Visual Studio\2022\BuildTools`: en una PC sin las Build Tools 2022 (¿la de Máximo?) falla sin que haya defecto | abierto (01/12) |
+| T-117 | Codex, decide JC | **P3.** `Pruebas/`: dos `u09-confirmacion.png` muestran la ruta con el usuario de Windows; «Juan Cruz» es el nombre de un usuario de prueba en varias capturas. El repositorio es público | **cerrado 01/12 (`8c291e9`):** las dos capturas, sin la ruta; 0 textos de `Pruebas/` con ella. «Juan Cruz» como usuario de prueba: decide JC |
+| T-118 | Codex | **P2.** Control de ingreso: «Registrar ingreso» con el campo vacío deja el foco en el botón; el escaneo siguiente se pierde (0 en la base) y en pantalla sigue «Ingreso válido. Bienvenido.» del anterior. Resto de T-113. Arreglo: devolver el foco al código también cuando no hay nada que registrar | **cerrado 01/12 (`ea53a37`):** clic vacío, Enter vacío, tres clics y espacios devuelven el foco y borran el resultado; el escaneo siguiente queda en la base (0 → 1). El mismo recorrido sobre `muestra-2` falla |
+| T-119 | Codex | **P3.** CP-408 busca `vstest` solo en `Microsoft Visual Studio\2022\BuildTools`: en una PC sin las Build Tools 2022 (¿la de Máximo?) falla sin que haya defecto | **cerrado 01/12 (`2b37bb6`):** busca en PATH y con `vswhere` en cualquier edición; si no hay, queda no concluyente (CP-411). Acá encuentra cuatro. No probado en una PC sin Build Tools |
+| T-120 | Codex | **P1.** Seguridad SEG-01: un Organizador con un local de capacidad enorme deja vacío el panel del Administrador y hace fallar RPT-01 global (desborde de `int`) | abierto (01/12) |
+| T-121 | Codex | **P2.** SEG-02: `GestorCompras.Iniciar` usa precio, nivel y cantidades del objeto que recibe; fuera de la interfaz se compra a $ 1 | abierto (01/12) |
+| T-122 | Codex | **P2.** SEG-03: el contador de intentos (RN-04) se pierde con intentos simultáneos: 24 malos, sin bloqueo | abierto (01/12) |
+| T-123 | Codex, parámetro JC | **P2.** SEG-04: los códigos de recuperación y verificación no tienen límite de pedidos | abierto (01/12) |
+| T-124 | Codex | **P2.** SEG-05: crear un administrador y los QR rechazados no quedan en la auditoría | abierto (01/12) |
+| T-125 | Codex | **P2.** SEG-06: WebView2 guarda y ofrece los mails y nombres escritos por otros usuarios | abierto (01/12) |
+| T-126 | Codex | **P1.** SEG-07: usar las vistas web no cuenta como actividad (RN-46) y, al vencer, la aplicación **se cierra entera** en lugar de volver al acceso | abierto (01/12) |
+| T-127 | Codex | **P2.** SEG-08: «Reenviar código» del alta revela si el mail ya tiene cuenta y le suma un intento fallido | abierto (01/12) |
+| T-128 | Codex, decide JC | **P2.** SEG-09: se puede pagar un evento suspendido después de reservar | abierto (01/12) |
+| T-129 | Codex, partes JC | **P3.** SEG-10 a SEG-23: validaciones (CBU de ceros, CUIT, mail, largos), sesión, registro y auditoría | abierto (01/12) |
+| T-130 | Codex | **P2.** Teclado: Tab entra a controles tapados (Eventos del local, Mis locales y las tarjetas del Catálogo); en Eventos del local, con el foco ahí, **Esc no responde**. También en `muestra-2` | abierto (01/12); `docs/AUDITORIA-PULIDO-2026-11-27.md`, sección 7 |
+| T-131 | Codex | **P2.** Teclado: cuando Tab sale de una vista web no puede volver; en Reportes y Auditoría no se llega al gráfico ni a la tabla | abierto (01/12) |
+| T-132 | Codex | **P2.** Los títulos del shell cortan las letras que bajan («Pago», «Reportes globales»): `Disposicion.cs:110` fija 32 px | abierto (01/12) |
+| T-133 | Codex, decide JC | **P3.** «Mi cuenta» y «Organizador» no se agrandan ni maximizan | abierto (01/12) |
+| T-134 | Codex | **P3.** Control de ingreso y Mis locales: 100 px vacíos arriba | abierto (01/12) |
+| T-135 | Codex | **P3.** Solicitar ser Organizador: rótulos y campos desalineados | abierto (01/12) |
+| T-136 | Codex | **P3.** Foco inicial en el documento o en el título en seis pantallas | abierto (01/12) |
+| T-137 | Codex | **P3.** Enlaces de 19 a 21 px, sin letras de acceso y sin contraste alto | abierto (01/12) |
+
+---
+
+## Seguridad, 01/12 (T-120 a T-129)
+
+Detalle, evidencia y arreglos: `docs/AUDITORIA-SEGURIDAD-2026-12-01.md`. Acá, lo que Codex necesita para el P1.
+
+**T-120 · P1 · Desborde de capacidad.** Pasos: como Organizador, Registrar local con capacidad `2147483647`; Agregar evento; dos
+sectores de `2000000000`. Los dos se aceptan. Como Administrador, RPT-01: «Arithmetic overflow error converting expression to data type int».
+- **Causa:** `Repo/GestorEventos.cs:334` suma en `int`; `Repo/GestorLocales.cs:60` no pone tope; `Datos/RepositorioReportes.cs:45, 47 y 193`
+  hacen `SUM(s.Capacidad)` en `int`.
+- **Cambio mínimo:** tope de 1.000.000 en `GestorLocales.Registrar` y en `GestorSolicitudesOrganizador.Solicitar`; sumar en `long` en
+  `VerificarCapacidadLocal`; `SUM(CAST(s.Capacidad AS BIGINT))` en los tres lugares. Nada más.
+- **Pruebas que hoy fallan:** (a) `GestorLocales.Registrar` con `int.MaxValue` tiene que rechazar; (b) con el local puesto por SQL en
+  `int.MaxValue`, el segundo sector de 2.000.000.000 tiene que dar RN-38; (c) con los dos sectores puestos por SQL, RPT-01 del Administrador
+  tiene que ejecutarse.
+
+**T-126 · P1 · Inactividad.** Pasos: `UPDATE Parametros SET Valor='2' WHERE Clave='SESION_INACTIVIDAD_MIN'` (y `SESION_AVISO_SEG` en 30); entrar como Paula,
+Eventos disponibles, Ver entradas, y tocar la ficha cada 10 s. A los 88 s avisa y a los 117 s **el proceso termina**.
+- **Causa:** `Visual/ControlSesionInactiva.cs:26-33` solo ve mensajes WinForms (WebView2 recibe la entrada en otro proceso) y `:50` cierra también `frmBienvenida`,
+  la ventana principal de `Application.Run`.
+- **Cambio mínimo:** en el reloj, contar la última entrada de Windows (`GetLastInputInfo`) cuando el frente es de la aplicación; al vencer, mostrar el acceso primero y no
+  cerrar `frmBienvenida` (ocultarla).
+- **Pruebas que hoy fallan:** (a) actividad solo dentro de una vista web no cierra la sesión; (b) al vencer sin actividad, el proceso sigue, queda visible el acceso, con el
+  aviso, y `GestorSesion.UsuarioActual` es nulo. Con el ejecutable, como CP-408: en el proceso de pruebas `Application.MessageLoop` es falso y la falla no se ve.
 
 ---
 

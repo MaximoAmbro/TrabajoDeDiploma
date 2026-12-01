@@ -4,7 +4,8 @@ Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minu
 Los pasos 1 a 3 se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-2`:** el commit `7cc5c99`, congelado el 01/12. Batería: 414 de 414. Sin P0 ni P1 en ese momento.
+**Qué es `muestra-2`:** el commit `7cc5c99`, congelado el 01/12. Batería: 414 de 414. Sin P0 ni P1 en ese momento; la auditoría de
+seguridad de ese día encontró después dos P1 (T-120 y T-126, punto 6).
 
 ## 1. Clonar en una carpeta corta
 
@@ -98,6 +99,11 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 | Qué vas a ver | Ticket |
 |---|---|
+| **A los 15 minutos sin tocar el menú ni los botones de Windows, la aplicación avisa y se cierra entera**, aunque estés usando una vista web. Tocá el menú lateral cada tanto | T-126 |
+| En el acceso, al escribir el mail aparece una lista con mails ya usados que tapa la contraseña: seguí con Tab | T-125 |
+| No cargues un local ni un sector con una capacidad enorme: deja vacío el panel del Administrador | T-120 |
+| Eventos del local: después de muchos Tab, Esc no responde. Usá «Volver» | T-130 |
+| Los títulos cortan la parte de abajo de la g y la p | T-132 |
 | Control de ingreso: «Registrar ingreso» con el campo vacío hace perder el escaneo siguiente | T-118 |
 | Crear administrador: los dos ojos salen como un cuadro vacío | T-84 |
 | Pago: la vista no ocupa todo el ancho | T-87 |

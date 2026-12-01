@@ -39,7 +39,16 @@ Además, doce archivos de texto tenían la ruta con el usuario: ahora dice `%USE
 `tools/Carga/Guarda.ps1`: toda captura se recorta al borde visible de la ventana, se rellenan las esquinas, se deja afuera la barra de tareas y, antes y después
 de copiar, se comprueba que toda la superficie sea de `Visual.exe`. Si no, no se guarda. Vale para `Tomar.ps1`, `Uia.ps1` y `Fotogramas.ps1`.
 
-## Historial: propuesta, sin ejecutar
+## Historial: decisión de JC, 01/12
+
+**No se reescribe el historial ni se fuerza el push por las catorce capturas viejas del escritorio.** Quedan en los commits `6207f1b` y `492513e`, a la vista de quien
+los abra; en la rama ya están recortadas. Lo que muestran es trabajo del proyecto y la ruta con el usuario de Windows; no se vieron contraseñas, correos personales ni
+mensajes de terceros. Ningún agente vuelve a proponerlo sin que JC lo pida.
+
+**T-117, hecho por Codex (`8c291e9`):** las dos `u09-confirmacion.png` dicen «Guardadas en Documentos.» (miradas) y ningún texto de `Pruebas/` tiene la ruta. Queda
+«Juan Cruz» como nombre de un usuario de prueba (`CapturasTandaVisual.cs:69`): decide JC.
+
+### La propuesta que se descartó
 Borrar esas versiones viejas exige reescribir el historial desde el 24/11 (`git filter-repo`) y **forzar el push**. Cambian todos los hash desde ahí, y hay que
 rehacer `muestra-1` y los clones de Máximo y pedirle a GitHub que limpie su caché. **Recomiendo no hacerlo**: lo visible es trabajo del proyecto. Si JC quiere
 hacerlo, con Máximo avisado, con una copia completa del repositorio y **antes** de citar hashes en el documento.

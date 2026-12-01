@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **01/12/2026, 02:50**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
+Última actualización: **01/12/2026, 14:45**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,12 +23,12 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó (`d2efea2` a `49e4976`) y creó `.codex-listo`. **El código está congelado: no se toca `Visual/`, `Repo/`, `Datos/` ni `Pruebas/` sin que JC lo pida** |
-| **Codex, al volver** | Nada asignado. Abiertos, fuera de `muestra-2`: **T-118 (P2)**, T-116, T-117 y T-119 (P3), y los que JC dejó afuera. Si algo entra, hay que repetir la batería y hacer un tag nuevo |
-| **Claude Code** | Verificó `49e4976` ejecutando, 414 de 414, creó `muestra-2` y revisó las capturas publicadas (`docs/REVISION-CAPTURAS-2026-12-01.md`) |
-| **JC** | Revisar lo decidido por delegación (T-02) y si T-118 entra; hacer `docs/PROCEDIMIENTO-150.md`; decidir si se reescribe el historial por las catorce capturas de escritorio; actualizar el README (407 → 414); borrar `C:\EA` y los temporales. Rearmar `BddEventAura_Demostracion` el día que la muestre. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | **Hecho: `muestra-2`, 01/12.** 15 sí y 0 no; sin P0 ni P1 |
-| **Ramas** | `JC`, publicada en `origin/JC` con `muestra-2` (`7cc5c99`) |
+| **Codex** | Terminó T-117, T-118, T-119 y el pulido (`ea53a37` a `2900801`) y creó `.codex-listo` |
+| **Codex, al volver** | **Primero los dos P1: T-126 (la inactividad cierra la aplicación) y T-120 (desborde de capacidad).** Después, T-125, T-127, T-130, T-131, T-132 y T-89. Detalle en `docs/AUDITORIA-SEGURIDAD-2026-12-01.md` y `docs/AUDITORIA-PULIDO-2026-11-27.md`, sección 7 |
+| **Claude Code** | Verificó `8f45226` ejecutando (T-117 a T-119 y el pulido cierran), 417 de 417, repitió los seis renglones del congelamiento, auditoría de seguridad y de escritorio, y la guía para probar `muestra-2`. **No creó `muestra-3`: hay dos P1** |
+| **JC** | Pasarle a Codex T-126 y T-120. Decidir T-128 (pagar un evento suspendido), T-133, el parámetro de T-123 y lo de base de datos de T-129 (SEG-22 y SEG-23). Revisar T-02. Hacer `docs/PROCEDIMIENTO-150.md`. Probar `muestra-2` con Máximo (`docs/GUIA-PRUEBA-MAXIMO.md`). Borrar `C:\EA` y los temporales. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | `muestra-2` (`7cc5c99`), 15 sí y 0 no, con dos P1 encontrados después. `muestra-3`, pendiente de T-120 y T-126. Definitivo: **05/12** |
+| **Ramas** | `JC`, publicada en `origin/JC`; último tag, `muestra-2` |
 
 ---
 
