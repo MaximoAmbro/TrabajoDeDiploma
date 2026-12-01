@@ -1066,7 +1066,7 @@ namespace Pruebas
                                         "El total debe aparecer completo en la captura inicial.");
                             }
                             CapturarSiSeSolicito(formulario);
-                            if (new[] { "frmAgregarEvento", "frmAgregarSector", "frmRegistrarLocal" }.Contains(tipo.Name))
+                            if (new[] { "frmAgregarEvento", "frmAgregarSector", "frmRegistrarLocal", "frmSolicitudOrganizador" }.Contains(tipo.Name))
                             {
                                 foreach (var rotulo in Descendientes(formulario).OfType<Visual.Componentes.EtiquetaTematica>().Where(r => r.Visible))
                                     Assert.IsTrue(rotulo.BackColor == Color.Transparent || rotulo.BackColor == rotulo.Parent.BackColor,
@@ -1081,10 +1081,10 @@ namespace Pruebas
                             if (formulario is Visual.frmCambiarContraseña cambio &&
                                 formulario.Controls.Find("recuperacionWeb", true).Length == 0)
                                 VerificarFilaAviso(cambio);
+                            ActivarVentana(formulario);
                             string foco = VerificarFoco(formulario);
                             string geometria = VerificarGeometria(formulario);
                             VerificarRespaldoPosteriorALaCarga(formulario);
-                            ActivarVentana(formulario);
                             string teclado = VerificarTeclas(formulario, tipo);
                             string fila = tipo.Name + " | " + foco + " | " + teclado + " | " + geometria;
                             resultados.Add(fila);
@@ -1312,9 +1312,6 @@ namespace Pruebas
             }
             else if (botonPrincipal != null) enter += " (deshabilitado por falta de selección/contexto)";
 
-            var botonCancelar = formulario.CancelButton as Button;
-            string nombreCancelacion = botonCancelar?.Name;
-            if (botonCancelar == null)
             if (formulario is Visual.frmMenuCliente)
             {
                 ActivarVentana(formulario);
@@ -1323,6 +1320,9 @@ namespace Pruebas
                 Assert.IsTrue(formulario.Visible && GestorSesion.Instance.HaySesion, "Escape en Mi cuenta no debe cerrar sesion.");
                 return enter + "; Esc: mantiene la sesion";
             }
+            var botonCancelar = formulario.CancelButton as Button;
+            string nombreCancelacion = botonCancelar?.Name;
+            if (botonCancelar == null)
             {
                 // ProcessCmdKey ofrece Escape como cierre incluso si el formulario no tiene botón dedicado.
                 using (var ventanaCancelar = CrearVentana(tipo))
@@ -1684,10 +1684,10 @@ namespace Pruebas
                     var hdc = lienzo.GetHdc();
                     try
                     {
+                        ExigirVentanaEventAura(formulario);
                         Assert.IsTrue(PrintWindow(formulario.Handle, hdc, 1), "Windows debe dibujar el área cliente.");
                     }
                     finally { lienzo.ReleaseHdc(hdc); }
-                        ExigirVentanaEventAura(formulario);
                 }
                 foreach (var vista in vistasWeb.Where(v => v.Visible && v.Preparado))
                 {

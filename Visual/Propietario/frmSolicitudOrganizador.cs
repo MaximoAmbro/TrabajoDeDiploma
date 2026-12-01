@@ -43,7 +43,7 @@ namespace Visual
             enviar.Click += (s,e)=>EnviarCodigo(enviar);
             confirmar.Click += (s,e)=>Ejecutar(()=>GestorSolicitudesOrganizador.Instance.ConfirmarCodigoTelefono(telefono.Text,codigo.Text), "Teléfono verificado.", confirmar);
             Controls.AddRange(new Control[] { enviar, confirmar, estadoEnvioTelefono });
-            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(24, 272), AutoSize = true });
+            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(24, 272), Size = new Size(240, 24), AutoSize = false });
             Agregar("Nombre del local", local, 24, 332);
             Agregar("Dirección", direccion, 455, 332);
             Agregar("Capacidad", capacidad, 24, 400);
@@ -61,7 +61,8 @@ namespace Visual
             AutoScaleMode = AutoScaleMode.Dpi;
             Shown += (s, e) =>
             {
-                BackColor = Tema.Fondo;
+                Tema.AplicarFondoDeFormulario(this);
+                archivo.BackColor = Tema.Fondo;
                 Disposicion.AlinearGrupo(enviar, confirmar);
                 int espacio = Disposicion.Pixeles(this, Tema.Espacio.S);
                 nota.Top = Math.Max(nota.Top, archivo.Bottom + espacio);
