@@ -7,6 +7,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
+using Negocio;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -152,6 +153,21 @@ namespace Visual.Web
                         relojEtapa.Restart();
                         await Renderizar();
                     };
+                    await core.AddScriptToExecuteOnDocumentCreatedAsync(@"(() => {
+                        if (window !== window.top) return;
+                        let ultimoMovimiento = -Infinity;
+                        const registrar = evento => {
+                            if (!evento.isTrusted) return;
+                            if (evento.type === 'pointermove' || evento.type === 'wheel') {
+                                const ahora = performance.now();
+                                if (ahora - ultimoMovimiento < 500) return;
+                                ultimoMovimiento = ahora;
+                            }
+                            window.chrome.webview.postMessage({tipo: 'actividadUsuario'});
+                        };
+                        for (const tipo of ['keydown','pointerdown','pointermove','wheel'])
+                            window.addEventListener(tipo, registrar, {capture:true, passive:true});
+                    })()");
                     eventosCoreVinculados = true;
                 }
                 if (limpiezaAutocompletado == null)
@@ -247,6 +263,11 @@ namespace Visual.Web
                 mostrada = true;
                 ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)relojCarga.ElapsedMilliseconds);
                 VistaLista?.Invoke(null);
+                return;
+            }
+            if (mensaje["tipo"]?.ToString() == "actividadUsuario")
+            {
+                if (mostrada && Visible) GestorSesion.Instance.RegistrarActividad();
                 return;
             }
             if (mensaje["tipo"]?.ToString() == "escape") Escape?.Invoke(null);

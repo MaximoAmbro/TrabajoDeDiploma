@@ -11,6 +11,7 @@ namespace Visual
         private static ControlSesionInactiva instancia;
         private readonly Timer reloj = new Timer { Interval = 1000 };
         private bool avisoMostrado;
+        private DateTime? actividadObservada;
         private uint ultimaEntrada;
         private readonly uint idProceso;
 
@@ -61,8 +62,10 @@ namespace Visual
             var ventana = ventanas.FirstOrDefault(f => f.IsHandleCreated && f.Handle == activa)
                 ?? ventanas.FirstOrDefault();
             if (LeerInput() && GetWindowThreadProcessId(activa, out uint proceso) != 0 && proceso == idProceso)
-            {
                 sesion.RegistrarActividad();
+            if (actividadObservada != sesion.UltimaActividadEl)
+            {
+                actividadObservada = sesion.UltimaActividadEl;
                 if (avisoMostrado)
                     foreach (var abierta in ventanas)
                         abierta.Controls[AvisoPrevio]?.Dispose();

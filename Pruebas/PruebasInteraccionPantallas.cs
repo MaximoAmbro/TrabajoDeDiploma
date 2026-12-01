@@ -828,6 +828,11 @@ namespace Pruebas
                             {
                                 ActivarVentana(menu);
                                 Esperar(() => GetForegroundWindow() == menu.Handle, "El catálogo no tomó el primer plano.");
+                                Ejecutar(catalogo, @"(() => {
+                                    window.entradaRealPrueba = { clic: false, tab: false };
+                                    addEventListener('pointerdown', e => { if (e.isTrusted) entradaRealPrueba.clic = true; }, true);
+                                    addEventListener('keydown', e => { if (e.isTrusted && e.key === 'Tab') entradaRealPrueba.tab = true; }, true);
+                                })()");
                                 DateTime anterior = DateTime.Now.AddMinutes(-minutos).AddSeconds(3);
                                 sesion.RegistrarActividad(anterior);
                                 ClicWebReal(catalogo, "#catalogo .portada");
@@ -835,9 +840,11 @@ namespace Pruebas
                                     "No se observó el clic real dentro de WebView2.");
                                 Assert.IsTrue(sesion.HaySesion, "El clic dentro del catálogo debe conservar la sesión.");
                                 anterior = sesion.UltimaActividadEl.Value;
+                                Esperar(() => Ejecutar(catalogo, "entradaRealPrueba.clic && document.hasFocus()") == "true",
+                                    "El clic físico debe llegar a WebView2.");
                                 EnviarTeclaReal(0x09); // Tab dentro de WebView2.
-                                Esperar(() => sesion.UltimaActividadEl > anterior,
-                                    "Tab dentro del catálogo debe reiniciar el plazo.");
+                                Esperar(() => Ejecutar(catalogo, "entradaRealPrueba.tab") == "true" &&
+                                    sesion.UltimaActividadEl > anterior, "Tab dentro del catálogo debe reiniciar el plazo.");
                             }
                             else
                             {
@@ -2077,11 +2084,13 @@ namespace Pruebas
                 {
                     EventHandler alCancelar = (s, e) => cancelado = true;
                     cancelarReal.Click += alCancelar;
-                    ActivarVentana(segundaVentana);
-                    EnviarTeclaWinForms("{ESC}");
-                    Application.DoEvents();
-                    try { cancelarReal.Click -= alCancelar; } catch (ObjectDisposedException) { }
-                    if (!cancelado) throw new AssertFailedException("Esc no disparó " + cancelarReal.Name + ".");
+                    try
+                    {
+                        ActivarVentana(segundaVentana);
+                        EnviarTeclaReal(0x1b);
+                        Esperar(() => cancelado, "Esc no disparó " + cancelarReal.Name + ".");
+                    }
+                    finally { cancelarReal.Click -= alCancelar; }
                 }
                 else
                 {
