@@ -29,6 +29,51 @@ namespace Pruebas
             Fake.Limpiar();
         }
 
+        // CP-416: los importes y el nivel al reservar provienen de los registros persistidos.
+        [TestMethod("CP-416: La compra ignora precios y nivel declarados por el paquete")]
+        public void CP416_CompraUsaImportesPersistidos()
+        {
+            Cliente cliente = Fake.Cliente(NivelFidelidad.Plata);
+            Fake.ComoCliente(cliente);
+            Evento evento = Fake.EventoPublicado(25000m, 20);
+            Paquete paquete = Fake.Paquete(evento, 2, false);
+            Servicio servicio = Fake.ServicioHabilitado(evento, "Traslado", 6000m);
+            GestorPaquetes.Instance.AgregarServicio(paquete, servicio.Id);
+            Fake.CambiarPrecioDeSector(evento.Sectores.Single().Id, 27000m);
+            paquete.Entradas.Single().Precio = 1m;
+            paquete.Servicios.Single().Precio = 0m;
+            cliente.Nivel = NivelFidelidad.Oro;
+
+            var gestor = GestorCompras.Instance;
+            Compra compra = gestor.Iniciar(paquete, cliente);
+            Assert.IsTrue(gestor.Confirmar(compra, Fake.Tarjeta()));
+            Assert.AreEqual(54000m, Fake.Escalar<decimal>("SELECT BaseEntradas FROM Compras WHERE ID=@Id", "@Id", compra.Id));
+            Assert.AreEqual("Plata", Fake.Escalar<string>("SELECT NivelAplicado FROM Compras WHERE ID=@Id", "@Id", compra.Id));
+            Assert.AreEqual(6000m, Fake.Escalar<decimal>("SELECT MontoServicios FROM Compras WHERE ID=@Id", "@Id", compra.Id));
+            Assert.AreEqual(54000m, Fake.Escalar<decimal>(
+                "SELECT SUM(Precio) FROM Entradas WHERE ID_Compra=@Id", "@Id", compra.Id));
+        }
+
+        // CP-417: una cantidad inválida no genera una compra ni retiene localidades.
+        [TestMethod("CP-417: Se rechaza un renglón de cantidad negativa antes de reservar")]
+        public void CP417_CompraRechazaCantidadNegativa()
+        {
+            Cliente cliente = Fake.Cliente(NivelFidelidad.Bronce);
+            Fake.ComoCliente(cliente);
+            Evento evento = Fake.EventoPublicado(1000m, 30);
+            Paquete paquete = Fake.Paquete(evento, 3, false);
+            paquete.Entradas.Add(new Entrada
+            {
+                IdSector = evento.Sectores.Single().Id,
+                IdEvento = evento.Id,
+                CantidadVendida = -2,
+                Precio = 1000m
+            });
+            Assert.ThrowsException<ReglaNegocioException>(() => GestorCompras.Instance.Iniciar(paquete, cliente));
+            Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@Id", "@Id", cliente.Id));
+            Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Entradas WHERE ID_Evento=@Id", "@Id", evento.Id));
+        }
+
         // CP-30 — RF-03, RN-09: filtros por nombre, dirección, categoría y fecha; solo eventos vigentes.
         [TestMethod("CP-30: Filtros y rechazo de eventos pasados o suspendidos")]
         public void CP30_FiltrosYEventoNoVigente()

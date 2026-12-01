@@ -123,41 +123,52 @@ namespace Negocio
         }
 
         // Revalida todo el paquete antes de confirmarlo: el cupo pudo cambiar mientras se armaba.
-        public void Validar(Paquete p)
+        public void Validar(Paquete p) => PrepararParaCompra(p);
+
+        internal Paquete PrepararParaCompra(Paquete p)
         {
-            if (p == null)
-            {
-                throw new ArgumentNullException(nameof(p));
-            }
+            if (p == null) throw new ArgumentNullException(nameof(p));
             VerificarEventoVigente(p.IdEvento);
 
-            int total = CantidadEntradas(p);
-            if (total == 0)
-            {
+            var entradas = p.Entradas?.ToArray() ?? Array.Empty<Entrada>();
+            if (entradas.Length == 0)
                 throw new ReglaNegocioException("RN-13",
                     "El paquete debe tener al menos una entrada: los servicios no se venden solos.");
-            }
-            VerificarMaximoPorOperacion(total, 0);
+            if (entradas.Any(e => e == null || !e.IdSector.HasValue || e.CantidadVendida <= 0))
+                throw new ReglaNegocioException("RN-12", "Cada sector debe tener una cantidad positiva de entradas.");
+            VerificarMaximoPorOperacion(entradas.Sum(e => (long)e.CantidadVendida), 0);
 
-            foreach (Entrada entrada in p.Entradas)
+            var vigente = new Paquete { IdEvento = p.IdEvento, ConSeguro = p.ConSeguro };
+            foreach (var grupo in entradas.GroupBy(e => e.IdSector.Value))
             {
-                Sector sector = RepositorioSectores.Instance.ObtenerPorId(entrada.IdSector.Value);
-                if (sector == null || sector.IdEvento != p.IdEvento)
-                {
+                Sector sector = RepositorioSectores.Instance.ObtenerPorId(grupo.Key);
+                if (sector == null || sector.IdEvento != vigente.IdEvento)
                     throw new ArgumentException("El paquete tiene un sector que no pertenece al evento.");
-                }
-                VerificarCupo(sector, entrada.CantidadVendida);
+                int cantidad = grupo.Sum(e => e.CantidadVendida);
+                VerificarCupo(sector, cantidad);
+                vigente.Entradas.Add(new Entrada
+                {
+                    IdEvento = vigente.IdEvento,
+                    IdSector = sector.Id,
+                    CantidadVendida = cantidad,
+                    Precio = sector.Precio
+                });
             }
 
-            List<Servicio> habilitados = ServiciosDe(p.IdEvento);
-            foreach (Servicio servicio in p.Servicios)
+            var servicios = p.Servicios?.ToArray() ?? Array.Empty<Servicio>();
+            if (servicios.Any(s => s == null))
+                throw new ReglaNegocioException("RN-14", "Hay un servicio no válido en el paquete.");
+            if (servicios.Length > 0)
             {
-                if (!habilitados.Any(h => h.Id == servicio.Id))
+                var habilitados = ServiciosDe(vigente.IdEvento).ToDictionary(s => s.Id);
+                foreach (int id in servicios.Select(s => s.Id).Distinct())
                 {
-                    throw new ReglaNegocioException("RN-14",
-                        $"El servicio «{servicio.Nombre}» ya no está habilitado para este evento.");
+                    if (!habilitados.TryGetValue(id, out Servicio servicio))
+                        throw new ReglaNegocioException("RN-14", "Un servicio del paquete ya no está habilitado para este evento.");
+                    vigente.Servicios.Add(servicio);
                 }
             }
+            return vigente;
         }
 
         // RN-08 + RN-15
@@ -232,7 +243,7 @@ namespace Negocio
         }
 
         // RN-12: máximo COMPRA_ENTRADAS_MAX entradas por operación, sumando todos los sectores.
-        private static void VerificarMaximoPorOperacion(int total, int enOtrosSectores)
+        private static void VerificarMaximoPorOperacion(long total, long enOtrosSectores)
         {
             int maximo = GestorParametros.Instance.ObtenerEntero("COMPRA_ENTRADAS_MAX");
             if (total > maximo)

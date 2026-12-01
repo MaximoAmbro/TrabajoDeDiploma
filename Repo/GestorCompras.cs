@@ -32,8 +32,8 @@ namespace Negocio
         private GestorCompras() { }
 
         // RN-15: deja la compra Pendiente con el cupo reservado RESERVA_MINUTOS. Los importes se
-        // calculan con los precios ya congelados en el paquete (RN-16) y el nivel persistido del
-        // cliente (RN-22); quedan congelados en la fila de Compras.
+        // calculan con los precios vigentes y el nivel persistido del cliente; se congelan
+        // en esta operación (RN-16 y RN-22).
         public Compra Iniciar(Paquete p, Cliente c)
         {
             GestorSesion.Instance.RequerirUsuario(c == null ? 0 : c.Id);
@@ -46,7 +46,8 @@ namespace Negocio
             {
                 throw new ArgumentNullException(nameof(c));
             }
-            GestorPaquetes.Instance.Validar(p);
+            c = GestorFidelizacion.Instance.ObtenerCliente(c.Id);
+            p = GestorPaquetes.Instance.PrepararParaCompra(p);
             GestorPaquetes.Instance.VerificarPreventa(p.IdEvento, c.Id);   // RN-39
             ResumenDescuento resumen = GestorFidelizacion.Instance.CalcularDescuento(c, p);
 
