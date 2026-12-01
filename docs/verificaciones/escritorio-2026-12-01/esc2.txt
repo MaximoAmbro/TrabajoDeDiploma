@@ -1,0 +1,11 @@
+﻿arranca 13:33:26
+clon C:\EA\n4
+Locales tras nada | foco  [ControlType.Document] «EventAura» id=RootWebArea | Esc: Mis locales -> Organizador
+Locales tras tab26 | foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Ver eventos» id=16257570 | Esc: Mis locales -> Organizador
+Locales tras tab3 | foco  [ControlType.Edit] «Nombre del local Fila 0, Sin orden.» id=4251442863 | Esc: Mis locales -> Organizador
+Locales tras max | foco  [ControlType.Document] «EventAura» id=RootWebArea | Esc: Mis locales -> Organizador
+Eventos tras nada | foco  [ControlType.Document] «EventAura» id=RootWebArea | Esc: Eventos del local -> Mis locales
+Eventos tras tab26 | foco  [ControlType.Edit] «Nombre Fila 0, Sin orden.» id=4211203942 | Esc: Eventos del local -> Eventos del local | segundo Esc -> Eventos del local
+Eventos tras tab3 | foco tarjeta seleccionable [ControlType.Button] «Peña de los viernes 01/12/2026 10:51 Publicado» id= | Esc: Eventos del local -> Mis locales
+Eventos tras max | foco  [ControlType.Document] «EventAura» id=RootWebArea | Esc: Eventos del local -> Mis locales
+termina 13:38:09

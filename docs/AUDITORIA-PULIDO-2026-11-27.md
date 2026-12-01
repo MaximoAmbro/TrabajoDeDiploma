@@ -207,3 +207,85 @@ Visual/Web/gestion.css:42 - aviso-aparece usa 160ms fijos, no --transicion
 Pasan: no hay `transition: all` ni `onclick`; los botones son `<button>`; `prefers-reduced-motion` en ficha y
 confirmación. El `<main>` de la confirmación tiene `aria-label` y el tilde, `role="img"`. **Corrección a la sección 4 del 27/11:**
 no se volvió a revisar el resto de los archivos.
+
+## 7. Tercera pasada, 01/12: criterio de escritorio Windows
+
+Claude Code, sobre `8f45226` (el pulido de Codex), compilado en un clon limpio, 96 DPI. Los datos salen de un recorrido con UI Automation y teclado real por cada pantalla:
+foco inicial, hasta 26 Tab, tamaño de cada blanco, achicar a 300 × 200, maximizar, restaurar y Esc. Salidas y capturas: `docs/verificaciones/escritorio-2026-12-01/`.
+
+**Criterio nuevo, W · Ventana y teclado** (0 a 10): foco inicial útil, Tab en el orden visual y sin paradas invisibles, Enter y Esc, blancos de 24 px o más, mínimo, maximizar y
+restaurar, nombre para UI Automation. La nota es el promedio de los ocho, a medio punto. **No comparar sin más con las notas viejas:** W baja casi todas.
+
+| Pantalla | J | E | T | C | S | M | A | **W** | Nota | Por qué |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Agregar evento | 5 | 5 | 5 | 7 | 4 | 3 | 3 | 5 | **4,5** | «Registrar evento» arriba y «Agregar evento» abajo; la acción principal, a la izquierda (al revés que el resto) |
+| Solicitar ser Organizador | 5 | 5 | 6 | 6 | 5 | 4 | 5 | 4 | **5,0** | Los rótulos no se alinean con los campos; «No seleccionaste documentación.» suelto |
+| Agregar sector | 5 | 5 | 5 | 7 | 4 | 3 | 4 | 6 | **5,0** | Queda abierta y sin aviso después de agregar (T-55) |
+| Crear administrador | 7 | 6 | 6 | 7 | 4 | 3 | 4 | 4 | **5,0** | Ojos vacíos (T-84); fija, no maximiza, y la mitad de abajo vacía |
+| Mis locales | 6 | 5 | 7 | 7 | 6 | 5 | 5 | 4 | **5,5** | 100 px vacíos arriba y 350 abajo; Tab entra a la grilla tapada |
+| Eventos del local | 7 | 7 | 7 | 7 | 7 | 5 | 6 | 2 | **6,0** (4,5) | Alineada y más alta. **Tab entra a la grilla tapada y ahí Esc no responde (T-130)** |
+| Solicitudes | 7 | 6 | 6 | 7 | 6 | 4 | 6 | 5 | **6,0** (5,0) | Lista neutra y estado vacío limpio. El motivo no tiene borde visible arriba |
+| Administrar evento | 7 | 6 | 6 | 7 | 6 | 4 | 5 | 5 | **6,0** | Selección violeta; el foco arranca en la fecha de preventa |
+| Pago | 6 | 5 | 6 | 8 | 6 | 5 | 5 | 6 | **6,0** | T-87. Buen foco inicial y orden |
+| Mis entradas | 6 | 5 | 7 | 7 | 6 | 5 | 5 | 5 | **6,0** | «devuelto $ 0,00» en todas; el importe se parte en dos líneas |
+| Control de ingreso | 6 | 5 | 7 | 8 | 9 | 6 | 5 | 7 | **6,5** | T-118 resuelto: foco y resultado correctos. 100 px vacíos arriba, como tenía Eventos |
+| Ficha | 7 | 6 | 7 | 8 | 6 | 6 | 5 | 5 | **6,5** | Con un aviso arriba aparece la barra horizontal (T-116) |
+| Compra confirmada | 8 | 7 | 7 | 8 | 7 | 5 | 6 | 5 | **6,5** (6,0) | Captura de `muestra-2`. Dos barras. Al subir de nivel, el encabezado sigue diciendo el viejo |
+| Mi suscripción | 7 | 7 | 7 | 8 | 7 | 6 | 6 | 4 | **6,5** | Al salir con Tab no se puede volver a la vista |
+| Reportes (los dos) | 7 | 7 | 6 | 8 | 6 | 5 | 6 | 5 | **6,5** (5,0) | Usa el ancho y el combo es neutro. Con Tab no se llega al gráfico |
+| Auditoría | 7 | 7 | 7 | 7 | 6 | 5 | 6 | 6 | **6,5** (5,5) | Título arriba, sin duplicar. Con Tab no se llega a la tabla |
+| Revisión de eventos | 7 | 6 | 7 | 7 | 7 | 4 | 6 | 8 | **6,5** (5,5) | Estado vacío limpio, con Cerrar propio. El nombre se repite dentro de la tarjeta |
+| Inicio del Organizador | 8 | 7 | 7 | 8 | 6 | 6 | 6 | 4 | **6,5** | Las tarjetas son paradas de Tab sin acción; encabezado dos veces (T-89) |
+| Catálogo | 8 | 6 | 6 | 8 | 7 | 7 | 6 | 3 | **6,5** | **Tarjetas tapadas en el recorrido de Tab** (al menos nueve seguidas) |
+| Cambiar contraseña | 7 | 7 | 8 | 8 | 7 | 6 | 6 | 5 | **7,0** | Barra dentro de una vista que casi entra |
+| Panel de plataforma | 8 | 7 | 7 | 7 | 7 | 6 | 7 | 6 | **7,0** | Encabezado dos veces al cambiar el tamaño (T-89) |
+| Inicio de Mi cuenta | 8 | 8 | 8 | 8 | 7 | 6 | 8 | 4 | **7,0** | No se puede agrandar ni achicar |
+| Alta y Recuperar | 8 | 6 | 8 | 8 | 7 | 6 | 6 | 6 | **7,0** | Doble logo; el foco del alta arranca en el título |
+| Armador | 8 | 7 | 7 | 8 | 8 | 7 | 6 | 5 | **7,0** | T-88 |
+| Acceso | 9 | 8 | 8 | 8 | 8 | 6 | 8 | 6 | **7,5** | Enlaces de 19 a 21 px; la lista de sugerencias tapa la contraseña (T-125) |
+| Bienvenida | 8 | 8 | 8 | 8 | 7 | 6 | 8 | 8 | **7,5** | La única de entrada que maximiza y se adapta |
+
+Sin puntuar: Listas de espera, Registrar local y el respaldo sin WebView2.
+
+### Convenciones, medidas
+
+| Convención | Resultado |
+|---|---|
+| **Maximizar** | Sí: Bienvenida, panel del Administrador, Reportes, Auditoría, Revisión, Mis locales, Eventos del local. **No:** «Mi cuenta», «Organizador», Acceso, Alta, Recuperar, Crear administrador, Solicitudes. Al restaurar, todas vuelven a su tamaño |
+| **Tamaño mínimo** | 1000 × 680 en las adaptables. «Mi cuenta» **no baja de 1216 × 799**, su tamaño de apertura |
+| **Blancos** | Todos los botones pasan de 24 px. Menos: `Recuperarla` 65 × 19, `Crear una` 54 × 19, `← Bienvenida` y `¿La olvidaste?` de 21. Los radios y casillas miden 13 a 18 px, pero responde toda la tarjeta |
+| **Esc** | Vuelve desde las secundarias y las vistas probadas, **salvo Eventos del local con el foco en la grilla tapada** (también en `muestra-2`) |
+| **Atajos** | Ninguno: 0 `ShortcutKeys`, 0 letras de acceso (Alt) |
+| **DPI** | `dpiAwareness` = `system` (`Visual/app.manifest:16`): al pasar a un monitor con otra escala, Windows estira la ventana. 144 DPI: no verificado |
+| **Contraste alto** | Ninguna hoja usa `forced-colors` ni el código mira `SystemInformation.HighContrast` |
+| **UI Automation** | Los controles web tienen nombre (0 sin nombre). Los campos WinForms se leyeron con un cliente que no muestra su nombre: **no se puntúan** |
+
+### `web-design-guidelines` sobre `Visual/Web/`
+
+```text
+ficha-evento.html:14, gestion.html:11 - <main aria-live="polite">: sigue, anuncia la página entera
+ficha-evento.js:6, gestion.js - replaceChildren al elegir: se pierde el foco
+acceso.html:67, alta-cuenta.html:89, recuperar-clave.html:61 - mail sin spellcheck="false"
+alta-cuenta.html:125 - <img> sin width/height
+alta-cuenta.css, catalogo.css, datos.css, gestion.css - transiciones sin prefers-reduced-motion propio (CP-412 cubre las tres aprobadas)
+alta-cuenta.html:113-117 - ejemplos sin «…»
+*.css - sin forced-colors
+```
+Pasan: sin `transition: all`, `lang="es"` en todas, `color-scheme`, `<label>` en todos los campos; Codex agregó el `for` del motivo de rechazo.
+
+### Las 10 brechas más grandes, en orden, para Codex
+
+| # | Brecha | Ticket | Prioridad | Arreglo mínimo |
+|---|---|---|---|---|
+| 1 | **Teclado con paradas invisibles.** Eventos del local y Mis locales (grilla tapada) y Catálogo (tarjetas tapadas). En Eventos del local, **Esc deja de responder** | T-130 | **P2** | `TabStop = !web` en las grillas (`frmEventosLocal.cs:207`, `frmMisLocales.cs:99`) y en cada `TarjetaEvento`; y que Esc llame al método, no a un botón oculto |
+| 2 | **Cuando Tab sale de una vista web, no vuelve:** el foco cae en el panel y sigue de largo (Mi suscripción, medido; mismo contenedor en las demás). En Reportes y Auditoría no se llega al gráfico ni a la tabla | T-131 | **P2** | `PanelWeb.cs:67`: al recibir el foco, pasarlo al `WebView2` con `MoveFocus` |
+| 3 | **Los títulos del shell cortan las letras que bajan:** «Pago», «Reportes globales», «Eventos disponibles», en los tres perfiles | T-132 | **P2** | `Disposicion.cs:110` fija 32 px de alto: usar `titulo.PreferredHeight` |
+| 4 | **Nombre dos veces en el encabezado** al cambiar el tamaño, en Organizador y Administrador, también al abrir a 1200 × 760 | T-89 | P3 → **P2** | `BarraSuperior.cs:15`: agregar `ControlStyles.ResizeRedraw` |
+| 5 | **«Mi cuenta» y «Organizador» no se agrandan ni maximizan** y las demás sí | T-133 | P3 | `FormBorderStyle.Sizable` y mínimo 1000 × 680, como el panel del Administrador. Es de diseño: decide JC |
+| 6 | **100 px vacíos arriba** en Control de ingreso y Mis locales, igual que tenía Eventos | T-134 | P3 | Lo mismo que hizo Codex en Eventos (`0e90639`): la vista desde el título |
+| 7 | **Agregar evento y Agregar sector:** título distinto al de la ventana, principal a la izquierda, sector sin aviso | T-69, T-55 | P3 | Un nombre, principal a la derecha, aviso y foco en Nombre |
+| 8 | **Solicitar ser Organizador:** rótulos y campos desalineados | T-135 | P3 | Misma grilla que el alta web |
+| 9 | **Foco inicial en el documento** (Ficha, Mis entradas, Mi suscripción, Cambiar contraseña, Armador) y en el título (Alta) | T-136 | P3 | Enfocar el primer control útil, como Pago y Control de ingreso |
+| 10 | **Enlaces de menos de 24 px, sin letras de acceso y sin contraste alto** | T-137 | P3 | `min-height: 24px` en los enlaces; lo demás, mejora futura |
+
+Afuera por decisión de JC, aunque pesan: T-83, T-84, T-87, T-88 y T-116. **T-84 y T-87 bajan dos de las pantallas que se van a mostrar.**

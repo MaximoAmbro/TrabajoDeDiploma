@@ -1,0 +1,48 @@
+﻿arranca 13:18:41
+Bienvenida | foco:  [ControlType.Document] «EventAura · Bienvenida» id=RootWebArea | Tab 4 cierra=1 saltos=0 | <24: 1 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+Acceso | foco: entrada-texto [ControlType.Edit] «Mail» id=mail | Tab 8 cierra=1 saltos=1 | <24: 3 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada fija; restaura 1116x759
+Recuperar | foco: entrada-texto [ControlType.Edit] «Mail» id=mail | Tab 4 cierra=1 saltos=1 | <24: 1 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada fija; restaura 1116x759
+Alta | foco: n2 [ControlType.Text] «Crear cuenta» id= | Tab 26 cierra=0 saltos=6 | <24: 3 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada fija; restaura 1116x759
+Cliente inicio | foco: WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=12063934 | Tab 26 cierra=0 saltos=1 | <24: 0 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+Catalogo | foco: WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=105384354 | Tab 5 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+   Esc: Mi cuenta -> Mi cuenta
+Ficha | foco:  [ControlType.Document] «Ficha del evento · EventAura» id=RootWebArea | Tab 5 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+   Esc: Mi cuenta -> Mi cuenta
+Mis entradas | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=4 | <24: 0 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+   Esc: Mi cuenta -> Mi cuenta
+Mi suscripcion | foco:  [ControlType.Document] «Mi suscripción» id=RootWebArea | Tab 26 cierra=0 saltos=5 | <24: 2 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+   Esc: Mi cuenta -> Mi cuenta
+Solicitar Organizador | foco: WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=1315682 | Tab 3 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 916x667; minimo 916x667; maximizada fija; restaura 916x667
+   Esc: Solicitar perfil de Organizador / Mi cuenta -> Mi cuenta
+Cambiar contrasena | foco:  [ControlType.Document] «Cambiar contraseña» id=RootWebArea | Tab 26 cierra=0 saltos=4 | <24: 0 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+   Esc: Mi cuenta -> Mi cuenta
+Armador | foco:  [ControlType.Document] «EventAura · Armá tu paquete» id=RootWebArea | Tab 26 cierra=0 saltos=7 | <24: 1 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+Pago | foco: entrada-texto [ControlType.Edit] «Titular (como figura en la tarjeta)» id=titular | Tab 26 cierra=0 saltos=5 | <24: 0 | sin nombre: 0 | abre 1216x799; minimo 1216x799; maximizada fija; restaura 1216x799
+Organizador inicio | foco: WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=13504490 | Tab 18 cierra=1 saltos=1 | <24: 0 | sin nombre: 0 | abre 1200x760; minimo 1016x759; maximizada fija; restaura 1200x760
+Mis locales | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=7 | <24: 6 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+   Esc: Mis locales -> Organizador
+Eventos del local | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=1 | <24: 20 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+   Esc: Eventos del local -> Eventos del local
+Registrar local | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=1 | <24: 20 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+   Esc: Eventos del local -> Eventos del local
+Control de ingreso | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=1 | <24: 20 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+   Esc: Eventos del local -> Eventos del local
+Listas de espera | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=1 | <24: 20 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+   Esc: Eventos del local -> Eventos del local
+Reportes org | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=1 | <24: 20 | sin nombre: 0 | abre 1116x759; minimo 1000x680; maximizada 1936x1048; restaura 1116x759
+   Esc: Eventos del local -> Eventos del local
+Agregar evento | foco: WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=8458972 | Tab 7 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 736x531; minimo 736x531; maximizada fija; restaura 736x531
+Administrar evento | foco: WindowsForms10.SysDateTimePick32.app.0.141b42a_r7_ad1 [ControlType.Pane] «01/12/2026 13:24» id=5379126 | Tab 7 cierra=1 saltos=1 | <24: 6 | sin nombre: 0 | abre 856x547; minimo 856x547; maximizada fija; restaura 856x547
+Agregar sector | foco: WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=102697812 | Tab 5 cierra=1 saltos=1 | <24: 0 | sin nombre: 0 | abre 432x515; minimo 432x515; maximizada fija; restaura 432x515
+Panel de plataforma | foco:  [ControlType.Document] «Datos de EventAura» id=RootWebArea | Tab 26 cierra=0 saltos=5 | <24: 0 | sin nombre: 0 | abre 1200x760; minimo 1000x680; maximizada 1936x1048; restaura 1200x760
+Reportes globales | foco: WindowsForms10.COMBOBOX.app.0.141b42a_r7_ad1 [ControlType.ComboBox] «RPT-01 · Ventas por evento» id=105644136 | Tab 7 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1200x760; minimo 1000x680; maximizada 1936x1048; restaura 1200x760
+   Esc: Administración de plataforma -> Administración de plataforma
+Crear administrador | foco: WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=44830296 | Tab 3 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1116x759; minimo 1116x759; maximizada fija; restaura 1116x759
+   Esc: Crear administrador -> Administración de plataforma
+Auditoria | foco: WindowsForms10.SysDateTimePick32.app.0.141b42a_r7_ad1 [ControlType.Pane] «1/11/2026» id=33296648 | Tab 4 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1116x783; minimo 1000x680; maximizada 1936x1048; restaura 1116x783
+   Esc: Auditoría / Administración de plataforma -> Administración de plataforma
+Solicitudes | foco: WindowsForms10.LISTBOX.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=81005168 | Tab 4 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1196x705; minimo 1180x620; maximizada fija; restaura 1196x705
+   Esc: Solicitudes de Organizador / Administración de plataforma -> Administración de plataforma
+Eventos en revision | foco:  [ControlType.Document] «EventAura» id=RootWebArea | Tab 7 cierra=1 saltos=0 | <24: 0 | sin nombre: 0 | abre 1116x783; minimo 1000x680; maximizada 1936x1048; restaura 1116x783
+   Esc: Eventos en revisión / Administración de plataforma -> Administración de plataforma
+termina 13:26:23

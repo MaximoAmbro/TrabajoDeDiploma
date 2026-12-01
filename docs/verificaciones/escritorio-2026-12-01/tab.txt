@@ -1,0 +1,50 @@
+﻿arranca 14:26:13
+-- Catalogo
+  0 Pane «» EDIT rid=174983338 364,268 232x18
+  1 ComboBox «Todas» COMBOBOX rid=62198068 612,261 128x32
+  2 Pane «1/12/2026» SysDateTimePick32 rid=27267804 748,261 144x32
+  3 Pane «Buscar» BUTTON rid=56561738 356,305 160x36
+  4 Pane «Limpiar» BUTTON rid=19993410 524,305 160x36
+  5 Pane «» Window rid=23532052 344,363 258x314
+  6 Pane «» Window rid=34476368 610,363 258x314
+  7 Pane «» Window rid=59444410 876,363 258x314
+  8 Pane «» Window rid=133236190 344,363 258x314
+  9 Pane «» Window rid=26218838 610,363 258x314
+  10 Pane «» Window rid=27530130 876,363 258x314
+  11 Pane «» Window rid=14553662 344,363 258x314
+  12 Pane «» Window rid=161024754 610,363 258x314
+  13 Pane «» Window rid=90639498 876,363 258x314
+-- Suscripcion
+  0 Document «Mi suscripción»  rid=431 332,217 832x520
+  1 RadioButton «Mensual $ 9.000 por mes»  rid=454 362,292 18x19
+  2 Button «Contratar»  rid=440 1048,542 108x41
+  3 Pane «Inicio» BUTTON rid=47976374 28,129 240x40
+  4 Pane «Eventos disponibles» BUTTON rid=195954964 28,169 240x40
+  5 Pane «Mis entradas» BUTTON rid=154995868 28,241 240x40
+  6 Pane «Mi suscripción» BUTTON rid=20190322 28,281 240x40
+  7 Pane «Solicitar ser Organizador» BUTTON rid=58396250 28,353 240x40
+  8 Pane «Cambiar contraseña» BUTTON rid=228722896 28,393 240x40
+  9 Pane «Cerrar sesión» BUTTON rid=47386976 28,433 240x40
+  10 Pane «Mi suscripción» Window rid=1840254 300,185 896x584
+  11 Pane «Inicio» BUTTON rid=47976374 28,129 240x40
+  12 Pane «Eventos disponibles» BUTTON rid=195954964 28,169 240x40
+  13 Pane «Mis entradas» BUTTON rid=154995868 28,241 240x40
+  14 Pane «Mi suscripción» BUTTON rid=20190322 28,281 240x40
+  15 Pane «Solicitar ser Organizador» BUTTON rid=58396250 28,353 240x40
+-- Organizador inicio
+  0 Pane «Inicio» BUTTON rid=38670452 28,105 240x40
+  1 Pane «Mis locales» BUTTON rid=225053014 28,177 240x40
+  2 Pane «Registrar local» BUTTON rid=63245260 28,217 240x40
+  3 Pane «Control de ingreso» BUTTON rid=11080164 28,289 240x40
+  4 Pane «Listas de espera» BUTTON rid=77598780 28,329 240x40
+  5 Pane «Reportes» BUTTON rid=50794872 28,401 240x40
+  6 Pane «Cambiar contraseña» BUTTON rid=13307074 28,473 240x40
+  7 Pane «Cerrar sesión» BUTTON rid=77992046 28,513 240x40
+  8 Pane «» Window rid=65605832 300,233 208x83
+  9 Pane «» Window rid=74779542 524,233 208x83
+  10 Pane «» Window rid=40702114 300,396 208x97
+  11 Pane «» Window rid=101386346 524,396 208x97
+  12 Pane «» Window rid=145624110 748,396 208x97
+  13 Pane «» Window rid=118099044 300,509 208x97
+muestra-2: Eventos tras tab26 | foco  [ControlType.Edit] «Nombre Fila 0, Sin orden.» id=4211203942 | Esc Eventos del local -> Eventos del local
+termina 14:28:04
