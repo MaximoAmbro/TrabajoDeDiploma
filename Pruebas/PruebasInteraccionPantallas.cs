@@ -670,6 +670,60 @@ namespace Pruebas
             return tarea.GetAwaiter().GetResult();
         }
 
+        // CP-412: las tres animaciones aprobadas respetan la preferencia de movimiento.
+        [TestMethod("CP-412: Aviso, modal y compra confirmada respetan el movimiento reducido")]
+        public void CP412_AnimacionesConPreferenciaEmulada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                MedirAnimacion("acceso.html",
+                    "const el=document.createElement('p'); el.className='aviso'; document.body.append(el);",
+                    "aviso-aparece", 160);
+                MedirAnimacion("suscripcion.html",
+                    "const el=document.querySelector('#confirmacion'); el.showModal();",
+                    "modal-entrada", 180);
+                MedirAnimacion("confirmacion.html", "const el=document.querySelector('.marca-exito');", "exito", 240);
+            });
+        }
+
+        private static void MedirAnimacion(string archivo, string preparar, string nombre, int milisegundos)
+        {
+            using (var form = new Visual.FormularioEventAura { Width = 900, Height = 680 })
+            using (var web = new Visual.Web.PanelWeb { Dock = DockStyle.Fill })
+            {
+                form.Controls.Add(web);
+                InterfazGrupoA.Mostrar(form);
+                web.Cargar(archivo);
+                Esperar(() => web.Preparado, "WebView2 no cargó " + archivo);
+                const System.Reflection.BindingFlags privado = System.Reflection.BindingFlags.NonPublic |
+                    System.Reflection.BindingFlags.Instance;
+                object motor = typeof(Visual.Web.PanelWeb).GetField("motor", privado).GetValue(web);
+                object navegador = motor.GetType().GetField("navegador", privado).GetValue(motor);
+                object core = navegador.GetType().GetProperty("CoreWebView2").GetValue(navegador);
+                var devTools = core.GetType().GetMethod("CallDevToolsProtocolMethodAsync");
+                Action<string> emular = caracteristicas =>
+                {
+                    var tarea = (Task<string>)devTools.Invoke(core, new object[] {
+                        "Emulation.setEmulatedMedia", "{\"features\":" + caracteristicas + "}" });
+                    Esperar(() => tarea.IsCompleted, "WebView2 no aplicó la preferencia de movimiento.");
+                    tarea.GetAwaiter().GetResult();
+                };
+                const string rasgo = "[{\"name\":\"prefers-reduced-motion\",\"value\":\"";
+                try
+                {
+                    emular(rasgo + "no-preference\"}]");
+                    string medir = "const css=getComputedStyle(el);return css.animationName+':'+" +
+                        "Math.round(parseFloat(css.animationDuration)*1000);";
+                    Assert.AreEqual("\"" + nombre + ":" + milisegundos + "\"",
+                        Ejecutar(web, "(()=>{" + preparar + "el.id='medicion-movimiento';" + medir + "})()"), archivo);
+                    emular(rasgo + "reduce\"}]");
+                    Assert.AreEqual("\"none:0\"", Ejecutar(web,
+                        "(()=>{const el=document.querySelector('#medicion-movimiento');" + medir + "})()"), archivo);
+                }
+                finally { emular("[]"); }
+            }
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()
@@ -1056,7 +1110,7 @@ namespace Pruebas
             Assert.AreEqual(26, todosLosTipos.Length);
             string filtro = Environment.GetEnvironmentVariable("EVENTAURA_CP357_FILTRO");
             var tipos = string.IsNullOrWhiteSpace(filtro) ? todosLosTipos :
-                todosLosTipos.Where(t => t.Name.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+                todosLosTipos.Where(t => filtro.Split(';').Any(n => t.Name.IndexOf(n.Trim(), StringComparison.OrdinalIgnoreCase) >= 0)).ToArray();
             Assert.IsTrue(tipos.Length > 0, "EVENTAURA_CP357_FILTRO no coincide con una ventana.");
             var resultados = new List<string>();
             InterfazGrupoA.EnSta(() =>
