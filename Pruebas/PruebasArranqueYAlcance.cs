@@ -19,6 +19,12 @@ namespace Pruebas
             string raiz = RaizRepositorio();
             string exe = Path.Combine(raiz, "Visual", "bin", "Debug", "Visual.exe");
             Assert.IsTrue(File.Exists(exe), "No se encontró el ejecutable compilado: " + exe);
+            var config = System.Configuration.ConfigurationManager.OpenMappedExeConfiguration(
+                new System.Configuration.ExeConfigurationFileMap { ExeConfigFilename = exe + ".config" },
+                System.Configuration.ConfigurationUserLevel.None);
+            var conexion = config.ConnectionStrings.ConnectionStrings[BaseDePrueba.NombreCadena];
+            Assert.IsNotNull(conexion, "El ejecutable de prueba requiere una conexion SQL local.");
+            BaseDePrueba.ValidarServidorLocal(conexion.ConnectionString, Environment.GetEnvironmentVariable("EVENTAURA_SQL"));
             Process proceso = null;
             try
             {
