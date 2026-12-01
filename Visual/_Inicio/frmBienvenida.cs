@@ -77,9 +77,18 @@ namespace Visual
             Abrir(new frmInicio());
         }
 
+        private bool abriendo;
+
         private void Abrir(Form formulario)
         {
-            AbrirSecundaria(formulario);
+            if (abriendo || !Visible)
+            {
+                formulario.Dispose();
+                return;
+            }
+            abriendo = true;
+            try { AbrirSecundaria(formulario); }
+            finally { abriendo = false; }
         }
     }
 }

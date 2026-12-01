@@ -787,22 +787,33 @@ namespace Pruebas
                             ClicWebReal(inicioWeb, "[data-destino=acceso]");
                             Esperar(() => Application.OpenForms.OfType<Visual.frmInicio>().Any(f => f.Visible),
                                 "La bienvenida no abrió el acceso.");
-                            var acceso = Application.OpenForms.OfType<Visual.frmInicio>().Single();
+                            var acceso = Application.OpenForms.OfType<Visual.frmInicio>().Single(f =>
+                                f.Visible && ReferenceEquals(f.Retorno, bienvenida));
+                            ActivarVentana(acceso);
                             var accesoWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
                             Esperar(() => accesoWeb.Visible && accesoWeb.Preparado, "No cargó el acceso.");
                             ClicWebReal(accesoWeb, "#mail");
                             foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
                             ClicWebReal(accesoWeb, "#contrasena");
                             foreach (char c in "Cliente123") EnviarTeclaReal((short)c, unicode: true);
-                            ClicWebReal(accesoWeb, "#entrar");
+                            ActivarVentana(acceso);
+                            Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#contrasena').value === 'Cliente123'") == "true",
+                                "El acceso debe recibir la contraseña.");
+                            EnviarTeclaReal(0x0d);
+                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"mail\"", "Foco en correo.");
                             Esperar(() => Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
+                            Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#mail').value === " +
+                                Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail)) == "true", "El acceso debe recibir el correo.");
                                 "El acceso no abrió la cuenta de Cliente.");
+                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"contrasena\"", "Foco en contraseña.");
                             var menu = Application.OpenForms.OfType<Visual.frmMenuCliente>().Single(f => f.Visible);
                             Assert.AreEqual(cliente.Id, sesion.UsuarioActual.Id);
                             var eventos = InterfazGrupoA.ControlDe<Button>(menu, "btnEventos");
                             ClicReal(eventos.PointToScreen(new Point(eventos.Width / 2, eventos.Height / 2)));
                             Esperar(() => Descendientes(menu).OfType<Visual.Web.PanelWeb>()
                                 .Any(p => p.Name == "catalogoWeb" && p.Visible && p.Preparado), "No cargó el catálogo.");
+                            ActivarVentana(menu);
+                            Esperar(() => GetForegroundWindow() == menu.Handle, "Mi cuenta no tomó el primer plano.");
                             var catalogo = Descendientes(menu).OfType<Visual.Web.PanelWeb>().Single(p => p.Name == "catalogoWeb");
                             var tiempo = Stopwatch.StartNew();
                             Esperar(() => tiempo.ElapsedMilliseconds > 1200, "No se asentó el último input.");
