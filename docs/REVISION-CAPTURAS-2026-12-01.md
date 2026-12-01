@@ -22,11 +22,11 @@ terceros. **Siguen en el historial de git** (los commits viejos); en la rama ya 
 | Escritorio completo: terminales y barra de tareas | 14 | Recorte a la ventana de EventAura |
 | Aviso de la barra de tareas sobre la ventana («Grupo \| Claude…», «Acceso Rápido - Opera») y franjas | 16 | Recorte de abajo y de los bordes |
 | Franjas de 1 a 7 px con otra ventana detrás (texto de terminal), borde invisible de Windows | 169 | Recorte de los bordes y esquinas rellenas |
-| Borde de 1 px y esquinas, sin texto legible; incluye 49 de las 50 del documento | 97 | Recorte de 2 px y esquinas rellenas |
+| Borde de 1 px y esquinas, con restos de texto de otra ventana en algunas; incluye 49 de las 50 del documento | 97 | Recorte de 2 px y esquinas rellenas |
 | Ruta con el usuario de Windows (`C:\Users\JUAN CRUZ`), dentro de la aplicación | 3 (contadas arriba) | Renglón tapado |
 | Sin nada ajeno | 52 | Sin cambios |
 
-Miradas: **348** en `docs/` (241 de `docs/verificaciones/`, 50 del documento y 57 de otras), **35** diagramas, **656** fuera de `docs/`. Modificadas: **296**.
+Miradas: **348** en `docs/` (246 de `docs/verificaciones/`, 50 del documento y 52 de otras), **35** diagramas, **656** fuera de `docs/`. Modificadas: **296**.
 Además, doce archivos de texto tenían la ruta con el usuario: ahora dice `%USERPROFILE%`.
 
 ## Lo que no toqué
