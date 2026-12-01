@@ -42,11 +42,4 @@ function Campos($raiz) {
 function Volcar($raiz, $max = 80) {
     @($raiz.FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) | Where-Object { $_.Current.Name -and -not $_.Current.IsOffscreen } | Select-Object -First $max | ForEach-Object { "  [$($_.Current.ControlType.ProgrammaticName -replace 'ControlType.','')] $($_.Current.Name)" }
 }
-function Capturar($w, $ruta) {
-    $r = $w.Current.BoundingRectangle
-    [Guarda]::Limpia([int]$r.X, [int]$r.Y, [int]($r.X + $r.Width), [int]($r.Y + $r.Height))
-    $bmp = New-Object System.Drawing.Bitmap ([int]$r.Width), ([int]$r.Height)
-    $g = [System.Drawing.Graphics]::FromImage($bmp)
-    $g.CopyFromScreen([int]$r.X, [int]$r.Y, 0, 0, $bmp.Size)
-    $bmp.Save($ruta); $g.Dispose(); $bmp.Dispose()
-}
+function Capturar($w, $ruta) { [Guarda]::Capturar([IntPtr]$w.Current.NativeWindowHandle, $ruta) }

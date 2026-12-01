@@ -17,7 +17,7 @@ public static class Grabador {
   // tecla: 0 = clic en (x, y); otro = código virtual de tecla.
   public static int escala = 1;
   public static List<Fotograma> Medir(int x, int y, int tecla, Rectangle r, int ms) {
-    var grande = new Bitmap(r.Width, r.Height, PixelFormat.Format24bppRgb);
+    zona = r; var grande = new Bitmap(r.Width, r.Height, PixelFormat.Format24bppRgb);
     var lista = new List<Fotograma>(); var sw = new Stopwatch();
     Action capturar = () => {
       var b = new Bitmap(r.Width / escala, r.Height / escala, PixelFormat.Format24bppRgb);
@@ -36,6 +36,14 @@ public static class Grabador {
     return lista;
   }
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+  // Guarda solo la zona de la ventana del frente, y solo si es de EventAura: nunca el escritorio.
+  static Rectangle zona;
+  public static void Guardar(Bitmap b, string ruta) {
+    uint q; GetWindowThreadProcessId(GetForegroundWindow(), out q); if (Process.GetProcessById((int)q).ProcessName != "Visual") return;
+    var f = Frente(); var c = Rectangle.FromLTRB((f.Left + 10 - zona.X) / escala, (f.Top + 2 - zona.Y) / escala, (f.Right - 10 - zona.X) / escala, (f.Bottom - 10 - zona.Y) / escala);
+    c.Intersect(new Rectangle(0, 0, b.Width, b.Height)); if (c.Width < 1 || c.Height < 1) return;
+    using (var m = b.Clone(c, b.PixelFormat)) m.Save(ruta);
+  }
   [StructLayout(LayoutKind.Sequential)] public struct RR { public int L, T, R, B; }
   [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RR r);
   public static Rectangle Frente() { RR r; GetWindowRect(GetForegroundWindow(), out r); return Rectangle.FromLTRB(r.L, r.T, r.R, r.B); }
@@ -72,10 +80,10 @@ function Resumir($lista, $nombre, $carpeta) {
   $intervalo = ($lista[-1].Ms - $lista[1].Ms) / [Math]::Max(1, $lista.Count - 2)
   if ($carpeta) {
     $seguro = $nombre -replace '[^\w-]', '-'
-    if ($negros.Count) { $negros[0].Imagen.Save((Join-Path $carpeta "$seguro-negro.png")) }
+    if ($negros.Count) { [Grabador]::Guardar($negros[0].Imagen, (Join-Path $carpeta "$seguro-negro.png")) }
     $mitad = $lista | Where-Object { $_.Ms -ge ($estable.Ms / 2) } | Select-Object -First 1
-    if ($mitad) { $mitad.Imagen.Save((Join-Path $carpeta "$seguro-mitad.png")) }
-    $lista[-1].Imagen.Save((Join-Path $carpeta "$seguro-final.png"))
+    if ($mitad) { [Grabador]::Guardar($mitad.Imagen, (Join-Path $carpeta "$seguro-mitad.png")) }
+    [Grabador]::Guardar($lista[-1].Imagen, (Join-Path $carpeta "$seguro-final.png"))
   }
   $maxNegro = ($lista | Where-Object { $_.Ms -gt 0 } | Measure-Object Negro -Maximum).Maximum
   [pscustomobject]@{
@@ -98,7 +106,7 @@ function Etapas($lista, $nombre, $carpeta) {
   for ($i = 1; $i -lt $lista.Count; $i++) {
     if ($lista[$i].Ms -gt 0 -and $lista[$i].Cambio -gt 0.02) {
       $n++; $salida += ("{0:N0} ms ({1:P0} de la zona cambia; negro {2:P0})" -f $lista[$i].Ms, $lista[$i].Cambio, $lista[$i].Negro)
-      if ($carpeta -and $n -le 6) { $lista[[Math]::Min($i + 1, $lista.Count - 1)].Imagen.Save((Join-Path $carpeta ("{0}-tramo{1}-{2:0}ms.png" -f $seguro, $n, $lista[$i].Ms))) }
+      if ($carpeta -and $n -le 6) { [Grabador]::Guardar($lista[[Math]::Min($i + 1, $lista.Count - 1)].Imagen, (Join-Path $carpeta ("{0}-tramo{1}-{2:0}ms.png" -f $seguro, $n, $lista[$i].Ms))) }
     }
   }
   $salida -join ' | '

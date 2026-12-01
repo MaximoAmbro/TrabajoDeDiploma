@@ -1,4 +1,4 @@
-Modo pantallas · 26/11/2026 13:16:07 · carpeta C:\Users\JUANCR~1\AppData\Local\Temp\claude\9c849513f9e06241\56debd5b-5ae8-4bde-8bf9-4341c8042ddd\scratchpad\verif\sindll\
+Modo pantallas · 26/11/2026 13:16:07 · carpeta %USERPROFILE%\AppData\Local\Temp\claude\9c849513f9e06241\56debd5b-5ae8-4bde-8bf9-4341c8042ddd\scratchpad\verif\sindll\
 DLL presentes: Microsoft.Web.WebView2.Core.dll=NO, Microsoft.Web.WebView2.WinForms.dll=NO, Newtonsoft.Json.dll=NO, runtimes\win-x64\native\WebView2Loader.dll=NO, itext.kernel.dll=sí
 
 == 01-bienvenida

@@ -377,12 +377,12 @@ Iniciando la ejecución de pruebas, espere...
   Mensaje de error:
    Error de Assert.AreEqual. Se esperaba <Armar paquete>, pero es <Eventos disponibles>. El título debe cambiar a la pantalla de compra.
   Seguimiento de la pila:
-     en Pruebas.PruebasVistasVisibles.<>c.<CP160_Flujo>b__7_0() en C:\Users\JUAN CRUZ\AppData\Local\Temp\eaclon\Pruebas\PruebasVistasVisibles.cs:línea 263
-   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en C:\Users\JUAN CRUZ\AppData\Local\Temp\eaclon\Pruebas\InterfazGrupoA.cs:línea 30
+     en Pruebas.PruebasVistasVisibles.<>c.<CP160_Flujo>b__7_0() en %USERPROFILE%\AppData\Local\Temp\eaclon\Pruebas\PruebasVistasVisibles.cs:línea 263
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass2_0.<EnSta>b__0() en %USERPROFILE%\AppData\Local\Temp\eaclon\Pruebas\InterfazGrupoA.cs:línea 30
 --- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
    en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
-   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\Users\JUAN CRUZ\AppData\Local\Temp\eaclon\Pruebas\InterfazGrupoA.cs:línea 44
-   en Pruebas.PruebasVistasVisibles.CP160_Flujo() en C:\Users\JUAN CRUZ\AppData\Local\Temp\eaclon\Pruebas\PruebasVistasVisibles.cs:línea 209
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en %USERPROFILE%\AppData\Local\Temp\eaclon\Pruebas\InterfazGrupoA.cs:línea 44
+   en Pruebas.PruebasVistasVisibles.CP160_Flujo() en %USERPROFILE%\AppData\Local\Temp\eaclon\Pruebas\PruebasVistasVisibles.cs:línea 209
 
   Correctas CP-161: Inicio de cliente rechaza datos de otra cuenta [13 ms]
   Correctas CP-162: Panel contiene seis indicadores y exige administrador [27 ms]
@@ -391,7 +391,7 @@ Iniciando la ejecución de pruebas, espere...
   Correctas CP-211: El menú de Mi cuenta abre el cambio de contraseña con sesión [5 s]
   Correctas CP-366: Eventos agotados quedan al final y los disponibles siguen ordenados por fecha [2 s]
   Correctas CP-368: Aviso de correo no verificado desplaza el catálogo sin cubrir filtros [223 ms]
-Archivo de resultados: C:\Users\JUANCR~1\AppData\Local\Temp\eaclon\TestResults\claude-9977314-limpia.trx
+Archivo de resultados: %USERPROFILE%\AppData\Local\Temp\eaclon\TestResults\claude-9977314-limpia.trx
 
 vstest.console.exe : No se pudo ejecutar la serie de pruebas.
 En línea: 3 Carácter: 1

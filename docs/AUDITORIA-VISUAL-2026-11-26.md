@@ -45,9 +45,9 @@ tareas de 48 px y el marco de Windows 11, las cuentas dan:
 | Panel del Administrador | 1100 × 681 | 1100 × 633 | Ocupa la ventana |
 
 **Herramienta y capturas**, en el scratchpad de la sesión:
-- herramienta: `C:\Users\JUANCR~1\AppData\Local\Temp\claude\9c849513f9e06241\56debd5b-5ae8-4bde-8bf9-4341c8042ddd\scratchpad\auditoria\`
+- herramienta: `%USERPROFILE%\AppData\Local\Temp\claude\9c849513f9e06241\56debd5b-5ae8-4bde-8bf9-4341c8042ddd\scratchpad\auditoria\`
   (`medir.js`, `casos.js`);
-- capturas y `resultados.json`: `C:\Users\JUANCR~1\AppData\Local\Temp\claude\9c849513f9e06241\56debd5b-5ae8-4bde-8bf9-4341c8042ddd\scratchpad\auditoria\t2\`.
+- capturas y `resultados.json`: `%USERPROFILE%\AppData\Local\Temp\claude\9c849513f9e06241\56debd5b-5ae8-4bde-8bf9-4341c8042ddd\scratchpad\auditoria\t2\`.
 
 En cada hallazgo, **[ejecutado]** quiere decir que lo midió la herramienta o que se ve en la captura, y
 **[deducido]** que sale de leer el código.

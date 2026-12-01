@@ -381,7 +381,7 @@ Iniciando la ejecución de pruebas, espere...
   Correctas CP-211: El menú de Mi cuenta abre el cambio de contraseña con sesión [5 s]
   Correctas CP-366: Eventos agotados quedan al final y los disponibles siguen ordenados por fecha [2 s]
   Correctas CP-368: Aviso de correo no verificado desplaza el catálogo sin cubrir filtros [244 ms]
-Archivo de resultados: C:\Users\JUANCR~1\AppData\Local\Temp\eaclon\TestResults\claude-ed23ac0.trx
+Archivo de resultados: %USERPROFILE%\AppData\Local\Temp\eaclon\TestResults\claude-ed23ac0.trx
 
 La serie de pruebas se ejecutó correctamente.
 Pruebas totales: 379

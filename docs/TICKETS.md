@@ -151,6 +151,7 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-114 | Codex | **P1.** Evento agotado: desde las tarjetas no se llega a la lista de espera (RF-10). La ficha web deshabilita «Armar paquete»; solo se llega por «Ver como tabla» → Comprar | **entra al congelamiento (01/12)**; abierto (30/11). Entró con `b47f824` (27/11) |
 | T-115 | Codex | **P2.** Solicitar ser Organizador: rectángulos blancos detrás de los rótulos, como T-107, y «DATOS DEL LOCA» cortado | **entra al congelamiento (01/12)**; abierto (30/11) |
 | T-116 | Codex | **P3.** Ficha: aparece una barra horizontal al elegir un sector o con un aviso arriba; restos de dibujo a la izquierda de Mis entradas y de la revisión después de un diálogo o un aviso | abierto (30/11); **fuera del congelamiento** |
+| T-117 | Codex, decide JC | **P3.** `Pruebas/`: dos `u09-confirmacion.png` muestran la ruta con el usuario de Windows; «Juan Cruz» es el nombre de un usuario de prueba en varias capturas. El repositorio es público | abierto (01/12), fuera del congelamiento; `docs/REVISION-CAPTURAS-2026-12-01.md` |
 
 ---
 

@@ -49,10 +49,7 @@ function Arrancar($base, $mail, $clave, $ancho, $alto) {
 function Guardar($ruta, [bool]$principal) {
   Traer   # falla si otra ventana quedó adelante: nunca se guarda lo que no es de la aplicación
   $h = if ($principal) { [Vent]::De($p.Id)[-1] } else { Arriba }
-  $r = New-Object Vent+R; [void][Vent]::DwmGetWindowAttribute($h, 9, [ref]$r, 16)
-  [Guarda]::Limpia($r.L, $r.T, $r.Rr, $r.B)
-  $bmp = New-Object System.Drawing.Bitmap ($r.Rr - $r.L), ($r.B - $r.T)
-  $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($r.L, $r.T, 0, 0, $bmp.Size); $bmp.Save($ruta); $g.Dispose(); $bmp.Dispose()
+  [Guarda]::Capturar($h, $ruta)   # recorta a la ventana de EventAura
 }
 function Cerrar-Secundaria { while (@([Vent]::De($p.Id)).Count -gt 0 -and [Vent]::Titulo((Arriba)) -notin 'Organizador', 'Administración de plataforma', 'Mi cuenta') { (Raiz).GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 2 } }
 $mailNuevo = 'lucia.prueba@eventaura.example'

@@ -57,6 +57,25 @@ public static class Guarda {
     if (!EsMia(GetForegroundWindow())) { ShowWindow(h, 6); Thread.Sleep(300); ShowWindow(h, 9); SetForegroundWindow(h); Thread.Sleep(700); }
     Frente();
   }
+  [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int a, out R r, int t);
+  // Captura recortada a la ventana: el borde visible (DWM, sin los 7 px invisibles), 2 px menos por lado y las
+  // esquinas redondeadas rellenas. Nunca entra lo que hay detras, la barra de tareas ni un aviso.
+  public static void Capturar(IntPtr h, string ruta) {
+    if (!EsMia(h)) Falla("la ventana a capturar es de " + Nombre(h));
+    R r; if (DwmGetWindowAttribute(h, 9, out r, 16) != 0) Falla("no se pudo medir la ventana");
+    var s = Screen.FromHandle(h).WorkingArea;
+    int l = Math.Max(r.L + 2, s.Left), t = Math.Max(r.T + 2, s.Top), d = Math.Min(r.Rr - 2, s.Right), b = Math.Min(r.B - 2, s.Bottom);
+    Limpia(l, t, d, b);
+    using (var m = new Bitmap(d - l, b - t)) {
+      using (var g = Graphics.FromImage(m)) g.CopyFromScreen(l, t, 0, 0, m.Size);
+      for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) if ((7.5 - i) * (7.5 - i) + (7.5 - j) * (7.5 - j) > 49)
+        for (int q = 0; q < 4; q++) {
+          int x = (q & 1) == 0 ? i : m.Width - 1 - i, y = (q & 2) == 0 ? j : m.Height - 1 - j;
+          m.SetPixel(x, y, m.GetPixel((q & 1) == 0 ? 9 : m.Width - 10, (q & 2) == 0 ? 9 : m.Height - 10));
+        }
+      Limpia(l, t, d, b); m.Save(ruta);
+    }
+  }
   // Para capturar: toda la superficie (salvo el borde) tiene que ser de la aplicacion.
   public static void Limpia(int l, int t, int r, int b) {
     Ajena(); Frente();
