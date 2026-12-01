@@ -51,7 +51,7 @@ namespace Visual
                 _altaWeb.VistaLista += MostrarAltaWeb;
                 _altaWeb.VistaNoDisponible += () => { _altaWeb.Visible = false; MostrarRespaldoAlta(); };
                 _altaWeb.Mensaje += ProcesarMensajeAlta;
-                _altaWeb.Escape += () => { if (_verificacionSesion) VolverDeVerificacionSesion(); else if (!VolverALaVentanaOrigen()) VolverAlAcceso(); };
+                _altaWeb.Escape += CancelarAlta;
                 _altaWeb.VistaLista += () =>
                 {
                     if (_verificacionSesion)
@@ -205,6 +205,20 @@ namespace Visual
             checkbxShowPass.Visible = true;
             barraSuperior.BringToFront();
             AvisarRespaldoWeb();
+            txtNombre.Focus();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData != Keys.Escape || _altaAdministrador) return base.ProcessCmdKey(ref msg, keyData);
+            CancelarAlta();
+            return true;
+        }
+
+        private void CancelarAlta()
+        {
+            if (_verificacionSesion) VolverDeVerificacionSesion();
+            else if (!VolverALaVentanaOrigen()) VolverAlAcceso();
         }
 
         private void VolverAlAcceso()

@@ -408,7 +408,15 @@ namespace Pruebas
                     var alta = Application.OpenForms.OfType<Visual.frmCrearUsuario>().Single();
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "altaCuentaWeb");
                     Esperar(() => panel.InicializacionTerminada, "El alta debe completar la carga.");
-                    if (respaldo) panel.SimularFallaPosteriorALaCarga();
+                    if (respaldo)
+                    {
+                        panel.SimularFallaPosteriorALaCarga();
+                        var nombre = InterfazGrupoA.ControlDe<TextBox>(alta, "txtNombre");
+                        Esperar(() => nombre.Visible && nombre.Focused, "El respaldo debe recuperar el foco nativo.");
+                    }
+                    else Esperar(() => Ejecutar(panel, "document.hasFocus()") == "true",
+                        "El alta web debe recibir teclado.");
+                    ExigirVentanaEventAura(alta);
                     EnviarTeclaReal(0x1B);
                     Esperar(() => alta.IsDisposed && acceso.Visible, "Esc debe devolver al mismo acceso.");
                 }
