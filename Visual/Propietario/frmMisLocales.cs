@@ -41,7 +41,7 @@ namespace Visual
             Controls.Add(avisoWeb);
             localesWeb.VistaLista += ActualizarVistaLocales;
             localesWeb.VistaNoDisponible += ActualizarVistaLocales;
-            localesWeb.Escape += () => { Message m = default(Message); ProcessCmdKey(ref m, Keys.Escape); };
+            localesWeb.Escape += () => btnVolver_Click(this, EventArgs.Empty);
             localesWeb.Mensaje += RecibirMensajeLocales;
             Shown += (s, e) =>
             {

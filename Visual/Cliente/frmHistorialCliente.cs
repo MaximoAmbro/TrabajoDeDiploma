@@ -37,11 +37,7 @@ namespace Visual
             Controls.Add(avisoWeb);
             historialWeb.VistaLista += ActualizarVistaHistorial;
             historialWeb.VistaNoDisponible += ActualizarVistaHistorial;
-            historialWeb.Escape += () =>
-            {
-                Message mensaje = default(Message);
-                ProcessCmdKey(ref mensaje, Keys.Escape);
-            };
+            historialWeb.Escape += () => btnVolver_Click(this, EventArgs.Empty);
             historialWeb.Mensaje += RecibirMensajeHistorial;
             Shown += (s, e) =>
             {

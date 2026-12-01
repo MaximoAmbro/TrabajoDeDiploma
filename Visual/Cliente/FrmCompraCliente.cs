@@ -114,11 +114,7 @@ namespace Visual
             avisoResumenWeb.AccessibleDescription = "La vista web no está disponible.";
             resumenWeb.VistaLista += ActualizarVistaResumen;
             resumenWeb.VistaNoDisponible += ActualizarVistaResumen;
-            resumenWeb.Escape += () =>
-            {
-                Message mensaje = default(Message);
-                ProcessCmdKey(ref mensaje, Keys.Escape);
-            };
+            resumenWeb.Escape += VolverDesdeArmador;
             lblResumen.LocationChanged += (s, e) => lblResumen.Invalidate();
             pnlTarjetaEntradas.Controls.Add(abrirServicios);
             pnlTarjetaServicios.Controls.Add(volverASectores);

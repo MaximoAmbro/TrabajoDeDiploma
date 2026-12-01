@@ -143,6 +143,7 @@ namespace Pruebas
                     using (var imagen = new Bitmap(form.Width, form.Height))
                     using (Graphics grafico = Graphics.FromImage(imagen))
                     {
+                        PruebasInteraccionPantallas.ExigirVentanaEventAura(form);
                         grafico.CopyFromScreen(form.Location, Point.Empty, form.Size);
                         imagen.Save(System.IO.Path.Combine(carpeta, "piloto-pantalla-real.png"));
                     }

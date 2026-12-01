@@ -293,6 +293,9 @@ namespace Pruebas
         [DataRow("frmControlIngreso", "controlIngresoWeb")]
         [DataRow("frmRevisarEventos", "revisionEventosWeb")]
         [DataRow("frmPago", "pagoWeb")]
+        [DataRow("frmMisLocales", "localesWeb")]
+        [DataRow("frmHistorialCliente", "historialWeb")]
+        [DataRow("FrmCompraCliente", "resumenCompraWeb")]
         public void CP404_EscapeWebCierraPantalla(string nombre, string panelNombre)
         {
             InterfazGrupoA.EnSta(() =>
@@ -312,6 +315,10 @@ namespace Pruebas
                 {
                     PrepararContextoSeleccionado(formulario);
                     formulario.Retorno = origen;
+                    Form destinoCatalogo = null;
+                    if (nombre == "FrmCompraCliente")
+                        formulario.FormClosed += (s, e) => destinoCatalogo = Application.OpenForms.OfType<Visual.frmEventosCliente>().FirstOrDefault();
+
                     InterfazGrupoA.Mostrar(formulario);
                     ActivarVentana(formulario);
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(formulario, panelNombre);
@@ -328,8 +335,21 @@ namespace Pruebas
                         Esperar(() => Ejecutar(panel, "document.querySelector('" + campo +
                             "')?.value.toLowerCase()==='x'") == "true", nombre + " debe recibir lo tecleado en el campo visible.");
                     }
+                    if (nombre == "frmControlIngreso")
+                    {
+                        string coordenadas = Ejecutar(panel, "(()=>{const b=document.querySelector('button[type=submit]');" +
+                            "b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2].join(',')})()");
+                        var partes = coordenadas.Trim('"').Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                        double escala = formulario.DeviceDpi / 96d;
+                        ClicReal(panel.PointToScreen(new Point((int)(partes[0] * escala), (int)(partes[1] * escala))));
+                        Esperar(() => Ejecutar(panel, "document.querySelector('#app input').value===''") == "true",
+                            "El clic debe tramitar el codigo ingresado.");
+                        EnviarTeclaReal(0x58);
+                        Esperar(() => Ejecutar(panel, "document.querySelector('#app input').value.toLowerCase()==='x'") == "true",
+                            "El siguiente escaneo debe quedar en el campo del codigo.");
+                    }
                     EnviarTeclaReal(0x1B);
-                    Esperar(() => formulario.IsDisposed || !formulario.Visible ||
+                    Esperar(() => formulario.IsDisposed || !formulario.Visible || destinoCatalogo != null ||
                         (formulario is Visual.frmPago && formulario.DialogResult == DialogResult.Cancel), nombre + " debe cerrarse con Escape web.");
                 }
             });
@@ -338,7 +358,26 @@ namespace Pruebas
         [DllImport("user32.dll", SetLastError = true)]
         private static extern uint SendInput(uint count, IntPtr input, int size);
 
-        private static void EnviarTeclaReal(short tecla)
+        [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+
+        internal static void ExigirVentanaEventAura(Form objetivo = null)
+        {
+            IntPtr activa = GetForegroundWindow();
+            bool propia = objetivo != null
+                ? objetivo.IsHandleCreated && objetivo.Handle == activa
+                : Application.OpenForms.Cast<Form>().Any(f =>
+                    (f is Visual.FormularioEventAura || f is Visual.DialogoEventAura) &&
+                    f.TopLevel && f.IsHandleCreated && f.Handle == activa);
+            Assert.IsTrue(propia, "Primer plano ajeno a EventAura. No se envio ninguna entrada.");
+        }
+
+        private static void EnviarTeclaWinForms(string tecla)
+        {
+            ExigirVentanaEventAura();
+            SendKeys.SendWait(tecla);
+        }
+
+        internal static void EnviarTeclaReal(short tecla)
         {
             int size = IntPtr.Size == 8 ? 40 : 28;
             int union = IntPtr.Size == 8 ? 8 : 4;
@@ -351,6 +390,7 @@ namespace Pruebas
                 Marshal.WriteInt32(entrada, size, 1);
                 Marshal.WriteInt16(entrada, size + union, tecla);
                 Marshal.WriteInt32(entrada, size + union + 4, 2); // KEYEVENTF_KEYUP
+                ExigirVentanaEventAura();
                 Assert.AreEqual(2u, SendInput(2, entrada, size));
             }
             finally { Marshal.FreeHGlobal(entrada); }
@@ -377,6 +417,109 @@ namespace Pruebas
                     Esperar(() => alta.IsDisposed && acceso.Visible, "Esc debe devolver al mismo acceso.");
                 }
             });
+        }
+
+        [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+        [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point punto);
+        [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr ventana, uint tipo);
+
+        private static void ClicReal(Point punto)
+        {
+            ExigirVentanaEventAura();
+            Assert.AreEqual(GetForegroundWindow(), GetAncestor(WindowFromPoint(punto), 2u),
+                "El punto del clic debe pertenecer a la ventana en primer plano.");
+            Assert.IsTrue(SetCursorPos(punto.X, punto.Y));
+            ExigirVentanaEventAura();
+            int size = IntPtr.Size == 8 ? 40 : 28;
+            int union = IntPtr.Size == 8 ? 8 : 4;
+            IntPtr entradas = Marshal.AllocHGlobal(size * 2);
+            try
+            {
+                Marshal.Copy(new byte[size * 2], 0, entradas, size * 2);
+                Marshal.WriteInt32(entradas, union + 12, 2); // MOUSEEVENTF_LEFTDOWN
+                Marshal.WriteInt32(entradas, size + union + 12, 4); // MOUSEEVENTF_LEFTUP
+                ExigirVentanaEventAura();
+                Assert.AreEqual(GetForegroundWindow(), GetAncestor(WindowFromPoint(punto), 2u));
+                Assert.AreEqual(2u, SendInput(2, entradas, size));
+            }
+            finally { Marshal.FreeHGlobal(entradas); }
+        }
+
+        [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr ventana, out Rectangle bordes);
+
+        [TestMethod("CP-408: Cerrar Mi cuenta desde cualquier seccion termina el proceso")]
+        public void CP408_CerrarMiCuentaTerminaProceso()
+        {
+            const string variable = "EVENTAURA_CP408_SECCION";
+            string seccion = Environment.GetEnvironmentVariable(variable);
+            if (seccion != null)
+            {
+                InterfazGrupoA.EnSta(() =>
+                {
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    Fake.ComoCliente(cliente);
+                    using (var raiz = new Form())
+                    using (var espera = new System.Windows.Forms.Timer { Interval = 50 })
+                    {
+                        var reloj = Stopwatch.StartNew();
+                        Visual.frmMenuCliente menu = null;
+                        bool clic = false;
+                        Exception error = null;
+                        espera.Tick += (s, e) =>
+                        {
+                            try
+                            {
+                                if (menu == null)
+                                {
+                                    menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id };
+                                    menu.Show();
+                                    raiz.Hide();
+                                    if (seccion != "btnInicio")
+                                        InterfazGrupoA.ControlDe<Button>(menu, seccion).PerformClick();
+                                    return;
+                                }
+                                if (!clic && menu.IsHandleCreated && reloj.ElapsedMilliseconds > 800 &&
+                                    Descendientes(menu).OfType<Visual.Web.PanelWeb>().All(p => !p.Cargando))
+                                {
+                                    ExigirVentanaEventAura();
+                                    Assert.IsTrue(GetWindowRect(menu.Handle, out Rectangle bordes));
+                                    ClicReal(new Point(bordes.Width - 24, bordes.Y + 21));
+                                    clic = true;
+                                }
+                                if (reloj.ElapsedMilliseconds > 7000)
+                                    throw new AssertFailedException("El proceso quedo sin terminar desde " + seccion);
+                            }
+                            catch (Exception ex) { error = ex; Application.ExitThread(); }
+                        };
+                        espera.Start();
+                        Application.Run(raiz);
+                        Assert.IsNull(error, error?.ToString());
+                        Assert.IsTrue(clic && menu.IsDisposed, seccion);
+                    }
+                });
+                return;
+            }
+
+            string vstest = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                "Microsoft Visual Studio", "2022", "BuildTools", "Common7", "IDE", "CommonExtensions", "Microsoft", "TestWindow", "vstest.console.exe");
+            foreach (string boton in new[] { "btnInicio", "btnEventos", "btnHistorial", "btnSuscripcion", "btnCambiarContrasena" })
+            {
+                var inicio = new ProcessStartInfo(vstest, "\"" + typeof(BaseDePrueba).Assembly.Location +
+                    "\" /TestCaseFilter:FullyQualifiedName~CP408 /Logger:console;verbosity=normal")
+                    { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
+                inicio.EnvironmentVariables[variable] = boton;
+                using (var hijo = Process.Start(inicio))
+                {
+                    var salida = hijo.StandardOutput.ReadToEndAsync();
+                    var error = hijo.StandardError.ReadToEndAsync();
+                    if (!hijo.WaitForExit(25000))
+                    {
+                        hijo.Kill();
+                        Assert.Fail("No termino el proceso de " + boton);
+                    }
+                    Assert.AreEqual(0, hijo.ExitCode, boton + Environment.NewLine + salida.Result + error.Result);
+                }
+            }
         }
 
         // CP-401 — T-70: el alta de administrador reemplaza la casilla por ojos accesibles.
@@ -938,6 +1081,7 @@ namespace Pruebas
                             string foco = VerificarFoco(formulario);
                             string geometria = VerificarGeometria(formulario);
                             VerificarRespaldoPosteriorALaCarga(formulario);
+                            ActivarVentana(formulario);
                             string teclado = VerificarTeclas(formulario, tipo);
                             string fila = tipo.Name + " | " + foco + " | " + teclado + " | " + geometria;
                             resultados.Add(fila);
@@ -1109,7 +1253,7 @@ namespace Pruebas
             var visitados = new HashSet<Control>();
             for (int i = 0; i < 40; i++)
             {
-                SendKeys.SendWait("{TAB}");
+                EnviarTeclaWinForms("{TAB}");
                 Application.DoEvents();
                 Control siguiente = FocoProfundo(formulario);
                 if (siguiente == null || !siguiente.TabStop || !siguiente.Enabled || !siguiente.Visible)
@@ -1128,7 +1272,7 @@ namespace Pruebas
             var visitados = new HashSet<Control>();
             for (int i = 0; i < 40; i++)
             {
-                SendKeys.SendWait("{TAB}");
+                EnviarTeclaWinForms("{TAB}");
                 Application.DoEvents();
                 Control siguiente = FocoProfundo(formulario);
                 if (siguiente == null || !siguiente.TabStop || !siguiente.Enabled || !siguiente.Visible)
@@ -1158,7 +1302,7 @@ namespace Pruebas
                 Control primerCampo = DescendientesEnOrden(formulario).FirstOrDefault(EsCampoInicial);
                 if (primerCampo != null) primerCampo.Focus();
                 ActivarVentana(formulario);
-                SendKeys.SendWait("{ENTER}");
+                EnviarTeclaWinForms("{ENTER}");
                 Application.DoEvents();
                 botonPrincipal.Click -= observador;
                 if (!disparo) throw new AssertFailedException("Enter no disparó el botón principal " + botonPrincipal.Name + ".");
@@ -1168,6 +1312,14 @@ namespace Pruebas
             var botonCancelar = formulario.CancelButton as Button;
             string nombreCancelacion = botonCancelar?.Name;
             if (botonCancelar == null)
+            if (formulario is Visual.frmMenuCliente)
+            {
+                ActivarVentana(formulario);
+                EnviarTeclaWinForms("{ESC}");
+                Application.DoEvents();
+                Assert.IsTrue(formulario.Visible && GestorSesion.Instance.HaySesion, "Escape en Mi cuenta no debe cerrar sesion.");
+                return enter + "; Esc: mantiene la sesion";
+            }
             {
                 // ProcessCmdKey ofrece Escape como cierre incluso si el formulario no tiene botón dedicado.
                 using (var ventanaCancelar = CrearVentana(tipo))
@@ -1175,7 +1327,7 @@ namespace Pruebas
                     ventanaCancelar.Show();
                     Application.DoEvents();
                     ActivarVentana(ventanaCancelar);
-                    SendKeys.SendWait("{ESC}");
+                    EnviarTeclaWinForms("{ESC}");
                     Application.DoEvents();
                     if (!ventanaCancelar.IsDisposed && ventanaCancelar.Visible)
                         throw new AssertFailedException("Esc no cerró la ventana sin CancelButton.");
@@ -1194,7 +1346,7 @@ namespace Pruebas
                     EventHandler alCancelar = (s, e) => cancelado = true;
                     cancelarReal.Click += alCancelar;
                     ActivarVentana(segundaVentana);
-                    SendKeys.SendWait("{ESC}");
+                    EnviarTeclaWinForms("{ESC}");
                     Application.DoEvents();
                     try { cancelarReal.Click -= alCancelar; } catch (ObjectDisposedException) { }
                     if (!cancelado) throw new AssertFailedException("Esc no disparó " + cancelarReal.Name + ".");
@@ -1202,7 +1354,7 @@ namespace Pruebas
                 else
                 {
                     ActivarVentana(segundaVentana);
-                    SendKeys.SendWait("{ESC}");
+                    EnviarTeclaWinForms("{ESC}");
                     Application.DoEvents();
                     if (!segundaVentana.IsDisposed && segundaVentana.Visible)
                         throw new AssertFailedException("Esc no cerró la ventana sin botón Cancelar.");
@@ -1532,6 +1684,7 @@ namespace Pruebas
                         Assert.IsTrue(PrintWindow(formulario.Handle, hdc, 1), "Windows debe dibujar el área cliente.");
                     }
                     finally { lienzo.ReleaseHdc(hdc); }
+                        ExigirVentanaEventAura(formulario);
                 }
                 foreach (var vista in vistasWeb.Where(v => v.Visible && v.Preparado))
                 {

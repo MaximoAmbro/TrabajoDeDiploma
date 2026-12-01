@@ -200,7 +200,8 @@ namespace Pruebas
             using (var imagen = new Bitmap(f.Width, f.Height))
             using (Graphics g = Graphics.FromImage(imagen))
             {
-                g.CopyFromScreen(f.Location, Point.Empty, imagen.Size); imagen.Save(ruta);
+                PruebasInteraccionPantallas.ExigirVentanaEventAura(f);
+                        g.CopyFromScreen(f.Location, Point.Empty, imagen.Size); imagen.Save(ruta);
             }
         }
     }

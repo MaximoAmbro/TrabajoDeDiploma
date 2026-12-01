@@ -143,6 +143,7 @@ namespace Pruebas
                 form.Refresh();
                 Application.DoEvents();
                 System.Threading.Thread.Sleep(100);
+                PruebasInteraccionPantallas.ExigirVentanaEventAura(form);
                 using (Graphics grafico = Graphics.FromImage(bitmap))
                     grafico.CopyFromScreen(form.Location, Point.Empty, bitmap.Size);
                 bitmap.Save(ruta);

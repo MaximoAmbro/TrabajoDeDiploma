@@ -94,12 +94,16 @@ namespace Visual.Web
                     Preparado = true;
                     estadoCarga.Dispose();
                     VistaLista?.Invoke();
-                    if (EnfocarAlPreparar && !IsDisposed && Visible && Form.ActiveForm == TopLevelControl)
-                        EnfocarVista();
+                    if (EnfocarAlPreparar && !IsDisposed && IsHandleCreated)
+                        BeginInvoke((Action)(() =>
+                        {
+                            if (!IsDisposed && Visible && TopLevelControl is Form ventana &&
+                                (ventana.ContainsFocus || Form.ActiveForm == ventana)) EnfocarVista();
+                        }));
                 });
                 Vincular("VistaNoDisponible", _ => Desactivar(null));
                 Vincular("Mensaje", valor => Mensaje?.Invoke((string)valor));
-                Vincular("Escape", _ => Escape?.Invoke());
+                Vincular("Escape", _ => { if (Visible && Preparado) Escape?.Invoke(); });
                 if (datos != null) tipo.GetMethod("Actualizar").Invoke(motor, new[] { datos });
                 tipo.GetMethod("Cargar").Invoke(motor, new object[] { archivo });
             }
