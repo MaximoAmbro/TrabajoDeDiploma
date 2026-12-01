@@ -152,9 +152,13 @@ namespace Visual
             avisoWeb.Visible = mostrarTarjetas && avisoWeb.Tag != null;
             if (catalogoWeb.Visible) catalogoWeb.BringToFront();
             if (avisoWeb.Visible) avisoWeb.SendToBack();
+            tarjetas.TabStop = !catalogoWeb.Visible && mostrarTarjetas;
             foreach (var tarjeta in tarjetas.Controls.OfType<Componentes.TarjetaEvento>())
+            {
+                tarjeta.TabStop = false;
                 foreach (Button accion in tarjeta.Controls.OfType<Button>())
                     accion.TabStop = !catalogoWeb.Visible;
+            }
         }
 
         private void DistribuirCatalogo()

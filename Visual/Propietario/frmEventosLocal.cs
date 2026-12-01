@@ -123,6 +123,13 @@ namespace Visual.Vendedor
         }
 
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData != Keys.Escape) return base.ProcessCmdKey(ref msg, keyData);
+            VolverAMisLocales();
+            return true;
+        }
+
         private void btnVolver_Click(object sender, EventArgs e) => VolverAMisLocales();
 
         private void VolverAMisLocales()
@@ -203,7 +210,7 @@ namespace Visual.Vendedor
             btnVolver.Visible = btnEliminarEvento.Visible = btnAdministrarEvento.Visible = btnAgregarEvento.Visible = !web;
             eventosWeb.Visible = web;
             avisoWeb.Visible = eventosWeb.InicializacionTerminada && !web;
-            // La grilla conserva su ruta de teclado y queda cubierta por el panel web.
+            dgvEventos.TabStop = !web;
             dgvEventos.Visible = dgvEventos.Rows.Count > 0;
             estadoSinEventos.Visible = !web && dgvEventos.Rows.Count == 0;
             if (web) eventosWeb.BringToFront(); else avisoWeb.BringToFront();

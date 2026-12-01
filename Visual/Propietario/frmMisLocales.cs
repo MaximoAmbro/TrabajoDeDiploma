@@ -95,7 +95,7 @@ namespace Visual
             label2.Visible = !web;
             localesWeb.Visible = web;
             avisoWeb.Visible = localesWeb.InicializacionTerminada && !web;
-            // La grilla queda debajo del panel web para conservar el acceso por teclado y el respaldo.
+            dgvLocales.TabStop = !web;
             dgvLocales.Visible = dgvLocales.Rows.Count > 0;
             estadoSinLocales.Visible = !web && dgvLocales.Rows.Count == 0;
             if (web) localesWeb.BringToFront(); else avisoWeb.BringToFront();

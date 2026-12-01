@@ -980,6 +980,41 @@ namespace Pruebas
                     Ejecutar(panel, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));true");
                     Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
                         "Escape debe cerrar el diálogo.");
+        // CP-419: la lista de respaldo no recibe Tab cuando la vista web la reemplaza.
+        [DataTestMethod]
+        [DataRow("localesWeb", "dgvLocales", DisplayName = "CP-419: Tab no pisa la grilla cubierta de Mis locales")]
+        [DataRow("eventosLocalWeb", "dgvEventos", DisplayName = "CP-419: Tab no pisa la grilla cubierta y Esc vuelve al origen")]
+        public void CP419_TabNoEntraEnGrillaTapada(string nombreWeb, string nombreGrilla)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                using (var origen = new Visual.frmMenuPropietario { IDUsuario = organizador.Id })
+                using (Form ventana = nombreGrilla == "dgvLocales"
+                    ? (Form)new Visual.frmMisLocales { IDUsuario = organizador.Id, Retorno = origen }
+                    : new Visual.Vendedor.frmEventosLocal { IDUsuario = organizador.Id, IDlocal = evento.IdLocal, Retorno = origen })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(ventana);
+                    origen.Hide();
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, nombreWeb);
+                    var grilla = InterfazGrupoA.ControlDe<DataGridView>(ventana, nombreGrilla);
+                    Esperar(() => panel.Visible && panel.Preparado, "No cargó la lista web.");
+                    for (int i = 0; i < 12; i++)
+                    {
+                        EnviarTeclaReal(0x09);
+                        Application.DoEvents();
+                        Ejecutar(panel, "document.activeElement.tagName");
+                        Assert.IsFalse(grilla.ContainsFocus, "Tab entró a la grilla que está tapada.");
+                    }
+                    EnviarTeclaReal(0x1b);
+                    Esperar(() => ventana.IsDisposed && origen.Visible, "Esc debe volver al origen.");
+                }
+            });
+        }
+
                     Assert.IsTrue(form.Visible, "Escape no debe disparar la navegación de la pantalla de suscripción.");
                     Assert.IsFalse(Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
                         "Escape del modal no debe abrir ni volver a Inicio.");
