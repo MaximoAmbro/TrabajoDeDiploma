@@ -78,7 +78,8 @@ namespace Visual.Web
                 const preferido = document.querySelector('[data-foco-inicial]');
                 if (preferido && visible(preferido)) preferido.focus({preventScroll:true});
                 else if (document.activeElement === document.body)
-                    (campos.find(visible) || acciones.find(visible))?.focus({preventScroll:true});
+                    (campos.find(visible) || acciones.find(visible) ||
+                        [...document.querySelectorAll('[tabindex]')].find(visible))?.focus({preventScroll:true});
             })()");
         }
 

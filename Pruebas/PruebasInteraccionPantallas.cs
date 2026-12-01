@@ -728,9 +728,10 @@ namespace Pruebas
 
         // CP-420: Tab puede recorrer filtros nativos, entrar al documento y seguir el ciclo.
         [DataTestMethod]
-        [DataRow(false, DisplayName = "CP-420: Tab entra al gráfico en Reportes")]
-        [DataRow(true, DisplayName = "CP-420: Tab entra a la tabla de Auditoría")]
-        public void CP420_TabEntraAlDocumentoDesdeFiltros(bool auditoria)
+        [DataRow(false, false, DisplayName = "CP-420: Tab entra al gráfico en Reportes")]
+        [DataRow(true, false, DisplayName = "CP-420: Tab entra a la tabla de Auditoría")]
+        [DataRow(true, true, DisplayName = "CP-420: Tab entra al estado vacío de Auditoría")]
+        public void CP420_TabEntraAlDocumentoDesdeFiltros(bool auditoria, bool sinFilas)
         {
             InterfazGrupoA.EnSta(() =>
             {
@@ -743,6 +744,15 @@ namespace Pruebas
                     Esperar(() => panel.Preparado && panel.Visible, "No cargó el documento.");
                     ActivarVentana(ventana);
                     Esperar(() => GetForegroundWindow() == ventana.Handle, "El documento no tomó el primer plano.");
+                    if (sinFilas)
+                    {
+                        InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "hastaAuditoria").Value = DateTime.Today.AddDays(21);
+                        InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "desdeAuditoria").Value = DateTime.Today.AddDays(20);
+                        var buscar = InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria");
+                        ClicReal(buscar.PointToScreen(new Point(buscar.Width / 2, buscar.Height / 2)));
+                        Esperar(() => Ejecutar(panel, "!!document.querySelector('.vacio')") == "true",
+                            "El período debe quedar sin movimientos.");
+                    }
                     bool desdeNativo = false;
                     int reingresos = 0;
                     for (int i = 0; i < 52 && reingresos < 2; i++)
@@ -751,9 +761,9 @@ namespace Pruebas
                         EnviarTeclaReal(0x09);
                         Thread.Sleep(25);
                         Application.DoEvents();
-                        string objetivo = auditoria ? "TABLE" : "BUTTON";
+                        string objetivo = sinFilas ? ".vacio" : auditoria ? "table" : "button";
                         if (desdeNativo && Ejecutar(panel,
-                            "document.hasFocus() && document.activeElement.tagName === '" + objetivo + "'") == "true")
+                            "document.hasFocus() && document.activeElement.matches('" + objetivo + "')") == "true")
                         {
                             reingresos++;
                             desdeNativo = false;

@@ -99,7 +99,13 @@ function dibujarAuditoria(m) {
   ["Fecha y hora", "Correo", "Acción", "Qué se modificó", "Resultado"].forEach(x => hr.append(nodo("th", "", x))); head.append(hr); tabla.append(head);
   const body = document.createElement("tbody"); (m.filas || []).forEach(f => { const tr = document.createElement("tr");
     [f.fecha, f.correo, f.accion, f.entidad, f.resultado].forEach(x => tr.append(nodo("td", "", x || "—"))); body.append(tr); }); tabla.append(body);
-  if (!m.filas || !m.filas.length) s.append(estadoVacio("No hay movimientos con estos filtros.", null, null)); else s.append(tabla);
+  if (!m.filas || !m.filas.length) {
+    const vacio = estadoVacio("No hay movimientos con estos filtros.", null, null);
+    vacio.tabIndex = 0;
+    s.append(vacio);
+  } else {
+    s.append(tabla);
+  }
   app.append(s);
 }
 function dibujarRevision(m) {
