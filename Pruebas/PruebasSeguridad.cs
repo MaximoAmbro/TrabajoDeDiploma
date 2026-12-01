@@ -53,6 +53,22 @@ namespace Pruebas
             Assert.ThrowsException<ReglaNegocioException>(() => gestor.Autenticar(cliente.Mail, "Cliente123"));
         }
 
+        // CP-423: el sexto pedido de un mismo propósito no invalida el último código.
+        [TestMethod("CP-423: El sexto pedido de recuperación en una hora no emite código")]
+        public void CP423_TopeDeRecuperacion()
+        {
+            var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+            var codigos = GestorCodigosCorreo.Instance;
+            for (int i = 0; i < 5; i++) codigos.SolicitarRecuperacion(cliente.Mail);
+            const string filas = "SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID=@Id AND Proposito='Recuperacion'";
+            Assert.AreEqual(5, Fake.Escalar<int>(filas, "@Id", cliente.Id));
+            const string vigente = "SELECT ID FROM CodigosCorreo WHERE UsuarioID=@Id AND Proposito='Recuperacion' AND Usado=0";
+            int ultimo = Fake.Escalar<int>(vigente, "@Id", cliente.Id);
+            codigos.SolicitarRecuperacion(cliente.Mail);
+            Assert.AreEqual(5, Fake.Escalar<int>(filas, "@Id", cliente.Id));
+            Assert.AreEqual(ultimo, Fake.Escalar<int>(vigente, "@Id", cliente.Id));
+        }
+
         // CP-91 — RF-08, RN-41 propuesta: el dueño se relee, aun si el objeto se falsifica.
         [TestMethod("CP-91: Un cliente no reembolsa la compra de otro")]
         public void ReembolsoAjeno()

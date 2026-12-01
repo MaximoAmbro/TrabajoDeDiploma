@@ -11,6 +11,7 @@ namespace Negocio
     public sealed class GestorCodigosCorreo
     {
         private const int EsperaMinimaRecuperacionMs = 1000;
+        private const int MaximoEmisionesPorHora = 5;
         private static readonly GestorCodigosCorreo Instancia = new GestorCodigosCorreo();
         public static GestorCodigosCorreo Instance { get { return Instancia; } }
         private GestorCodigosCorreo() { }
@@ -95,10 +96,10 @@ namespace Negocio
             using (var rng = RandomNumberGenerator.Create()) rng.GetBytes(sal);
             int minutos = GestorParametros.Instance.ObtenerEntero("CORREO_CODIGO_MIN");
             byte[] hash = CalcularHash(sal, proposito, codigo);
-            var venceEl = DateTime.UtcNow.AddMinutes(minutos);
-            // Entrega primero: si el proveedor falla, no queda un código activo imposible de recibir.
-            SeleccionEnviadorCodigos.Para(proposito).Enviar(correo, proposito, codigo, venceEl);
-            RepositorioCodigosCorreo.Instance.Emitir(idUsuario, proposito, sal, hash, minutos, correo);
+            bool emitido = RepositorioCodigosCorreo.Instance.EmitirSiHayCupo(idUsuario, proposito, sal, hash, minutos,
+                correo, MaximoEmisionesPorHora,
+                () => SeleccionEnviadorCodigos.Para(proposito).Enviar(correo, proposito, codigo, DateTime.UtcNow.AddMinutes(minutos)));
+            if (!emitido) return;
             GestorAuditoria.Instance.Registrar("Código emitido: " + proposito, "Usuario", idUsuario,
                 "Correcto", idUsuario, correo);
         }

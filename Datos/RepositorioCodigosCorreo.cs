@@ -22,23 +22,47 @@ namespace Datos
         public static RepositorioCodigosCorreo Instance { get { return Instancia; } }
         private RepositorioCodigosCorreo() { }
 
-        public int Emitir(int usuarioId, string proposito, byte[] sal, byte[] hash, int minutos, string destinatario = null)
+        public bool EmitirSiHayCupo(int usuarioId, string proposito, byte[] sal, byte[] hash, int minutos,
+            string destinatario, int maximoPorHora, Action entregar)
         {
-            const string sql = @"
+            const string tomarCupo = @"
+DECLARE @Resultado int;
+EXEC @Resultado = sys.sp_getapplock @Resource=@Recurso, @LockMode='Exclusive',
+     @LockOwner='Transaction', @LockTimeout=10000;
+IF @Resultado < 0 SELECT 0;
+ELSE SELECT CASE WHEN COUNT(*) < @Maximo THEN 1 ELSE 0 END
+     FROM dbo.CodigosCorreo
+     WHERE UsuarioID=@UsuarioID AND Proposito=@Proposito
+       AND CreadoEl >= DATEADD(HOUR,-1,SYSUTCDATETIME());";
+            const string guardar = @"
 UPDATE dbo.CodigosCorreo SET Usado=1 WHERE UsuarioID=@UsuarioID AND Proposito=@Proposito AND Usado=0;
 INSERT dbo.CodigosCorreo(UsuarioID,Proposito,Sal,CodigoHash,VenceEl,Destinatario)
-VALUES(@UsuarioID,@Proposito,@Sal,@Hash,DATEADD(MINUTE,@Minutos,SYSUTCDATETIME()),@Destinatario);
-SELECT CONVERT(INT,SCOPE_IDENTITY());";
+VALUES(@UsuarioID,@Proposito,@Sal,@Hash,DATEADD(MINUTE,@Minutos,SYSUTCDATETIME()),@Destinatario);";
             using (var conexion = AbrirConexion())
-            using (var comando = CrearComando(conexion, sql))
+            using (var transaccion = conexion.BeginTransaction())
             {
-                AgregarParametro(comando, "@UsuarioID", usuarioId);
-                AgregarParametro(comando, "@Proposito", proposito);
-                AgregarParametro(comando, "@Sal", sal);
-                AgregarParametro(comando, "@Hash", hash);
-                AgregarParametro(comando, "@Minutos", minutos);
-                AgregarParametro(comando, "@Destinatario", destinatario);
-                return Convert.ToInt32(comando.ExecuteScalar());
+                using (var comando = CrearComando(conexion, tomarCupo, transaccion))
+                {
+                    AgregarParametro(comando, "@Recurso", "EventAura.Correo." + usuarioId + "." + proposito);
+                    AgregarParametro(comando, "@UsuarioID", usuarioId);
+                    AgregarParametro(comando, "@Proposito", proposito);
+                    AgregarParametro(comando, "@Maximo", maximoPorHora);
+                    if (Convert.ToInt32(comando.ExecuteScalar()) == 0) return false;
+                }
+                // El bloqueo por cuenta y propósito abarca la entrega, sin invalidar el código previo si falla.
+                entregar();
+                using (var comando = CrearComando(conexion, guardar, transaccion))
+                {
+                    AgregarParametro(comando, "@UsuarioID", usuarioId);
+                    AgregarParametro(comando, "@Proposito", proposito);
+                    AgregarParametro(comando, "@Sal", sal);
+                    AgregarParametro(comando, "@Hash", hash);
+                    AgregarParametro(comando, "@Minutos", minutos);
+                    AgregarParametro(comando, "@Destinatario", destinatario);
+                    comando.ExecuteNonQuery();
+                }
+                transaccion.Commit();
+                return true;
             }
         }
 
