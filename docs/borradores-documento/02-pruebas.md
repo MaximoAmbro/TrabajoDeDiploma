@@ -11,6 +11,7 @@ se vuelven a mirar sobre el código congelado. Fuentes: `docs/04-casos-prueba.md
 | 30/11, 00:40 | `145a502` | las 15 ejecuciones de los 11 casos en duda: 11 fallan y 4 pasan |
 | 30/11, madrugada | `b01c347` (código `f066baa`) | 397 de 398; falla CP-357 |
 | 30/11, 11:37 | `f73472b` | 403 de 403 |
+| 30/11, 20:30 | `6261e43` | 407 de 407 |
 | Código congelado | [[DATO: commit]] | [[DATO: N de N]] |
 
 ## Texto para el documento
@@ -18,7 +19,7 @@ se vuelven a mirar sobre el código congelado. Fuentes: `docs/04-casos-prueba.md
 ### Resultados de las pruebas
 
 **Pruebas automáticas.** La batería tiene [[DATO: casos; contar sobre el código congelado]] casos de prueba, que suman [[DATO:
-ejecuciones; 403 el 30/11]] ejecuciones, porque algunos se repiten con datos o pantallas distintos. Son pruebas de
+ejecuciones; 407 el 30/11]] ejecuciones, porque algunos se repiten con datos o pantallas distintos. Son pruebas de
 integración: trabajan sobre una base SQL Server que se crea de cero en cada corrida, y las de interfaz abren los
 formularios reales. La última corrida, sobre el código que se entrega ([[DATO: commit]]), dio [[DATO: N de N]].
 
@@ -59,5 +60,7 @@ una carrera entre la prueba y la carga más rápida de las vistas, y se corrigi�
 defecto P0: en «Eventos del local» los botones se veían y no respondían. Las pruebas comprobaban que el botón
 estuviera, pero no lo usaban. Se corrigió, y CP-395 ahora toca cada botón y
 mira su efecto. En la ronda siguiente, con 403 de 403, el recorrido volvió a encontrar lo que la batería no veía: al
-cancelar el pago, la pantalla decía que liberaba la reserva y la base la conservaba. [[DATO: estado de T-103 a T-106]] Por
+cancelar el pago, la pantalla decía que liberaba la reserva y la base la conservaba. Se corrigió, y las pruebas nuevas usan el
+teclado real o consultan la base. Para comprobar que servían, se corrieron también sobre la versión con los defectos: las diez fallaron. Aun así, el recorrido
+siguiente encontró que desde las tarjetas no se llegaba a la lista de espera de un evento agotado. [[DATO: estado de T-80 y T-114]] Por
 eso se conservan las dos verificaciones.

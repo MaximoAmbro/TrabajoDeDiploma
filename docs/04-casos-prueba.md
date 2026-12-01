@@ -404,13 +404,16 @@ sección 0).
 - **Sexta revisión contra el código, 30/11 (`6261e43`):** CP-405 y CP-406 nuevas; CP-404 reescrita con teclado real. CP-357 mira además el fondo de los rótulos de tres ventanas
   (T-107) y CP-160, que «Ver entradas» de la primera fila entre en la vista (T-86). CP-406 no lleva `DisplayName` ni RF y reglas en el comentario (T-109): los asignó Claude Code.
 
+**Comprobado que fallan con el defecto:** corridas sobre el producto de `5f94024`, fallan CP-404 (4 de 4), CP-405 (2 de 2), CP-406 (2 de 2; «se esperaba 20, pero es 19»),
+CP-160 y CP-357 (`docs/verificaciones/verificacion-2026-11-30-c/pruebas-nuevas-sobre-producto-viejo.log`).
+
 ### Qué no pueden ver estas pruebas (30/11, `6261e43`)
 
 | Prueba | Qué no ve |
 |---|---|
-| CP-404 | El Pago se abre suelto, no dentro de «Mi cuenta», y no se mira la base. En Control de ingreso escribe un carácter: no registra un ingreso ni prueba **el segundo escaneo** seguido. Espera hasta que la página tenga el foco: no ve un foco que llega tarde |
+| CP-404 | No incluye Mis locales, donde Esc dejó de andar (T-80). El Pago se abre suelto, no dentro de «Mi cuenta», y no se mira la base. En Control de ingreso escribe un carácter: no registra un ingreso ni prueba **el segundo escaneo** seguido. Espera hasta que la página tenga el foco: no ve un foco que llega tarde |
 | CP-405 | El alta desde la bienvenida. El acceso se abre con el método, no con un clic. El respaldo se simula después de cargar, sin quitar las bibliotecas |
-| CP-406 | «Cancelar» es un `click()` del DOM y el menú, un `PerformClick()`: no ve un botón tapado o que no recibe el clic. No prueba Escape, la X ni el cierre de sesión con el pago abierto. El cupo sí sale de la base (`DisponiblesDe`) |
+| CP-406 | No mira dónde queda el foco: no ve que un segundo Esc cierra la sesión (T-112). «Cancelar» es un `click()` del DOM y el menú, un `PerformClick()`: no ve un botón tapado o que no recibe el clic. No prueba Escape, la X ni el cierre de sesión con el pago abierto. El cupo sí sale de la base (`DisponiblesDe`) |
 | CP-357 (T-107) | Compara el color declarado, no los píxeles: no ve un rótulo tapado ni un fondo mal pintado |
 | CP-160 (T-86) | Mide contra el alto de la página: si la vista es más alta que el panel y queda recortada, dice que entra |
 | CP-391, CP-395, CP-398, CP-402, CP-403 | Igual que CP-406: los botones se tocan por código |

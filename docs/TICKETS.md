@@ -114,13 +114,13 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-77 | Codex | **P2.** «Solicitar ser Organizador»: los errores salen en el shell, detrás del diálogo modal, y duran 3 s; el usuario no ve nada | abierto (27/11) |
 | T-78 | Codex | **P0.** «Eventos del local»: Volver, Eliminar, Administrar y Agregar evento no responden, ni Esc | **cerrado 30/11 (`f73472b`):** Volver, Eliminar (cancelar y confirmar), Suspender, Administrar y Agregar responden, comprobado en la base. El Esc recién abierta, en T-80 |
 | T-79 | Codex | **P1.** Compra confirmada: «Abrir carpeta» y «Volver a eventos» no responden | **cerrado 30/11 (`f73472b`):** «Abrir carpeta» abre el Explorador en la carpeta de los tickets y «Volver a eventos» vuelve (EA-000329) |
-| T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | **P1, parcial:** en `f73472b` el Esc anda después de hacer clic en la vista, pero no recién abierta: Control de ingreso, Eventos en revisión, Eventos del local y Pago. La causa es T-106 |
+| T-80 | Codex | **P1.** Esc no cierra Control de ingreso ni Eventos en revisión; en el Pago no cancela | **P1, parcial (`6261e43`):** Esc anda recién abiertos Control de ingreso, Eventos en revisión, Eventos del local, Pago y las otras del Administrador y del Organizador. **No en Mis locales, y es una regresión** de `30289d6`; tampoco en Mis entradas ni en el armador |
 | T-81 | Codex | **P1.** Ficha del evento: con 2 o más sectores «Armar paquete» queda debajo del borde | **cerrado 30/11 (`f73472b`):** «Armar paquete» en y = 675 a 715 de 799 con 1, 2, 3 y 4 sectores (5 eventos) |
 | T-82 | Codex | **P1.** CP-357 falla siempre en `f066baa`: Tab cae en el respaldo mientras carga la vista | **cerrado 30/11 (`f73472b`):** CP-357 pasa en la batería, 403 de 403 |
 | T-83 | Codex | **P2.** Los títulos del shell salen cortados abajo («Pago», «disponibles», «espacio») | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-84 | Codex | **P2.** Crear administrador: los dos ojos de contraseña salen como un cuadro vacío | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-85 | Codex | **P2.** «Mis entradas»: dos botones «Devolver», uno web y uno WinForms | **cerrado 30/11 (`f73472b`):** un solo «Devolver» en Mis entradas |
-| T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | abierto (30/11) |
+| T-86 | Codex | **P2.** Catálogo a 1200 × 760: «Ver entradas» queda cortado y hay un hueco de 95 px arriba | **cerrado 30/11 (`6261e43`):** «Ver entradas» en y = 616–657; la vista termina en 677 |
 | T-87 | Codex | **P2.** Pago: la vista no ocupa el ancho; queda una barra de desplazamiento en el medio | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-88 | Codex | **P2.** Armador: el desglose esconde el cargo por servicio detrás de una segunda barra | **fuera del congelamiento (JC, 30/11):** queda como mejora futura |
 | T-89 | Codex | **P3.** Al cambiar el tamaño de la ventana, el nombre del usuario queda pintado dos veces | abierto (30/11) |
@@ -137,14 +137,20 @@ solo cuando el ticket es una prueba manual, un dato o el Word, que no puede hace
 | T-100 | Codex | **P3.** CP-392: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 | T-101 | Codex | **P3.** CP-393: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
 | T-102 | Codex | **P3.** CP-371: arrastra el local de CP-391 | **cerrado 30/11:** `f066baa`, la batería lo pasa |
-| T-103 | Codex | **P1.** Cancelar el pago dice «La reserva se liberó» y no la libera: el cupo queda tomado hasta que vence. Salir por el menú, igual | abierto (30/11, `f73472b`) |
-| T-104 | Codex | **P1.** Después de cancelar el pago, el armador queda con «Reservando…» deshabilitado y no se puede reintentar | abierto (30/11, `f73472b`) |
-| T-105 | Codex | **P1.** Esc en «Crear cuenta» recién abierta cierra toda la aplicación, con la vista web y con el respaldo | abierto (30/11, `f73472b`) |
-| T-106 | Codex | **P1.** Al abrir varias vistas el foco queda en un control WinForms tapado: en Control de ingreso se pierde el escaneo, en Pago lo que se teclea | abierto (30/11, `f73472b`) |
-| T-107 | Codex | **P2.** Agregar evento, Agregar sector y Registrar local: rectángulos blancos detrás de los rótulos sobre el fondo gris | abierto (30/11, `f73472b`) |
+| T-103 | Codex | **P1.** Cancelar el pago dice «La reserva se liberó» y no la libera: el cupo queda tomado hasta que vence. Salir por el menú, igual | **cerrado 30/11 (`6261e43`):** 1 → 0 en la base con Esc, Cancelar pago, Inicio, Mis entradas, Eventos disponibles, Cerrar sesión y la X |
+| T-104 | Codex | **P1.** Después de cancelar el pago, el armador queda con «Reservando…» deshabilitado y no se puede reintentar | **cerrado 30/11 (`6261e43`):** «Continuar al pago» habilitado tras Esc y Cancelar; la compra siguiente queda Confirmada |
+| T-105 | Codex | **P1.** Esc en «Crear cuenta» recién abierta cierra toda la aplicación, con la vista web y con el respaldo | **cerrado 30/11 (`6261e43`):** Esc vuelve a la bienvenida o al acceso, con la vista web y sin las DLL |
+| T-106 | Codex | **P1.** Al abrir varias vistas el foco queda en un control WinForms tapado: en Control de ingreso se pierde el escaneo, en Pago lo que se teclea | **cerrado 30/11 (`6261e43`):** Pago y Control de ingreso reciben lo tecleado sin tocar nada; varios escaneos seguidos. Queda T-113 |
+| T-107 | Codex | **P2.** Agregar evento, Agregar sector y Registrar local: rectángulos blancos detrás de los rótulos sobre el fondo gris | **cerrado 30/11 (`6261e43`):** las tres ventanas, sin rectángulos |
 | T-108 | Codex | **P3.** Los botones del diálogo propio salen con el borde de abajo cortado | abierto (30/11, `f73472b`) |
 | T-109 | Codex | **P3.** Detalles: título «Registrar evento», avisos que tapan campos o duran menos de 3 s, aviso de error en verde, tarjeta que no elige al tocar su cuerpo, CP-403 y CP-404 sin la forma pedida | abierto (30/11, `f73472b`) |
 | T-110 | Codex | **P2.** En un clon limpio, la batería apunta por defecto a la instancia de Máximo: borra y recrea su `BddEventAura_Pruebas` si la alcanza | abierto (30/11). Por `tools/Proyecto.ps1` ya no pasa; falta la guarda en `BaseDePrueba` |
+| T-111 | Codex | **P2.** La X de «Mi cuenta» desde cualquier sección que no sea Inicio deja el proceso vivo, sin ninguna ventana | abierto (30/11). Ya pasaba en `f73472b` |
+| T-112 | Codex | **P2.** Dos Esc en el Pago cierran la sesión sin preguntar y se pierde el paquete: el foco vuelve a «Inicio», y ahí Esc es «Cerrar sesión» | abierto (30/11). Ya pasaba en `f73472b` |
+| T-113 | Codex | **P2.** Control de ingreso: después de tocar «Registrar ingreso» con el mouse, el escaneo siguiente se pierde | abierto (30/11, resto de T-106) |
+| T-114 | Codex | **P1.** Evento agotado: desde las tarjetas no se llega a la lista de espera (RF-10). La ficha web deshabilita «Armar paquete»; solo se llega por «Ver como tabla» → Comprar | abierto (30/11). Entró con `b47f824` (27/11) |
+| T-115 | Codex | **P2.** Solicitar ser Organizador: rectángulos blancos detrás de los rótulos, como T-107, y «DATOS DEL LOCA» cortado | abierto (30/11) |
+| T-116 | Codex | **P3.** Ficha: aparece una barra horizontal al elegir un sector o con un aviso arriba; restos de dibujo a la izquierda de Mis entradas y de la revisión después de un diálogo o un aviso | abierto (30/11) |
 
 ---
 
@@ -296,7 +302,45 @@ Capturas: `t107-*.png`.
   local (`.`, `(local)`, `localhost`, `(localdb)`, el nombre del equipo) y la variable no lo pide. Cubre a `vstest` directo y a los once
   `Pruebas/*.ps1` que copian `Pruebas.dll.config`. El `App.config` no se toca (regla de `CLAUDE.md`).
 
-**Lo que sigue abierto de antes:** T-83 (títulos cortados), T-84, T-86 (catálogo, «Ver entradas» cortado), T-87, T-88.
+### Tercera verificación del 30/11, sobre `6261e43`
+
+Clon limpio en `C:\EA
+1`, teclas y clics reales, base `BddEventAura_T56_Demostracion`. Batería 407/407. Evidencia:
+`docs/verificaciones/verificacion-2026-11-30-c/`. «Abrir carpeta» abre el Explorador en la carpeta de los tickets (EA-000335, Confirmada).
+
+**T-80 · P1, parcial · Mis locales.** Recién abierta, Esc no hace nada, ni la segunda vez (`t80-mis-locales-esc.png`). En `f73472b` cerraba.
+- **Causa:** el foco ahora entra en la vista, y `localesWeb.Escape` llama a `ProcessCmdKey` (`frmMisLocales.cs:44`), que solo
+  cierra si **no** hay `CancelButton`. Con `CancelButton`, WinForms lo resuelve en `ProcessDialogKey`, y nadie lo llama. La misma línea está en
+  `frmHistorialCliente.cs:40`, `FrmCompraCliente.cs:117`, `frmEventosCliente.cs:42`, `frmReportes.cs:47` y `frmAuditoria.cs:34`. Medido sin efecto en
+  Mis locales, Mis entradas y armador; los otros tres no los probé con el foco en la vista.
+- **Cambio mínimo:** en `FormularioEventAura`, un método que haga `(CancelButton as Button)?.PerformClick()` o `Close()`, y las seis líneas a él.
+- **Prueba que falta:** sumar `frmMisLocales`/`localesWeb` a las filas de CP-404.
+
+**T-111 · P2 · Proceso sin ventanas.** «Mi cuenta» → Eventos disponibles, ficha, armador, Pago, Mis entradas o Mi suscripción → X: la ventana se va y el
+proceso sigue, 28 s después de cerrarla. Desde Inicio termina bien. **Mi verificación de T-52 solo lo había probado desde Inicio.**
+- **Causa:** `DebeTerminarAplicacion` (`FormularioEventAura.cs:196`) cuenta las páginas embebidas, que están en `OpenForms` y siguen visibles.
+- **Cambio mínimo:** `f.TopLevel` en el filtro. Cada cierre así deja un Visual.exe y su WebView2 en memoria.
+
+**T-112 · P2 · Esc cierra la sesión.** Pago → Esc (cancela y vuelve al armador; el foco va al botón «Inicio» del menú) → Esc: queda en el acceso, con el paquete
+perdido. Con los dos Esc seguidos, igual. También recién entrado en Mi cuenta.
+- **Cambio mínimo:** al volver del Pago, `EnfocarVista()` en el armador; y que «Mi cuenta» no tome «Cerrar sesión» como `CancelButton`, o pregunte.
+
+**T-113 · P2 · Escaneo después de un clic.** Escribir un código, tocar «Registrar ingreso» con el mouse (registra) y escanear: EA-HOY-1-08 no
+quedó registrado. El foco pasa al documento, porque `volverAlCodigo` (`gestion.js:73`) solo lo devuelve si estaba en el campo.
+- **Cambio mínimo:** devolverlo siempre después de un resultado de ingreso.
+
+**T-114 · P1 · Lista de espera.** Eventos disponibles → Clásico Rosarino (Agotado) → Ver entradas: los tres sectores y «Armar paquete» están deshabilitados y
+no hay nada que ofrezca la lista (`t114-agotado.png`). El ofrecimiento está en el armador, al que solo se llega con «Ver como tabla» → «Comprar»
+(`t114-por-tabla.png`). Por ahí anotarse funciona: Paula, con suscripción, quedó en la posición 1.
+- **Causa:** `puedeComprar = sectores.Any(s => s.disponibles > 0)` (`FichaEvento.cs:74`). En la ficha nativa nadie deshabilitaba ese botón. Está después de `muestra-1`.
+- **Cambio mínimo:** con todo agotado, habilitar el botón con el texto «Ver lista de espera» y el mismo mensaje.
+- **Prueba que falta:** tarjeta agotada → ficha → armador → «Anotarme», y la fila en la base.
+- **Fuera de la lista que JC fijó para el congelamiento:** decide JC. Recomiendo que entre: es un requerimiento, y son dos líneas.
+
+**Pruebas nuevas contra el producto de `5f94024`:** fallan las diez (CP-404 ×4, CP-405 ×2, CP-406 ×2, CP-160 y CP-357), cada una por su defecto
+(`pruebas-nuevas-sobre-producto-viejo.log`). Detectan lo que tenían que detectar.
+
+**Lo que sigue abierto de antes:** T-83, T-84, T-87 y T-88, como mejoras futuras (JC, 30/11).
 
 **T-76, Administrador** (`carga-adm.csv`, tres vueltas, hasta el final): Reportes globales 240–267 ms, Auditoría 193–200,
 Eventos en revisión 142–145, Crear administrador 75–86 y Solicitudes 56–83. Sin negro: el 36 % de Crear administrador es un solo

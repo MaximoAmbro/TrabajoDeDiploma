@@ -1,32 +1,27 @@
-# Congelamiento del código: 01/12/2026
+# Congelamiento del código: 01/12/2026, corrido al 03/12/2026
 
 Lista para mirar el **30/11**. Cada renglón se contesta con **sí** o **no**, sin interpretar. Se congela
 el 01/12 solo si los quince dicen sí. Con un solo no, no se congela, y JC decide qué hacer.
 
 Escrita por Claude Code el 26/11 a pedido de JC. Los tickets están en `docs/TICKETS.md`.
 
-## Estado al 30/11, mediodía
+## Estado al 30/11, 22:40
 
-Claude Code, sobre `f73472b`, ejecutando la aplicación desde un clon limpio. **No se congela: 11 sí y 4 no** (renglones 2,
-10, 11 y 12). Son quince renglones: 12 numerados y tres con letra.
-
-**Lo que más pesa no está en la lista. P0: ninguno. P1 abiertos: cinco.**
+Claude Code, sobre `6261e43`, ejecutando la aplicación desde un clon limpio. **No se congela: 13 sí y 2 no** (renglones 11 y 12).
+Son quince renglones: 12 numerados y tres con letra. **Batería: 407 de 407. P0: ninguno. P1 abiertos: dos.** `muestra-2` no se creó.
+Los renglones 3, 4, 6, 6a, 6b y 6c no se repitieron: valen con la fecha que dice cada uno.
 
 | Ticket | Qué |
 |---|---|
-| T-103 | Cancelar el pago no libera la reserva, aunque lo dice |
-| T-104 | Al volver del pago, el armador queda en «Reservando…» |
-| T-105 | Esc en «Crear cuenta» recién abierta cierra la aplicación |
-| T-106 | El foco inicial queda tapado: el control de ingreso pierde escaneos |
-| T-80 | Esc no responde recién abiertas cuatro ventanas (misma causa que T-106) |
+| T-80 | Esc no responde en Mis locales recién abierta: regresión de `30289d6`, en la misma tanda que arregló las otras cuatro |
+| T-114 | Desde las tarjetas no se llega a la lista de espera de un evento agotado (RF-10). Encontrado al tomar las capturas |
 
-T-78, T-79, T-81 y T-82 cerraron. `git status` está limpio en `Visual/`, `Repo/`, `Datos/` y `Pruebas/`.
+T-103, T-104, T-105, T-106, T-107 y T-86 cerraron. P2 nuevos: T-110 a T-113 y T-115.
 
-**Extensión:** JC la evalúa con este estado. Los cinco P1 son de tres causas (cierre de la página de Pago, foco de la vista y Esc de la
-cuenta nueva) y cambian tres o cuatro archivos. Después hay que repetir la batería y el recorrido del Pago y del ingreso.
+**Decisiones de JC (30/11):** el congelamiento pasa al **03/12** y entran solo T-103 a T-107, T-80 y T-86. T-83, T-84, T-87 y T-88 quedan como mejoras futuras.
+T-05 se cierra sin más cambios. De T-29 se hacen B-2 y B-3 (Codex). 144 DPI: no verificado hasta que JC lo haga (`docs/PROCEDIMIENTO-150.md`).
 
-**Decisiones de JC que faltan:** T-29 (B-2 y B-3) y la declaración de T-02 (144 DPI). De T-05, JC dejó afuera el tercio libre;
-falta decir qué puntos medidos y fallidos entran.
+**Falta decidir:** T-02 y si T-114 entra, que no estaba en la lista. Recomiendo que entre. T-111 a T-113 son de una línea cada uno y tampoco están en la lista.
 
 ## Las quince condiciones
 
@@ -35,8 +30,8 @@ leyendo el código ni el reporte de Codex. Se usa el método de `docs/VERIFICACI
 
 | # | Ticket | Se mira así | ¿Sí? |
 |---|---|---|---|
-| 1 | T-26 | Como Paula, desde «Mi cuenta» sin agrandar la ventana: Eventos disponibles → Ver entradas (Duki) → Armar paquete → Continuar al pago → Pagar. Termina con la compra **Confirmada** en la base. **Sí**, con «Muestra de cine rosarino»: EA-000329, Confirmada, con su PDF (`f73472b`) |
-| 2 | T-26 | En esa ventana de 1200 × 760 se ven **enteros**: las tarjetas del catálogo con «Volver» y «Ver como tabla», «Armar paquete» en la ficha, y el total y «Continuar al pago» en el armador. **No.** Sí: «Armar paquete» con 1 a 4 sectores (T-81), el total y «Continuar al pago». **No:** «Ver entradas» queda cortado por el borde del catálogo (T-86) |
+| 1 | T-26 | Como Paula, desde «Mi cuenta» sin agrandar la ventana: Eventos disponibles → Ver entradas (Duki) → Armar paquete → Continuar al pago → Pagar. Termina con la compra **Confirmada** en la base. **Sí**, con «Muestra de cine rosarino»: EA-000335, Confirmada, con su PDF (`6261e43`) |
+| 2 | T-26 | En esa ventana de 1200 × 760 se ven **enteros**: las tarjetas del catálogo con «Volver» y «Ver como tabla», «Armar paquete» en la ficha, y el total y «Continuar al pago» en el armador. **Sí:** «Ver entradas» termina en y = 657 y la vista en 677 (T-86); «Armar paquete», el total y «Continuar al pago», a la vista (`6261e43`) |
 | 3 | T-22 | En una copia sin `itext*.dll`, «Exportar PDF» de Reportes **no** dice «Ocurrió un error inesperado», y `errores.log` no crece. **Sí**, ejecutado sin `itext*.dll`: dice qué falta y el registro crece 0 bytes (`f73472b`) |
 | 4 | T-36 | `frmReportes`, abierto, tiene `ClientSize.Height` de **790 o menos**. **Sí:** la ventana mide 759 px de alto en pantalla; el diseño, 720 (30/11) |
 | 5 | T-28 | En el historial web, con una compra de dos entradas, los dos renglones y «Devolver» se ven **juntos, sin desplazar**. **Sí:** dos entradas en y = 585 y 628 y «Devolver» en 662, de 799; un solo «Devolver» (`f73472b`) |
@@ -50,17 +45,17 @@ leyendo el código ni el reporte de Codex. Se usa el método de `docs/VERIFICACI
 | # | Ticket | Se mira así | ¿Sí? |
 |---|---|---|---|
 | 7 | T-31 | CP-359 **pasa**. **Sí**: pasa sola y en la batería del HEAD (30/11) |
-| 8 | T-06 | Hay un registro de batería completa en `TestResults/` que cumple tres cosas: **cero fallas**, el hash anotado es igual a `git rev-parse HEAD`, y se corrió después del último commit que toca `Visual/`, `Repo/`, `Datos/` o `Pruebas/`. **Sí, con una salvedad:** 403 de 403 sobre `f73472b` en un clon limpio; el registro está en `docs/verificaciones/verificacion-2026-11-30-b/`, y el de Codex, en `TestResults/codex-f73472b.log`. Los commits posteriores son solo de `docs/` |
-| 9 | — | Cada prueba nueva desde el 24/11 tiene su fila en `docs/04-casos-prueba.md`, y ningún `CP-xx` se repite en los `[TestMethod]`. **Sí** sobre `f73472b`: CP-403 y CP-404 registradas, sin números repetidos |
+| 8 | T-06 | Hay un registro de batería completa en `TestResults/` que cumple tres cosas: **cero fallas**, el hash anotado es igual a `git rev-parse HEAD`, y se corrió después del último commit que toca `Visual/`, `Repo/`, `Datos/` o `Pruebas/`. **Sí:** 407 de 407 sobre `6261e43`, en un clon limpio y contra `.\SQLEXPRESS`; registro en `docs/verificaciones/verificacion-2026-11-30-c/`. Los commits posteriores son de `docs/`, `tools/` y `README.md` |
+| 9 | — | Cada prueba nueva desde el 24/11 tiene su fila en `docs/04-casos-prueba.md`, y ningún `CP-xx` se repite en los `[TestMethod]`. **Sí** sobre `6261e43`: CP-404 reescrita, CP-405 y CP-406 registradas, sin números repetidos |
 
 **C. Decisiones de JC, anotadas en `docs/TICKETS.md`.** Cuando la decisión es hacer algo, ese algo cuenta
 recién cuando está hecho y comprobado como en A.
 
 | # | Ticket | Se mira así | ¿Sí? |
 |---|---|---|---|
-| 10 | T-05 | Codex entregó la lista de puntos, JC decidió cuáles entran, y los que entran están hechos. **No:** JC dejó afuera el tercio libre (30/11); falta confirmar que los otros dos puntos están hechos |
-| 11 | T-37 y T-29 | Está anotado: si el alta y la recuperación avisan sin la vista web, y si los cuatro hallazgos de T-29 entran. Si entran, están hechos. **No:** T-37 hecho y verificado; de T-29 quedan B-2 y B-3 sin decidir |
-| 12 | T-02 | O bien `CapturarReforma.ps1` tiene el parámetro del respaldo y se corrió a 144 DPI, o bien JC anotó que los dos quedan declarados como no hechos. **No:** el parámetro existe (`-Respaldo`; el «sin parámetro» anterior era un error mío); falta que JC declare 144 DPI |
+| 10 | T-05 | Codex entregó la lista de puntos, JC decidió cuáles entran, y los que entran están hechos. **Sí:** JC lo cerró el 30/11 sin más cambios |
+| 11 | T-37 y T-29 | Está anotado: si el alta y la recuperación avisan sin la vista web, y si los cuatro hallazgos de T-29 entran. Si entran, están hechos. **No:** T-37 hecho. De T-29, JC decidió hacer B-2 y B-3; faltan en `gestion.css` (Codex) |
+| 12 | T-02 | O bien `CapturarReforma.ps1` tiene el parámetro del respaldo y se corrió a 144 DPI, o bien JC anotó que los dos quedan declarados como no hechos. **No:** 144 DPI está declarado «no verificado» hasta que JC lo haga; T-02 sigue pendiente de su decisión |
 
 **Y además**, que no es una condición más: `git status` muestra limpias `Visual/`, `Repo/`, `Datos/` y
 `Pruebas/`, salvo los dos `App.config` protegidos. Si no, el hash del renglón 8 no es el código que se entrega.

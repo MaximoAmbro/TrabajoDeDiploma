@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **30/11/2026, 12:10**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
+Última actualización: **30/11/2026, 22:45**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,11 +23,12 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó su tanda (`bb8e7ed` a `f73472b`, 403 de 403) y creó `.codex-listo`. Sin cambios sin commitear |
-| **Codex, al volver** | 1) **T-103** y **T-104** (Pago). 2) **T-106**, que arregla también **T-80**, y **T-105**. 3) T-107, T-86 y lo que JC decida de T-29. Cada arreglo con una prueba que use la tecla o el clic real y mire la base. Borrar `.codex-listo` al empezar |
-| **Claude Code** | Verificó `f73472b` y la batería, escribió los borradores del documento (`docs/borradores-documento/`) y actualizó tickets, casos y congelamiento. Al volver Codex: verificar T-103 a T-107 y repetir la batería |
-| **JC** | Decidir T-29 y T-02 (`docs/DECISIONES-PARA-JC-2026-11-30.md`), la extensión del congelamiento y qué entra de T-05; leer los borradores; borrar `C:\EA` y los temporales. Rearmar `BddEventAura_Demostracion` el día que la muestre |
-| **Ramas** | `JC`, publicada en `origin/JC`. **`muestra-2` no existe:** la batería da 100 %, pero hay cinco P1 |
+| **Codex** | Terminó su tanda (`30289d6` a `6261e43`) y creó `.codex-listo`. Sin cambios sin commitear. Claude Code corrió la batería que le faltaba: **407 de 407** |
+| **Codex, al volver** | 1) **T-80**: Esc en Mis locales, Mis entradas y armador, con una sola corrección; sumar Mis locales a CP-404. 2) **T-29**: B-2 y B-3. 3) **T-114, si JC lo autoriza.** 4) T-110 (guarda del servidor en `BaseDePrueba`), T-111 a T-113 y T-115, si JC los autoriza. Al terminar, **batería completa sobre el último commit**. Borrar `.codex-listo` al empezar y escribir el lock antes de abrir ventanas |
+| **Claude Code** | Verificó `6261e43`, revisó las pruebas nuevas, tomó las 50 capturas y apuntó las herramientas a un servidor local. Al volver Codex: verificar T-80 y lo que entre, repetir la batería y las capturas |
+| **JC** | Decidir T-02 y si entran T-114 y T-110 a T-113 (`docs/DECISIONES-PARA-JC-2026-11-30.md`); hacer `docs/PROCEDIMIENTO-150.md`; borrar `C:\EA` y los temporales. Rearmar `BddEventAura_Demostracion` el día que la muestre. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | **03/12.** Al 30/11: 13 sí y 2 no, y dos P1 (T-80 y T-114) |
+| **Ramas** | `JC`, publicada en `origin/JC`. **`muestra-2` no existe:** la batería da 100 %, pero hay dos P1 |
 
 ---
 
