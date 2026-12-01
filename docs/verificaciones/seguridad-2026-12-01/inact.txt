@@ -1,0 +1,12 @@
+﻿arranca 12:39:24
+plata@eventaura.com: a los 115 s; aviso:   [Text] Tu sesión se cerrará por inactividad dentro de 30 segundos. Usá la pantalla para continuar.; proceso terminado=True; ventanas: 
+  log: 2026-12-01T12:41:41.2474384-03:00 [origen: última ventana / menú] Application.ApplicationExit; última ventana=frmMenuCliente (Mi cuenta); CloseReason=UserClosing
+  log: 2026-12-01T12:41:41.2474384-03:00 [origen: fin de proceso posterior al cierre ordenado] AppDomain.ProcessExit; última ventana=frmMenuCliente (Mi cuenta); CloseReason=UserClosing; ExitCode=0
+organizador@eventaura.com: a los 152 s; aviso:   [Text] Tu sesión se cerrará por inactividad dentro de 30 segundos. Usá la pantalla para continuar.; proceso terminado=False; ventanas: Organizador
+  texto: 
+  campos: 
+  log: 2026-12-01T12:41:41.2474384-03:00 [origen: fin de proceso posterior al cierre ordenado] AppDomain.ProcessExit; última ventana=frmMenuCliente (Mi cuenta); CloseReason=UserClosing; ExitCode=0
+admin@eventaura.com: a los 152 s; aviso:   [Text] Tu sesión se cerrará por inactividad dentro de 30 segundos. Usá la pantalla para continuar.; proceso terminado=False; ventanas: Administración de plataforma
+  texto: 
+  campos: 
+termina 12:47:34

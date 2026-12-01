@@ -1,0 +1,24 @@
+﻿
+### sesion plata@eventaura.com (Cliente)
+   total 2,19; precio real del sector 25000,00
+   confirmada=True; en la base: Confirmada, QR emitidos 2
+PASA   1. entradas a $ 1 (Precio cambiado en el paquete), pagadas
+   nivel real Plata
+   descuento aplicado 0,075
+PASA   2. nivel Oro puesto a mano en el Cliente
+   servicios 0 total 27312,50
+PASA   3. servicio a $ 0
+   total 60087,50, entradas 3
+PASA   4. cantidad negativa escondida (3 y -2 de otro sector)
+rechaza 5. mismo sector en dos renglones, 4 y 4 (tope 6) -> RN-12: Se pueden comprar como máximo 6 entradas por operación.
+   total -109,25
+PASA   6. precio negativo
+   confirmada=True
+PASA   7. pagar con el evento suspendido despues de reservar
+rechaza 8. repetir el pago de una compra confirmada -> InvalidOperationException: La compra ya no está pendiente de pago.
+PASA   9. tarjeta que no pasa Luhn (4111111111111112)
+   Pagos: columnas = ID int, ID_Compra int, FechaPago datetime, Estado varchar, Ultimos4 char, Token varchar, Motivo varchar
+   Pagos con 13 o mas digitos seguidos = 0
+   ultimo pago = 1111 / tok_sim_ee... / Aprobado
+
+rechazadas 2  PASAN 7

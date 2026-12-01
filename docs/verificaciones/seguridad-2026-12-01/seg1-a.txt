@@ -1,0 +1,27 @@
+﻿arranca 12:01:37
+--- reenvio en el alta, mail NUEVO
+1.a respuesta:   [Text] Unos minutos, y un código para confirmar que el correo es tuyo.   [Text] Los códigos llegan por un canal simulado, fuera de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para c
+boton: Reenviar código
+tras reenviar:   [Text] Unos minutos, y un código para confirmar que el correo es tuyo.   [Text] Los códigos llegan por un canal simulado, fuera de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.   [Text] Código de verificación   [Edit] Código de verificación   [Text] Podés pedir otro código en 27 s.   [Button] Reenviar código
+--- reenvio en el alta, mail EXISTENTE (oro@)
+intentos fallidos antes: 0
+1.a respuesta:   [Text] Unos minutos, y un código para confirmar que el correo es tuyo.   [Text] Los códigos llegan por un canal simulado, fuera de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para c
+boton: Reenviar código
+tras reenviar:   [Text] Unos minutos, y un código para confirmar que el correo es tuyo.   [Text] Los códigos llegan por un canal simulado, fuera de EventAura.   [Text] Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.   [Text] Código de verificación   [Edit] Código de verificación   [Text] Mail o contraseña incorrectos.
+intentos fallidos despues: 1
+--- autocompletado en el acceso
+ventanas de WebView: Chrome_WidgetWin_1 974x1039; Chrome_WidgetWin_1 1936x1048
+sugerencias con mail: 0: 
+sin foto: ESCRITORIO: la captura tendria una ventana de msedgewebview2 en 1001,512
+--- inactividad trabajando dentro de la vista web
+  0 s: Mi cuenta 
+  10 s: Mi cuenta 
+  20 s: Mi cuenta 
+  29 s: Mi cuenta 
+  39 s: Mi cuenta 
+FALLO inactividad trabajando dentro de la vista web: Excepción al llamar a "Traer" con los argumentos "1": "ESCRITORIO: actividad ajena desde el ultimo envio" / ESCRITORIO: actividad ajena desde el ultimo envio l.21
+PARO: Excepción al llamar a "Traer" con los argumentos "1": "ESCRITORIO: actividad ajena desde el ultimo envio" / ESCRITORIO: actividad ajena desde el ultimo envio en 21
+desborde quitado
+
+rechazadas 0  PASAN 0
+termina 12:05:38

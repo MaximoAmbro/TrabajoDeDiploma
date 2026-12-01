@@ -1,0 +1,28 @@
+﻿
+### sesion admin@eventaura.com (Administrador)
+   0 renglones: CREAR ADMINISTRADOR
+   0 renglones: consultar auditoria
+   0 renglones: ejecutar un reporte
+   0 renglones: cambio de contrasena, la actual mala [RN-04]
+   1 renglones: cambio de contrasena correcto -> Cambio de contraseña / Correcto
+   0 renglones: cerrar sesion
+
+### sesion plata@eventaura.com (Cliente)
+   0 renglones: cliente intenta aprobar un evento [RN-34]
+   0 renglones: cliente intenta leer una compra ajena [RN-41]
+   0 renglones: cliente intenta crear un administrador [RN-34]
+   0 renglones: cliente intenta leer la auditoria [RN-45]
+   0 renglones: contratar suscripcion
+   0 renglones: cancelar suscripcion
+
+### sesion organizador@eventaura.com (Organizador)
+   0 renglones: QR inexistente en la puerta
+   0 renglones: QR ya usado en la puerta
+   0 renglones: registrar local
+   API publica: System.Collections.Generic.List`1[Negocio.RegistroAuditoria] Consultar(System.DateTime, System.DateTime, System.String)
+   triggers en Auditoria = 0
+   con la cuenta de conexion de la aplicacion = 1 fila modificada y 1 borrada (revertido)
+   rol de esa cuenta = sysadmin db_owner
+   hashes o claves en la auditoria = 0
+
+rechazadas 0  PASAN 0

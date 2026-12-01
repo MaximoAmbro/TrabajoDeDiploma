@@ -1,0 +1,8 @@
+Web Data de WebView2, 01/12/2026. Valores no transcriptos: solo campo y cantidad.
+autofill campo=apellido valores=4
+autofill campo=mail valores=13
+autofill campo=nombre valores=5
+credit_cards filas=0
+masked_credit_cards filas=0
+autofill_profiles: no existe
+addresses filas=0

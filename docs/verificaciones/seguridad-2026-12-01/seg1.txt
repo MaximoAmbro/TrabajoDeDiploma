@@ -1,0 +1,43 @@
+﻿arranca 12:08:38
+--- autocompletado en el acceso
+ventanas emergentes de WebView2: 0
+--- inactividad trabajando dentro de la vista web
+  0 s: Mi cuenta 
+  10 s: Mi cuenta 
+  20 s: Mi cuenta 
+  29 s: Mi cuenta 
+  39 s: Mi cuenta 
+  49 s: Mi cuenta 
+  59 s: Mi cuenta 
+  68 s: Mi cuenta 
+  78 s: Mi cuenta 
+  88 s: Mi cuenta   [Text] Tu sesión se cerrará por inactividad dentro de 30 segundos. Usá la pantalla para continuar.
+  98 s: Mi cuenta 
+  108 s: Mi cuenta 
+  117 s: Mi cuenta False
+FALLO inactividad trabajando dentro de la vista web: No se puede convertir el argumento "h", con el valor: "", para "Traer", al tipo "System.IntPtr": "No se puede convertir a NULL el tipo "System.IntPtr"." / No se puede convertir a NULL el tipo "System.IntPtr". l.21
+--- restaurar parametros
+60
+15
+--- panel del Administrador con el desborde de capacidad
+
+### sesion organizador@eventaura.com (Organizador)
+desborde puesto
+
+rechazadas 0  PASAN 0
+panel: 
+reportes:   [ComboBox] RPT-01 · Ventas por evento
+--- solicitud con imagen rota
+items: 0
+pantalla:   [Text] Responsable: Bruno Bronce
+CUIT: 20000000044
+Teléfono: +5493410000101
+Local: Espacio Ribera
+Dirección: Bv. Oroño 1450, Rosario
+Capacidad: 150
+CBU / alias: espacio.ribera.demo
+Documentación adjunta: imagen validada.
+desborde quitado
+
+rechazadas 0  PASAN 0
+termina 12:12:02

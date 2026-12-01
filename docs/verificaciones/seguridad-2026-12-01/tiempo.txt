@@ -1,0 +1,32 @@
+﻿   Seguridad.Hash = mediana 565 ms (min 525, max 601, n=7)
+   login, mail inexistente = mediana 692 ms (min 599, max 770, n=8)
+   login, mail existente y clave mala = mediana 666 ms (min 581, max 773, n=8)
+   login, cuenta bloqueada = mediana 550 ms (min 537, max 622, n=8)
+   recuperacion, inexistente = mediana 1010 ms (min 1006, max 1011, n=5)
+   recuperacion, existente = mediana 1009 ms (min 1006, max 1013, n=5)
+   alta, mail nuevo = mediana 1006 ms (min 1001, max 1014, n=6)
+   alta, mail existente = mediana 1008 ms (min 1001, max 1013, n=6)
+   login malo noexiste@x.com EXC RN-04: Mail o contraseña incorrectos.
+   login malo oro@eventaura.com EXC RN-04: Mail o contraseña incorrectos.
+   intento malo 1 EXC RN-04: Mail o contraseña incorrectos.
+   intento malo 2 EXC RN-04: Mail o contraseña incorrectos.
+   intento malo 3 EXC RN-04: Mail o contraseña incorrectos.
+   intento malo 4 EXC RN-04: Mail o contraseña incorrectos.
+   intento malo 5 EXC RN-04: Mail o contraseña incorrectos.
+   intento malo 6 EXC RN-04: Mail o contraseña incorrectos.
+   bloqueada, con la clave BUENA EXC RN-04: Mail o contraseña incorrectos.
+   minutos de bloqueo = 15
+   cuentas sin PBKDF2 = 0
+   iteraciones = 310000
+   cuentas con el hash y la sal de otra = 69
+   clave «Cliente123» = ACEPTADA, puntaje 4
+   clave «Admin1234» = ACEPTADA, puntaje 4
+   clave «Password1» = ACEPTADA, puntaje 4
+   clave «Abcdefg1» = ACEPTADA, puntaje 4
+   clave «12345678a» EXC RN-47: La contraseña no alcanza la fortaleza mínima. Sumá variedad de mayúsculas, minúsculas, números o símbolos.
+   clave «aaaaaaa1» EXC RN-47: La contraseña no alcanza la fortaleza mínima. Sumá variedad de mayúsculas, minúsculas, números o símbolos.
+   clave «Aaaaaaa1» = ACEPTADA, puntaje 4
+   clave «Eventaura1» = ACEPTADA, puntaje 4
+   clave «Rosario#Demo2026» = ACEPTADA, puntaje 5
+
+rechazadas 0  PASAN 0

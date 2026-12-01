@@ -1,0 +1,212 @@
+﻿### sin sesion
+rechaza ver compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza entradas con QR ajenas -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza pagos ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza seguros ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza historial ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza confirmar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza liberar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reembolsar entrada ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza iniciar compra a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza suscripcion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza contratar para otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza cancelar la de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza TieneActiva de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza paquete a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza datos de otro cliente -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reevaluar nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza ascender nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza compras en ventana de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza inscribir a otro en espera -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza posicion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza avisos de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza codigo de telefono a otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza crear administrador -> RN-34: Esta operación es solo para el Administrador
+rechaza leer auditoria -> RN-45: Solo el Administrador puede consultar la auditoría.
+rechaza solicitudes pendientes -> RN-34: Esta operación es solo para el Administrador
+rechaza ver solicitud con CUIT y CBU -> RN-34: Esta operación es solo para el Administrador
+rechaza aprobar solicitud -> RN-34: Esta operación es solo para el Administrador
+rechaza rechazar solicitud -> RN-34: Esta operación es solo para el Administrador
+rechaza eventos en revision -> RN-34: Esta operación es solo para el Administrador
+rechaza aprobar primer evento -> RN-34: Esta operación es solo para el Administrador
+rechaza rechazar primer evento -> RN-34: Esta operación es solo para el Administrador
+rechaza crear evento en local ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza publicar ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza suspender ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza eliminar ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza preventa ajena -> RN-48: Esta operación es solo para el Organizador.
+rechaza portada ajena -> RN-48: Esta operación es solo para el Organizador.
+rechaza agregar sector ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza eliminar sector ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza ventas ajenas -> RN-48: Esta operación es solo para el Organizador.
+rechaza eventos de local ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza locales de otro -> RN-48: Esta operación es solo para el Organizador.
+rechaza registrar ingreso ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza contar ingresos ajenos -> RN-48: Esta operación es solo para el Organizador.
+rechaza lista de espera ajena (nombres y mails) -> RN-48: La lista de espera requiere perfil de Organizador o Administrador.
+rechaza reportes -> RN-34: Los reportes están disponibles para Administradores y Organizadores.
+rechaza registrar local -> RN-48: Esta operación es solo para el Organizador.
+rechaza ver evento en revision -> Exception: devuelve null
+rechaza sectores de evento en revision -> Exception: devuelve vacio
+
+### sesion plata@eventaura.com (Cliente)
+rechaza ver compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza entradas con QR ajenas -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza pagos ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza seguros ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza historial ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza confirmar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza liberar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reembolsar entrada ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza iniciar compra a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza suscripcion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza contratar para otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza cancelar la de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza TieneActiva de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza paquete a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza datos de otro cliente -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reevaluar nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza ascender nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza compras en ventana de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza inscribir a otro en espera -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza posicion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza avisos de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza codigo de telefono a otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza crear administrador -> RN-34: Esta operación es solo para el Administrador
+rechaza leer auditoria -> RN-45: Solo el Administrador puede consultar la auditoría.
+rechaza solicitudes pendientes -> RN-34: Esta operación es solo para el Administrador
+rechaza ver solicitud con CUIT y CBU -> RN-34: Esta operación es solo para el Administrador
+rechaza aprobar solicitud -> RN-34: Esta operación es solo para el Administrador
+rechaza rechazar solicitud -> RN-34: Esta operación es solo para el Administrador
+rechaza eventos en revision -> RN-34: Esta operación es solo para el Administrador
+rechaza aprobar primer evento -> RN-34: Esta operación es solo para el Administrador
+rechaza rechazar primer evento -> RN-34: Esta operación es solo para el Administrador
+rechaza crear evento en local ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza publicar ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza suspender ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza eliminar ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza preventa ajena -> RN-48: Esta operación es solo para el Organizador.
+rechaza portada ajena -> RN-48: Esta operación es solo para el Organizador.
+rechaza agregar sector ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza eliminar sector ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza ventas ajenas -> RN-48: Esta operación es solo para el Organizador.
+rechaza eventos de local ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza locales de otro -> RN-48: Esta operación es solo para el Organizador.
+rechaza registrar ingreso ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza contar ingresos ajenos -> RN-48: Esta operación es solo para el Organizador.
+rechaza lista de espera ajena (nombres y mails) -> RN-48: La lista de espera requiere perfil de Organizador o Administrador.
+rechaza reportes -> RN-34: Los reportes están disponibles para Administradores y Organizadores.
+rechaza registrar local -> RN-48: Esta operación es solo para el Organizador.
+rechaza ver evento en revision -> Exception: devuelve null
+rechaza sectores de evento en revision -> Exception: devuelve vacio
+
+### sesion organizador@eventaura.com (Organizador)
+rechaza ver compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza entradas con QR ajenas -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza pagos ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza seguros ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza historial ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza confirmar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza liberar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reembolsar entrada ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza iniciar compra a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza suscripcion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza contratar para otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza cancelar la de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza TieneActiva de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza paquete a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza datos de otro cliente -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reevaluar nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza ascender nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza compras en ventana de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza inscribir a otro en espera -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza posicion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza avisos de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza codigo de telefono a otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza crear administrador -> RN-34: Esta operación es solo para el Administrador
+rechaza leer auditoria -> RN-45: Solo el Administrador puede consultar la auditoría.
+rechaza solicitudes pendientes -> RN-34: Esta operación es solo para el Administrador
+rechaza ver solicitud con CUIT y CBU -> RN-34: Esta operación es solo para el Administrador
+rechaza aprobar solicitud -> RN-34: Esta operación es solo para el Administrador
+rechaza rechazar solicitud -> RN-34: Esta operación es solo para el Administrador
+rechaza eventos en revision -> RN-34: Esta operación es solo para el Administrador
+rechaza aprobar primer evento -> RN-34: Esta operación es solo para el Administrador
+rechaza rechazar primer evento -> RN-34: Esta operación es solo para el Administrador
+rechaza crear evento en local ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza publicar ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza suspender ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza eliminar ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza preventa ajena -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza portada ajena -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza agregar sector ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza eliminar sector ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza ventas ajenas -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza eventos de local ajeno -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza locales de otro -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza registrar ingreso ajeno -> RN-49: Solo podés controlar el ingreso de eventos de tus locales.
+rechaza contar ingresos ajenos -> RN-49: Solo podés controlar el ingreso de eventos de tus locales.
+rechaza lista de espera ajena (nombres y mails) -> RN-49: Solo podés consultar listas de espera de tus propios eventos.
+rechaza evento ajeno por id -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+rechaza local ajeno por id -> RN-49: Solo podés operar sobre los locales de tu cuenta.
+   RPT-01 con IdOrganizador borrado a mano: filas (propios 14 + total; de todos 41) = 15
+   RPT-02 de un evento ajeno: unidades en el total = 0
+   RPT-01 del organizador = 15 filas; ultima: TOTAL DEL PERÍODO | — | 219 | 5122000,00 | 23388,127853881278538812785388 | 2,6
+   RPT-02 del organizador = 6 filas; ultima: TOTAL | — | 219 | 5583000,00 | 100
+   RPT-03 del organizador = 4 filas; ultima: TOTAL | — | 0 | 0 |  | 
+   RPT-04 del organizador = 4 filas; ultima: TOTAL SUSCRIPTOS | 0 | 38 usuarios | 0 | 0,00
+   RPT-05 del organizador = 2 filas; ultima: TOTAL | — | 3 | 6 | 50
+PASA   el Organizador compra en su propio evento
+
+### sesion admin@eventaura.com (Administrador)
+rechaza ver compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza entradas con QR ajenas -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza pagos ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza seguros ajenos -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza historial ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza confirmar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza liberar compra ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reembolsar entrada ajena -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza iniciar compra a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza suscripcion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza contratar para otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza cancelar la de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza TieneActiva de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza paquete a nombre de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza datos de otro cliente -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza reevaluar nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza ascender nivel ajeno -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza compras en ventana de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza inscribir a otro en espera -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza posicion de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza avisos de otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza codigo de telefono a otro -> RN-41: Solo puede operar sobre los datos de tu propia cuenta.
+rechaza crear evento en local ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza publicar ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza suspender ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza eliminar ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza preventa ajena -> RN-48: Esta operación es solo para el Organizador.
+rechaza portada ajena -> RN-48: Esta operación es solo para el Organizador.
+rechaza agregar sector ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza eliminar sector ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza ventas ajenas -> RN-48: Esta operación es solo para el Organizador.
+rechaza eventos de local ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza locales de otro -> RN-48: Esta operación es solo para el Organizador.
+rechaza registrar ingreso ajeno -> RN-48: Esta operación es solo para el Organizador.
+rechaza contar ingresos ajenos -> RN-48: Esta operación es solo para el Organizador.
+PASA   lista de espera ajena (nombres y mails)
+   RPT-01 del administrador = 42 filas; ultima: TOTAL DEL PERÍODO | — | 980 | 22241500,00 | 22695,408163265306122448979592 | 4,9
+   RPT-02 del administrador = 6 filas; ultima: TOTAL | — | 980 | 24573500,00 | 100
+   RPT-03 del administrador = 4 filas; ultima: TOTAL | — | 0 | 0 |  | 
+   RPT-04 del administrador = 4 filas; ultima: TOTAL SUSCRIPTOS | 0 | 61 usuarios | 0 | 0,00
+   RPT-05 del administrador = 2 filas; ultima: TOTAL | — | 3 | 6 | 50
+PASA   el Administrador compra
+PASA   el Administrador contrata una suscripcion para si
+PASA   administrador degradado en la base, con la sesion abierta, lee la auditoria
+rechaza leer auditoria despues de cerrar sesion -> RN-45: Solo el Administrador puede consultar la auditoría.
+   UsuarioActual nulo = True
+
+### sesion admin@eventaura.com (Administrador)
+   DebeCerrarPorInactividad = True
+PASA   operar con la sesion vencida hace 45 min (solo Negocio)
+
+rechazadas 181  PASAN 6

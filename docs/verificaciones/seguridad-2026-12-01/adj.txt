@@ -1,0 +1,11 @@
+﻿
+### sesion seg464c87542@x.com (Cliente)
+   codigo de telefono SIN verificar el correo = si
+   EXE renombrado a .png EXC RN-52: Adjuntá una imagen PNG o JPEG válida, comprimida y de hasta 512 KB.
+   600 KB EXC RN-52: Adjuntá una imagen PNG o JPEG válida, comprimida y de hasta 512 KB.
+   todo junto = ACEPTADA, solicitud 5: sin correo verificado, CUIT 00000000000, alias «......», PNG roto de 11 bytes, capacidad 2147483647
+   segunda pendiente EXC RN-50: Ya tenés una solicitud de Organizador pendiente.
+   lo que hace la pantalla del Administrador con esa imagen EXC ArgumentException: El parámetro no es válido.
+   mail seg464c87542@x.com; la solicitud queda Pendiente para mirarla en pantalla
+
+rechazadas 0  PASAN 0

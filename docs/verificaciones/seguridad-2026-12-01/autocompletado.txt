@@ -1,0 +1,4 @@
+﻿arranca 14:12:11
+ventanas WebView2 sueltas: 0
+sobre la contraseña hay: proceso msedgewebview2 ControlType.Group «or***@eventaura.com»
+-- Catalogo

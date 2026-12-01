@@ -1,0 +1,18 @@
+﻿   codigo emitido = 6 digitos; en la base, 16 bytes de sal y 32 de hash
+rechaza codigo de verificacion usado para recuperar -> RN-44: El código no es válido o venció. Solicitá uno nuevo.
+rechaza verificacion usada dos veces -> RN-44: El código no es válido o venció. Solicitá uno nuevo.
+rechaza codigo anterior despues de pedir otro -> RN-44: El código no es válido o venció. Solicitá uno nuevo.
+rechaza el codigo BUENO tras 5 intentos malos -> RN-44: El código no es válido o venció. Solicitá uno nuevo.
+rechaza codigo vencido -> RN-44: El código no es válido o venció. Solicitá uno nuevo.
+   sin limite de reenvios: 12 codigos y 60 intentos en 45,5 s
+   despues de 60 fallos, un codigo nuevo sirve = si
+   rechazos en la auditoria = 69
+   CorreoVerificado=True
+PASA   sin sesion: mandar a atacante@x.com el codigo de otra cuenta y verificarla
+   bloqueo despues de recuperar = sin bloqueo
+rechaza entrar con la clave vieja -> RN-04: Mail o contraseña incorrectos.
+   clave nueva = True
+PASA   recuperar con la misma clave de antes
+   200.000 codigos: min 100004, max 999994, distintos 179133 (por azar, ~179336)
+
+rechazadas 6  PASAN 2

@@ -1,0 +1,3 @@
+﻿   24 logins malos en 6 hilos: contados = 4 / SIN BLOQUEO
+
+rechazadas 0  PASAN 0

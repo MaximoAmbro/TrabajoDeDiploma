@@ -1,0 +1,40 @@
+﻿   CBU/alias «0000000000000000000000» -> True
+   CBU/alias «00000000» -> True
+   CBU/alias «abcdef» -> True
+   CBU/alias «......» -> True
+   CBU/alias «------» -> True
+   CBU/alias «1234567890123456789012» -> False
+   CBU/alias «2850590940090418135201» -> True
+   CUIT «00000000000» = True
+   CUIT «30-00000000-7» = True
+   CUIT «20123456781» = False
+   CUIT «11111111111» = False
+   CUIT «30000000007» = True
+   CUIT «abc30000000007» = True
+   prefijos de CUIT inexistentes aceptados: 82 (00,01,02,03,04,05,06,08,09,10...)
+   alta con mail «xe946» = ACEPTADO
+   alta con mail «a b@cc0f6» = ACEPTADO
+   alta con mail «<b>seg04cccd903@x.com» = ACEPTADO
+   alta con mail «sega88d4f8a8@x.com\r\nBcc: y@y.com» = ACEPTADO
+   alta con mail «158 caracteres» EXC SqlException: String or binary data would be truncated in table 'BddEventAura_T56_Demostracion.dbo.Usuario', column 'Mail'. Truncated value: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm'.
+   alta con nombre vacio = ACEPTADO
+   alta con nombre de 500 EXC SqlException: String or binary data would be truncated in table 'BddEventAura_T56_Demostracion.dbo.Usuario', column 'Nombre'. Truncated value: 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn'.
+
+### sesion organizador@eventaura.com (Organizador)
+   evento en 2078 = ACEPTADO, fecha en base 2078-01-01 00:00:00
+   evento en 2200 = ACEPTADO, fecha en base 2200-01-01 00:00:00
+   evento ayer EXC RN-09: La fecha del evento debe ser futura.
+   evento con nombre de 400 EXC SqlException: String or binary data would be truncated in table 'BddEventAura_T56_Demostracion.dbo.Eventos', column 'Nombre'. Truncated value: 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'.
+   evento con inyeccion = ACEPTADO, fecha en base 2026-12-10 11:29:52
+   tablas Pagos = 1
+   evento con HTML = ACEPTADO, fecha en base 2026-12-10 11:29:52
+   sector a -1 EXC ArgumentException: La capacidad y el precio del sector no pueden ser negativos.
+   sector a 0 = ACEPTADO, en base 0,00
+   sector a 0,001 = ACEPTADO, en base 0,00
+   sector a 99999999 = ACEPTADO, en base 99999999,00
+   sector a 79228162514264337593543950335 EXC SqlException: Arithmetic overflow error converting numeric to data type numeric.
+   portada que no es imagen = ACEPTADO
+   desborde de capacidad = ACEPTADO: dos sectores de 2.000 millones en un local de 2147483647
+   busqueda: resultados con %, _, ' y [ = 0, 0, 0, 0 de 25
+
+rechazadas 0  PASAN 0

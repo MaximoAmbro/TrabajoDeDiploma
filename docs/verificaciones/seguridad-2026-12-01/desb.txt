@@ -1,0 +1,14 @@
+﻿
+### sesion organizador@eventaura.com (Organizador)
+   CapacidadTotal EXC OverflowException: La operación aritmética ha provocado un desbordamiento.
+   Publicar EXC OverflowException: La operación aritmética ha provocado un desbordamiento.
+
+### sesion admin@eventaura.com (Administrador)
+   RPT-01 global del Administrador EXC SqlException: Arithmetic overflow error converting expression to data type int.
+   RPT-02 global del Administrador = 6 filas
+   RPT-03 global del Administrador = 4 filas
+   RPT-04 global del Administrador = 4 filas
+   RPT-05 global del Administrador = 2 filas
+   borrado
+
+rechazadas 0  PASAN 0
