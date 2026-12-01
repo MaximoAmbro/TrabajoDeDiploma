@@ -745,10 +745,11 @@ namespace Pruebas
                     Esperar(() => GetForegroundWindow() == ventana.Handle, "El documento no tomó el primer plano.");
                     bool desdeNativo = false;
                     int reingresos = 0;
-                    for (int i = 0; i < 28 && reingresos < 2; i++)
+                    for (int i = 0; i < 52 && reingresos < 2; i++)
                     {
                         if (!panel.ContainsFocus) desdeNativo = true;
                         EnviarTeclaReal(0x09);
+                        Thread.Sleep(25);
                         Application.DoEvents();
                         string objetivo = auditoria ? "TABLE" : "BUTTON";
                         if (desdeNativo && Ejecutar(panel,
@@ -793,21 +794,12 @@ namespace Pruebas
                                 "La bienvenida no abrió el acceso.");
                             var acceso = Application.OpenForms.OfType<Visual.frmInicio>().Single(f =>
                                 f.Visible && ReferenceEquals(f.Retorno, bienvenida));
-                            ActivarVentana(acceso);
                             var accesoWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
                             Esperar(() => accesoWeb.Visible && accesoWeb.Preparado, "No cargó el acceso.");
-                            ActivarVentana(acceso);
-                            ClicWebReal(accesoWeb, "#mail");
-                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"mail\"", "Foco en correo.");
-                            foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
-                            Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#mail').value === " +
-                                Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail)) == "true", "El acceso debe recibir el correo.");
-                            ClicWebReal(accesoWeb, "#contrasena");
-                            Esperar(() => Ejecutar(accesoWeb, "document.activeElement.id") == "\"contrasena\"", "Foco en contraseña.");
-                            foreach (char c in "Cliente123") EnviarTeclaReal((short)c, unicode: true);
-                            Esperar(() => Ejecutar(accesoWeb, "document.querySelector('#contrasena').value === 'Cliente123'") == "true",
-                                "El acceso debe recibir la contraseña.");
-                            EnviarTeclaReal(0x0d);
+                            // Preparar una sesión real. Las teclas de esta prueba se destinan a RN-46.
+                            var usuario = GestorUsuarios.Instance.Autenticar(cliente.Mail, "Cliente123");
+                            typeof(Visual.frmInicio).GetMethod("AbrirMenu", BindingFlags.Instance | BindingFlags.NonPublic)
+                                .Invoke(acceso, new object[] { usuario });
                             Esperar(() => Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
                                 "El acceso no abrió la cuenta de Cliente.");
                             var menu = Application.OpenForms.OfType<Visual.frmMenuCliente>().Single(f => f.Visible);
@@ -824,9 +816,11 @@ namespace Pruebas
                             int minutos = GestorParametros.Instance.ObtenerEntero("SESION_INACTIVIDAD_MIN");
                             if (usarWeb)
                             {
+                                ActivarVentana(menu);
+                                Esperar(() => GetForegroundWindow() == menu.Handle, "El catálogo no tomó el primer plano.");
                                 DateTime anterior = DateTime.Now.AddMinutes(-minutos).AddSeconds(3);
                                 sesion.RegistrarActividad(anterior);
-                                ClicWebReal(catalogo, "#catalogo");
+                                ClicWebReal(catalogo, "#catalogo .portada");
                                 Esperar(() => sesion.UltimaActividadEl > anterior || !sesion.HaySesion,
                                     "No se observó el clic real dentro de WebView2.");
                                 Assert.IsTrue(sesion.HaySesion, "El clic dentro del catálogo debe conservar la sesión.");
@@ -1966,17 +1960,40 @@ namespace Pruebas
             if (actual != esperado)
                 throw new AssertFailedException("El foco nativo debe quedar en " + esperado.Name + ".");
             var visitados = new HashSet<Control>();
-            for (int i = 0; i < 40; i++)
+            var visitadosWeb = new HashSet<string>();
+            var vistas = Descendientes(formulario).OfType<Visual.Web.PanelWeb>().Where(p => p.Visible && p.Preparado).ToArray();
+            const string focoWeb = "(()=>{if(!document.hasFocus())return -1;const e=document.activeElement;" +
+                "return e&&e.tabIndex>=0&&e.getClientRects().length&&!e.disabled?" +
+                "Array.from(document.querySelectorAll('*')).indexOf(e):-2})()";
+            for (int i = 0; i < 80; i++)
             {
-                EnviarTeclaWinForms("{TAB}");
+                EnviarTeclaReal(0x09);
                 Application.DoEvents();
                 Control siguiente = FocoProfundo(formulario);
-                if (siguiente == null || !siguiente.TabStop || !siguiente.Enabled || !siguiente.Visible)
-                    throw new AssertFailedException("Tab dejó el foco nativo en un control no navegable.");
-                if (siguiente == esperado && visitados.Count > 0) break;
+                if (vistas.Length > 0)
+                {
+                    bool enWeb = false;
+                    foreach (var vista in vistas)
+                    {
+                        int indice = -1;
+                        Esperar(() => int.TryParse(Ejecutar(vista, focoWeb), out indice) && indice != -2,
+                            "Tab debe terminar en un elemento visible al entrar al DOM.");
+                        if (indice < 0) continue;
+                        Assert.IsTrue(visitadosWeb.Add(vista.Name + ":" + indice),
+                            "Tab repitió un elemento del documento antes de volver al origen.");
+                        enWeb = true;
+                        break;
+                    }
+                    if (enWeb) continue;
+                    siguiente = FocoProfundo(formulario);
+                }
+                Assert.IsTrue(siguiente != null && siguiente.TabStop && siguiente.Enabled && siguiente.Visible,
+                    "Tab dejó el foco nativo en un control no navegable.");
+                if (siguiente == esperado && (visitados.Count > 0 || visitadosWeb.Count > 0))
+                    return $"foco/tab nativo y web: OK ({visitados.Count} controles nativos, {visitadosWeb.Count} DOM)";
                 if (!visitados.Add(siguiente)) throw new AssertFailedException("Tab repitió el control " + siguiente.Name + ".");
             }
-            return "foco/tab nativo: OK (" + visitados.Count + " controles)";
+            throw new AssertFailedException("Tab no completó el ciclo de foco.");
         }
 
         private static string VerificarTeclas(Form formulario, Type tipo)
@@ -2035,6 +2052,15 @@ namespace Pruebas
             {
                 segundaVentana.Show();
                 Application.DoEvents();
+                if (segundaVentana is Visual.Vendedor.frmEventosLocal)
+                {
+                    ActivarVentana(segundaVentana);
+                    EnviarTeclaReal(0x1b);
+                    Esperar(() => !segundaVentana.Visible &&
+                        Application.OpenForms.OfType<Visual.frmMisLocales>().Any(f => f.Visible),
+                        "Esc debe volver de Eventos del local a Mis locales.");
+                    return enter + "; Esc: vuelve a Mis locales";
+                }
                 var cancelarReal = segundaVentana.CancelButton as Button;
                 bool cancelado = false;
                 if (cancelarReal != null)
