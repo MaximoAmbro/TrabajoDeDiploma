@@ -66,7 +66,7 @@ namespace Pruebas {
      Form form=(Form)Activator.CreateInstance(typeof(Visual.frmInicio).Assembly.GetTypes().Single(t=>t.Name==nombre));
      Asignar(form,"IDUsuario",administrador?Fake.Administrador().Id:organizadores.Contains(nombre)?Fake.Organizador().Id:cliente.Id);
      Asignar(form,"IDlocal",evento.IdLocal);Asignar(form,"IDEvento",evento.Id);
-     Asignar(form,"NombreUsuario","Juan Cruz");Asignar(form,"NombreLocal","Sala central");Asignar(form,"NombreEvento",evento.Nombre);
+     Asignar(form,"NombreUsuario","Lucía Prueba");Asignar(form,"NombreLocal","Sala central");Asignar(form,"NombreEvento",evento.Nombre);
      if(compra!=null)Asignar(form,"Compra",compra);
      Asignar(form,"Carpeta",Path.Combine(salida,"entradas"));
      Asignar(form,"Rutas",new System.Collections.Generic.List<string>{"EA-000001-1.pdf","EA-000001-2.pdf"});
