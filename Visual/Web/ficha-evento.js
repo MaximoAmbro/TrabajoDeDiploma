@@ -3,6 +3,7 @@ const raiz = document.querySelector("#ficha");
 const crear = (tag, clase, texto) => { const el = document.createElement(tag); if (clase) el.className = clase; if (texto != null) el.textContent = texto; return el; };
 const enviar = mensaje => EventAuraPuente.enviar(mensaje);
 function dibujar(m) {
+  const sectorConFoco = document.activeElement?.dataset.sectorId;
   raiz.replaceChildren();
   const principal = crear("article", "ficha");
   const portada = crear("div", "portada");
@@ -27,6 +28,7 @@ function dibujar(m) {
   (m.sectores || []).forEach(s => {
     const disponible = Number(s.disponibles) > 0;
     const boton = crear("button", "sector" + (s.seleccionado ? " seleccionado" : "") + (!disponible ? " agotado" : ""));
+    boton.dataset.sectorId = s.id;
     boton.type = "button"; boton.disabled = !disponible; boton.setAttribute("aria-pressed", String(!!s.seleccionado));
     boton.addEventListener("click", () => enviar({ tipo: "seleccionarSector", id: s.id }));
     boton.append(crear("strong", "n3", s.nombre), crear("span", "precio cifra", s.precio),
@@ -49,5 +51,11 @@ function dibujar(m) {
   detalle.append(portada, datos, seccion);
   principal.append(detalle, acciones);
   raiz.append(principal);
+  const primerSectorDisponible = grilla.querySelector("button:not(:disabled)");
+  (primerSectorDisponible || (comprar.disabled ? volver : comprar)).setAttribute("data-foco-inicial", "");
+  if (sectorConFoco !== undefined) {
+    const sector = grilla.querySelector(`button[data-sector-id="${CSS.escape(sectorConFoco)}"]:not(:disabled)`);
+    (sector || primerSectorDisponible || volver).focus({ preventScroll: true });
+  }
 }
 EventAuraPuente.alDibujar(dibujar);
