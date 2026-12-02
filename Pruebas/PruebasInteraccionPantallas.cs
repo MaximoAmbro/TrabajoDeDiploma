@@ -732,6 +732,33 @@ namespace Pruebas
             return tarea.GetAwaiter().GetResult();
         }
 
+        // CP-432: el rótulo Precio no se solapa al informar un error de capacidad.
+        [TestMethod("CP-432: Agregar sector reserva lugar para el error de capacidad")]
+        public void CP432_AvisoCapacidadNoCubrePrecio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                using (var form = new Visual.Vendedor.frmAgregarSector { IDEvento = evento.Id,
+                    IDlocal = evento.IdLocal, IDUsuario = organizador.Id })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    ActivarVentana(form);
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(form, "txtNombre"), "Campo");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(form, "txtCapacidad"), "error");
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(form, "txtPrecio"), "1000");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(form, "btnregistrarse"));
+                    Esperar(() => form.Controls["errorInline_txtCapacidad"]?.Visible == true, "Debe aparecer el error de capacidad.");
+                    var aviso = form.Controls["errorInline_txtCapacidad"];
+                    var precio = form.Controls.OfType<Label>().Single(l => l.Text == "Precio");
+                    Assert.IsFalse(aviso.Bounds.IntersectsWith(precio.Bounds), "El aviso de capacidad tapa el rótulo Precio.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                }
+            });
+        }
+
         // CP-412: las tres animaciones aprobadas respetan la preferencia de movimiento.
         [TestMethod("CP-412: Aviso, modal y compra confirmada respetan el movimiento reducido")]
         public void CP412_AnimacionesConPreferenciaEmulada()

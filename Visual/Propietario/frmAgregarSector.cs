@@ -27,6 +27,10 @@ namespace Visual.Vendedor
                 txtNombre.Left = txtCapacidad.Left = txtPrecio.Left = Disposicion.Pixeles(this, Tema.Espacio.XXL);
                 ColocarCampo(label6, txtNombre);
                 ColocarCampo(lblmail, txtCapacidad);
+                int espacioAviso = Disposicion.Pixeles(this, Tema.Espacio.L);
+                txtPrecio.Top += espacioAviso;
+                btnregistrarse.Top += espacioAviso;
+                lblVolver.Top += espacioAviso;
                 ColocarCampo(label5, txtPrecio);
                 Disposicion.AlinearAccionesFormulario(this, txtPrecio, btnregistrarse, lblVolver, apilar: true);
             };
