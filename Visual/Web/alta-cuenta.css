@@ -1,5 +1,6 @@
 /* Alta de cuenta: solo composición. Todas las medidas y colores vienen de sistema.css. */
 body:not(.organizador) .solo-organizador { display: none !important; }
+.enlace { display: inline-block; min-height: var(--e5); min-width: var(--e5); }
 .angosta { max-width: var(--ancho-columna); }
 .leyenda { padding-bottom: var(--e1); }
 
