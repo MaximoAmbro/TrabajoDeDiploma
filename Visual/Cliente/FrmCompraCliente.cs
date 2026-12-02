@@ -428,17 +428,20 @@ namespace Visual
             if (NavegacionCliente.Activa)
             {
                 var pagoEnShell = new frmPago { Compra = compra };
-                pagoEnShell.Terminado += resultadoPago => ResolverResultadoPago(compra, resultadoPago, true);
+                pagoEnShell.Terminado += resultadoPago =>
+                    ResolverResultadoPago(compra, resultadoPago, true, pagoEnShell.MotivoSalida);
                 if (NavegacionCliente.Navegar(pagoEnShell)) return;
                 pagoEnShell.Dispose();
             }
 
-            DialogResult resultado;
-            using (var pago = new frmPago { Compra = compra }) resultado = pago.ShowDialog(this);
-            ResolverResultadoPago(compra, resultado, false);
+            using (var pago = new frmPago { Compra = compra })
+            {
+                var resultado = pago.ShowDialog(this);
+                ResolverResultadoPago(compra, resultado, false, pago.MotivoSalida);
+            }
         }
 
-        private void ResolverResultadoPago(Compra compra, DialogResult resultado, bool desdeShell)
+        private void ResolverResultadoPago(Compra compra, DialogResult resultado, bool desdeShell, string motivoSalida)
         {
             if (resultado == DialogResult.Abort)
             {
@@ -446,7 +449,7 @@ namespace Visual
                 ActualizarHabilitados();
                 // H-02: venció el plazo; el cupo ya se liberó.
                 if (desdeShell) NavegacionCliente.Volver();
-                VolverAlListado("La reserva venció o cambió. Volvé a armar la compra desde eventos.");
+                VolverAlListado(motivoSalida ?? "La reserva venció o cambió. Volvé a armar la compra desde eventos.");
                 return;
             }
             if (resultado != DialogResult.OK)

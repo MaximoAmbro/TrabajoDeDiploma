@@ -21,6 +21,7 @@ namespace Visual
         private bool ajustandoVencimiento;
         private readonly Web.PanelWeb pagoWeb = new Web.PanelWeb { Name = "pagoWeb", Dock = DockStyle.None, Visible = false };
         public event Action<DialogResult> Terminado;
+        internal string MotivoSalida { get; private set; }
         private readonly Label ayudaDatosPrueba = new Label
         {
             Name = "ayudaDatosPruebaPago",
@@ -174,9 +175,16 @@ namespace Visual
                 procesandoPago = false;
                 btnPagar.Enabled = true;
                 cerrada = ex.Regla == "RN-15" || ex.Regla == "RN-09";
-                Avisos.Regla("Pago", ex);
-                if (cerrada) Terminar(DialogResult.Abort);
-                else ActualizarModeloPago();
+                if (cerrada)
+                {
+                    MotivoSalida = ex.Message;
+                    Terminar(DialogResult.Abort);
+                }
+                else
+                {
+                    Avisos.Regla("Pago", ex);
+                    ActualizarModeloPago();
+                }
                 return;
             }
             catch (InvalidOperationException)

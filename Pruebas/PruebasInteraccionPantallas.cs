@@ -442,6 +442,60 @@ namespace Pruebas
             finally { Marshal.FreeHGlobal(entrada); }
         }
 
+        // CP-431: la salida de Pago conserva el motivo RN-09 en el catálogo.
+        [TestMethod("CP-431: Al suspender el evento, el aviso explica la causa del pago cancelado")]
+        public void CP431_PagoSuspendidoMuestraCausaAlVolver()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(organizador, 25000m, 12);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(new Visual.frmEventosCliente { IDUsuario = cliente.Id });
+                    menu.NavegarDesdePantalla(new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id });
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(menu, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "No cargó el armador.");
+                    ActivarVentana(menu);
+                    ClicWebReal(web, ".mas");
+                    Esperar(() => Ejecutar(web, "!document.querySelector('#continuar').disabled") == "true", "La entrada no se agregó.");
+                    ClicWebReal(web, "#continuar");
+                    Esperar(() => Ejecutar(web, "!!document.querySelector('#seguir-sin-seguro').getClientRects().length") == "true",
+                        "Debe aparecer la opción de seguir sin seguro.");
+                    ClicWebReal(web, "#seguir-sin-seguro");
+                    Visual.frmPago pago = null;
+                    Esperar(() => (pago = Descendientes(menu).OfType<Visual.frmPago>().FirstOrDefault(f => f.Visible)) != null,
+                        "No se abrió el pago.");
+                    var pagoWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
+                    Esperar(() => pagoWeb.Visible && pagoWeb.Preparado, "No se cargó el pago.");
+                    Fake.ComoOrganizador(organizador);
+                    GestorEventos.Instance.Suspender(evento.Id);
+                    Fake.ComoCliente(cliente);
+                    ActivarVentana(menu);
+                    var tarjeta = Fake.Tarjeta();
+                    void Escribir(string selector, string texto)
+                    {
+                        ClicWebReal(pagoWeb, selector);
+                        foreach (char c in texto) EnviarTeclaReal((short)c, unicode: true);
+                    }
+                    Escribir("#titular", tarjeta.Titular);
+                    Escribir("#numero", tarjeta.Numero);
+                    Escribir("#vencimiento", tarjeta.Vencimiento);
+                    Escribir("#cvv", tarjeta.Cvv);
+                    ClicWebReal(pagoWeb, "#pagar");
+                    Esperar(() => pago.IsDisposed || !pago.Visible, "El pago debe regresar al catálogo.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Pagos WHERE ID_Compra=@Id", "@Id", pago.Compra.Id));
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT CantidadReservada FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                    var aviso = InterfazGrupoA.ControlDe<Panel>(menu, "avisoClienteEnLinea");
+                    var mensaje = aviso.Controls.OfType<Label>().Single(l => l.Visible);
+                    StringAssert.Contains(mensaje.Text, "suspendido");
+                }
+            });
+        }
+
         // CP-405: Escape real en alta vuelve a la ventana desde la que se abrio.
         [DataTestMethod]
         [DataRow(false, DisplayName = "CP-405: Esc en alta web vuelve al acceso")]

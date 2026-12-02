@@ -138,12 +138,16 @@ namespace Negocio
             // RN-09: una reserva no habilita el cobro de un evento retirado de la venta.
             var entradas = RepositorioEntradas.Instance.ObtenerPorCompra(actual.Id)
                 .Where(e => e.Estado == EstadoEntrada.Pendiente).ToList();
-            if (entradas.Count == 0 || entradas.Select(e => e.IdEvento).Distinct().Any(id =>
-                RepositorioEventos.Instance.ObtenerPorId(id)?.Estado != GestorEventos.EstadoPublicado))
+            var estados = entradas.Select(e => e.IdEvento).Distinct()
+                .Select(id => RepositorioEventos.Instance.ObtenerPorId(id)?.Estado).ToArray();
+            if (estados.Length == 0 || estados.Any(estado => estado != GestorEventos.EstadoPublicado))
             {
                 Liberar(c);
+                string causa = estados.Contains(GestorEventos.EstadoSuspendido)
+                    ? "El evento fue suspendido."
+                    : "El evento ya no está disponible para la venta.";
                 throw new ReglaNegocioException("RN-09",
-                    "El evento ya no está disponible para la venta. Se liberó tu reserva y no se realizó ningún cobro.");
+                    causa + " Se liberó tu reserva y no se realizó ningún cobro.");
             }
             if (!actual.ReservaVence.HasValue)
             {
