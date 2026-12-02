@@ -1,0 +1,5 @@
+﻿. "$PSScriptRoot\Comun.ps1"
+try { foreach($q in 'C:\EA\n4','C:\EA\n5','C:\EA\n7'){ $env:EA_CLON=$q; foreach($vv in 1,2){ Nueva; Start-Sleep 2; Pulsar 'Iniciar sesión Ya tengo una cuenta.' 0 5; "$q vuelta ${vv}: acceso foco $(Foco)"; Teclas 'x'; Start-Sleep 1; $m=@(Campos (Tope))[0]; "   tras escribir x, Mail = «$($m.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value)»"; Stop-Process -Id $p.Id -Force; Start-Sleep 1 } }
+ $env:EA_CLON='C:\EA\n7'; foreach($m in @(@('organizador@eventaura.com','<CLAVE>'),@('admin@eventaura.com','<CLAVE>'))){ Entrar $m[0] $m[1]; $h=[Cerrar]::Todas($p.Id)[0]; $r=New-Object Win+R; [void][Win]::GetWindowRect($h,[ref]$r); $a="$($r.Rr-$r.L)x$($r.B-$r.T)"; [void][Win]::MoveWindow($h,20,10,1000,680,$true); Start-Sleep 1; [void][Win]::GetWindowRect($h,[ref]$r); $b="$($r.Rr-$r.L)x$($r.B-$r.T)"; [void][Win]::MoveWindow($h,20,10,1500,900,$true); Start-Sleep 1; [void][Win]::GetWindowRect($h,[ref]$r); "$($m[0]): abre $a; a 1000x680 queda $b; a 1500x900 queda $($r.Rr-$r.L)x$($r.B-$r.T)" }
+} catch { "PARO: $($_.Exception.Message) l.$($_.InvocationInfo.ScriptLineNumber)" }
+Cerrar-Propios $B

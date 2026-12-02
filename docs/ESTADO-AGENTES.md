@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **01/12/2026, 18:40**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del
+Última actualización: **02/12/2026, 20:00**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,11 +23,11 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó la tanda de seguridad (`5c1da75` a `64573ae`) y creó `.codex-listo` |
-| **Codex, al volver** | **T-138 y T-77 (P2): frenan `muestra-3`.** Después, P3: T-139 a T-143, T-133 a T-137 y SEG-10 a SEG-21 (T-129) |
-| **Claude Code** | Verificó `64573ae` ejecutando: cierran T-89, T-120 a T-128, T-130 y T-132; T-131, parcial. Hizo SEG-22, SEG-23 y la limpieza para publicar. **No creó `muestra-3` ni publicó: T-138 y T-77** |
-| **JC** | Pasarle a Codex T-138 y T-77. Decidir si T-68, T-69, T-71 y T-73 (P2 de inventario) quedan afuera. Revisar T-02. Hacer `docs/PROCEDIMIENTO-150.md`. Probar `muestra-2` con `docs/GUIA-PRUEBA-MAXIMO.md`. Borrar la carpeta de trabajo y las bases `_T22_` y `_T56_Demostracion`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | `muestra-2` (`7cc5c99`). `muestra-3`, pendiente de T-138 y T-77. Definitivo: **05/12** |
+| **Codex** | Terminó la tanda funcional y el pulido (`d8002ae` a `abb785d`) y creó `.codex-listo` |
+| **Codex, al volver** | **T-144 (P2): el acceso abre sin foco en «Mail».** Es lo único de Codex que frena `muestra-3`. Después, P3 |
+| **Claude Code** | Verificó `abb785d` ejecutando: cierran T-138, T-77, T-139, T-140, T-142, T-143 y T-134; el pulido, sin regresiones. Encontró T-144. **Dónde quedó:** batería en dos corridas sobre `abb785d` (resultado en `docs/04-casos-prueba.md`). Sin tag ni push. **Pendiente de la prioridad 2:** capturas al 100 % y 150 % y la guía para `PROCEDIMIENTO-150.md` |
+| **JC** | Decidir T-68, T-69 y T-73 (P2 porque aparecen en el guion; funcionan, solo no son web). Pasarle a Codex T-144. Con eso, `muestra-3`. Revisar T-02 y hacer `docs/PROCEDIMIENTO-150.md`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | `muestra-2` (`7cc5c99`). `muestra-3`: pendiente de T-144 y de la decisión sobre T-68, T-69 y T-73. Duro: **05/12**. Entrega: **10/12** |
 | **Ramas** | `JC`: lo posterior a `5f71ccc` (código de Codex y documentos) está **sin publicar**; el push iba con `muestra-3`. Último tag, `muestra-2` |
 
 ---

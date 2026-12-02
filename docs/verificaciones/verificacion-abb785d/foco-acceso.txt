@@ -1,0 +1,16 @@
+﻿arranca 19:43:20
+C:\EA\n4 vuelta 1: acceso foco entrada-texto [ControlType.Edit] «Mail» id=mail
+   tras escribir x, Mail = «x»
+C:\EA\n4 vuelta 2: acceso foco entrada-texto [ControlType.Edit] «Mail» id=mail
+   tras escribir x, Mail = «x»
+C:\EA\n5 vuelta 1: acceso foco enlace n5 secundario al-inicio [ControlType.Button] «← Bienvenida» id=
+   tras escribir x, Mail = «»
+C:\EA\n5 vuelta 2: acceso foco enlace n5 secundario al-inicio [ControlType.Button] «← Bienvenida» id=
+   tras escribir x, Mail = «»
+C:\EA\n7 vuelta 1: acceso foco enlace n5 secundario al-inicio [ControlType.Button] «← Bienvenida» id=
+   tras escribir x, Mail = «»
+C:\EA\n7 vuelta 2: acceso foco enlace n5 secundario al-inicio [ControlType.Button] «← Bienvenida» id=
+   tras escribir x, Mail = «»
+organizador@eventaura.com: abre 1200x760; a 1000x680 queda 1016x759; a 1500x900 queda 1500x900
+PARO: No se puede indizar en una matriz nula. l.26
+termina 19:45:45

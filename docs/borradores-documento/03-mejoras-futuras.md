@@ -54,3 +54,9 @@ el código y no tienen caso propio, y probar los botones de las vistas web por s
 verificación del 30/11/2026 esa diferencia había dejado pasar botones que se veían y no respondían.
 
 [[DATO: lo que JC quiera sumar o quitar, y los P2 y P3 de `docs/TICKETS.md` que queden abiertos al congelar]]
+
+**Pantallas de gestión en Windows Forms.** Las pantallas del cliente, el acceso y los paneles usan la vista web. Cuatro
+pantallas de gestión siguen en Windows Forms, con el mismo tema visual: Administrar evento, Agregar evento y Agregar sector,
+Listas de espera y Solicitar ser Organizador. Funcionan y tienen sus pruebas; pasarlas a la vista web es trabajo futuro.
+*(Decisión de JC del 02/12: Listas de espera queda fuera de la entrega; las otras tres aparecen en el guion de demostración y
+JC decide si quedan como están.)*

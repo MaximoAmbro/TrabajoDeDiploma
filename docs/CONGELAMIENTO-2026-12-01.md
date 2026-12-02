@@ -13,6 +13,21 @@ Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52
 Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
 Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** y siguen en sí (abajo). 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
 
+## Cronograma hasta la entrega (JC, 02/12)
+
+| Fecha | Qué |
+|---|---|
+| Cuando cierre T-144 y JC decida T-68, T-69 y T-73 | `muestra-3`, candidato: batería en dos corridas al 100 % y push |
+| **05/12** | **Congelamiento duro:** desde ese día solo se corrigen errores bloqueantes |
+| **10/12** | Entrega |
+
+## `muestra-3`, tercer intento (02/12, `abb785d`): no se creó
+
+Cierran T-138, T-77, T-139, T-140, T-142, T-143 y T-134. El pulido de las 10 pantallas no empeora ninguna. **Frenan:** T-144 (P2, regresión del foco del acceso: Codex)
+y T-68, T-69 y T-73 (P2 por la regla de JC, porque aparecen en el guion: decide JC). **Batería: 459 de 459 en dos corridas seguidas** sobre `abb785d`, en clon limpio.
+
+**Riesgo aceptado (JC, 02/12):** la instancia SQL de Máximo queda en commits viejos y en los `App.config`; no se reescribe el historial.
+
 ## `muestra-3`, segundo intento (01/12, `64573ae`): no se creó
 
 T-120 a T-128, T-130, T-132 y T-89 cierran. **Quedan T-77 (P2, del 27/11, reproducido hoy) y T-138 (P2, nuevo):** el arreglo de T-131 dejó inalcanzable el menú lateral con el teclado. Los dos los arregla Codex. Aparte, son P2 «de inventario» sin decisión: T-68, T-69, T-71 y T-73 (pantallas que siguen en Windows Forms): decide JC. **Batería: 439 de 439 en dos corridas seguidas** sobre `e3653c9`, en clon limpio; una anterior se cortó porque otra ventana tomó el frente y no se cuenta.

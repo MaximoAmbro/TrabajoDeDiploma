@@ -1,0 +1,112 @@
+﻿arranca 19:22:07
+--- G138 19:22:08
+  Inicio {TAB} x70 : lateral en 0 ; vuelve a la vista en -1 ; distintos 16
+  Inicio +{TAB} x40 : lateral en 0 ; vuelve a la vista en -1 ; distintos 19
+  Esc en Inicio: foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=431425680
+  Catalogo {TAB} x70 : lateral en 32 ; vuelve a la vista en 44 ; distintos 24
+  Catalogo +{TAB} x40 : lateral en 7 ; vuelve a la vista en 10 ; distintos 21
+  Esc en Catalogo: foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=315951136
+  Mis entradas {TAB} x70 : lateral en 5 ; vuelve a la vista en 12 ; distintos 17
+  Mis entradas +{TAB} x40 : lateral en 7 ; vuelve a la vista en 8 ; distintos 15
+  Esc en Mis entradas: foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=196544362
+  Mi suscripcion {TAB} x70 : lateral en 2 ; vuelve a la vista en 9 ; distintos 9
+  Mi suscripcion +{TAB} x40 : lateral en 7 ; vuelve a la vista en 8 ; distintos 9
+  Esc en Mi suscripcion: foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=87495012
+  Cambiar contrasena {TAB} x70 : lateral en 8 ; vuelve a la vista en 15 ; distintos 16
+  Cambiar contrasena +{TAB} x40 : lateral en 8 ; vuelve a la vista en 9 ; distintos 16
+  Esc en Cambiar contrasena: foco WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Inicio» id=278728986
+  Ficha {TAB} x40 : lateral en 4 ; vuelve a la vista en 11 ; distintos 11
+  Esc Ficha: WindowsForms10.BUTTON.app.0.141b42a_r7_ad1 [ControlType.Pane] «Mi suscripción» id=285282594
+  Armador {TAB} x50 : lateral en 9 ; vuelve a la vista en 16 ; distintos 19
+  reserva Preferencial=0 General=1
+  Pago {TAB} x40 : lateral en 6 ; vuelve a la vista en 13 ; distintos 13
+  Esc Pago: reserva Preferencial=0 General=0 Mi cuenta
+  Reportes globales {TAB} x50 : lateral en 11 ; vuelve a la vista en 24 ; distintos 19
+  Reportes globales +{TAB} x30 : lateral en 19 ; vuelve a la vista en 22 ; distintos 20
+  Panel {TAB} x30 : lateral en 3 ; vuelve a la vista en 11 ; distintos 11
+--- G77 19:33:45
+  CUIT «123»: El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador. @y268 | CUIT (11 dígitos) @y216 ; foco WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «123» id=340398666 ; solicitudes 4 -> 4
+  CUIT «30-0000ABC0-7»: El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador. @y268 | CUIT (11 dígitos) @y216 ; foco WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «30-0000ABC0-7» id=291049386 ; solicitudes 4 -> 4
+  CUIT «20123456781»: El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador. @y268 | CUIT (11 dígitos) @y216 ; foco WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «20123456781» id=264703422 ; solicitudes 4 -> 4
+--- G139 19:35:32
+  pantalla:   [Text] El evento fue suspendido. Se liberó tu reserva y no se realizó ningún cobro.   [Text] Eventos disponibles   [Pane] Eventos disponibles   [Button] Preferencial $ 9.000 2 disponibles   [Text] 2 disponibles   [Button] General $ 6.500 170 disponibles   [Text] 170 disponibles   [Pane] Eventos disponibles
+  pagos 349 -> 349; reserva Preferencial=0 General=0
+--- G142 19:36:24
+  La cap y=318-338 ; Precio y=346-361 ; en la base 0
+--- G143 19:37:13
+    [Text] Responsable: Malena Ríos
+CUIT: 27000000022
+Teléfono: +5493410000102
+Local: Patio de la Siesta
+Dirección: Córdoba 3150, Rosario
+Capacidad: 120
+CBU / alias: patio.siesta.demo
+No se pudo abrir la imagen adjunta. Podés rechazar la solicitud indicando el motivo.
+  aprobar habilitado: False ; proceso vivo
+--- G140 19:37:43
+  recorrido Armador
+    0 Document «EventAura · Armá tu paquete» 300,185 896x584
+    1 Button «Agregar una entrada» 502,594 41x39
+    2 Button «Quitar una entrada» 594,594 41x39
+    3 Button «Agregar una entrada» 747,594 40x39
+    4 CheckBox «Seguro de entrada Devolución hasta 48 h antes» 337,683 13x14
+    5 List «Desglose del paquete» 846,247 286x115
+    6 Button «Continuar al pago» 846,488 286x41
+    7 Button «Volver a eventos» 846,540 97x40
+    8 Button «¿Cómo funcionan los niveles?» 958,540 174x40
+    9 Pane «Inicio» 28,129 240x40
+    10 Pane «Eventos disponibles» 28,169 240x40
+    11 Pane «Mis entradas» 28,241 240x40
+    12 Pane «Mi suscripción» 28,281 240x40
+    13 Pane «Solicitar ser Organizador» 28,353 240x40
+    14 Pane «Cambiar contraseña» 28,393 240x40
+    15 Pane «Cerrar sesión» 28,433 240x40
+--- G134 19:38:26
+  Control de ingreso y=125
+  Mis locales y=251
+  Esc -> Organizador
+--- P1 pulido 19:39:03
+  acceso foco enlace n5 secundario al-inicio [ControlType.Button] «← Bienvenida» id=
+  recorrido Acceso
+    0 Button «← Bienvenida» 940,288 81x25
+    1 Edit «Mail» 940,469 480x41
+    2 Button «¿La olvidaste?» 1337,541 83x25
+    3 Edit «Contraseña» 940,573 480x41
+    4 Button «Mostrar contraseña» 1380,573 40x41
+    5 Button «Iniciar sesión» 940,653 480x41
+    6 Button «Crear una» 1042,741 54x25
+    7 Button «← Bienvenida» 940,288 81x25
+    8 Edit «Mail» 940,469 480x41
+  recorrido Recuperar
+    0 Edit «Mail» 940,575 480x41
+    1 Button «Enviar código» 940,655 480x41
+    2 Button «← Iniciar sesión» 940,418 93x25
+    3 Edit «Mail» 940,575 480x41
+    4 Button «Enviar código» 940,655 480x41
+    5 Button «← Iniciar sesión» 940,418 93x25
+  recorrido Alta datos
+    0 Text «Tus datos» 930,372 500x32
+    1 Edit «Nombre» 930,476 242x41
+    2 Edit «Apellido» 1188,476 242x41
+    3 Edit «Mail» 930,554 500x41
+    4 Edit «Contraseña» 930,632 242x41
+    5 Button «Mostrar contraseña» 1132,632 40x41
+    6 Edit «Confirmar contraseña» 1188,632 242x41
+    7 Button «Mostrar contraseña» 1390,632 40x41
+    8 Button «Volver» 930,726 88x41
+    9 Button «Crear cuenta» 1303,726 127x41
+    10 Edit «Nombre» 930,476 242x41
+    11 Edit «Apellido» 1188,476 242x41
+  ficha foco Chrome_WidgetWin_1 [ControlType.Pane] «Ficha del evento · EventAura» id=
+  cambiar foco entrada-texto [ControlType.Edit] «Contraseña actual» id=actual
+  agregar evento foco WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=42144464
+  agregar sector foco WindowsForms10.EDIT.app.0.141b42a_r7_ad1 [ControlType.Pane] «» id=55378688
+--- Q ficha 1100 19:41:09
+  evento de 4 sectores: Una noche en el puerto
+  pedido 1100x720, queda 1216x799
+  Ficha del evento · EventAura: horizontal False (100 %), vertical False
+  Ficha del evento · EventAura: horizontal False (100 %), vertical False
+--- Q menus 19:41:50
+  plata@eventaura.com: abre 1216x799; a 1000x680 queda 1216x799; a 1500x900 queda 1500x900; maximizable False
+FALLO Q menus: No se puede indizar en una matriz nula. /  l.26
+termina 19:42:27
