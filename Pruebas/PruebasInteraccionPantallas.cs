@@ -416,22 +416,28 @@ namespace Pruebas
             SendKeys.SendWait(tecla);
         }
 
-        internal static void EnviarTeclaReal(short tecla, bool unicode = false)
+        internal static void EnviarTeclaReal(short tecla, bool unicode = false, bool shift = false)
         {
             int size = IntPtr.Size == 8 ? 40 : 28;
             int union = IntPtr.Size == 8 ? 8 : 4;
-            IntPtr entrada = Marshal.AllocHGlobal(size * 2);
+            int cantidad = shift ? 4 : 2;
+            IntPtr entrada = Marshal.AllocHGlobal(size * cantidad);
             try
             {
-                Marshal.Copy(new byte[size * 2], 0, entrada, size * 2);
-                Marshal.WriteInt32(entrada, 1);
-                Marshal.WriteInt16(entrada, union + (unicode ? 2 : 0), tecla);
-                if (unicode) Marshal.WriteInt32(entrada, union + 4, 4);
-                Marshal.WriteInt32(entrada, size, 1);
-                Marshal.WriteInt16(entrada, size + union + (unicode ? 2 : 0), tecla);
-                Marshal.WriteInt32(entrada, size + union + 4, unicode ? 6 : 2); // KEYEVENTF_KEYUP
+                Marshal.Copy(new byte[size * cantidad], 0, entrada, size * cantidad);
+                void Tecla(int indice, short codigo, bool soltar, bool texto)
+                {
+                    int offset = indice * size;
+                    Marshal.WriteInt32(entrada, offset, 1);
+                    Marshal.WriteInt16(entrada, offset + union + (texto ? 2 : 0), codigo);
+                    Marshal.WriteInt32(entrada, offset + union + 4, (texto ? 4 : 0) | (soltar ? 2 : 0));
+                }
+                if (shift) Tecla(0, 0x10, false, false);
+                Tecla(shift ? 1 : 0, tecla, false, unicode);
+                Tecla(shift ? 2 : 1, tecla, true, unicode);
+                if (shift) Tecla(3, 0x10, true, false);
                 ExigirVentanaEventAura();
-                Assert.AreEqual(2u, SendInput(2, entrada, size));
+                Assert.AreEqual((uint)cantidad, SendInput((uint)cantidad, entrada, size));
             }
             finally { Marshal.FreeHGlobal(entrada); }
         }
@@ -1333,6 +1339,111 @@ namespace Pruebas
                 {
                     InterfazGrupoA.Mostrar(form);
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
+        // CP-429: Tab atraviesa en ambos sentidos el navegador, los controles nativos y el lateral.
+        [DataTestMethod]
+        [DataRow("suscripcionWeb")]
+        [DataRow("historialWeb")]
+        [DataRow("cambioContrasenaWeb")]
+        [DataRow("catalogoWeb")]
+        [DataRow("fichaEventoWeb")]
+        [DataRow("resumenCompraWeb")]
+        [DataRow("pagoWeb")]
+        [DataRow("confirmacionWeb")]
+        [DataRow("altaCuentaWeb")]
+        [DataRow("reporteWeb")]
+        [DataRow("panelAdministradorWeb")]
+        public void CP429_RecorridoEntreWebYLateral(string nombre)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                bool administrador = nombre == "reporteWeb" || nombre == "panelAdministradorWeb";
+                var cliente = administrador ? null : Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                if (administrador) Fake.ComoAdministrador(); else Fake.ComoCliente(cliente);
+                using (Form menu = administrador ? (Form)new Visual.frmMenuAdministrador()
+                    : new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    ActivarVentana(menu);
+                    if (nombre == "reporteWeb") PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, "btnReportesGlobales"));
+                    if (menu is Visual.frmMenuCliente cuenta)
+                    {
+                        int id = cliente.Id;
+                        var evento = Fake.EventoPublicado(1000m, 50);
+                        switch (nombre)
+                        {
+                            case "suscripcionWeb":
+                                cuenta.AbrirDesdeMenu(new Visual.frmSuscripcion { IDUsuario = id });
+                                break;
+                            case "historialWeb":
+                                Fake.CompraConfirmada(cliente, evento, 1, false);
+                                cuenta.AbrirDesdeMenu(new Visual.frmHistorialCliente { IDUsuario = id });
+                                break;
+                            case "cambioContrasenaWeb":
+                                cuenta.AbrirDesdeMenu(new Visual.frmCambiarContraseña { CorreoInicial = cliente.Mail });
+                                break;
+                            case "catalogoWeb":
+                            case "fichaEventoWeb":
+                                var catalogo = new Visual.frmEventosCliente { IDUsuario = id };
+                                cuenta.AbrirDesdeMenu(catalogo);
+                                if (nombre == "fichaEventoWeb") catalogo.ElegirEvento(evento);
+                                break;
+                            case "resumenCompraWeb":
+                                cuenta.AbrirDesdeMenu(new Visual.FrmCompraCliente { IDUsuario = id, IDEvento = evento.Id });
+                                break;
+                            case "pagoWeb":
+                                var compra = GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 1, false), cliente);
+                                cuenta.NavegarDesdePantalla(new Visual.frmPago { Compra = compra });
+                                break;
+                            case "confirmacionWeb":
+                                var confirmada = Fake.CompraConfirmada(cliente, evento, 1, false);
+                                cuenta.NavegarDesdePantalla(new Visual.frmConfirmacion { Compra = confirmada });
+                                break;
+                            case "altaCuentaWeb":
+                                Fake.Ejecutar("UPDATE Usuario SET CorreoVerificado=0 WHERE ID=@Id", "@Id", id);
+                                cuenta.IniciarVerificacionCorreo();
+                                break;
+                        }
+                    }
+                    var lateral = InterfazGrupoA.ControlDe<Panel>(menu, "navegacionLateral");
+                    Visual.Web.PanelWeb web = null;
+                    Esperar(() => (web = Descendientes(menu).OfType<Visual.Web.PanelWeb>()
+                        .FirstOrDefault(p => p.Name == nombre && p.Visible && p.Preparado)) != null, "No cargó " + nombre);
+                    ActivarVentana(menu);
+                    Esperar(() => GetForegroundWindow() == menu.Handle, "El menú no quedó en primer plano.");
+                    bool EnWeb() => Ejecutar(web,
+                        "document.hasFocus() && document.activeElement.tabIndex >= 0 && !!document.activeElement.getClientRects().length") == "true";
+                    void Recorrer(bool inverso, Func<bool> destino, string mensaje)
+                    {
+                        for (int i = 0; i < 55; i++)
+                        {
+                            EnviarTeclaReal(0x09, shift: inverso);
+                            Application.DoEvents();
+                            Thread.Sleep(15);
+                            Application.DoEvents();
+                            if (destino()) return;
+                        }
+                        Assert.Fail(nombre + ": " + mensaje);
+                    }
+                    if (!EnWeb()) Recorrer(false, EnWeb, "Tab debe entrar desde el menú.");
+                    Recorrer(false, () => lateral.ContainsFocus, "Tab desde la vista debe alcanzar el lateral.");
+                    Recorrer(false, EnWeb, "Tab desde el lateral debe volver al navegador.");
+                    Recorrer(true, () => lateral.ContainsFocus, "Shift+Tab desde la vista debe alcanzar el lateral.");
+                    Recorrer(true, EnWeb, "Shift+Tab desde el lateral debe volver al navegador.");
+                    Ejecutar(web, "addEventListener('keydown',e=>{if(e.key==='Escape'&&e.isTrusted)window.escapeReal=true},true)");
+                    EnviarTeclaReal(0x1b);
+                    Esperar(() => web.IsDisposed || !web.Visible || !menu.Visible ||
+                        Ejecutar(web, "window.escapeReal === true") == "true", "Escape debe llegar a la vista o ejecutar su salida.");
+                    if (nombre == "pagoWeb")
+                        Esperar(() => Fake.Escalar<int>(
+                            "SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@Id AND Estado='Pendiente' AND ReservaVence IS NULL",
+                            "@Id", cliente.Id) == 1, "Escape en Pago libera el cupo.");
+                }
+            });
+        }
+
+        private static void PulsarBotonReal(Button boton) =>
+            ClicReal(boton.PointToScreen(new Point(boton.Width / 2, boton.Height / 2)));
+
                     Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
                     Ejecutar(panel,
                         "window.__mensajes=[]; EventAuraPuente.enviar=m=>window.__mensajes.push(m); " +

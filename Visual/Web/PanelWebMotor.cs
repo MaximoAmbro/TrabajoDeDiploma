@@ -68,10 +68,17 @@ namespace Visual.Web
         public Task CapturarAsync(Stream imagen) =>
             navegador.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, imagen);
 
-        public void EnfocarVista()
+        public void EnfocarVista(bool? adelante)
         {
             if (navegador == null) return;
             navegador.Focus();
+            if (adelante.HasValue)
+            {
+                string direccion = adelante.Value ? "false" : "true";
+                _ = navegador.ExecuteScriptAsync("window.eventAuraParadasTab(" + direccion + ")" +
+                    (adelante.Value ? ".at(0)" : ".at(-1)") + "?.focus()");
+                return;
+            }
             _ = navegador.ExecuteScriptAsync(@"(() => {
                 const visible = e => e.getClientRects().length && e.tabIndex >= 0;
                 const campos = [...document.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not(:disabled), textarea:not(:disabled)')];
@@ -167,6 +174,30 @@ namespace Visual.Web
                         };
                         for (const tipo of ['keydown','pointerdown','pointermove','wheel'])
                             window.addEventListener(tipo, registrar, {capture:true, passive:true});
+                        window.eventAuraParadasTab = inverso => {
+                            const activos = [...document.querySelectorAll(
+                                'a[href],button,input,select,textarea,[tabindex],[contenteditable=true]')]
+                                .filter(e => e.tabIndex >= 0 && !e.matches(':disabled,input[type=hidden]') &&
+                                    !e.closest('[inert]') && e.getClientRects().length &&
+                                    getComputedStyle(e).visibility === 'visible')
+                                .sort((a,b) => (a.tabIndex || Infinity) - (b.tabIndex || Infinity));
+                            return activos.filter(e => {
+                                if (!e.matches('input[type=radio][name]')) return true;
+                                const grupo = activos.filter(r => r.type === 'radio' && r.name === e.name && r.form === e.form);
+                                return e === (grupo.find(r => r.checked) ||
+                                    grupo[inverso ? grupo.length - 1 : 0]);
+                            });
+                        };
+                        window.addEventListener('keydown', evento => {
+                            if (!window.eventAuraTieneLateral || !evento.isTrusted || evento.defaultPrevented ||
+                                evento.key !== 'Tab' || evento.altKey || evento.ctrlKey || evento.metaKey ||
+                                document.querySelector('dialog[open]')) return;
+                            const paradas = window.eventAuraParadasTab(evento.shiftKey);
+                            const limite = paradas[evento.shiftKey ? 0 : paradas.length - 1];
+                            if (limite !== document.activeElement) return;
+                            evento.preventDefault();
+                            window.chrome.webview.postMessage({tipo:'tabulacionFuera', adelante:!evento.shiftKey});
+                        });
                     })()");
                     eventosCoreVinculados = true;
                 }
@@ -209,7 +240,9 @@ namespace Visual.Web
             try
             {
                 string json = JsonConvert.SerializeObject(new { tema = Tema.VariablesWeb(), datos });
-                string respuesta = await navegador.ExecuteScriptAsync("(()=>{try{return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
+                string tieneLateral = (FindForm() as FormularioEventAura)?.LateralDeNavegacion() != null ? "true" : "false";
+                string respuesta = await navegador.ExecuteScriptAsync("(()=>{try{window.eventAuraTieneLateral=" +
+                    tieneLateral + ";return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
                 if (IsDisposed || fallida || ciclo != generacion || actual != version) return;
                 if (respuesta != "true")
                 {
@@ -263,6 +296,12 @@ namespace Visual.Web
                 mostrada = true;
                 ManejadorErrores.RegistrarCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), (int)relojCarga.ElapsedMilliseconds);
                 VistaLista?.Invoke(null);
+                return;
+            }
+            if (mensaje["tipo"]?.ToString() == "tabulacionFuera")
+            {
+                if (mostrada && Visible && Parent is PanelWeb panel && FindForm() is FormularioEventAura formulario)
+                    formulario.TabularDesde(panel, (bool?)mensaje["adelante"] == true);
                 return;
             }
             if (mensaje["tipo"]?.ToString() == "actividadUsuario")

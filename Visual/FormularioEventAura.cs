@@ -92,6 +92,69 @@ namespace Visual
             }));
         }
 
+        internal Panel LateralDeNavegacion()
+        {
+            for (Control padre = this; padre != null; padre = padre.Parent)
+            {
+                if (padre is Form && padre.Controls["navegacionLateral"] is Panel lateral && lateral.Visible)
+                    return lateral;
+            }
+            return null;
+        }
+
+        internal bool TabularDesde(Control origen, bool adelante)
+        {
+            Panel lateral = LateralDeNavegacion();
+            if (lateral == null) return false;
+
+            for (Control siguiente = GetNextControl(origen, adelante); siguiente != null;
+                siguiente = GetNextControl(siguiente, adelante))
+            {
+                if (origen != null && (origen.Contains(siguiente) || siguiente.Contains(origen))) continue;
+                if (siguiente == lateral || lateral.Contains(siguiente)) continue;
+                if (SeleccionarParada(siguiente, adelante)) return true;
+            }
+            return lateral.SelectNextControl(null, adelante, true, false, false);
+        }
+
+        private static bool SeleccionarParada(Control candidato, bool adelante)
+        {
+            if (!candidato.TabStop || !candidato.CanSelect) return false;
+            if (candidato is Web.PanelWeb web)
+            {
+                if (!web.Preparado) return false;
+                web.EnfocarVista(adelante);
+                return true;
+            }
+            if (candidato is ContainerControl) return false;
+            for (Control padre = candidato.Parent; padre != null; padre = padre.Parent)
+                if (padre is Web.PanelWeb) return false;
+            candidato.Select();
+            return true;
+        }
+
+        protected override bool ProcessTabKey(bool forward)
+        {
+            Panel lateral = LateralDeNavegacion();
+            if (TopLevel && lateral != null && lateral.ContainsFocus)
+            {
+                Control actual = lateral.Controls.Cast<Control>().FirstOrDefault(c => c.ContainsFocus);
+                if (lateral.SelectNextControl(actual, forward, true, false, false)) return true;
+                for (Control siguiente = GetNextControl(null, forward); siguiente != null;
+                    siguiente = GetNextControl(siguiente, forward))
+                    if (siguiente != lateral && !lateral.Contains(siguiente) && SeleccionarParada(siguiente, forward))
+                        return true;
+            }
+            if (!TopLevel)
+            {
+                Control origen = ActiveControl;
+                while (origen is ContainerControl contenedor && contenedor.ActiveControl != null)
+                    origen = contenedor.ActiveControl;
+                if (TabularDesde(origen, forward)) return true;
+            }
+            return base.ProcessTabKey(forward);
+        }
+
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData == Keys.Escape && CancelButton == null)

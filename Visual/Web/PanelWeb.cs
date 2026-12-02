@@ -35,9 +35,9 @@ namespace Visual.Web
             catch (Exception error) { Desactivar(error); return Task.CompletedTask; }
         }
 
-        internal void EnfocarVista()
+        internal void EnfocarVista(bool? adelante = null)
         {
-            try { motor?.GetType().GetMethod("EnfocarVista")?.Invoke(motor, null); }
+            try { motor?.GetType().GetMethod("EnfocarVista")?.Invoke(motor, new object[] { adelante }); }
             catch (Exception error) { System.Diagnostics.Trace.WriteLine(error); }
         }
 
