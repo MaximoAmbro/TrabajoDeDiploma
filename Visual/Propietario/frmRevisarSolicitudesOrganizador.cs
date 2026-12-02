@@ -79,15 +79,41 @@ namespace Visual
         private SolicitudOrganizador Actual => pendientes.SelectedItem as SolicitudOrganizador;
         private void MostrarSeleccion()
         {
-            var s=Actual; documento.Image=null; motivo.Clear(); estadoRevision.Text=string.Empty;
+            var s = Actual;
+            var imagenAnterior = documento.Image;
+            documento.Image = null;
+            imagenAnterior?.Dispose();
+            motivo.Clear();
+            estadoRevision.Text = string.Empty;
             bool seleccionada = s != null;
             aprobar.Visible = rechazar.Visible = motivo.Visible = detalle.Visible = documento.Visible =
                 ayuda.Visible = seleccionada;
             if (!seleccionada) return;
             detalle.Text="Responsable: "+s.Responsable+Environment.NewLine+"CUIT: "+s.Cuit+Environment.NewLine+"Teléfono: "+s.Telefono+Environment.NewLine+
-                "Local: "+s.NombreLocal+Environment.NewLine+"Dirección: "+s.Direccion+Environment.NewLine+"Capacidad: "+s.Capacidad+Environment.NewLine+"CBU / alias: "+s.CbuAlias+Environment.NewLine+"Documentación adjunta: imagen validada.";
-            using(var stream=new MemoryStream(s.Documentacion)) using(var imagen=Image.FromStream(stream)) documento.Image=new Bitmap(imagen);
+                "Local: "+s.NombreLocal+Environment.NewLine+"Dirección: "+s.Direccion+Environment.NewLine+"Capacidad: "+s.Capacidad+Environment.NewLine+"CBU / alias: "+s.CbuAlias;
+            bool abierta = AbrirAdjunto(s.Documentacion);
+            aprobar.Enabled = abierta;
+            detalle.Text += Environment.NewLine + (abierta
+                ? "Documentación adjunta: imagen disponible."
+                : "No se pudo abrir la imagen adjunta. Podés rechazar la solicitud indicando el motivo.");
         }
+        private bool AbrirAdjunto(byte[] datos)
+        {
+            if (datos == null || datos.Length == 0) return false;
+            try
+            {
+                using (var stream = new MemoryStream(datos))
+                using (var imagen = Image.FromStream(stream, useEmbeddedColorManagement: false, validateImageData: true))
+                    documento.Image = new Bitmap(imagen);
+                return true;
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is OutOfMemoryException ||
+                ex is System.Runtime.InteropServices.ExternalException)
+            {
+                return false;
+            }
+        }
+
         private void Revisar(bool aprobarSolicitud)
         {
             var s=Actual; if(s==null)return;

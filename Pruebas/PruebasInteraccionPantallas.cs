@@ -1098,6 +1098,36 @@ namespace Pruebas
             });
         }
 
+        // CP-433: una solicitud histórica con adjunto dañado sigue revisable y muestra el estado real.
+        [TestMethod("CP-433: Documentación dañada informa que no se pudo abrir")]
+        public void CP433_SolicitudConImagenDanada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                string nombre = "Solicitud de prueba " + cliente.Id;
+                Fake.Ejecutar("INSERT INTO SolicitudesOrganizador (UsuarioID, Responsable, CUIT, Telefono, TelefonoVerificado, " +
+                    "NombreLocal, Direccion, Capacidad, Documentacion, NombreArchivo, CBUAlias) " +
+                    "VALUES (@Id, 'Persona de prueba', '20123456786', '+543411234567', 1, @Nombre, 'Calle 123', 12, 0x89504E47, 'adjunto.png', 'alias.prueba')",
+                    "@Id", cliente.Id, "@Nombre", nombre);
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmRevisarSolicitudesOrganizador())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    ActivarVentana(form);
+                    var pendientes = form.Controls.OfType<ListBox>().Single();
+                    int indice = Enumerable.Range(0, pendientes.Items.Count).Single(i => pendientes.GetItemText(pendientes.Items[i]) == nombre);
+                    Rectangle item = pendientes.GetItemRectangle(indice);
+                    ClicReal(pendientes.PointToScreen(new Point(item.Left + 30, item.Top + item.Height / 2)));
+                    Application.DoEvents();
+                    Assert.IsTrue(form.Visible && form.Controls.OfType<Label>().Any(l => l.Visible && l.Text.Contains("No se pudo abrir")),
+                        "La vista debe avisar que el adjunto no se pudo abrir.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM SolicitudesOrganizador WHERE UsuarioID=@Id AND Estado='Pendiente'",
+                        "@Id", cliente.Id));
+                }
+            });
+        }
+
         // CP-419: la lista de respaldo no recibe Tab cuando la vista web la reemplaza.
         [DataTestMethod]
         [DataRow("localesWeb", "dgvLocales", DisplayName = "CP-419: Tab no pisa la grilla cubierta de Mis locales")]
