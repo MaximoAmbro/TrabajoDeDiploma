@@ -10,6 +10,10 @@ namespace Visual
     public sealed class frmSolicitudOrganizador : FormularioEventAura
     {
         private const int EspacioErrorCuit = Tema.Espacio.L;
+        private const int Margen = Tema.Espacio.XXL;
+        private const int AnchoColumna = (900 - 2 * Margen - Tema.Espacio.XL) / 2;
+        private const int ColumnaDerecha = Margen + AnchoColumna + Tema.Espacio.XL;
+        private const int AnchoBotonTelefono = (AnchoColumna - Tema.Espacio.S) / 2;
         private readonly TextBox responsable = Campo();
         private readonly TextBox cuit = Campo();
         private readonly TextBox telefono = Campo();
@@ -21,7 +25,7 @@ namespace Visual
         private readonly Label archivo = new Label { AutoSize = true, Text = "No seleccionaste documentación." };
         private byte[] imagen;
         private string nombreArchivo;
-        private readonly Componentes.EtiquetaAyuda estadoEnvioTelefono = new Componentes.EtiquetaAyuda { Name="estadoEnvioTelefono", Location=new Point(455, 284 + EspacioErrorCuit), Size=new Size(408,44) };
+        private readonly Componentes.EtiquetaAyuda estadoEnvioTelefono = new Componentes.EtiquetaAyuda { Name="estadoEnvioTelefono", Location=new Point(ColumnaDerecha, 284 + EspacioErrorCuit), Size=new Size(AnchoColumna,44) };
 
         public frmSolicitudOrganizador()
         {
@@ -34,29 +38,32 @@ namespace Visual
                 throw new ReglaNegocioException("RN-50", "La solicitud de Organizador está disponible para cuentas Cliente.");
             Text = "Solicitar perfil de Organizador"; StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(900, 628 + EspacioErrorCuit); MaximizeBox = false;
-            var titulo = new Componentes.EtiquetaTitulo { Text = "Solicitá ser Organizador", Location = new Point(24, 64), Size = new Size(500, 40) };
+            var titulo = new Componentes.EtiquetaTitulo { Text = "Solicitá ser Organizador", Location = new Point(Margen, 64), Size = new Size(500, 40) };
             Controls.Add(titulo);
-            Agregar("Responsable · nombre completo", responsable, 24, 104);
-            Agregar("CUIT (11 dígitos)", cuit, 455, 104);
-            Agregar("Teléfono argentino", telefono, 24, 172 + EspacioErrorCuit);
-            Agregar("Código de verificación", codigo, 455, 172 + EspacioErrorCuit);
-            var enviar = new Componentes.BotonSecundario { Name = "btnEnviarCodigoTelefono", Text = "Enviar código", Location = new Point(455, 244 + EspacioErrorCuit), Size = new Size(150, 38) };
-            var confirmar = new Componentes.BotonSecundario { Text = "Confirmar teléfono", Location = new Point(643, 244 + EspacioErrorCuit), Size = new Size(190, 38) };
+            Agregar("Responsable · nombre completo", responsable, Margen, 104);
+            Agregar("CUIT (11 dígitos)", cuit, ColumnaDerecha, 104);
+            Agregar("Teléfono argentino", telefono, Margen, 172 + EspacioErrorCuit);
+            Agregar("Código de verificación", codigo, ColumnaDerecha, 172 + EspacioErrorCuit);
+            var enviar = new Componentes.BotonSecundario { Name = "btnEnviarCodigoTelefono", Text = "Enviar código", Location = new Point(ColumnaDerecha, 244 + EspacioErrorCuit), Size = new Size(AnchoBotonTelefono, Tema.AltoBoton) };
+            var confirmar = new Componentes.BotonSecundario { Text = "Confirmar teléfono", Location = new Point(ColumnaDerecha + AnchoBotonTelefono + Tema.Espacio.S, 244 + EspacioErrorCuit), Size = new Size(AnchoBotonTelefono, Tema.AltoBoton) };
             enviar.Click += (s,e)=>EnviarCodigo(enviar);
             confirmar.Click += (s,e)=>Ejecutar(()=>GestorSolicitudesOrganizador.Instance.ConfirmarCodigoTelefono(telefono.Text,codigo.Text), "Teléfono verificado.", confirmar);
             Controls.AddRange(new Control[] { enviar, confirmar, estadoEnvioTelefono });
-            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(24, 272 + EspacioErrorCuit), Size = new Size(240, 24), AutoSize = false });
-            Agregar("Nombre del local", local, 24, 332 + EspacioErrorCuit);
-            Agregar("Dirección", direccion, 455, 332 + EspacioErrorCuit);
-            Agregar("Capacidad", capacidad, 24, 400 + EspacioErrorCuit);
-            Agregar("CBU de 22 dígitos o alias", cbu, 455, 400 + EspacioErrorCuit);
-            var adjuntar = new Componentes.BotonSecundario { Text = "Adjuntar documentación", Location = new Point(24, 468 + EspacioErrorCuit), Size = new Size(300, 38) };
-            archivo.Location = new Point(340, 476 + EspacioErrorCuit); archivo.Size = new Size(500, 24);
+            Controls.Add(new Componentes.EtiquetaEncabezado { Text = "DATOS DEL LOCAL", Location = new Point(Margen, 272 + EspacioErrorCuit), Size = new Size(240, 24), AutoSize = false });
+            Agregar("Nombre del local", local, Margen, 332 + EspacioErrorCuit);
+            Agregar("Dirección", direccion, ColumnaDerecha, 332 + EspacioErrorCuit);
+            Agregar("Capacidad", capacidad, Margen, 400 + EspacioErrorCuit);
+            Agregar("CBU de 22 dígitos o alias", cbu, ColumnaDerecha, 400 + EspacioErrorCuit);
+            var adjuntar = new Componentes.BotonSecundario { Text = "Adjuntar documentación", Location = new Point(Margen, 468 + EspacioErrorCuit), Size = new Size(AnchoColumna, Tema.AltoBoton) };
+            archivo.AutoSize = false;
+            archivo.TextAlign = ContentAlignment.MiddleLeft;
+            archivo.Location = new Point(ColumnaDerecha, adjuntar.Top);
+            archivo.Size = new Size(AnchoColumna, Tema.AltoBoton);
             adjuntar.Click += Adjuntar;
-            var nota = new Componentes.EtiquetaAyuda { Text = "La identidad externa se simula por formato; la aprobación final la realiza una persona administradora.", Location = new Point(24, 516 + EspacioErrorCuit), Size = new Size(820, 50) };
-            var enviarSolicitud = new Componentes.BotonPrimario { Text = "Enviar solicitud", Location = new Point(24, 576 + EspacioErrorCuit), Size = new Size(210, 44) };
+            var nota = new Componentes.EtiquetaAyuda { Text = "La identidad externa se simula por formato; la aprobación final la realiza una persona administradora.", Location = new Point(Margen, 516 + EspacioErrorCuit), Size = new Size(820, 50) };
+            var enviarSolicitud = new Componentes.BotonPrimario { Text = "Enviar solicitud", Location = new Point(ColumnaDerecha + AnchoBotonTelefono + Tema.Espacio.S, 576 + EspacioErrorCuit), Size = new Size(AnchoBotonTelefono, Tema.AltoBoton) };
             enviarSolicitud.Click += (s,e)=>CrearSolicitud();
-            var cancelar = new Componentes.BotonSecundario { Text = "Cerrar", Location = new Point(250, 576 + EspacioErrorCuit), Size = new Size(120, 44) };
+            var cancelar = new Componentes.BotonSecundario { Text = "Cerrar", Location = new Point(ColumnaDerecha, 576 + EspacioErrorCuit), Size = new Size(AnchoBotonTelefono, Tema.AltoBoton) };
             cancelar.Click += (s,e)=>Close();
             Controls.AddRange(new Control[] { adjuntar, archivo, nota, enviarSolicitud, cancelar });
             AutoScaleDimensions = new SizeF(96, 96);
@@ -65,14 +72,14 @@ namespace Visual
             {
                 Tema.AplicarFondoDeFormulario(this);
                 archivo.BackColor = Tema.Fondo;
-                Disposicion.AlinearGrupo(enviar, confirmar);
+                archivo.ForeColor = Tema.TextoSecundario;
                 int espacio = Disposicion.Pixeles(this, Tema.Espacio.S);
                 nota.Top = Math.Max(nota.Top, archivo.Bottom + espacio);
                 nota.Height = nota.GetPreferredSize(new Size(nota.Width, 0)).Height;
                 enviarSolicitud.Top = Math.Max(enviarSolicitud.Top, nota.Bottom + espacio);
-                Disposicion.AlinearGrupo(enviarSolicitud, cancelar);
-                int ancho = Math.Max(ClientSize.Width, confirmar.Right + Disposicion.Pixeles(this, Tema.Espacio.XL));
-                ClientSize = new Size(ancho, Math.Max(ClientSize.Height, enviarSolicitud.Bottom + espacio));
+                cancelar.Top = enviarSolicitud.Top;
+                ClientSize = new Size(ClientSize.Width, Math.Max(ClientSize.Height, enviarSolicitud.Bottom + espacio));
+                ReconfigurarTeclado();
             };
         }
 
@@ -93,7 +100,7 @@ namespace Visual
         {
             var rotulo = new Componentes.EtiquetaRotulo { Text = etiqueta, AutoSize = true, Location = new Point(x, y) };
             control.Location = new Point(x, y + Tema.Espacio.XXL);
-            control.Size = new Size(Tema.AnchoCampo, Tema.AltoCampo);
+            control.Size = new Size(AnchoColumna, Tema.AltoCampo);
             Controls.AddRange(new[] { rotulo, control });
             Shown += (s, e) => ColocarRotulo(rotulo, control);
         }
