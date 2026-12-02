@@ -84,7 +84,8 @@ namespace Visual
         private void AjustarWebLocales()
         {
             if (localesWeb == null || IsDisposed) return;
-            localesWeb.Bounds = dgvLocales.Bounds;
+            int titulo = label2.Top;
+            localesWeb.SetBounds(dgvLocales.Left, titulo, dgvLocales.Width, Math.Max(1, dgvLocales.Bottom - titulo));
             avisoWeb.Location = new Point(dgvLocales.Left, Math.Max(0, dgvLocales.Top - avisoWeb.Height));
         }
 

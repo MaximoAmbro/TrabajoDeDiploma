@@ -1589,6 +1589,41 @@ namespace Pruebas
         private static void PulsarBotonReal(Button boton) =>
             ClicReal(boton.PointToScreen(new Point(boton.Width / 2, boton.Height / 2)));
 
+        // CP-435: el título web comienza cerca de la barra sin la reserva del modo nativo.
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void CP435_GestionWebSinHuecoInicial(bool ingreso)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 10);
+                Fake.CambiarFechaEvento(evento.Id, DateTime.Now.AddMinutes(-1));
+                Fake.ComoOrganizador(organizador);
+                using (var menu = new Visual.frmMenuPropietario { IDUsuario = organizador.Id })
+                using (Form ventana = ingreso ? (Form)new Visual.frmControlIngreso { Retorno = menu }
+                    : new Visual.frmMisLocales { IDUsuario = organizador.Id, Retorno = menu })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    InterfazGrupoA.Mostrar(ventana);
+                    menu.Hide();
+                    ActivarVentana(ventana);
+                    var web = Descendientes(ventana).OfType<Visual.Web.PanelWeb>().Single();
+                    Esperar(() => web.Visible && web.Preparado, "No cargó la vista web.");
+                    CapturarSiSeSolicito(ventana);
+                    var barra = ventana.Controls.OfType<Visual.Componentes.BarraSuperior>().Single();
+                    double huecoTitulo = double.Parse(Ejecutar(web, "document.querySelector('#app h2').getBoundingClientRect().top"),
+                        System.Globalization.CultureInfo.InvariantCulture) * ventana.DeviceDpi / 96d;
+                    int hueco = web.Top - barra.Bottom + (int)Math.Ceiling(huecoTitulo);
+                    Assert.IsTrue(hueco >= 0 && hueco <= Visual.Disposicion.Pixeles(ventana, 40),
+                        "El título real queda demasiado separado de la barra: " + hueco + " px.");
+                    EnviarTeclaReal(0x1b);
+                    Esperar(() => !ventana.Visible && menu.Visible, "Escape debe volver al Organizador.");
+                }
+            });
+        }
+
         // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
         [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
         public void CP369_AyudaYFormatoDePago()

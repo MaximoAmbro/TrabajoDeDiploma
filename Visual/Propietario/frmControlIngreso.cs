@@ -94,10 +94,10 @@ namespace Visual
         private void AjustarWebIngreso()
         {
             if (ingresoWeb == null || IsDisposed) return;
-            int top = lblEvento.Top;
+            int top = Disposicion.Pixeles(this, Tema.AltoBarraSuperior + Tema.Espacio.L);
             int bottom = ClientSize.Height - Disposicion.Pixeles(this, Tema.Espacio.L);
             ingresoWeb.SetBounds(lblEvento.Left, top, Math.Max(1, ClientSize.Width - lblEvento.Left * 2), Math.Max(1, bottom - top));
-            avisoWeb.Location = new System.Drawing.Point(ingresoWeb.Left, Math.Max(lblTituloIngreso.Bottom, ingresoWeb.Top - avisoWeb.Height));
+            avisoWeb.Location = new System.Drawing.Point(ingresoWeb.Left, Math.Max(lblTituloIngreso.Bottom, lblEvento.Top - avisoWeb.Height));
         }
 
         private void ActualizarVistaIngreso()
