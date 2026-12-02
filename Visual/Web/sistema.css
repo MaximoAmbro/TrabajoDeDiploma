@@ -129,6 +129,7 @@ input::-ms-reveal, input::-ms-clear { display: none !important; }
     color: var(--texto-secundario); cursor: pointer; width: fit-content; }
 .marca-ver input { width: 16px; height: 16px; margin: 0; accent-color: var(--texto); }
 .cambio-clave { width: min(100%, var(--ancho-columna)); padding: var(--e6); }
+.cambio-clave [readonly] { background: var(--fondo); }
 .cambio-acciones { justify-content: flex-end; }
 .rejilla-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--e4); row-gap: var(--e5); }
 .rejilla-2 > .ancho { grid-column: 1 / -1; }
