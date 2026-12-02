@@ -41,6 +41,10 @@ namespace Visual.Propietario
                 ColocarRotulo(lblPreventa, dtpFinPreventa);
                 ColocarRotulo(lblPortada, btnElegirPortada);
                 Disposicion.AlinearAccionesFormulario(this, txtNombre, btnRegistrar, lblVolver);
+                int izquierda = btnRegistrar.Left;
+                btnRegistrar.Left = lblVolver.Left;
+                lblVolver.Left = izquierda;
+                ReconfigurarTeclado();
             };
             // Items y no DataSource: con DataSource, WinForms preselecciona el primer valor al
             // mostrarse y la categoría dejaría de ser una elección explícita.
