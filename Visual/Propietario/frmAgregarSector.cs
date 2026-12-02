@@ -33,6 +33,13 @@ namespace Visual.Vendedor
                 lblVolver.Top += espacioAviso;
                 ColocarCampo(label5, txtPrecio);
                 Disposicion.AlinearAccionesFormulario(this, txtPrecio, btnregistrarse, lblVolver, apilar: true);
+                int separacion = Disposicion.Pixeles(this, Tema.Espacio.L);
+                int margen = Disposicion.Pixeles(this, Tema.Espacio.XXL);
+                int ancho = (ClientSize.Width - 2 * margen - separacion) / 2;
+                int filaAcciones = (btnregistrarse.Top + lblVolver.Top) / 2;
+                lblVolver.SetBounds(margen, filaAcciones, ancho, lblVolver.Height);
+                btnregistrarse.SetBounds(margen + ancho + separacion, filaAcciones, ancho, btnregistrarse.Height);
+                ReconfigurarTeclado();
             };
             txtNombre.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtNombre);
             txtCapacidad.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtCapacidad);
