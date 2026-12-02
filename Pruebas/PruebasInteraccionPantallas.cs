@@ -1199,6 +1199,61 @@ namespace Pruebas
             });
         }
 
+        // CP-430: un CUIT incorrecto se corrige dentro del diálogo sin crear una solicitud.
+        [DataTestMethod]
+        [DataRow("2012345678")]
+        [DataRow("20123456786abc")]
+        [DataRow("20123456780")]
+        public void CP430_CuitInvalidoQuedaVisibleEnDialogo(string numero)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                using (var solicitud = new Visual.frmSolicitudOrganizador())
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    Exception error = null;
+                    solicitud.Shown += (s, e) => solicitud.BeginInvoke((Action)(() =>
+                    {
+                        try
+                        {
+                            ActivarVentana(solicitud);
+                            var cuit = InterfazGrupoA.ControlDe<TextBox>(solicitud, "cuit");
+                            EscribirReal(InterfazGrupoA.ControlDe<TextBox>(solicitud, "responsable"), "Persona de prueba");
+                            EscribirReal(InterfazGrupoA.ControlDe<TextBox>(solicitud, "local"), "Sala de prueba");
+                            EscribirReal(InterfazGrupoA.ControlDe<TextBox>(solicitud, "direccion"), "Calle 123");
+                            EscribirReal(InterfazGrupoA.ControlDe<TextBox>(solicitud, "telefono"), "3411234567");
+                            // Adjunto preseleccionado para llegar a la validación del CUIT.
+                            typeof(Visual.frmSolicitudOrganizador).GetField("nombreArchivo",
+                                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(solicitud, "documentacion.png");
+                            EscribirReal(cuit, numero);
+                            PulsarBotonReal(solicitud.Controls.OfType<Button>().Single(b => b.Text == "Enviar solicitud"));
+                            Application.DoEvents();
+                            Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM SolicitudesOrganizador WHERE UsuarioID=@Id",
+                                "@Id", cliente.Id));
+                            var aviso = solicitud.Controls.Find("errorInline_cuit", true).OfType<Label>().SingleOrDefault();
+                            Assert.IsTrue(solicitud.Visible && aviso?.Visible == true,
+                                "Debe aparecer una explicación del CUIT dentro del diálogo abierto.");
+                            Assert.IsTrue(cuit.Focused);
+                            StringAssert.Contains(aviso.Text, "11 dígitos");
+                            StringAssert.Contains(aviso.Text, "verificador");
+                            Assert.IsTrue(aviso.Top >= cuit.Bottom && aviso.Left == cuit.Left);
+                            Assert.IsTrue(TextRenderer.MeasureText(aviso.Text, aviso.Font).Width <= aviso.Width,
+                                "El texto debe entrar completo en la fila.");
+                            Assert.IsFalse(solicitud.Controls.Cast<Control>().Any(c => c != aviso && c.Visible &&
+                                c.Bounds.IntersectsWith(aviso.Bounds)), "El aviso no debe tapar controles.");
+                        }
+                        catch (Exception ex) { error = ex; }
+                        finally { solicitud.Close(); }
+                    }));
+                    solicitud.ShowDialog(menu);
+                    if (error != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+                }
+            });
+        }
+
         // CP-425: un QR rechazado deja el motivo, pero no el código ingresado.
         [TestMethod("CP-425: QR rechazado deja motivo en auditoría sin incluir el código")]
         public void CP425_AuditoriaDeQrRechazado()
@@ -1284,61 +1339,6 @@ namespace Pruebas
             });
         }
 
-        // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
-        [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
-        public void CP369_AyudaYFormatoDePago()
-        {
-            using (var pago = new Visual.frmPago())
-            {
-                var vencimiento = InterfazGrupoA.ControlDe<TextBox>(pago, "txtVencimiento");
-                vencimiento.Text = "1229";
-                Assert.AreEqual("12/29", vencimiento.Text);
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "13 a 19 dígitos");
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
-                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
-            }
-        }
-
-        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
-        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
-        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
-        {
-            InterfazGrupoA.EnSta(() =>
-            {
-                Fake.Limpiar();
-                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
-                Fake.ComoCliente(cliente);
-                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
-                {
-                    InterfazGrupoA.Mostrar(form);
-                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
-                    Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
-                    Ejecutar(panel, "document.querySelector('#contratar').click();true");
-                    Assert.AreEqual("true", Ejecutar(panel, "document.querySelector('#confirmacion').open"),
-                        "Contratar debe abrir el diálogo web.");
-                    Ejecutar(panel, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));true");
-                    Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
-                        "Escape debe cerrar el diálogo.");
-                    Assert.IsTrue(form.Visible, "Escape no debe disparar la navegación de la pantalla de suscripción.");
-                    Assert.IsFalse(Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
-                        "Escape del modal no debe abrir ni volver a Inicio.");
-                }
-            });
-        }
-
-        // CP-387 — T-51: Enter en una confirmación destructiva no activa la acción.
-        [TestMethod("CP-387: Enter cancela el diálogo de baja sin cancelar la suscripción")]
-        public void CP387_EnterNoConfirmaCancelacionSuscripcion()
-        {
-            InterfazGrupoA.EnSta(() =>
-            {
-                Fake.Limpiar();
-                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
-                Fake.ComoCliente(cliente);
-                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
-                {
-                    InterfazGrupoA.Mostrar(form);
-                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
         // CP-429: Tab atraviesa en ambos sentidos el navegador, los controles nativos y el lateral.
         [DataTestMethod]
         [DataRow("suscripcionWeb")]
@@ -1444,6 +1444,61 @@ namespace Pruebas
         private static void PulsarBotonReal(Button boton) =>
             ClicReal(boton.PointToScreen(new Point(boton.Width / 2, boton.Height / 2)));
 
+        // CP-369 - RF-06/RN-30: ayuda de pago y formato MM/AA presentados coinciden con lo que valida Negocio.
+        [TestMethod("CP-369: Pago explica los datos de prueba e inserta la barra del vencimiento")]
+        public void CP369_AyudaYFormatoDePago()
+        {
+            using (var pago = new Visual.frmPago())
+            {
+                var vencimiento = InterfazGrupoA.ControlDe<TextBox>(pago, "txtVencimiento");
+                vencimiento.Text = "1229";
+                Assert.AreEqual("12/29", vencimiento.Text);
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "13 a 19 dígitos");
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "ayudaDatosPruebaPago").Text, "0000 simula rechazo");
+                StringAssert.Contains(InterfazGrupoA.ControlDe<Label>(pago, "lblSeguro").Text, "Prototipo");
+            }
+        }
+
+        // CP-382 — T-47: Escape del diálogo web no sale de Mi suscripción.
+        [TestMethod("CP-382: Escape cierra solo la confirmación de suscripción")]
+        public void CP382_EscapeDeSuscripcionNoNavegaAInicio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
+                    Ejecutar(panel, "document.querySelector('#contratar').click();true");
+                    Assert.AreEqual("true", Ejecutar(panel, "document.querySelector('#confirmacion').open"),
+                        "Contratar debe abrir el diálogo web.");
+                    Ejecutar(panel, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));true");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#confirmacion').open") == "true",
+                        "Escape debe cerrar el diálogo.");
+                    Assert.IsTrue(form.Visible, "Escape no debe disparar la navegación de la pantalla de suscripción.");
+                    Assert.IsFalse(Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f => f.Visible),
+                        "Escape del modal no debe abrir ni volver a Inicio.");
+                }
+            });
+        }
+
+        // CP-387 — T-51: Enter en una confirmación destructiva no activa la acción.
+        [TestMethod("CP-387: Enter cancela el diálogo de baja sin cancelar la suscripción")]
+        public void CP387_EnterNoConfirmaCancelacionSuscripcion()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var form = new Visual.frmSuscripcion { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "suscripcionWeb");
                     Esperar(() => panel.Preparado && panel.Visible, "La suscripción debe cargar en WebView2.");
                     Ejecutar(panel,
                         "window.__mensajes=[]; EventAuraPuente.enviar=m=>window.__mensajes.push(m); " +

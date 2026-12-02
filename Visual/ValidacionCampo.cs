@@ -9,7 +9,7 @@ namespace Visual
     {
         private const string Prefijo = "errorInline_";
 
-        public static void Mostrar(Control campo, string mensaje)
+        public static void Mostrar(Control campo, string mensaje, int? ancho = null)
         {
             if (campo == null || campo.IsDisposed || campo.Parent == null) return;
             Limpiar(campo);
@@ -20,7 +20,7 @@ namespace Visual
                 Text = mensaje,
                 AutoSize = false,
                 Location = new Point(campo.Left, campo.Bottom + 1),
-                Size = new Size(campo.Width, Math.Max(18, campo.Font.Height + 2)),
+                Size = new Size(ancho ?? campo.Width, Math.Max(18, campo.Font.Height + 2)),
                 Font = Tema.Ayuda,
                 ForeColor = Tema.Error,
                 BackColor = campo.Parent.BackColor,

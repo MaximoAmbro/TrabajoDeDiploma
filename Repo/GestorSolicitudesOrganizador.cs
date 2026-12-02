@@ -81,7 +81,7 @@ namespace Negocio
                 string.IsNullOrWhiteSpace(solicitud.Direccion) || solicitud.Direccion.Trim().Length > 160 ||
                 string.IsNullOrWhiteSpace(solicitud.NombreArchivo) || solicitud.NombreArchivo.Length > 180)
                 throw new ReglaNegocioException("RN-50", "Completá los datos del responsable y del local.");
-            if (!CuitValido(solicitud.Cuit)) throw new ReglaNegocioException("RN-52", "El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador.");
+            if (!CuitValido(solicitud.Cuit)) throw new ReglaNegocioException("RN-52", MensajeCuitInvalido);
             if (!CbuAliasValido(solicitud.CbuAlias)) throw new ReglaNegocioException("RN-52", "Ingresá un CBU válido de 22 dígitos o un alias bancario de 6 a 20 caracteres.");
             if (solicitud.Capacidad <= 0) throw new ReglaNegocioException("RN-50", "La capacidad del local debe ser mayor que cero.");
             if (solicitud.Capacidad > GestorLocales.CapacidadMaxima)
@@ -129,6 +129,8 @@ namespace Negocio
             if (motivo.Trim().Length > 200) throw new ReglaNegocioException("RN-53", "El motivo no puede superar los 200 caracteres.");
             RepositorioSolicitudesOrganizador.Instance.Rechazar(id, GestorSesion.Instance.UsuarioActual.Id, motivo.Trim());
         }
+
+        public const string MensajeCuitInvalido = "El CUIT no es válido. Revisá sus 11 dígitos y el dígito verificador.";
 
         public static bool CuitValido(string valor)
         {

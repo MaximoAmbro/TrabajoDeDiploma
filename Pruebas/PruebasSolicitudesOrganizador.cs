@@ -62,7 +62,9 @@ namespace Pruebas
                     InterfazGrupoA.Mostrar(form);
                     CargarCamposSolicitud(form, "20-12345678-5");
                     form.Controls.OfType<Button>().Single(b => b.Text == "Enviar solicitud").PerformClick();
-                    Assert.AreEqual(error.Message, InterfazGrupoA.ControlDe<Label>(form, "avisoSistema").Text);
+                    var aviso = InterfazGrupoA.ControlDe<Label>(form, "errorInline_cuit");
+                    Assert.IsTrue(aviso.Visible);
+                    Assert.AreEqual(error.Message, aviso.Text);
                 }
             });
         }
