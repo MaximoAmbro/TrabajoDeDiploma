@@ -251,7 +251,11 @@ namespace Visual
         {
             resumenWeb.Visible = resumenWeb.Preparado;
             avisoResumenWeb.Visible = resumenWeb.InicializacionTerminada && !resumenWeb.Preparado;
-            pnlAccionesCompra.Visible = !resumenWeb.Visible;
+            bool respaldo = !resumenWeb.Visible;
+            pnlAccionesCompra.Visible = respaldo;
+            lnkNiveles.TabStop = abrirServicios.TabStop = volverASectores.TabStop = mapaSectores.TabStop = respaldo;
+            btnListaEspera.TabStop = lnkPosicionEspera.TabStop = respaldo;
+            chkHospedaje.TabStop = chkTraslado.TabStop = chkMerch.TabStop = chkVIP.TabStop = chkSeguro.TabStop = respaldo;
             pnlContenidoCompra.AutoScroll = !resumenWeb.Visible;
             lblResumen.Visible = lblTotalDestacado.Visible = !resumenWeb.Visible;
             if (resumenWeb.Visible) resumenWeb.BringToFront();
@@ -447,7 +451,6 @@ namespace Visual
             {
                 compraEnCurso = false;
                 ActualizarHabilitados();
-                // H-02: venció el plazo; el cupo ya se liberó.
                 if (desdeShell) NavegacionCliente.Volver();
                 VolverAlListado(motivoSalida ?? "La reserva venció o cambió. Volvé a armar la compra desde eventos.");
                 return;

@@ -1211,6 +1211,40 @@ namespace Pruebas
             });
         }
 
+        // CP-434: el Armador web no deja paradas en la interfaz WinForms cubierta.
+        [TestMethod("CP-434: Tab y Shift+Tab ignoran los controles cubiertos del Armador")]
+        public void CP434_ArmadorSinParadasTapadas()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var evento = Fake.EventoPublicado(1000m, 12);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    var armador = new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id };
+                    menu.AbrirDesdeMenu(armador);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(armador, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "No cargó el armador.");
+                    ActivarVentana(menu);
+                    var cubiertos = new[] { "lnkNiveles", "btnAbrirServicios", "mapaSectores" }
+                        .Select(n => InterfazGrupoA.ControlDe<Control>(armador, n)).ToArray();
+                    foreach (bool inverso in new[] { false, true })
+                    {
+                        for (int i = 0; i < 40; i++)
+                        {
+                            EnviarTeclaReal(0x09, shift: inverso);
+                            Thread.Sleep(15);
+                            Application.DoEvents();
+                            Assert.IsTrue(cubiertos.All(c => !c.ContainsFocus),
+                                "Tab entró en un control de respaldo cubierto por el armador.");
+                        }
+                    }
+                }
+            });
+        }
+
         // CP-428: Windows debe borrar la identidad anterior cuando cambia de ancho la barra.
         [TestMethod("CP-428: Cambiar el ancho de Organizador no deja dos identidades pintadas")]
         public void CP428_IdentidadNoQuedaPintadaAlAgrandar()
