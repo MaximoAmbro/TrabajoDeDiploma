@@ -17,7 +17,10 @@ function dibujarHistorial(m) {
     const b = nodo("button", "principal", c.evento || "Evento"); b.type = "button";
     b.addEventListener("click", () => enviar({ tipo: "compra", id: c.id }));
     t.append(b, nodo("span", "secundario", "Pedido " + c.pedido + " · " + c.fecha + " · " + c.estado));
-    t.append(nodo("span", "dato", cantidadEntradas(c.entradas) + " · " + c.total + " · devuelto " + c.devuelto)); lista.append(t);
+    const importes = nodo("div", "dato importes-compra");
+    importes.append(nodo("span", "", cantidadEntradas(c.entradas) + " ·"), nodo("span", "", c.total),
+      nodo("span", "", "devuelto " + c.devuelto));
+    t.append(importes); lista.append(t);
   });
   if (!m.compras || !m.compras.length) lista.append(estadoVacio("Todavía no compraste entradas.", "Ver eventos", "eventos"));
   compras.append(lista);

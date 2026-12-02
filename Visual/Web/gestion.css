@@ -16,6 +16,9 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 .principal { border: 0; color: var(--texto); font: var(--n3); letter-spacing: var(--n3-ls); text-align: left; padding: 0; background: transparent; cursor: pointer; }
 .secundario { color: var(--texto-secundario); font: var(--n5); letter-spacing: var(--n5-ls); }
 .dato { font-variant-numeric: tabular-nums; }
+.importes-compra { display: flex; flex-wrap: wrap; column-gap: var(--e2); row-gap: var(--e1); }
+.importes-compra > span { white-space: nowrap; }
+.importes-compra > span:last-child { flex-basis: 100%; color: var(--texto-secundario); }
 .entradas { display: grid; gap: var(--e1); }
 .entrada-ticket { display: grid; grid-template-columns: var(--e4) minmax(var(--e8), 1fr) auto; gap: var(--e2); align-items: center;
     padding: var(--e2); border-top: 1px solid var(--borde); }
