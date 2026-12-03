@@ -59,7 +59,7 @@ namespace Pruebas
                 Fake.ComoCliente(cliente);
                 using (var form = new Visual.frmSolicitudOrganizador())
                 {
-                    InterfazGrupoA.Mostrar(form);
+                    InterfazGrupoA.MostrarRespaldo(form, "solicitudOrganizadorWeb");
                     CargarCamposSolicitud(form, "20-12345678-5");
                     form.Controls.OfType<Button>().Single(b => b.Text == "Enviar solicitud").PerformClick();
                     var aviso = InterfazGrupoA.ControlDe<Label>(form, "errorInline_cuit");
@@ -136,7 +136,7 @@ namespace Pruebas
                 Fake.ComoCliente(cliente);
                 using (var form = new Visual.frmSolicitudOrganizador())
                 {
-                    InterfazGrupoA.Mostrar(form);
+                    InterfazGrupoA.MostrarRespaldo(form, "solicitudOrganizadorWeb");
                     CargarCamposSolicitud(form, "20-12345678-6");
                     form.Controls.OfType<Button>().Single(b => b.Text == "Enviar solicitud").PerformClick();
                     Assert.AreEqual(error.Message, InterfazGrupoA.ControlDe<Label>(form, "avisoSistema").Text);

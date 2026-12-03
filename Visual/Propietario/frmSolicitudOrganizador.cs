@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Entidades;
 using Negocio;
@@ -10,6 +11,7 @@ namespace Visual
     public sealed class frmSolicitudOrganizador : FormularioEventAura
     {
         private const int EspacioErrorCuit = Tema.Espacio.L;
+        private readonly Web.PanelWeb solicitudWeb = new Web.PanelWeb { Name = "solicitudOrganizadorWeb", Visible = false };
         private const int Margen = Tema.Espacio.XXL;
         private const int AnchoColumna = (900 - 2 * Margen - Tema.Espacio.XL) / 2;
         private const int ColumnaDerecha = Margen + AnchoColumna + Tema.Espacio.XL;
@@ -80,7 +82,55 @@ namespace Visual
                 cancelar.Top = enviarSolicitud.Top;
                 ClientSize = new Size(ClientSize.Width, Math.Max(ClientSize.Height, enviarSolicitud.Bottom + espacio));
                 ReconfigurarTeclado();
+                solicitudWeb.Actualizar(new { capacidad = capacidad.Value, maximo = capacidad.Maximum, adjunto = archivo.Text });
+                solicitudWeb.CargarFormulario(this, titulo, "solicitud-organizador.html");
             };
+            solicitudWeb.Escape += () => Close();
+            solicitudWeb.Mensaje += json => RecibirMensajeWeb(json, enviar, confirmar, adjuntar);
+        }
+
+        private sealed class MensajeWeb
+        {
+            public string tipo { get; set; }
+            public string responsable { get; set; }
+            public string cuit { get; set; }
+            public string telefono { get; set; }
+            public string codigo { get; set; }
+            public string local { get; set; }
+            public string direccion { get; set; }
+            public string capacidad { get; set; }
+            public string cbu { get; set; }
+        }
+
+        private void RecibirMensajeWeb(string json, Button enviar, Button confirmar, Button adjuntar)
+        {
+            MensajeWeb mensaje = new JavaScriptSerializer().Deserialize<MensajeWeb>(json);
+            if (mensaje == null) return;
+            responsable.Text = mensaje.responsable ?? "";
+            cuit.Text = mensaje.cuit ?? "";
+            telefono.Text = mensaje.telefono ?? "";
+            codigo.Text = mensaje.codigo ?? "";
+            local.Text = mensaje.local ?? "";
+            direccion.Text = mensaje.direccion ?? "";
+            cbu.Text = mensaje.cbu ?? "";
+            switch (mensaje.tipo)
+            {
+                case "cerrar": Close(); return;
+                case "enviar":
+                    EnviarCodigo(enviar);
+                    solicitudWeb.Actualizar(new { estadoTelefono = estadoEnvioTelefono.Text });
+                    break;
+                case "confirmar":
+                    Ejecutar(() => GestorSolicitudesOrganizador.Instance.ConfirmarCodigoTelefono(telefono.Text, codigo.Text),
+                        "Teléfono verificado.", confirmar);
+                    solicitudWeb.Actualizar(new { estadoTelefono = estadoEnvioTelefono.Text });
+                    break;
+                case "adjuntar":
+                    Adjuntar(adjuntar, EventArgs.Empty);
+                    solicitudWeb.Actualizar(new { adjunto = imagen != null ? archivo.Text : "No seleccionaste documentación." });
+                    break;
+                case "solicitar": CrearSolicitud(mensaje.capacidad ?? ""); break;
+            }
         }
 
         private void EnviarCodigo(Button boton)
@@ -113,16 +163,32 @@ namespace Visual
             catch (Exception ex) { imagen = null; Avisos.Error(this, ManejadorErrores.MensajeParaUsuario(ex)); }
             }
         }
-        private void CrearSolicitud()
+        private void CrearSolicitud(string capacidadWeb = null)
         {
             string numero = cuit.Text.Trim();
             if (!System.Text.RegularExpressions.Regex.IsMatch(numero, @"\A(?:[0-9]{11}|[0-9]{2}-[0-9]{8}-[0-9])\z") ||
                 !GestorSolicitudesOrganizador.CuitValido(numero))
             {
-                int ancho = ClientSize.Width - cuit.Left - Disposicion.Pixeles(this, Tema.Espacio.XXL);
-                ValidacionCampo.Mostrar(cuit, GestorSolicitudesOrganizador.MensajeCuitInvalido, ancho);
-                cuit.Focus();
+                if (solicitudWeb.Preparado)
+                    solicitudWeb.Actualizar(new { campo = "cuit", error = GestorSolicitudesOrganizador.MensajeCuitInvalido });
+                else
+                {
+                    int ancho = ClientSize.Width - cuit.Left - Disposicion.Pixeles(this, Tema.Espacio.XXL);
+                    ValidacionCampo.Mostrar(cuit, GestorSolicitudesOrganizador.MensajeCuitInvalido, ancho);
+                    cuit.Focus();
+                }
                 return;
+            }
+            if (capacidadWeb != null)
+            {
+                int cantidad;
+                if (!int.TryParse(capacidadWeb, out cantidad) || cantidad < capacidad.Minimum || cantidad > capacidad.Maximum)
+                {
+                    solicitudWeb.Actualizar(new { campo = "capacidad", error = cantidad > capacidad.Maximum
+                        ? GestorLocales.MensajeCapacidadMaxima : "Ingresá una capacidad entera mayor que cero." });
+                    return;
+                }
+                capacidad.Value = cantidad;
             }
             try
             {
@@ -135,8 +201,18 @@ namespace Visual
         }
         private void Ejecutar(Action accion, string correcto, Control boton)
         {
-            try { using (Avisos.Esperar(this, boton)) accion(); Avisos.Informativo(this, correcto); }
-            catch (Exception ex) { Avisos.Error(this, ManejadorErrores.MensajeParaUsuario(ex)); }
+            try
+            {
+                using (Avisos.Esperar(this, boton)) accion();
+                if (solicitudWeb.Preparado) estadoEnvioTelefono.Text = correcto;
+                else Avisos.Informativo(this, correcto);
+            }
+            catch (Exception ex)
+            {
+                string error = ManejadorErrores.MensajeParaUsuario(ex);
+                if (solicitudWeb.Preparado) estadoEnvioTelefono.Text = error;
+                else Avisos.Error(this, error);
+            }
         }
     }
 }

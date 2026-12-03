@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="sistema.css">
+  <link rel="stylesheet" href="altas-organizador.css">
+  <title>Solicitar perfil de Organizador</title>
+</head>
+<body>
+<main>
+  <form id="solicitud" class="formulario-organizador edicion-solicitud" novalidate>
+    <div class="campo">
+      <label class="rotulo" for="responsable">Responsable · nombre completo</label>
+      <input id="responsable" class="entrada-texto" data-foco-inicial>
+    </div>
+    <div class="campo">
+      <label class="rotulo" for="cuit">CUIT (11 dígitos)</label>
+      <input id="cuit" class="entrada-texto cifra" aria-describedby="estado-cuit">
+      <p id="estado-cuit" class="estado" role="status"></p>
+    </div>
+    <div class="campo">
+      <label class="rotulo" for="telefono">Teléfono argentino</label>
+      <input id="telefono" class="entrada-texto cifra" type="tel">
+    </div>
+    <div class="campo">
+      <label class="rotulo" for="codigo">Código de verificación</label>
+      <input id="codigo" class="entrada-texto cifra" inputmode="numeric" autocomplete="one-time-code">
+    </div>
+    <div class="telefono-acciones">
+      <button type="button" id="enviar" class="boton boton-secundario" data-accion="enviar">Enviar código</button>
+      <button type="button" id="confirmar" class="boton boton-secundario" data-accion="confirmar">Confirmar teléfono</button>
+      <p id="estado-telefono" class="n5 secundario ancho-completo" role="status"></p>
+    </div>
+    <h2 class="n6 secundario titulo-seccion ancho-completo">Datos del local</h2>
+    <div class="campo"><label class="rotulo" for="local">Nombre del local</label><input id="local" class="entrada-texto"></div>
+    <div class="campo"><label class="rotulo" for="direccion">Dirección</label><input id="direccion" class="entrada-texto"></div>
+    <div class="campo">
+      <label class="rotulo" for="capacidad">Capacidad</label>
+      <input id="capacidad" class="entrada-texto cifra" type="number" min="1" aria-describedby="estado-capacidad">
+      <p id="estado-capacidad" class="estado" role="status"></p>
+    </div>
+    <div class="campo"><label class="rotulo" for="cbu">CBU de 22 dígitos o alias</label><input id="cbu" class="entrada-texto cifra"></div>
+    <button type="button" id="adjuntar" class="boton boton-secundario" data-accion="adjuntar">Adjuntar documentación</button>
+    <p id="archivo" class="fila n5 secundario" role="status"></p>
+    <p class="n5 secundario ancho-completo">La identidad externa se simula por formato; la aprobación final la realiza una persona administradora.</p>
+    <footer class="acciones ancho-completo">
+      <button type="button" id="cerrar" class="boton boton-secundario" data-accion="cerrar">Cerrar</button>
+      <button type="submit" id="guardar" class="boton boton-primario">Enviar solicitud</button>
+    </footer>
+  </form>
+</main>
+<script src="tema.js"></script>
+<script src="solicitud-organizador.js"></script>
+</body>
+</html>

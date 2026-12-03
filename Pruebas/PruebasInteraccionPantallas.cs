@@ -416,7 +416,7 @@ namespace Pruebas
             SendKeys.SendWait(tecla);
         }
 
-        internal static void EnviarTeclaReal(short tecla, bool unicode = false, bool shift = false)
+        internal static void EnviarTeclaReal(short tecla, bool unicode = false, bool shift = false, IntPtr dialogoArchivo = default)
         {
             int size = IntPtr.Size == 8 ? 40 : 28;
             int union = IntPtr.Size == 8 ? 8 : 4;
@@ -436,7 +436,8 @@ namespace Pruebas
                 Tecla(shift ? 1 : 0, tecla, false, unicode);
                 Tecla(shift ? 2 : 1, tecla, true, unicode);
                 if (shift) Tecla(3, 0x10, true, false);
-                ExigirVentanaEventAura();
+                if (dialogoArchivo == IntPtr.Zero) ExigirVentanaEventAura();
+                else Assert.AreEqual(dialogoArchivo, GetForegroundWindow(), "El selector de EventAura debe conservar el primer plano.");
                 Assert.AreEqual((uint)cantidad, SendInput((uint)cantidad, entrada, size));
             }
             finally { Marshal.FreeHGlobal(entrada); }
@@ -1066,6 +1067,144 @@ namespace Pruebas
             });
         }
 
+        [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr ventana, uint relacion);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int GetWindowText(IntPtr ventana, System.Text.StringBuilder texto, int capacidad);
+
+        private static void AdjuntarImagenReal(Form solicitud, Visual.Web.PanelWeb web, string ruta)
+        {
+            IntPtr propietaria = solicitud.Handle;
+            Exception error = null;
+            bool enviado = false;
+            Stopwatch reloj = Stopwatch.StartNew();
+            using (var timer = new System.Windows.Forms.Timer { Interval = 50 })
+            {
+                timer.Tick += (s, e) =>
+                {
+                    IntPtr modal = GetForegroundWindow();
+                    var titulo = new System.Text.StringBuilder(100);
+                    if (modal == IntPtr.Zero || GetWindow(modal, 4) != propietaria ||
+                        GetWindowText(modal, titulo, titulo.Capacity) == 0 || titulo.ToString() != "Elegí la documentación") return;
+                    try
+                    {
+                        if (!enviado)
+                        {
+                            enviado = true;
+                            foreach (char c in ruta) EnviarTeclaReal((short)c, unicode: true, dialogoArchivo: modal);
+                            EnviarTeclaReal(0x0D, dialogoArchivo: modal);
+                        }
+                        else if (reloj.ElapsedMilliseconds > 8000)
+                        {
+                            timer.Stop();
+                            EnviarTeclaReal(0x1B, dialogoArchivo: modal);
+                            error = new AssertFailedException("El selector de archivos no aceptó la ruta de prueba.");
+                        }
+                    }
+                    catch (Exception ex) { timer.Stop(); error = ex; }
+                };
+                timer.Start();
+                ClicWebReal(web, "#adjuntar");
+                Esperar(() => error != null || Ejecutar(web, "document.querySelector('#archivo').textContent.startsWith('Documentaci')") == "true",
+                    "El selector real debe adjuntar la imagen elegida.");
+                if (error != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+            }
+        }
+
+        // CP-440 - T-73: CUIT, verificación telefónica, archivo y envío desde el diálogo web.
+        [TestMethod]
+        [DataRow(false, DisplayName = "CP-440: Esc cierra solo la solicitud web")]
+        [DataRow(true, DisplayName = "CP-440: Solicitud web valida CUIT y persiste una solicitud pendiente")]
+        public void CP440_SolicitudOrganizadorWeb(bool enviar)
+        {
+            var anterior = SeleccionEnviadorCodigos.Actual;
+            string ruta = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".png");
+            SeleccionEnviadorCodigos.Actual = new EnviadorSimulado();
+            try
+            {
+                using (var bitmap = new Bitmap(48, 48)) bitmap.Save(ruta, System.Drawing.Imaging.ImageFormat.Png);
+                InterfazGrupoA.EnSta(() =>
+                {
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    Fake.ComoCliente(cliente);
+                    using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                    using (var solicitud = new Visual.frmSolicitudOrganizador())
+                    {
+                        InterfazGrupoA.Mostrar(menu);
+                        Exception error = null;
+                        solicitud.Shown += (s, e) => solicitud.BeginInvoke((Action)(() =>
+                        {
+                            try
+                            {
+                                var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(solicitud, "solicitudOrganizadorWeb");
+                                Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == solicitud.Handle, "No cargó la solicitud web.");
+                                Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"responsable\"", "Responsable debe recibir el foco inicial.");
+                                EnviarTeclaReal(0x09);
+                                Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"cuit\"", "Tab debe llegar al CUIT.");
+                                EnviarTeclaReal(0x09, shift: true);
+                                Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"responsable\"", "Shift+Tab debe volver a Responsable.");
+                                if (!enviar)
+                                {
+                                    EnviarTeclaReal(0x1B);
+                                    Esperar(() => solicitud.DialogResult == DialogResult.Cancel, "Escape debe cancelar solo el diálogo.");
+                                    return;
+                                }
+
+                                void Escribir(string selector, string texto)
+                                {
+                                    ClicWebReal(web, selector);
+                                    foreach (char c in texto) EnviarTeclaReal((short)c, unicode: true);
+                                    Esperar(() => Ejecutar(web, "document.querySelector('" + selector + "').value")
+                                        == Newtonsoft.Json.JsonConvert.SerializeObject(texto), "No se recibieron las teclas reales en " + selector);
+                                }
+                                Escribir("#responsable", "Persona de prueba");
+                                Escribir("#cuit", "20123456785");
+                                ClicWebReal(web, "#guardar");
+                                Esperar(() => Ejecutar(web, "document.activeElement.id==='cuit' && document.querySelector('#estado-cuit').textContent.includes('verificador')") == "true",
+                                    "El CUIT inválido debe informar el motivo y recuperar el foco.");
+                                Assert.AreEqual("true", Ejecutar(web, "document.querySelector('#estado-cuit').getBoundingClientRect().bottom<=document.querySelector('label[for=codigo]').getBoundingClientRect().top"));
+                                Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM SolicitudesOrganizador WHERE UsuarioID=@Id", "@Id", cliente.Id));
+                                foreach (char c in "20123456786") EnviarTeclaReal((short)c, unicode: true);
+                                Esperar(() => Ejecutar(web, "document.querySelector('#cuit').value") == "\"20123456786\"", "Debe permitir corregir el CUIT.");
+                                string telefono = "+549341" + new Random(cliente.Id).Next(2000000, 9999999).ToString();
+                                Escribir("#telefono", telefono);
+                                ClicWebReal(web, "#enviar");
+                                Esperar(() => EnviadorSimulado.Ultimo(telefono, GestorCodigosCorreo.PropositoTelefonoOrganizador) != null,
+                                    "Enviar código debe registrar el SMS simulado.");
+                                var sms = EnviadorSimulado.Ultimo(telefono, GestorCodigosCorreo.PropositoTelefonoOrganizador);
+                                Escribir("#codigo", sms.Codigo);
+                                ClicWebReal(web, "#confirmar");
+                                Esperar(() => Ejecutar(web, "document.querySelector('#estado-telefono').textContent.includes('verificado')") == "true",
+                                    "Confirmar debe mostrar que el teléfono quedó verificado.");
+                                Escribir("#local", "Sala de prueba");
+                                Escribir("#direccion", "Calle 123");
+                                Escribir("#cbu", new string('0', 22));
+                                AdjuntarImagenReal(solicitud, web, ruta);
+                                ClicWebReal(web, "#guardar");
+                                Esperar(() => solicitud.DialogResult == DialogResult.OK, "La solicitud guardada debe confirmar el diálogo.");
+                                Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM SolicitudesOrganizador WHERE UsuarioID=@Id "
+                                    + "AND Estado='Pendiente' AND TelefonoVerificado=1 AND DATALENGTH(Documentacion)>0", "@Id", cliente.Id));
+                                Assert.AreEqual("Cliente", Fake.Escalar<string>("SELECT TipoUsuario FROM Usuario WHERE ID=@Id", "@Id", cliente.Id));
+                            }
+                            catch (Exception ex)
+                            {
+                                error = ex;
+                                solicitud.Close();
+                            }
+                        }));
+                        DialogResult resultado = solicitud.ShowDialog(menu);
+                        if (error != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
+                        Assert.AreEqual(enviar ? DialogResult.OK : DialogResult.Cancel, resultado);
+                        Assert.IsTrue(menu.Visible && menu.Enabled);
+                    }
+                });
+            }
+            finally
+            {
+                SeleccionEnviadorCodigos.Actual = anterior;
+                if (File.Exists(ruta)) File.Delete(ruta);
+            }
+        }
+
         // CP-439 - T-69: el sector web muestra el aviso de capacidad y persiste el precio decimal.
         [TestMethod("CP-439: Agregar sector web valida y conserva capacidad y precio")]
         public void CP439_AgregarSectorWeb()
@@ -1557,6 +1696,7 @@ namespace Pruebas
                     {
                         try
                         {
+                            InterfazGrupoA.PrepararRespaldo(solicitud, "solicitudOrganizadorWeb");
                             ActivarVentana(solicitud);
                             var cuit = InterfazGrupoA.ControlDe<TextBox>(solicitud, "cuit");
                             EscribirReal(InterfazGrupoA.ControlDe<TextBox>(solicitud, "responsable"), "Persona de prueba");
