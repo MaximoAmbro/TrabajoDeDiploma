@@ -722,6 +722,14 @@ namespace Pruebas
 
         private static string Ejecutar(Visual.Web.PanelWeb panel, string script)
         {
+            string resultado = EjecutarSinAuditoria(panel, script);
+            if (panel.Visible && panel.Preparado && Environment.GetEnvironmentVariable("EVENTAURA_AUDITAR_TEXTO_WEB") == "1")
+                VerificarTextoRenderizado(panel, permitirCierre: true);
+            return resultado;
+        }
+
+        private static string EjecutarSinAuditoria(Visual.Web.PanelWeb panel, string script)
+        {
             Task<string> tarea = panel.EjecutarScriptAsync(script);
             var reloj = Stopwatch.StartNew();
             while (!tarea.IsCompleted && reloj.Elapsed < TimeSpan.FromSeconds(10))
@@ -731,6 +739,53 @@ namespace Pruebas
             }
             Assert.IsTrue(tarea.IsCompleted, "WebView2 debe responder al guion del recorrido.");
             return tarea.GetAwaiter().GetResult();
+        }
+
+        private static string VerificarTextoRenderizado(Visual.Web.PanelWeb panel, bool permitirCierre = false)
+        {
+            string json = EjecutarSinAuditoria(panel, @"(() => {
+                const accesibles = [...document.querySelectorAll('[aria-label],[placeholder],[title],img[alt]')]
+                    .filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible')
+                    .flatMap(e => ['aria-label','placeholder','title','alt'].map(a => e.getAttribute(a)).filter(Boolean));
+                return [document.title, document.body.innerText, ...accesibles].join('\n');
+            })()");
+            if (json == null && permitirCierre) return null;
+            Assert.IsNotNull(json, panel.Name + " debe responder con el texto renderizado.");
+            string texto = Newtonsoft.Json.JsonConvert.DeserializeObject<string>(json);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(texto), panel.Name + " debe tener contenido visible.");
+            var corrupcion = System.Text.RegularExpressions.Regex.Match(texto, @"\uFFFD|\p{L}\?\p{L}");
+            Assert.IsFalse(corrupcion.Success, panel.Name + " tiene caracteres sustituidos: " + corrupcion.Value);
+            return texto;
+        }
+
+        // CP-441 — T-146: el estado vacío conserva los caracteres en la vista web y su respaldo.
+        [TestMethod("CP-441: El aviso sin sectores conserva las tildes en WebView2 y WinForms")]
+        public void CP441_TextoDelEventoSinSectores()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                const string aviso = "Este evento todavía no tiene sectores. Agregá uno para ofrecer entradas.";
+                Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                using (var ventana = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "administrarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir Administrar evento en WebView2.");
+                    CapturarSiSeSolicito(ventana, "T146-evento-sin-sectores");
+                    string texto = VerificarTextoRenderizado(web);
+                    StringAssert.Contains(texto, aviso);
+                    Assert.AreEqual("1", Ejecutar(web, "document.querySelectorAll('[data-accion=agregar]').length"));
+
+                    InterfazGrupoA.PrepararRespaldo(ventana, "administrarEventoWeb");
+                    var vacio = InterfazGrupoA.ControlDe<Visual.Componentes.EstadoVacio>(ventana, "estadoSinSectores");
+                    Assert.IsTrue(vacio.Visible);
+                    Assert.IsTrue(Descendientes(vacio).Any(c => c.Visible && c.Text == aviso));
+                }
+            });
         }
 
         // CP-432: el rótulo Precio no se solapa al informar un error de capacidad.
@@ -2400,6 +2455,8 @@ namespace Pruebas
                             Esperar(() => paneles.All(panel => !panel.Cargando),
                                 tipo.Name + " debe terminar de cargar antes de medir foco y geometría.");
                             VerificarMigracionWeb(formulario);
+                            foreach (var panel in paneles.Where(p => p.Visible && p.Preparado))
+                                VerificarTextoRenderizado(panel);
                             VerificarTamanoVentanaWeb(formulario);
 
                             if (formulario is Visual.frmReportes &&
