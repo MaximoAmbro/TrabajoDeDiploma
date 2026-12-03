@@ -29,7 +29,9 @@ namespace Datos
             "13-revision-primer-evento.sql",
             "14-primer-evento-aprobado.sql",
             "15-motivo-rechazo-evento.sql",
-            "16-fk-local-propietario.sql"
+            "16-fk-local-propietario.sql",
+            // Migración de presentación: se consulta desde la ficha sin bloquear el inicio.
+            "17-descripcion-eventos.sql"
         });
 
         public static RequisitoEsquemaFaltante PrimerFaltante()

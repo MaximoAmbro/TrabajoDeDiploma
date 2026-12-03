@@ -87,6 +87,7 @@ namespace Pruebas
             EjecutarScript(cadena, Path.Combine(carpeta, "14-primer-evento-aprobado.sql"));
             EjecutarScript(cadena, Path.Combine(carpeta, "15-motivo-rechazo-evento.sql"));
             EjecutarScript(cadena, Path.Combine(carpeta, "16-fk-local-propietario.sql"));
+            EjecutarScript(cadena, Path.Combine(carpeta, "17-descripcion-eventos.sql"));
 
             if (demostracion)
                 EjecutarScript(cadena, Path.Combine(carpeta, "semilla-demostracion.sql"));

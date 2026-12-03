@@ -865,6 +865,37 @@ namespace Pruebas
                 "El teclado debe elegir " + categoria + ".");
         }
 
+        // CP-453 - RF-04: la ficha muestra la descripción guardada sin perder caracteres ni cortar palabras.
+        [TestMethod("CP-453: Descripción de un evento en la ficha")]
+        public void CP453_DescripcionEnFicha()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(2700m, 100);
+                string descripcion = "Música en vivo — ¡Entrá temprano!\n" + new string('X', 300);
+                Fake.Ejecutar("UPDATE Eventos SET Descripcion=@Descripcion WHERE ID=@Id", "@Descripcion", descripcion, "@Id", evento.Id);
+                Assert.AreEqual(descripcion, Fake.Escalar<string>("SELECT Descripcion FROM Eventos WHERE ID=@Id", "@Id", evento.Id));
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var catalogo = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => catalogo.Visible && catalogo.Preparado, "Debe aparecer el catálogo.");
+                    ActivarVentana(ventana);
+                    ClicWebReal(catalogo, $"[data-evento=\"{evento.Id}\"] .accion");
+                    Visual.Web.PanelWeb ficha = null;
+                    Esperar(() => (ficha = Descendientes(ventana).OfType<Visual.Web.PanelWeb>()
+                        .FirstOrDefault(p => p.Name == "fichaEventoWeb" && p.Preparado && p.Visible)) != null, "Debe aparecer la ficha.");
+                    VerificarTextoRenderizado(ficha);
+                    Assert.AreEqual(descripcion, Newtonsoft.Json.JsonConvert.DeserializeObject<string>(Ejecutar(ficha,
+                        "document.querySelector('.descripcion-evento p')?.textContent")));
+                    Assert.AreEqual("true", Ejecutar(ficha, "(()=>{const p=document.querySelector('.descripcion-evento p');return p.scrollWidth<=p.clientWidth})()"));
+                    CapturarSiSeSolicito(ventana, "ficha-descripcion");
+                }
+            });
+        }
+
         // CP-447 - Tope acumulado por evento: regla, selector real y ausencia de reservas rechazadas.
         [TestMethod]
         [DataRow(0, 7, DisplayName = "CP-447: Siete entradas no crean compra ni reserva")]

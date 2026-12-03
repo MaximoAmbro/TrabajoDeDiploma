@@ -77,6 +77,22 @@ namespace Datos
             return eventos.Count == 0 ? null : eventos[0];
         }
 
+        public string DescripcionPublica(int idEvento)
+        {
+            // La descripción es información adicional: las bases anteriores a la migración 17 siguen permitiendo comprar.
+            const string consulta = @"
+IF COL_LENGTH('dbo.Eventos', 'Descripcion') IS NOT NULL
+    EXEC sys.sp_executesql
+        N'SELECT Descripcion FROM dbo.Eventos WHERE ID=@Id AND Estado=@Estado',
+        N'@Id int, @Estado varchar(20)', @Id=@Evento, @Estado='Publicado';";
+            using (var conexion = AbrirConexion())
+            using (var comando = CrearComando(conexion, consulta))
+            {
+                AgregarParametro(comando, "@Evento", idEvento);
+                return comando.ExecuteScalar() as string;
+            }
+        }
+
         public List<Evento> ObtenerPorLocal(int idLocal)
         {
             return Consultar(Columnas + "WHERE LocalID = @Valor ORDER BY Fecha", idLocal);

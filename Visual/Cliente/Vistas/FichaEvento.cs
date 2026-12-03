@@ -9,6 +9,8 @@ namespace Visual.Componentes
     {
         private Evento evento;
         private int? elegido;
+        private string descripcion;
+        private readonly EtiquetaAyuda descripcionNativa = new EtiquetaAyuda { Name = "descripcionFicha", AutoSize = true };
         private readonly Web.PanelWeb vistaWeb = new Web.PanelWeb { Name = "fichaEventoWeb", Visible = false };
         public event Action Volver;
         public event Action<Evento,int?> Comprar;
@@ -16,6 +18,8 @@ namespace Visual.Componentes
         {
             InitializeComponent();
             Controls.Add(vistaWeb);
+            contenido.Controls.Add(descripcionNativa);
+            mapa.SizeChanged += (s, e) => descripcionNativa.MaximumSize = new Size(mapa.Width, 0);
             vistaWeb.BackColor = Tema.Fondo;
             vistaWeb.VistaLista += () => MostrarVista(true);
             vistaWeb.VistaNoDisponible += () => MostrarVista(false);
@@ -29,6 +33,7 @@ namespace Visual.Componentes
             evento=dato;elegido=null;portada.Cargar(dato.Nombre,dato.Categoria,dato.ImagenPortada);
             var local=GestorLocales.Instance.PorId(dato.IdLocal);
             titulo.Text=dato.Nombre;
+            descripcion = GestorEventos.Instance.DescripcionPublica(dato.Id);
             detalle.Text=dato.Fecha.ToString("dddd d 'de' MMMM · HH:mm",System.Globalization.CultureInfo.GetCultureInfo("es-AR"))+Environment.NewLine+
                 (local==null?"":local.Nombre+Environment.NewLine+local.Direccion)+Environment.NewLine+Environment.NewLine+
                 (dato.FinPreventa.HasValue && dato.FinPreventa.Value>DateTime.Now?"Preventa para suscriptores hasta "+dato.FinPreventa.Value.ToString("dd/MM HH:mm"):"Venta general")+Environment.NewLine+
@@ -38,6 +43,10 @@ namespace Visual.Componentes
             ActualizarModeloWeb();
             vistaWeb.Cargar("ficha-evento.html");
             seleccion.Top=mapa.Bottom+16;
+            descripcionNativa.Visible = !string.IsNullOrWhiteSpace(descripcion);
+            descripcionNativa.Text = descripcion;
+            descripcionNativa.Location = new Point(16, seleccion.Bottom + 16);
+            descripcionNativa.MaximumSize = new Size(mapa.Width, 0);
             seleccion.Text="Mapa orientativo: los sectores más caros están cerca del escenario.";
         }
 
@@ -65,7 +74,7 @@ namespace Visual.Componentes
             {
                 vista = "fichaEvento", id = evento.Id, nombre = evento.Nombre, categoria = evento.Categoria,
                 fecha = evento.Fecha.ToString("dddd d 'de' MMMM · HH:mm", System.Globalization.CultureInfo.GetCultureInfo("es-AR")),
-                local = local?.Nombre ?? "", direccion = local?.Direccion ?? "",
+                local = local?.Nombre ?? "", direccion = local?.Direccion ?? "", descripcion,
                 venta = evento.FinPreventa.HasValue && evento.FinPreventa.Value > DateTime.Now
                     ? "Preventa para suscriptores hasta " + evento.FinPreventa.Value.ToString("dd/MM HH:mm") : "Venta general",
                 imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada),

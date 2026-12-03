@@ -77,7 +77,13 @@ function dibujar(m) {
   comprar.addEventListener("click", () => enviar({ tipo: "comprar" }));
   acciones.append(volver, comprar);
   const detalle = crear("div", "detalle-ficha");
-  detalle.append(portada, datos, seccion);
+  detalle.append(portada, datos);
+  if (m.descripcion?.trim()) {
+    const descripcion = crear("section", "descripcion-evento");
+    descripcion.append(crear("h2", "n3", "Sobre el evento"), crear("p", "", m.descripcion));
+    detalle.append(descripcion);
+  }
+  detalle.append(seccion);
   principal.append(detalle, acciones);
   raiz.append(principal);
   const primerSectorDisponible = grilla.querySelector("button:not(:disabled)");

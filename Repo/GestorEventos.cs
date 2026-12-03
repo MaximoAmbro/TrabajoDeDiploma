@@ -18,6 +18,8 @@ namespace Negocio
         public const string EstadoSuspendido = "Suspendido";
 
         // Valores admitidos en Eventos.Categoria (docs/03-esquema-datos.md). RF-03 filtra por ellos.
+        public string DescripcionPublica(int idEvento) => RepositorioEventos.Instance.DescripcionPublica(idEvento);
+
         public static readonly IReadOnlyList<string> Categorias =
             Array.AsReadOnly(new[] { "Concierto", "Deportivo", "Teatro", "Cultural",
                 "Stand-up", "Festival", "Infantil", "Danza", "Gastronomía" });
