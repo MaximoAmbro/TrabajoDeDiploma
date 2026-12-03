@@ -896,6 +896,33 @@ namespace Pruebas
             });
         }
 
+        // CP-454 - RF-03, RF-04: ejemplos de bienvenida y armador usan el evento ficticio.
+        [TestMethod("CP-454: Bienvenida y armador muestran el ejemplo de Brisa Norte")]
+        public void CP454_EjemploDeEventoFicticio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                using (var bienvenida = new Visual.frmBienvenida())
+                {
+                    InterfazGrupoA.Mostrar(bienvenida);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(bienvenida, "bienvenidaWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir la bienvenida.");
+                    Assert.AreEqual("\"B\"", Ejecutar(web, "document.querySelector('.muro .inicial').textContent"));
+                    VerificarTextoRenderizado(web);
+                }
+                using (var ventana = new Form { Text = "EventAura", ClientSize = new Size(1100, 720) })
+                using (var web = new Visual.Web.PanelWeb { Dock = DockStyle.Fill })
+                {
+                    ventana.Controls.Add(web);
+                    InterfazGrupoA.Mostrar(ventana);
+                    web.Cargar("armador-paquete.html");
+                    Esperar(() => web.Preparado, "Debe cargar el ejemplo del armador.");
+                    Assert.AreEqual("\"Brisa Norte en Rosario\"", Ejecutar(web, "document.querySelector('#evento-nombre').textContent"));
+                    VerificarTextoRenderizado(web);
+                }
+            });
+        }
+
         // CP-447 - Tope acumulado por evento: regla, selector real y ausencia de reservas rechazadas.
         [TestMethod]
         [DataRow(0, 7, DisplayName = "CP-447: Siete entradas no crean compra ni reserva")]

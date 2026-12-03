@@ -325,7 +325,7 @@
 
     // ---------- Solo en la maqueta: la aplicación simulada, con los datos de la semilla ----------
     const semilla = {
-        evento: { nombre: "Duki en Rosario", categoria: "Concierto", lugar: "Galpón 17", direccion: "Estévez Boero 600, Rosario",
+        evento: { nombre: "Brisa Norte en Rosario", categoria: "Concierto", lugar: "Galpón 17", direccion: "Estévez Boero 600, Rosario",
                   fecha: "Sábado 23 de enero · 21:00", colorIndice: 1 },
         cliente: { nombre: "Paula Plata", nivel: "Plata", porcentaje: 0.05, suscripcionActiva: false },
         parametros: { cargoServicio: 0.15, seguroPrecio: 5000, maxEntradas: 6, bonificacionSeguro: 1 },

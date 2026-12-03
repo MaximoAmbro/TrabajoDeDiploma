@@ -6,7 +6,7 @@
 // antemano para los eventos de la semilla de demostración (no hace falta criptografía en la página).
 (function () {
     const eventos = [
-        ["Duki en Rosario", "Concierto", 1], ["Clásico Rosarino", "Deportivo", 4], ["Noche de Teatro Independiente", "Teatro", 3],
+        ["Brisa Norte en Rosario", "Concierto", 1], ["Clásico Rosarino", "Deportivo", 4], ["Noche de Teatro Independiente", "Teatro", 3],
         ["Orquesta Típica del Litoral", "Concierto", 2], ["Copa Costanera de básquet 3x3", "Deportivo", 4], ["Feria gráfica del Litoral", "Cultural", 3],
         ["Fiesta de los Galpones", "Concierto", 3], ["La casa del río", "Teatro", 5], ["Noches de jazz en el puerto", "Concierto", 2],
         ["La orilla invisible", "Teatro", 2], ["Mapas de la memoria", "Cultural", 4], ["Torneo de vóley de la costanera", "Deportivo", 0],
