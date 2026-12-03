@@ -103,7 +103,7 @@ namespace Pruebas
                     Assert.AreEqual(fin, creado.FinPreventa);
                     using (var administrar = Administrar(creado, local))
                     {
-                        Mostrar(administrar);
+                        MostrarRespaldo(administrar, "administrarEventoWeb");
                         DialogosPrueba.Comprobar(() => ControlDe<Button>(ControlDe<Visual.Componentes.EstadoVacio>(administrar, "estadoSinSectores"), "accionVacio").PerformClick());
                         Visual.Vendedor.frmAgregarSector sector = Application.OpenForms.OfType<Visual.Vendedor.frmAgregarSector>().Single(f => f.Visible);
                         ControlDe<TextBox>(sector, "txtNombre").Text = "Campo";
@@ -128,7 +128,7 @@ namespace Pruebas
                 if (tiene) GestorEventos.Instance.CambiarPreventa(referencia.Id, fin);
                 using (var administrar = Administrar(referencia, local))
                 {
-                    Mostrar(administrar);
+                    MostrarRespaldo(administrar, "administrarEventoWeb");
                     DateTimePicker selector = ControlDe<DateTimePicker>(administrar, "dtpFinPreventa");
                     Assert.AreEqual(tiene, selector.Checked);
                     if (tiene) Assert.AreEqual(fin, selector.Value);

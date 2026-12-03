@@ -1066,6 +1066,59 @@ namespace Pruebas
             });
         }
 
+        // CP-437 — T-68: las acciones de Administrar evento funcionan en la vista web real.
+        [TestMethod("CP-437: Administrar evento conserva preventa, sectores y Escape en la vista web")]
+        public void CP437_AdministrarEventoWeb()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                GestorEventos.Instance.CambiarPreventa(evento.Id, evento.Fecha.AddDays(-1));
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Capacidad = 10, Precio = 1000 });
+                int idSector = GestorEventos.Instance.Sectores(evento.Id).Single().Id;
+                using (var origen = new Visual.Vendedor.frmEventosLocal { IDlocal = evento.IdLocal, IDUsuario = organizador.Id })
+                using (var ventana = new Visual.Vendedor.frmAdministrarEvento
+                {
+                    IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre, Retorno = origen
+                })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(ventana);
+                    origen.Hide();
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "administrarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == ventana.Handle, "No cargó Administrar evento.");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"agregar\"", "Debe enfocar Agregar sector.");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Ejecutar(web, "document.activeElement.name") == "\"sector\"", "Tab debe avanzar al sector visible.");
+                    EnviarTeclaReal(0x09, shift: true);
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"agregar\"", "Shift+Tab debe volver a Agregar sector.");
+                    Assert.IsFalse(InterfazGrupoA.ControlDe<DataGridView>(ventana, "dgvSectores").Visible);
+                    Assert.AreEqual("true", Ejecutar(web, "(() => {const b=document.querySelector('#volver').getBoundingClientRect();return b.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;})()"),
+                        "El pie de acciones debe verse sin desplazamiento horizontal.");
+
+                    ClicWebReal(web, "#habilitada");
+                    DialogosPrueba.Comprobar(() =>
+                    {
+                        ClicWebReal(web, "#preventa button");
+                        Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL",
+                            "@Id", evento.Id) == 1, "Guardar preventa debe actualizar el evento.");
+                    },
+                        new DialogoEsperado { Texto = "El evento quedó sin preventa" });
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id));
+
+                    ClicWebReal(web, "#eliminar");
+                    Esperar(() => Ejecutar(web, "document.querySelectorAll('#sectores tbody tr').length") == "0",
+                        "El sector eliminado debe desaparecer de la tabla.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE ID=@Id", "@Id", idSector));
+                    Assert.AreEqual("1", Ejecutar(web, "document.querySelectorAll('[data-accion=agregar]').length"));
+                    EnviarTeclaReal(0x1B);
+                    Esperar(() => ventana.IsDisposed && origen.Visible, "Escape debe volver a Eventos del local.");
+                }
+            });
+        }
+
         // CP-436 — T-144: las primeras teclas llegan al campo sin enfocar con el mouse.
         [TestMethod]
         [DataRow("acceso", DisplayName = "CP-436: Correo enfocado al abrir Acceso")]

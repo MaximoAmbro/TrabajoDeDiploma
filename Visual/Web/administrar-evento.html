@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:">
+  <link rel="stylesheet" href="sistema.css">
+  <link rel="stylesheet" href="administrar-evento.css">
+  <title>Administrar evento</title>
+</head>
+<body>
+<main class="pila pila-4">
+  <header class="fila-extremos">
+    <div class="fila">
+      <img id="imagen" class="oculto" alt="">
+      <div class="pila pila-1">
+        <h2 id="evento" class="n3"></h2>
+        <p id="estado" class="n5 secundario"></p>
+      </div>
+    </div>
+    <button type="button" id="portada" class="boton boton-secundario" data-accion="portada">Cambiar portada</button>
+  </header>
+  <form id="preventa" class="recuadro">
+    <div class="pila pila-1">
+      <label class="rotulo" for="fin">Fin de preventa para suscriptores</label>
+      <div class="fila"><label class="habilitar"><input type="checkbox" id="habilitada"> Habilitada</label>
+        <input type="datetime-local" id="fin" class="entrada-texto" step="1"></div>
+    </div>
+    <button type="submit" class="boton boton-secundario">Guardar preventa</button>
+  </form>
+  <section class="pila pila-2" aria-labelledby="titulo-sectores">
+    <div class="fila-extremos">
+      <h2 id="titulo-sectores" class="n3">Sectores</h2>
+      <button type="button" id="agregar" class="boton boton-secundario" data-accion="agregar" data-foco-inicial>Agregar sector</button>
+    </div>
+    <p id="vacio" class="oculto">Este evento todav?a no tiene sectores. Agreg? uno para ofrecer entradas.</p>
+    <table id="sectores" aria-labelledby="titulo-sectores">
+      <thead><tr><th scope="col">Sector</th><th scope="col">Capacidad</th><th scope="col">Precio</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <footer class="fila" aria-label="Acciones del evento">
+    <button type="button" id="eliminar" class="boton boton-secundario">Eliminar sector</button>
+    <button type="button" id="volver" class="boton boton-secundario" data-accion="volver">Volver</button>
+    <button type="button" id="publicar" class="boton boton-primario" data-accion="publicar">Publicar</button>
+  </footer>
+</main>
+<script src="tema.js"></script>
+<script src="administrar-evento.js"></script>
+</body>
+</html>

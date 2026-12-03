@@ -6,6 +6,8 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Globalization;
+using System.Web.Script.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,6 +17,12 @@ namespace Visual.Vendedor
 {
     public partial class frmAdministrarEvento : FormularioEventAura
     {
+        private readonly Web.PanelWeb administrarWeb = new Web.PanelWeb { Name = "administrarEventoWeb", Dock = DockStyle.None, Visible = false };
+        private readonly Label avisoWeb = new Componentes.EtiquetaAyuda
+        {
+            Name = "avisoAdministrarEventoWeb", Text = "Vista web no disponible. Se muestra el formulario de Windows Forms.", AutoSize = true, Visible = false
+        };
+        private Control[] respaldo;
         private Visual.Componentes.EstadoVacio estadoSinSectores;
         private readonly Button btnPublicar = new Componentes.BotonPrimario { Name = "btnPublicarEvento", Text = "Publicar", Location = new Point(184, 444), Size = new Size(240, 40) };
         public int IDUsuario; public int IDlocal; public int IDEvento;
@@ -29,6 +37,8 @@ namespace Visual.Vendedor
             {
                 ColocarTitulo(label1);
                 ColocarRotulo(lblPreventa, dtpFinPreventa);
+                AjustarVistaWeb();
+                administrarWeb.Cargar("administrar-evento.html");
             };
             Controls.Add(btnPublicar);
             btnPublicar.Click += (s, e) => PublicarEvento();
@@ -38,8 +48,80 @@ namespace Visual.Vendedor
             estadoSinSectores.Cargar("Este evento todavía no tiene sectores. Agregá uno para ofrecer entradas.", "Agregar sector");
             estadoSinSectores.Accion += () => AbrirAltaSector();
             Controls.Add(estadoSinSectores);
-            Load += (s, e) => ActualizarPublicacion();
+            respaldo = Controls.Cast<Control>().ToArray();
+            Controls.Add(administrarWeb);
+            Controls.Add(avisoWeb);
+            administrarWeb.VistaLista += () =>
+            {
+                foreach (Control control in respaldo.Where(c => !(c is Componentes.BarraSuperior) && c != label1))
+                    control.Hide();
+            };
+            administrarWeb.VistaNoDisponible += () =>
+            {
+                foreach (Control control in respaldo.Where(c => !(c is Componentes.BarraSuperior)))
+                    control.Show();
+                CargarPreventa();
+                CargarDGV();
+                avisoWeb.Location = new Point(label1.Left, ClientSize.Height - avisoWeb.Height);
+                avisoWeb.Show();
+                avisoWeb.BringToFront();
+            };
+            administrarWeb.Mensaje += RecibirMensajeWeb;
+            administrarWeb.Escape += () => Close();
+            SizeChanged += (s, e) => AjustarVistaWeb();
         }
+        private void AjustarVistaWeb()
+        {
+            if (!IsHandleCreated || label1 == null) return;
+            int arriba = label1.Bottom;
+            administrarWeb.Bounds = new Rectangle(0, arriba, ClientSize.Width, Math.Max(0, ClientSize.Height - arriba));
+        }
+
+        private void MostrarDatosWeb(Evento evento, IReadOnlyList<Sector> sectores)
+        {
+            if (evento == null) return;
+            int color = Componentes.PortadaEvento.ColorDelNombre(evento.Nombre);
+            administrarWeb.Actualizar(new
+            {
+                nombre = evento.Nombre,
+                categoria = evento.Categoria,
+                estado = evento.Estado,
+                color = ColorTranslator.ToHtml(Tema.PaletaPortadas[color]),
+                imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada),
+                preventa = evento.FinPreventa?.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture),
+                puedePublicar = evento.Estado == GestorEventos.EstadoBorrador,
+                sectores = sectores.Select(s => new { id = s.Id, nombre = s.Nombre, capacidad = s.Capacidad, precio = s.Precio.ToString("C2") }).ToArray()
+            });
+        }
+
+        private sealed class MensajeWeb
+        {
+            public string tipo { get; set; }
+            public int id { get; set; }
+            public string preventa { get; set; }
+        }
+
+        private void RecibirMensajeWeb(string json)
+        {
+            MensajeWeb mensaje = new JavaScriptSerializer().Deserialize<MensajeWeb>(json);
+            switch (mensaje?.tipo)
+            {
+                case "volver": btnVolver_Click1(this, EventArgs.Empty); break;
+                case "publicar": PublicarEvento(); break;
+                case "portada": btnElegirPortada_Click(this, EventArgs.Empty); break;
+                case "agregar": AbrirAltaSector(); break;
+                case "eliminar":
+                    if (GestorEventos.Instance.Sectores(IDEvento).Any(s => s.Id == mensaje.id)) EliminarSector(mensaje.id);
+                    break;
+                case "guardar":
+                    DateTime fecha;
+                    if (string.IsNullOrEmpty(mensaje.preventa)) GuardarPreventa(null);
+                    else if (DateTime.TryParseExact(mensaje.preventa, new[] { "yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd'T'HH:mm:ss" },
+                        CultureInfo.InvariantCulture, DateTimeStyles.None, out fecha)) GuardarPreventa(fecha);
+                    break;
+            }
+        }
+
         private void btnVolver_Click(object sender, EventArgs e)
         {
             frmEventosLocal form = new frmEventosLocal();
@@ -55,7 +137,6 @@ namespace Visual.Vendedor
             CargarPreventa();
             CargarPortada();
             CargarDGV();
-            ActualizarPublicacion();
         }
 
         private void PublicarEvento()
@@ -67,16 +148,10 @@ namespace Visual.Vendedor
                 Avisos.Informativo(this, actualizado.Estado == GestorEventos.EstadoEnRevision
                     ? "El primer evento se envió a revisión del Administrador."
                     : "El evento ya está publicado y aparece en el catálogo.");
-                ActualizarPublicacion();
+                CargarDGV();
             }
             catch (ReglaNegocioException ex) { Avisos.Regla("Publicar evento", ex); }
             catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException) { Avisos.Informativo(this, ex.Message); }
-        }
-
-        private void ActualizarPublicacion()
-        {
-            Evento evento = GestorEventos.Instance.ObtenerPorId(IDEvento);
-            btnPublicar.Visible = evento != null && evento.Estado == GestorEventos.EstadoBorrador;
         }
 
         private void CargarPortada()
@@ -96,6 +171,7 @@ namespace Visual.Vendedor
                     using (var archivo = System.IO.File.OpenRead(selector.FileName)) imagen = ImagenEventoCodec.Preparar(archivo);
                     GestorEventos.Instance.CambiarImagenPortada(IDEvento, imagen);
                     CargarPortada();
+                    CargarDGV();
                 }
                 catch (ArgumentException ex) { Avisos.Informativo(this, ex.Message); }
                 catch (InvalidOperationException ex) { Avisos.Informativo(this, ex.Message); }
@@ -119,7 +195,11 @@ namespace Visual.Vendedor
 
         private void btnGuardarPreventa_Click(object sender, EventArgs e)
         {
-            DateTime? fin = dtpFinPreventa.Checked ? dtpFinPreventa.Value : (DateTime?)null;
+            GuardarPreventa(dtpFinPreventa.Checked ? dtpFinPreventa.Value : (DateTime?)null);
+        }
+
+        private void GuardarPreventa(DateTime? fin)
+        {
             try
             {
                 GestorEventos.Instance.CambiarPreventa(IDEvento, fin);
@@ -128,16 +208,21 @@ namespace Visual.Vendedor
             {
                 Avisos.Informativo(this, ex.Message);
                 CargarPreventa();
+                CargarDGV();
                 return;
             }
             Avisos.Informativo(this, fin.HasValue
                 ? $"Preventa para suscriptores hasta el {fin.Value:dd/MM/yyyy HH:mm}."
                 : "El evento quedó sin preventa: pueden comprar todos los clientes.");
+            CargarDGV();
         }
         public void CargarDGV()
         {
-            ActualizarPublicacion();
+            Evento evento = GestorEventos.Instance.ObtenerPorId(IDEvento);
             List<Sector> sectores = GestorEventos.Instance.Sectores(IDEvento);
+            MostrarDatosWeb(evento, sectores);
+            if (administrarWeb.Preparado) return;
+            btnPublicar.Visible = evento != null && evento.Estado == GestorEventos.EstadoBorrador;
             if (sectores.Count == 0)
             {
                 dgvSectores.Visible = false;
@@ -176,26 +261,21 @@ namespace Visual.Vendedor
         {
             if (dgvSectores.CurrentRow != null && dgvSectores.Columns.Contains("ID"))
             {
-                int idSector = Convert.ToInt32(dgvSectores.CurrentRow.Cells["ID"].Value);
-                try
-                {
-                    GestorEventos.Instance.EliminarSector(idSector);
-                }
-                catch (ReglaNegocioException ex)
-                {
-                    Avisos.Regla("Administrar evento", ex);
-                }
-                catch (InvalidOperationException ex)
-                {
-                    Avisos.Informativo(this, ex.Message);
-                }
-                CargarDGV();
+                EliminarSector(Convert.ToInt32(dgvSectores.CurrentRow.Cells["ID"].Value));
             }
             else
             {
                 Avisos.Informativo(this, "Elegí un sector antes de eliminarlo.");
             }
         }
+        private void EliminarSector(int idSector)
+        {
+            try { GestorEventos.Instance.EliminarSector(idSector); }
+            catch (ReglaNegocioException ex) { Avisos.Regla("Administrar evento", ex); }
+            catch (InvalidOperationException ex) { Avisos.Informativo(this, ex.Message); }
+            CargarDGV();
+        }
+
         private void btnVolver_Click1(object sender, EventArgs e)
         {
             var origen = Retorno as frmEventosLocal;

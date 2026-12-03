@@ -49,7 +49,7 @@ namespace Pruebas
                     IDUsuario = organizador.Id, IDlocal = evento.IdLocal, IDEvento = evento.Id, NombreEvento = evento.Nombre
                 })
                 {
-                    Mostrar(form);
+                    MostrarRespaldo(form, "administrarEventoWeb");
                     Assert.IsTrue(ControlDe<Visual.Componentes.EstadoVacio>(form, "estadoSinSectores").Visible);
                     Assert.IsFalse(ControlDe<Button>(form, "btnAgregarSector").Visible,
                         "El botón inferior debe ocultarse mientras el estado vacío ofrece Agregar sector.");
@@ -509,7 +509,7 @@ namespace Pruebas
                 using (var administrar = new Visual.Vendedor.frmAdministrarEvento
                     { IDEvento = evento.Id, IDlocal = local.Id, IDUsuario = local.IdPropietario, NombreEvento = evento.Nombre })
                 {
-                    Mostrar(administrar);
+                    MostrarRespaldo(administrar, "administrarEventoWeb");
                     DialogosPrueba.Comprobar(() => ControlDe<Button>(ControlDe<Visual.Componentes.EstadoVacio>(administrar, "estadoSinSectores"), "accionVacio").PerformClick());
                     Visual.Vendedor.frmAgregarSector sector = Application.OpenForms.OfType<Visual.Vendedor.frmAgregarSector>().Single(f => f.Visible);
                     CompletarSector(sector, "Nuevo", capacidad.ToString(), "1000");
@@ -523,7 +523,7 @@ namespace Pruebas
                         using (var publicar = new Visual.Vendedor.frmAdministrarEvento
                             { IDEvento = evento.Id, IDlocal = local.Id, IDUsuario = local.IdPropietario, NombreEvento = evento.Nombre })
                         {
-                            Mostrar(publicar);
+                            MostrarRespaldo(publicar, "administrarEventoWeb");
                             Assert.IsTrue(ControlDe<Button>(publicar, "btnPublicarEvento").Visible);
                             ControlDe<Button>(publicar, "btnPublicarEvento").PerformClick();
                         }
@@ -570,7 +570,7 @@ namespace Pruebas
                 using (var form = new Visual.Vendedor.frmAdministrarEvento
                     { IDEvento = evento.Id, IDlocal = local.Id, IDUsuario = local.IdPropietario })
                 {
-                    Mostrar(form);
+                    MostrarRespaldo(form, "administrarEventoWeb");
                     DataGridView grilla = ControlDe<DataGridView>(form, "dgvSectores");
                     grilla.CurrentCell = grilla.Rows[0].Cells["Nombre"];
                     try

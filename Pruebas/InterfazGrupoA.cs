@@ -20,6 +20,27 @@ namespace Pruebas
             Application.DoEvents();
         }
 
+        public static void MostrarRespaldo(Form formulario, string nombreVista)
+        {
+            Mostrar(formulario);
+            PrepararRespaldo(formulario, nombreVista);
+        }
+
+        public static void PrepararRespaldo(Form formulario, string nombreVista)
+        {
+            var panel = ControlDe<Visual.Web.PanelWeb>(formulario, nombreVista);
+            var espera = System.Diagnostics.Stopwatch.StartNew();
+            while (!panel.InicializacionTerminada && espera.ElapsedMilliseconds < 10000)
+            {
+                Application.DoEvents();
+                Thread.Sleep(15);
+            }
+            Assert.IsTrue(panel.InicializacionTerminada, "Debe terminar la carga antes de verificar el respaldo.");
+            if (panel.Preparado) panel.SimularFallaPosteriorALaCarga();
+            Application.DoEvents();
+            Assert.IsFalse(panel.Visible, "El formulario nativo debe quedar al frente.");
+        }
+
         public static void EnSta(Action accion)
         {
             Fake.Limpiar();

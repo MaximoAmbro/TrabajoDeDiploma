@@ -1,0 +1,64 @@
+"use strict";
+const $ = selector => document.querySelector(selector);
+const enviar = (tipo, datos = {}) => window.chrome.webview.postMessage({ tipo, ...datos });
+const habilitada = $("#habilitada");
+const fin = $("#fin");
+const cuerpo = $("#sectores tbody");
+let sectorElegido;
+let ultimaPreventa;
+
+document.querySelectorAll("[data-accion]").forEach(boton =>
+  boton.addEventListener("click", () => enviar(boton.dataset.accion)));
+habilitada.addEventListener("change", () => {
+  fin.disabled = !habilitada.checked;
+  fin.required = habilitada.checked;
+});
+$("#preventa").addEventListener("submit", evento => {
+  evento.preventDefault();
+  enviar("guardar", { preventa: habilitada.checked ? fin.value : "" });
+});
+$("#eliminar").addEventListener("click", () => enviar("eliminar", { id: sectorElegido }));
+
+function filaSector(sector) {
+  const fila = document.createElement("tr");
+  const nombre = document.createElement("td");
+  const etiqueta = document.createElement("label");
+  const radio = document.createElement("input");
+  radio.type = "radio";
+  radio.name = "sector";
+  radio.value = sector.id;
+  radio.checked = sector.id === sectorElegido;
+  radio.addEventListener("change", () => sectorElegido = sector.id);
+  etiqueta.append(radio, sector.nombre);
+  nombre.append(etiqueta);
+  fila.append(nombre);
+  for (const dato of [sector.capacidad, sector.precio]) {
+    const celda = document.createElement("td");
+    celda.textContent = dato;
+    fila.append(celda);
+  }
+  return fila;
+}
+
+window.eventAuraDibujar = modelo => {
+  $("#evento").textContent = modelo.nombre;
+  $("#estado").textContent = [modelo.categoria, modelo.estado].filter(Boolean).join(" · ");
+  $("#imagen").classList.toggle("oculto", !modelo.imagen);
+  if (modelo.imagen) $("#imagen").src = "data:image/jpeg;base64," + modelo.imagen;
+  document.querySelector("header").style.setProperty("--portada", modelo.color);
+  if (modelo.preventa !== ultimaPreventa) {
+    ultimaPreventa = modelo.preventa;
+    habilitada.checked = Boolean(modelo.preventa);
+    fin.value = modelo.preventa || "";
+    fin.disabled = !habilitada.checked;
+    fin.required = habilitada.checked;
+  }
+  $("#publicar").classList.toggle("oculto", !modelo.puedePublicar);
+  const sectores = modelo.sectores || [];
+  if (!sectores.some(sector => sector.id === sectorElegido)) sectorElegido = sectores[0]?.id;
+  const sectorConFoco = document.activeElement?.name === "sector";
+  cuerpo.replaceChildren(...sectores.map(filaSector));
+  if (sectorConFoco) (cuerpo.querySelector(":checked") || $("#agregar")).focus({ preventScroll: true });
+  for (const selector of ["#sectores", "#eliminar"]) $(selector).classList.toggle("oculto", !sectores.length);
+  $("#vacio").classList.toggle("oculto", Boolean(sectores.length));
+};
