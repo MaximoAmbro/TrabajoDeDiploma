@@ -622,7 +622,7 @@ namespace Visual
                 int fila = dgvSectores.Rows.Add(sector.Id, sector.Nombre, sector.Precio,
                     GestorPaquetes.Instance.DisponiblesDe(sector.Id), 0);
                 dgvSectores.Rows[fila].Cells["Cantidad"].ToolTipText =
-                    $"Escribí cuántas entradas querés de este sector (hasta {max} por compra).";
+                    $"Escribí cuántas entradas querés sumar de este sector (hasta {max} por evento).";
             }
 
             DataGridViewRow primeraDisponible = dgvSectores.Rows.Cast<DataGridViewRow>()
@@ -660,6 +660,8 @@ namespace Visual
             fila.Cells["Cantidad"].ErrorText = string.Empty;
             try
             {
+                GestorCompras.Instance.ValidarTopeEntradasParaEvento(IDUsuario, IDEvento,
+                    GestorPaquetes.Instance.CantidadEntradas(paquete) - anterior + (long)cantidad);
                 GestorPaquetes.Instance.AgregarEntradas(paquete, idSector, cantidad);
             }
             catch (ReglaNegocioException ex)
@@ -811,6 +813,7 @@ namespace Visual
                 seguro = resumen.Seguro,
                 total = resumen.Total
             };
+            var tope = GestorCompras.Instance.TopeEntradasParaEvento(IDUsuario, IDEvento);
             var modelo = new
             {
                 evento = new
@@ -833,7 +836,9 @@ namespace Visual
                 {
                     cargoServicio = GestorParametros.Instance.ObtenerDecimal("CARGO_SERVICIO"),
                     seguroPrecio = GestorParametros.Instance.ObtenerDecimal("SEGURO_PRECIO"),
-                    maxEntradas = GestorParametros.Instance.ObtenerEntero("COMPRA_ENTRADAS_MAX"),
+                    maxEntradas = Math.Max(0, tope.Maximo - tope.Activas),
+                    maximoEvento = tope.Maximo,
+                    entradasActivas = tope.Activas,
                     bonificacionSeguro = GestorParametros.Instance.ObtenerDecimal("SUSCRIPCION_SEGURO_DESCUENTO")
                 },
                 sectores = sectores.Values.Select(s => new
@@ -907,6 +912,7 @@ namespace Visual
                     porSector.TryGetValue(sector.Id, out int cantidad) ? cantidad : 0);
             var servicios = mensaje["servicios"]?.ToObject<List<int>>() ?? new List<int>();
             foreach (int id in servicios) GestorPaquetes.Instance.AgregarServicio(nuevo, id);
+            GestorCompras.Instance.ValidarTopeEntradasParaEvento(IDUsuario, IDEvento, GestorPaquetes.Instance.CantidadEntradas(nuevo));
             nuevo.ConSeguro = (bool?)mensaje["seguro"] ?? false;
             paquete = nuevo;
             SincronizarRespaldoWinForms();

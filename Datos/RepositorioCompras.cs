@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Globalization;
 using Entidades;
 using Microsoft.Data.SqlClient;
 
@@ -32,6 +34,61 @@ namespace Datos
 
         private RepositorioCompras() { }
 
+        internal long EntradasActivasPorEvento(int usuario, int evento)
+        {
+            using (var conexion = AbrirConexion())
+                return EntradasActivasPorEvento(usuario, evento, 0, conexion, null);
+        }
+
+        private long EntradasActivasPorEvento(int usuario, int evento, int excluirCompra, SqlConnection conexion, SqlTransaction transaccion)
+        {
+            const string consulta = "SELECT COALESCE(SUM(CAST(e.CantidadVendida AS BIGINT)),0) "
+                + "FROM Entradas e JOIN Compras c ON c.ID=e.ID_Compra "
+                + "WHERE c.ID_Usuario=@Usuario AND e.ID_Evento=@Evento AND c.ID<>@Excluir "
+                + "AND ((c.Estado='Confirmada' AND e.Estado='Confirmada') "
+                + "OR (c.Estado='Pendiente' AND e.Estado='Pendiente' AND c.ReservaVence>GETDATE()))";
+            using (var comando = CrearComando(conexion, consulta, transaccion))
+            {
+                AgregarParametro(comando, "@Usuario", usuario);
+                AgregarParametro(comando, "@Evento", evento);
+                AgregarParametro(comando, "@Excluir", excluirCompra);
+                return Convert.ToInt64(comando.ExecuteScalar());
+            }
+        }
+
+        private void BloquearReservasDeCliente(int usuario, SqlConnection conexion, SqlTransaction transaccion)
+        {
+            const string consulta = "DECLARE @Codigo int; EXEC @Codigo=sys.sp_getapplock "
+                + "@Resource=@Recurso,@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; SELECT @Codigo;";
+            using (var comando = CrearComando(conexion, consulta, transaccion))
+            {
+                AgregarParametro(comando, "@Recurso", "eventaura:entradas:cliente:" + usuario.ToString(CultureInfo.InvariantCulture));
+                if (Convert.ToInt32(comando.ExecuteScalar()) < 0)
+                    throw new InvalidOperationException("No se pudo validar el cupo de tu cuenta. Intentá de nuevo.");
+            }
+        }
+
+        private void VerificarTopeEvento(int usuario, IEnumerable<Entrada> entradas, int excluirCompra,
+            SqlConnection conexion, SqlTransaction transaccion)
+        {
+            const string consulta = "SELECT CONVERT(INT,Valor) FROM Parametros WHERE Clave='COMPRA_ENTRADAS_MAX'";
+            int maximo;
+            using (var comando = CrearComando(conexion, consulta, transaccion))
+            {
+                object valor = comando.ExecuteScalar();
+                if (valor == null || valor == DBNull.Value)
+                    throw new InvalidOperationException("Falta configurar el límite de entradas del evento.");
+                maximo = Convert.ToInt32(valor);
+            }
+
+            foreach (var grupo in entradas.GroupBy(e => e.IdEvento))
+            {
+                long activas = EntradasActivasPorEvento(usuario, grupo.Key, excluirCompra, conexion, transaccion);
+                if (grupo.Sum(e => (long)e.CantidadVendida) + activas > maximo)
+                    throw new TopeEntradasEventoException(maximo, activas);
+            }
+        }
+
         // RN-15 + RN-16: inserta la compra Pendiente con sus importes congelados, sus servicios y sus
         // entradas Pendiente, y reserva el cupo. Lanza CupoInsuficienteException si un sector no
         // alcanza; en ese caso no queda nada escrito. Devuelve el ID de la compra.
@@ -54,6 +111,8 @@ namespace Datos
             {
                 try
                 {
+                    BloquearReservasDeCliente(compra.IdUsuario, conexion, transaccion);
+                    VerificarTopeEvento(compra.IdUsuario, entradas, 0, conexion, transaccion);
                     int idCompra;
                     using (SqlCommand comando = CrearComando(conexion, insertarCompra, transaccion))
                     {
@@ -394,6 +453,29 @@ namespace Datos
             {
                 try
                 {
+                    int usuario;
+                    using (var comando = CrearComando(conexion, "SELECT ID_Usuario FROM Compras WHERE ID=@Id", transaccion))
+                    {
+                        AgregarParametro(comando, "@Id", idCompra);
+                        usuario = Convert.ToInt32(comando.ExecuteScalar());
+                    }
+                    if (usuario <= 0)
+                    {
+                        transaccion.Rollback();
+                        return false;
+                    }
+
+                    BloquearReservasDeCliente(usuario, conexion, transaccion);
+                    var cantidades = new List<Entrada>();
+                    const string consulta = "SELECT ID_Evento,SUM(CantidadVendida) AS Cantidad FROM Entradas "
+                        + "WHERE ID_Compra=@Id AND Estado='Pendiente' GROUP BY ID_Evento";
+                    using (var comando = CrearComando(conexion, consulta, transaccion))
+                    {
+                        AgregarParametro(comando, "@Id", idCompra);
+                        using (var lector = comando.ExecuteReader())
+                            while (lector.Read()) cantidades.Add(new Entrada { IdEvento = lector.GetInt32(0), CantidadVendida = lector.GetInt32(1) });
+                    }
+                    VerificarTopeEvento(usuario, cantidades, idCompra, conexion, transaccion);
                     using (SqlCommand comando = CrearComando(conexion, tomarReserva, transaccion))
                     {
                         AgregarParametro(comando, "@ReservaVence", reservaVence);
@@ -515,6 +597,17 @@ namespace Datos
                     throw;
                 }
             }
+        }
+    }
+    internal sealed class TopeEntradasEventoException : Exception
+    {
+        public int Maximo { get; }
+        public long Activas { get; }
+
+        public TopeEntradasEventoException(int maximo, long activas)
+        {
+            Maximo = maximo;
+            Activas = activas;
         }
     }
 }

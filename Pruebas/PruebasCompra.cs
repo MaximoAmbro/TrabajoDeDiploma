@@ -102,6 +102,75 @@ namespace Pruebas
             Assert.IsFalse(GestorEventos.Instance.Buscar(suspendido.Nombre, null, null).Any(e => e.Id == suspendido.Id));
         }
 
+        // CP-448 - RN-55: dos transacciones del mismo cliente no pueden reservar ocho entradas.
+        [TestMethod("CP-448: Reservas concurrentes en sectores distintos respetan el tope por evento")]
+        public void CP448_TopeTransaccionalPorEvento()
+        {
+            var evento = Fake.EventoPublicado(1000m, 100);
+            int campo = evento.Sectores.Single().Id;
+            int otro = Fake.Escalar<int>("INSERT INTO Sectores (EventoID,Nombre,Precio,Capacidad) OUTPUT INSERTED.ID "
+                + "VALUES (@Id,'Platea',1000,100)", "@Id", evento.Id);
+            var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+            DateTime ahora = DateTime.Now;
+            using (var barrera = new System.Threading.Barrier(2))
+            {
+                bool Reservar(int sector)
+                {
+                    var compra = new Compra
+                    {
+                        IdUsuario = cliente.Id, FechaCompra = ahora, ReservaVence = ahora.AddMinutes(10),
+                        Estado = EstadoCompra.Pendiente, NivelAplicado = NivelFidelidad.Bronce,
+                        BaseEntradas = 4000m, TotalPagado = 4000m
+                    };
+                    var entradas = Enumerable.Range(0, 4).Select(_ => new Entrada
+                    {
+                        IdEvento = evento.Id, IdSector = sector, IdUsuario = cliente.Id, CantidadVendida = 1,
+                        FechaVenta = ahora, Estado = EstadoEntrada.Pendiente, Precio = 1000m
+                    }).ToList();
+                    Assert.IsTrue(barrera.SignalAndWait(TimeSpan.FromSeconds(10)));
+                    try
+                    {
+                        Datos.RepositorioCompras.Instance.Iniciar(compra,
+                            new System.Collections.Generic.List<CompraServicio>(), entradas);
+                        return true;
+                    }
+                    catch (Datos.TopeEntradasEventoException ex)
+                    {
+                        Assert.AreEqual(4L, ex.Activas);
+                        return false;
+                    }
+                }
+
+                var primero = System.Threading.Tasks.Task.Run(() => Reservar(campo));
+                var segundo = System.Threading.Tasks.Task.Run(() => Reservar(otro));
+                Assert.IsTrue(System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { primero, segundo }, 20000));
+                Assert.AreNotEqual(primero.Result, segundo.Result, "Solo una de las dos reservas debe quedar activa.");
+            }
+            Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@Id", "@Id", cliente.Id));
+            Assert.AreEqual(4, Fake.Escalar<int>("SELECT SUM(CantidadReservada) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+        }
+
+        // CP-449 - RN-55: un reintento tras el rechazo no desplaza las reservas activas nuevas.
+        [TestMethod("CP-449: Reintentar una compra rechazada respeta las reservas nuevas")]
+        public void CP449_ReintentoRespetaTopeAcumulado()
+        {
+            var evento = Fake.EventoPublicado(1000m, 100);
+            var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+            Fake.ComoCliente(cliente);
+            var anterior = GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 3, false), cliente);
+            var tarjeta = Fake.Tarjeta();
+            tarjeta.Numero = "4111111111110000";
+            Assert.IsFalse(GestorCompras.Instance.Confirmar(anterior, tarjeta));
+            var nueva = GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 4, false), cliente);
+
+            var error = Assert.ThrowsException<ReglaNegocioException>(() => GestorCompras.Instance.Confirmar(anterior, Fake.Tarjeta()));
+            Assert.AreEqual("RN-55", error.Regla);
+            Assert.AreEqual(4, Fake.Escalar<int>("SELECT SUM(CantidadReservada) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+            Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Pagos WHERE ID_Compra=@Id", "@Id", anterior.Id));
+            Assert.IsNull(Datos.RepositorioCompras.Instance.ObtenerPorId(anterior.Id).ReservaVence);
+            Assert.IsNotNull(nueva.ReservaVence);
+        }
+
         // CP-31 — RF-04/RF-05, RN-08, RN-12, RN-13: cupo por sector, máximo total y entrada obligatoria.
         [TestMethod("CP-31: Topes de cupo y paquete sin entradas")]
         public void CP31_TopesDelPaquete()

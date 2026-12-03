@@ -67,6 +67,8 @@
     function dibujarSectores() {
         const ordenados = [...datos.sectores].sort((a, b) => b.precio - a.precio);
         $("#max-entradas").textContent = datos.parametros.maxEntradas;
+        const activas = datos.parametros.entradasActivas;
+        $("#entradas-previas").textContent = activas ? ` Podés comprar hasta ${datos.parametros.maximoEvento} entradas por evento; ya tenés ${activas}.` : "";
         $("#sectores").replaceChildren(...ordenados.map((s, k) => {
             const tarjeta = document.createElement("article");
             tarjeta.className = "sector" + (s.disponibles <= 0 ? " agotado" : "");
@@ -149,7 +151,7 @@
             ? "Devolución hasta 48 h antes del evento. Sin cargo por tu suscripción."
             : "Devolución hasta 48 h antes del evento. " + plata(datos.parametros.seguroPrecio) + " por entrada.";
         $("#seguro-precio").textContent = total ? plata(seguroUnitario * total) : (seguroUnitario ? plata(seguroUnitario) + " c/u" : "Sin cargo");
-        $("#continuar").disabled = total === 0;
+        $("#continuar").disabled = total === 0 || total > max;
         $("#confirmar-seguro").classList.add("oculto");
     }
 

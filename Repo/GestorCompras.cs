@@ -31,6 +31,23 @@ namespace Negocio
 
         private GestorCompras() { }
 
+        public (int Maximo, long Activas) TopeEntradasParaEvento(int usuario, int evento)
+        {
+            GestorSesion.Instance.RequerirUsuario(usuario);
+            return (GestorParametros.Instance.ObtenerEntero("COMPRA_ENTRADAS_MAX"),
+                RepositorioCompras.Instance.EntradasActivasPorEvento(usuario, evento));
+        }
+
+        public void ValidarTopeEntradasParaEvento(int usuario, int evento, long cantidad)
+        {
+            var tope = TopeEntradasParaEvento(usuario, evento);
+            if (cantidad > 0 && cantidad + tope.Activas > tope.Maximo)
+                throw TopeEvento(tope.Maximo, tope.Activas);
+        }
+
+        private static ReglaNegocioException TopeEvento(int maximo, long activas)
+            => new ReglaNegocioException("RN-55", $"Podés comprar hasta {maximo} entradas por evento; ya tenés {activas}.");
+
         // RN-15: deja la compra Pendiente con el cupo reservado RESERVA_MINUTOS. Los importes se
         // calculan con los precios vigentes y el nivel persistido del cliente; se congelan
         // en esta operación (RN-16 y RN-22).
@@ -47,7 +64,8 @@ namespace Negocio
                 throw new ArgumentNullException(nameof(c));
             }
             c = GestorFidelizacion.Instance.ObtenerCliente(c.Id);
-            p = GestorPaquetes.Instance.PrepararParaCompra(p);
+            int evento = p.IdEvento;
+            p = GestorPaquetes.Instance.PrepararParaCompra(p, cantidad => ValidarTopeEntradasParaEvento(c.Id, evento, cantidad));
             GestorPaquetes.Instance.VerificarPreventa(p.IdEvento, c.Id);   // RN-39
             ResumenDescuento resumen = GestorFidelizacion.Instance.CalcularDescuento(c, p);
 
@@ -95,6 +113,7 @@ namespace Negocio
             {
                 RepositorioCompras.Instance.Iniciar(compra, servicios, entradas);
             }
+            catch (TopeEntradasEventoException ex) { throw TopeEvento(ex.Maximo, ex.Activas); }
             catch (CupoPrioritarioException)
             {
                 throw new ReglaNegocioException("RN-35", "El lugar liberado está reservado temporalmente para suscriptores inscriptos en la lista de espera. Intentá al finalizar la ventana de prioridad.");
@@ -156,6 +175,7 @@ namespace Negocio
                 {
                     RepositorioCompras.Instance.Rereservar(actual.Id, vence);
                 }
+                catch (TopeEntradasEventoException ex) { throw TopeEvento(ex.Maximo, ex.Activas); }
                 catch (CupoPrioritarioException)
                 {
                     throw new ReglaNegocioException("RN-35", "El lugar liberado está reservado temporalmente para suscriptores inscriptos en la lista de espera. Intentá al finalizar la ventana de prioridad.");

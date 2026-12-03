@@ -125,7 +125,7 @@ namespace Negocio
         // Revalida todo el paquete antes de confirmarlo: el cupo pudo cambiar mientras se armaba.
         public void Validar(Paquete p) => PrepararParaCompra(p);
 
-        internal Paquete PrepararParaCompra(Paquete p)
+        internal Paquete PrepararParaCompra(Paquete p, Action<long> validarTopeEvento = null)
         {
             if (p == null) throw new ArgumentNullException(nameof(p));
             VerificarEventoVigente(p.IdEvento);
@@ -136,7 +136,9 @@ namespace Negocio
                     "El paquete debe tener al menos una entrada: los servicios no se venden solos.");
             if (entradas.Any(e => e == null || !e.IdSector.HasValue || e.CantidadVendida <= 0))
                 throw new ReglaNegocioException("RN-12", "Cada sector debe tener una cantidad positiva de entradas.");
-            VerificarMaximoPorOperacion(entradas.Sum(e => (long)e.CantidadVendida), 0);
+            long total = entradas.Sum(e => (long)e.CantidadVendida);
+            validarTopeEvento?.Invoke(total);
+            VerificarMaximoPorOperacion(total, 0);
 
             var vigente = new Paquete { IdEvento = p.IdEvento, ConSeguro = p.ConSeguro };
             foreach (var grupo in entradas.GroupBy(e => e.IdSector.Value))

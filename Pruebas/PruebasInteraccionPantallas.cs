@@ -758,6 +758,49 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-447 - Tope acumulado por evento: regla, selector real y ausencia de reservas rechazadas.
+        [TestMethod]
+        [DataRow(0, 7, DisplayName = "CP-447: Siete entradas no crean compra ni reserva")]
+        [DataRow(4, 3, DisplayName = "CP-447: Cuatro confirmadas mas tres no pasan el tope")]
+        public void CP447_TopeAcumuladoEnArmador(int previas, int intento)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(9000m, 100);
+                int sector = evento.Sectores.Single().Id;
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                if (previas > 0) Fake.CompraConfirmada(cliente, evento, previas, false);
+                int antes = Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@Id", "@Id", cliente.Id);
+                // Construir el pedido directamente permite probar el limite de Iniciar aunque el selector ya lo impida.
+                var pedido = new Entidades.Paquete { IdEvento = evento.Id };
+                pedido.Entradas.Add(new Entidades.Entrada { IdEvento = evento.Id, IdSector = sector, CantidadVendida = intento });
+                var error = Assert.ThrowsException<ReglaNegocioException>(() => GestorCompras.Instance.Iniciar(pedido, cliente));
+                Assert.AreEqual("RN-55", error.Regla);
+                StringAssert.Contains(error.Message, "ya tenés " + previas);
+                Assert.AreEqual(antes, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@Id", "@Id", cliente.Id));
+                Assert.AreEqual(0, Fake.Escalar<int>("SELECT CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", sector));
+
+                using (var ventana = new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe cargar el armador.");
+                    ActivarVentana(ventana);
+                    for (int i = 1; i <= 6 - previas; i++)
+                    {
+                        ClicWebReal(web, ".sector .mas");
+                        Esperar(() => Ejecutar(web, "document.querySelector('.sector output').textContent") == "\"" + i + "\"",
+                            "El selector real debe sumar una entrada por clic hasta el tope.");
+                    }
+                    Assert.AreEqual("true", Ejecutar(web, "document.querySelector('.sector .mas').disabled"));
+                    Assert.AreEqual(antes, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@Id", "@Id", cliente.Id));
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", sector));
+                    VerificarTextoRenderizado(web);
+                }
+            });
+        }
+
         // CP-446 - Ficha: mapa orientativo, sectores agotados y seleccion sincronizada.
         [TestMethod("CP-446: El mapa de sectores sincroniza teclado, resumen y armado")]
         public void CP446_MapaDeSectoresDesdeFicha()
