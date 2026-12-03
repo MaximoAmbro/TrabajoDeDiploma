@@ -75,6 +75,40 @@ namespace Visual.Web
                 BeginInvoke((Action)(() => { if (!IsDisposed && Focused) EnfocarVista(); }));
         }
 
+        internal void CargarFormulario(Form formulario, Control titulo, string pagina)
+        {
+            var respaldo = new System.Collections.Generic.List<Control>();
+            foreach (Control control in formulario.Controls)
+                if (control != titulo && control != this && control.Visible && !(control is Componentes.BarraSuperior))
+                    respaldo.Add(control);
+            var aviso = new Componentes.EtiquetaAyuda
+            {
+                Name = "aviso" + Name,
+                AutoSize = true,
+                Text = "Vista web no disponible. Se muestra el formulario de Windows Forms.",
+                Visible = false
+            };
+            Dock = DockStyle.None;
+            formulario.Controls.Add(this);
+            formulario.Controls.Add(aviso);
+            void Ajustar()
+            {
+                int arriba = titulo.Bottom;
+                Bounds = new Rectangle(0, arriba, formulario.ClientSize.Width, Math.Max(0, formulario.ClientSize.Height - arriba));
+                aviso.Location = new Point(titulo.Left, formulario.ClientSize.Height - aviso.Height);
+            }
+            formulario.SizeChanged += (s, e) => Ajustar();
+            VistaLista += () => respaldo.ForEach(control => control.Hide());
+            VistaNoDisponible += () =>
+            {
+                respaldo.ForEach(control => control.Show());
+                aviso.Show();
+                aviso.BringToFront();
+            };
+            Ajustar();
+            Cargar(pagina);
+        }
+
         public void Cargar(string archivo)
         {
             if (motor != null || fallida) return;

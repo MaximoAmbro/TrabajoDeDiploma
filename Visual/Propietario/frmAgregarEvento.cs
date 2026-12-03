@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
+using System.Web.Script.Serialization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +18,8 @@ namespace Visual.Propietario
     public partial class frmAgregarEvento : FormularioEventAura
     {
         private byte[] _imagenPortada;
+        private readonly Web.PanelWeb altaWeb = new Web.PanelWeb { Name = "agregarEventoWeb", Visible = false };
+        private const string FormatoFechaWeb = "yyyy-MM-dd'T'HH:mm";
         public int IDUsuario; public int IDlocal; public string NombreUsuario; public string NombreLocal;
         public frmAgregarEvento()
         {
@@ -45,7 +49,16 @@ namespace Visual.Propietario
                 btnRegistrar.Left = lblVolver.Left;
                 lblVolver.Left = izquierda;
                 ReconfigurarTeclado();
+                altaWeb.Actualizar(new
+                {
+                    fecha = dtEvento.Value.ToString(FormatoFechaWeb, CultureInfo.InvariantCulture),
+                    preventa = dtpFinPreventa.Value.ToString(FormatoFechaWeb, CultureInfo.InvariantCulture),
+                    categorias = GestorEventos.Categorias
+                });
+                altaWeb.CargarFormulario(this, label3, "agregar-evento.html");
             };
+            altaWeb.Mensaje += RecibirMensajeWeb;
+            altaWeb.Escape += () => Close();
             // Items y no DataSource: con DataSource, WinForms preselecciona el primer valor al
             // mostrarse y la categoría dejaría de ser una elección explícita.
             cmbCategoria.Items.AddRange(GestorEventos.Categorias.ToArray<object>());
@@ -53,6 +66,59 @@ namespace Visual.Propietario
             cmbCategoria.SelectedIndexChanged += (s, e) => portadaEvento.Cargar(string.IsNullOrWhiteSpace(txtNombre.Text) ? "Tu evento" : txtNombre.Text, CategoriaActual(), _imagenPortada);
             txtNombre.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtNombre);
             cmbCategoria.SelectedIndexChanged += (s, e) => ValidacionCampo.Limpiar(cmbCategoria);
+        }
+
+        private sealed class MensajeWeb
+        {
+            public string tipo { get; set; }
+            public string nombre { get; set; }
+            public string categoria { get; set; }
+            public string fecha { get; set; }
+            public string preventa { get; set; }
+        }
+
+        private void RecibirMensajeWeb(string json)
+        {
+            MensajeWeb mensaje = new JavaScriptSerializer().Deserialize<MensajeWeb>(json);
+            switch (mensaje?.tipo)
+            {
+                case "volver": VolverAlListado(); break;
+                case "portada":
+                    btnElegirPortada_Click(this, EventArgs.Empty);
+                    altaWeb.Actualizar(new { portada = _imagenPortada == null ? null : Convert.ToBase64String(_imagenPortada) });
+                    break;
+                case "registrar":
+                    txtNombre.Text = mensaje.nombre ?? "";
+                    cmbCategoria.SelectedIndex = cmbCategoria.Items.IndexOf(mensaje.categoria ?? "");
+                    if (!LeerFechaWeb(dtEvento, mensaje.fecha, "fecha")) return;
+                    dtpFinPreventa.Checked = mensaje.preventa != null;
+                    if (dtpFinPreventa.Checked && !LeerFechaWeb(dtpFinPreventa, mensaje.preventa, "fin-preventa")) return;
+                    btnRegistrar_Click(this, EventArgs.Empty);
+                    break;
+            }
+        }
+
+        private bool LeerFechaWeb(DateTimePicker selector, string valor, string campo)
+        {
+            DateTime fecha;
+            if (DateTime.TryParseExact(valor, FormatoFechaWeb, CultureInfo.InvariantCulture, DateTimeStyles.None, out fecha)
+                && fecha >= selector.MinDate && fecha <= selector.MaxDate)
+            {
+                selector.Value = fecha;
+                return true;
+            }
+            altaWeb.Actualizar(new { campo, error = "Ingresá una fecha y hora válidas." });
+            return false;
+        }
+
+        private void InformarCampo(Control nativo, string campo, string error)
+        {
+            if (altaWeb.Preparado) altaWeb.Actualizar(new { campo, error });
+            else
+            {
+                ValidacionCampo.Mostrar(nativo, error);
+                nativo.Focus();
+            }
         }
 
         private string CategoriaActual() => cmbCategoria.SelectedItem == null ? "Portada generada" : cmbCategoria.SelectedItem.ToString();
@@ -77,12 +143,12 @@ namespace Visual.Propietario
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                ValidacionCampo.Mostrar(txtNombre, "Escribí el nombre del evento."); txtNombre.Focus();
+                InformarCampo(txtNombre, "nombre", "Escribí el nombre del evento.");
                 return;
             }
             if (cmbCategoria.SelectedItem == null)
             {
-                ValidacionCampo.Mostrar(cmbCategoria, "Seleccioná la categoría del evento."); cmbCategoria.Focus();
+                InformarCampo(cmbCategoria, "categoria", "Seleccioná la categoría del evento.");
                 return;
             }
 

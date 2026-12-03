@@ -1066,6 +1066,60 @@ namespace Pruebas
             });
         }
 
+        // CP-438 - T-69: agregar un evento con teclado y mouse reales persiste el borrador.
+        [TestMethod("CP-438: Agregar evento web valida y guarda un borrador desde el teclado")]
+        public void CP438_AgregarEventoWeb()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var referencia = Fake.EventoBorradorSinSectores(organizador);
+                string nombre = "test Evento " + Guid.NewGuid().ToString("N");
+                using (var origen = new Visual.Vendedor.frmEventosLocal { IDlocal = referencia.IdLocal, IDUsuario = organizador.Id })
+                using (var alta = new Visual.Propietario.frmAgregarEvento { IDlocal = referencia.IdLocal, IDUsuario = organizador.Id, Retorno = origen })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(alta);
+                    origen.Hide();
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == alta.Handle, "No carg? Agregar evento.");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"nombre\"", "El nombre debe recibir el foco.");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"fecha\"", "Tab debe llegar a la fecha.");
+                    EnviarTeclaReal(0x09, shift: true);
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"nombre\"", "Shift+Tab debe volver al nombre.");
+                    foreach (char caracter in nombre) EnviarTeclaReal((short)caracter, unicode: true);
+                    ClicWebReal(web, "#guardar");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"categoria\"", "El aviso de categor?a debe llevar al selector.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE LocalID=@Id AND Nombre=@Nombre",
+                        "@Id", referencia.IdLocal, "@Nombre", nombre));
+
+                    EnviarTeclaReal(0x28);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#categoria').selectedIndex > 0") == "true",
+                        "El teclado debe seleccionar una categor?a.");
+                    ClicWebReal(web, "#guardar");
+                    Esperar(() => alta.IsDisposed && origen.Visible, "El alta debe volver a Eventos del local.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE LocalID=@Id AND Nombre=@Nombre "
+                        + "AND Estado='Borrador' AND FinPreventa IS NULL AND Fecha > GETDATE()",
+                        "@Id", referencia.IdLocal, "@Nombre", nombre));
+                }
+
+                using (var origen = new Visual.Vendedor.frmEventosLocal { IDlocal = referencia.IdLocal, IDUsuario = organizador.Id })
+                using (var alta = new Visual.Propietario.frmAgregarEvento { IDlocal = referencia.IdLocal, IDUsuario = organizador.Id, Retorno = origen })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(alta);
+                    origen.Hide();
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == alta.Handle, "No carg? Agregar evento.");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"nombre\"", "El nombre debe recibir el foco.");
+                    EnviarTeclaReal(0x1B);
+                    Esperar(() => alta.IsDisposed && origen.Visible, "Escape debe volver a Eventos del local.");
+                }
+            });
+        }
+
         // CP-437 — T-68: las acciones de Administrar evento funcionan en la vista web real.
         [TestMethod("CP-437: Administrar evento conserva preventa, sectores y Escape en la vista web")]
         public void CP437_AdministrarEventoWeb()

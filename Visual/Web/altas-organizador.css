@@ -1,0 +1,24 @@
+body { margin: 0; background: var(--fondo); color: var(--texto); font: var(--n4); }
+.formulario-organizador { display: grid; align-content: start; gap: var(--e4); padding: var(--e3) var(--e6) var(--e5); }
+.formulario-organizador .campo { min-width: 0; }
+.formulario-organizador .entrada-texto { width: 100%; }
+.formulario-organizador select { padding-inline-end: var(--e2); }
+.formulario-organizador .boton { min-width: 160px; }
+.formulario-organizador .acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--e4); }
+.formulario-organizador .estado:empty { display: none; }
+.formulario-organizador .estado { overflow-wrap: anywhere; }
+.edicion-evento { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--e4) var(--e5); }
+.edicion-evento > .pila { gap: var(--e2); }
+.edicion-evento .acciones { grid-column: 1 / -1; }
+.portada-previa { position: relative; display: grid; place-items: center; min-height: 110px;
+  background: var(--lateral-fondo); color: var(--lateral-texto); font: var(--n1); overflow: hidden; }
+.portada-previa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.control-preventa { display: flex; align-items: center; gap: var(--e2); }
+.control-preventa label { display: flex; align-items: center; gap: var(--e1); min-height: var(--alto-control); }
+.control-preventa input[type=datetime-local] { flex: 1 1 0; min-width: 0; }
+.control-preventa input:disabled { background: var(--fondo); }
+@media (max-width: 570px) {
+  .edicion-evento { grid-template-columns: 1fr; }
+  .edicion-evento .acciones { justify-content: stretch; }
+  .edicion-evento .acciones .boton { flex: 1 1 auto; }
+}

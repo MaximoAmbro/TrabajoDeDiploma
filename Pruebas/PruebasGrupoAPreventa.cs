@@ -82,7 +82,7 @@ namespace Pruebas
                     string nombre = "test Preventa " + Guid.NewGuid().ToString("N");
                     using (var alta = new Visual.Propietario.frmAgregarEvento { IDlocal = local.Id, IDUsuario = local.IdPropietario })
                     {
-                        Mostrar(alta);
+                        MostrarRespaldo(alta, "agregarEventoWeb");
                         ControlDe<TextBox>(alta, "txtNombre").Text = nombre;
                         ControlDe<ComboBox>(alta, "cmbCategoria").SelectedIndex = 0;
                         ControlDe<DateTimePicker>(alta, "dtEvento").Value = escenario == "alta" ? fin.AddDays(10) : fin.AddHours(-1);

@@ -285,7 +285,7 @@ namespace Pruebas
                 Fake.ComoOrganizador();
                 using (var form = new Visual.Propietario.frmAgregarEvento())
                 {
-                    Mostrar(form);
+                    MostrarRespaldo(form, "agregarEventoWeb");
                     DateTimePicker preventa = ControlDe<DateTimePicker>(form, "dtpFinPreventa");
                     Assert.IsTrue(preventa.ShowCheckBox);
                     Assert.IsFalse(preventa.Checked);
@@ -440,7 +440,7 @@ namespace Pruebas
                 string nombre = "test Evento " + Guid.NewGuid().ToString("N");
                 using (var form = new Visual.Propietario.frmAgregarEvento { IDlocal = local.Id, IDUsuario = local.IdPropietario })
                 {
-                    Mostrar(form);
+                    MostrarRespaldo(form, "agregarEventoWeb");
                     var selectorFecha = ControlDe<DateTimePicker>(form, "dtEvento");
                     Assert.AreEqual(DateTimePickerFormat.Custom, selectorFecha.Format);
                     Assert.AreEqual("dd/MM/yyyy HH:mm", selectorFecha.CustomFormat);
@@ -480,7 +480,7 @@ namespace Pruebas
                 int cantidadAntes = GestorEventos.Instance.PorLocal(local.Id).Count;
                 using (var form = new Visual.Propietario.frmAgregarEvento { IDlocal = local.Id, IDUsuario = local.IdPropietario })
                 {
-                    Mostrar(form);
+                    MostrarRespaldo(form, "agregarEventoWeb");
                     ControlDe<TextBox>(form, "txtNombre").Text = "test Evento con fecha pasada";
                     ControlDe<DateTimePicker>(form, "dtEvento").Value = DateTime.Now.AddDays(-1);
                     ControlDe<ComboBox>(form, "cmbCategoria").SelectedIndex = 0;

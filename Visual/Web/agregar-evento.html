@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:">
+  <link rel="stylesheet" href="sistema.css">
+  <link rel="stylesheet" href="altas-organizador.css">
+  <title>Agregar evento</title>
+</head>
+<body>
+<main>
+  <form id="alta" class="formulario-organizador edicion-evento" novalidate>
+    <div class="pila pila-3">
+      <div class="campo"><label class="rotulo" for="nombre">Nombre evento</label>
+        <input class="entrada-texto" id="nombre" data-foco-inicial aria-describedby="estado-nombre">
+        <p class="estado" id="estado-nombre" role="status"></p></div>
+      <div class="campo"><label class="rotulo" for="fecha">Fecha</label>
+        <input class="entrada-texto" id="fecha" type="datetime-local" aria-describedby="estado-fecha">
+        <p class="estado" id="estado-fecha" role="status"></p></div>
+      <div class="campo"><label class="rotulo" for="categoria">Categoría</label>
+        <select class="entrada-texto" id="categoria" aria-describedby="estado-categoria"><option value="">Seleccioná una categoría</option></select>
+        <p class="estado" id="estado-categoria" role="status"></p></div>
+      <div class="campo"><label class="rotulo" for="fin-preventa">Preventa para suscriptores hasta</label>
+        <div class="control-preventa">
+          <label><input id="habilitar" type="checkbox"> Habilitar</label>
+          <input class="entrada-texto" id="fin-preventa" type="datetime-local" aria-describedby="estado-fin-preventa" disabled>
+        </div>
+        <p class="estado" id="estado-fin-preventa" role="status"></p></div>
+    </div>
+    <section class="pila pila-2" aria-labelledby="rotulo-portada">
+      <p class="rotulo" id="rotulo-portada">Portada (opcional)</p>
+      <div class="portada-previa" aria-hidden="true"><span id="inicial"></span><img alt="" id="imagen" class="oculto"></div>
+      <button class="boton boton-secundario" id="portada" type="button">Elegir imagen</button>
+    </section>
+    <footer class="acciones">
+      <button class="boton boton-secundario" id="volver" type="button">Volver</button>
+      <button class="boton boton-primario" id="guardar" type="submit">Registrar</button>
+    </footer>
+  </form>
+</main>
+<script src="tema.js"></script>
+<script src="agregar-evento.js"></script>
+</body>
+</html>
