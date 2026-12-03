@@ -923,7 +923,7 @@ namespace Pruebas
             });
         }
 
-        // CP-447 - Tope acumulado por evento: regla, selector real y ausencia de reservas rechazadas.
+        // CP-447 - RF-04, RF-05, RN-12, RN-55: Tope acumulado por evento: regla, selector real y ausencia de reservas rechazadas.
         [TestMethod]
         [DataRow(0, 7, DisplayName = "CP-447: Siete entradas no crean compra ni reserva")]
         [DataRow(4, 3, DisplayName = "CP-447: Cuatro confirmadas mas tres no pasan el tope")]
@@ -966,7 +966,7 @@ namespace Pruebas
             });
         }
 
-        // CP-446 - Ficha: mapa orientativo, sectores agotados y seleccion sincronizada.
+        // CP-446 - RF-04, RN-08: Ficha: mapa orientativo, sectores agotados y seleccion sincronizada.
         [TestMethod("CP-446: El mapa de sectores sincroniza teclado, resumen y armado")]
         public void CP446_MapaDeSectoresDesdeFicha()
         {
@@ -1010,7 +1010,7 @@ namespace Pruebas
             });
         }
 
-        // CP-445 - Catalogo: filtros, orden y paginacion conservan la vista de tabla.
+        // CP-445 - RF-03: Catalogo: filtros, orden y paginacion conservan la vista de tabla.
         [TestMethod("CP-445: Filtrar, ver mas y cambiar a tabla conservan los resultados")]
         public void CP445_FiltrosCatalogo()
         {
@@ -1058,7 +1058,7 @@ namespace Pruebas
             });
         }
 
-        // CP-444 - Catalogo: foto diferida, fallback grafico y 40 eventos sin perder la navegacion.
+        // CP-444 - RF-03: Catalogo: foto diferida, fallback grafico y 40 eventos sin perder la navegacion.
         [TestMethod("CP-444: El catalogo con 40 eventos usa fotos diferidas y fallback por categoria")]
         public void CP444_CatalogoConPortadas()
         {
