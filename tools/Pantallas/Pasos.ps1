@@ -61,7 +61,7 @@ $Pasos = @{
   6  = { Llenar 'Mail' 'plata@eventaura.com'; Tocar 'Enviar código' 4 }
   9  = { Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'T'; Tecla '{ENTER}'; Boton 'Buscar' 3 }
   10 = { Boton 'Limpiar' 3; Al-Final }
-  11 = { Buscar-Evento 'Duki'; Boton 'Ver entradas' 3 }
+  11 = { Buscar-Evento 'Brisa Norte'; Boton 'Ver entradas' 3 }
   12 = { BotonQue '^VIP .*disponibles' }
   13 = { Boton 'Armar paquete' 4 }
   14 = { Activar 'Quitar una entrada' 0; 1..2 | ForEach-Object { Activar 'Agregar una entrada' 2 }; Activar-Servicio '45\.000'; Al-Final; Start-Sleep 1 }
@@ -78,7 +78,7 @@ $Pasos = @{
   27 = { Lateral 179; Buscar-Evento 'sico Rosa'; Boton 'Ver entradas' 3; Boton 'Ver lista de espera' 4; BotonQue '^Anotarme' 3 }
   29 = { Nativo 0 'Lucía Prueba'; Nativo 1 '27000000046'; Nativo 2 '3415551234'; Nativo 4 'Sala de prueba'; Nativo 5 'Mitre 100, Rosario' }
   30 = { Cerrar-Secundaria; Lateral 403; $c3 = Campos (Raiz); Clic $c3[1]; Texto 'Cliente123'; Clic $c3[2]; Texto 'Rosario-2026!'; Start-Sleep 1 }
-  31 = { Arrancar $Base $mailNuevo 'Rosario-2026!' 1200 760; Lateral 179; Buscar-Evento 'Duki'; Boton 'Ver entradas' 3; Boton 'Armar paquete' 1 }
+  31 = { Arrancar $Base $mailNuevo 'Rosario-2026!' 1200 760; Lateral 179; Buscar-Evento 'Brisa Norte'; Boton 'Ver entradas' 3; Boton 'Armar paquete' 1 }
   34 = { Cerrar-Secundaria; Lateral 227 }
   35 = { Cerrar-Secundaria; Lateral 187; Boton 'Ver eventos' 3 }
   36 = { Boton 'Agregar evento' 3; Nativo 0 'Noche de prueba'; Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'T'; Tecla '{ENTER}' }

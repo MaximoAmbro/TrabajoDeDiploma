@@ -9,7 +9,7 @@
 08;catalogo;Cliente;Eventos disponibles;Sin filtros;100 %;P6, P6.1, Figura 1;menu:Eventos disponibles
 09;catalogo-filtrado;Cliente;Eventos disponibles;Filtrado por categoría;100 %;P6;pausa:Elegir la categoría Teatro y buscar
 10;catalogo-agotado;Cliente;Eventos disponibles;Al final, con el agotado a la vista;100 %;P6;pausa:Limpiar el filtro y bajar hasta Clásico Rosarino
-11;ficha;Cliente;Ficha del evento;Duki en Rosario, sin sector elegido;100 %;P7, P7.1;pausa:Ver entradas de Duki en Rosario
+11;ficha;Cliente;Ficha del evento;Brisa Norte en Rosario, sin sector elegido;100 %;P7, P7.1;pausa:Ver entradas de Brisa Norte en Rosario
 12;ficha-sector;Cliente;Ficha del evento;Sector elegido en el mapa;100 %;P7.2;pausa:Elegir un sector
 13;armador;Cliente;Armado del paquete;Sin entradas;100 %;P8, P8.1;pausa:Armar paquete
 14;armador-paquete;Cliente;Armado del paquete;2 entradas Campo y hospedaje, como el ejemplo de la p. 54;100 %;Figura 2;pausa:2 Campo y el hospedaje de 45.000
