@@ -151,6 +151,24 @@ namespace Datos
                 dia.Date, comando => AgregarParametro(comando, "@Hasta", dia.Date.AddDays(1)));
         }
 
+        internal HashSet<int> PublicadosDesde(DateTime desdeUtc)
+        {
+            const string consulta = "SELECT DISTINCT EntidadID FROM dbo.Auditoria "
+                + "WHERE Entidad='Evento' AND EntidadID IS NOT NULL AND Fecha>=@Desde "
+                + "AND (Accion=@Publicar OR Accion=@Aprobar)";
+            var ids = new HashSet<int>();
+            using (var conexion = AbrirConexion())
+            using (var comando = CrearComando(conexion, consulta))
+            {
+                AgregarParametro(comando, "@Desde", desdeUtc);
+                AgregarParametro(comando, "@Publicar", "Gestión de eventos: publicar");
+                AgregarParametro(comando, "@Aprobar", "Gestión de eventos: aprobar primer evento");
+                using (var lector = comando.ExecuteReader())
+                    while (lector.Read()) ids.Add(lector.GetInt32(0));
+            }
+            return ids;
+        }
+
         public List<Evento> ObtenerPorEstadoPosterioresA(string estado, DateTime fecha)
         {
             return Consultar(Columnas + "WHERE Estado = @Estado AND Fecha > @Valor ORDER BY Fecha", fecha,

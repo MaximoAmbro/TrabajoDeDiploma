@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Collections.Generic;
 using System.Linq;
 using Entidades;
 using Negocio;
@@ -11,6 +12,11 @@ namespace Visual.Componentes
     {
         public event Action<Evento> VerEntradas;
         private Evento evento;
+        private Local sala;
+        private int restantes;
+        private decimal? importe;
+        private bool reciente;
+        private string estado;
         private readonly EtiquetaAyuda disponibilidad = new EtiquetaAyuda { Name = "disponibilidadEvento" };
         public TarjetaEvento()
         {
@@ -25,44 +31,64 @@ namespace Visual.Componentes
             Paint+=Disposicion.PintarTarjeta;
             Disposicion.ActivarTarjeta(this, accion, disponibilidad);
         }
-        public void Cargar(Evento dato,Local local,System.Collections.Generic.IEnumerable<Sector> sectores)
+        public void Cargar(Evento dato, Local local, IEnumerable<Sector> sectores,
+            IReadOnlyDictionary<int, int> cupos = null, bool nuevo = false)
         {
-            evento=dato;portada.Cargar(dato.Nombre,dato.Categoria,dato.ImagenPortada);
+            evento = dato;
+            sala = local;
+            reciente = nuevo;
+            portada.CargarCatalogo(dato.Nombre, dato.Categoria, dato.ImagenPortada);
             titulo.Text=dato.Nombre;fecha.Text=dato.Fecha.ToString("ddd d MMM · HH:mm",CultureInfo.GetCultureInfo("es-AR"));
             lugar.Text=local==null?"Consultá los datos del evento":local.Nombre+" · "+local.Direccion;
             var opciones = sectores.Select(sector => new
             {
                 Sector = sector,
-                Cupo = GestorPaquetes.Instance.DisponiblesDe(sector.Id)
+                Cupo = cupos == null ? GestorPaquetes.Instance.DisponiblesDe(sector.Id) : cupos[sector.Id]
             }).ToArray();
             var disponibles = opciones.Where(opcion => opcion.Cupo > 0).ToArray();
             var precios = (disponibles.Length == 0 ? opciones : disponibles).Select(opcion => opcion.Sector.Precio).ToArray();
-            precio.Text = precios.Length == 0 ? "Próximamente" :
-                "Desde " + precios.Min().ToString("C0", CultureInfo.GetCultureInfo("es-AR"));
-            bool agotado = disponibles.Length == 0;
-            bool poco = !agotado && disponibles.All(opcion => opcion.Cupo <= Math.Max(1, opcion.Sector.Capacidad / 10));
-            disponibilidad.Text = opciones.Length == 0 ? "Sin sectores" : agotado ? "Agotado" : poco ? "Pocas entradas" : "Disponible";
-            disponibilidad.BackColor = agotado ? Tema.FondoDeshabilitado : poco ? Tema.AdvertenciaFondo : Tema.ExitoFondo;
+            importe = precios.Length == 0 ? (decimal?)null : precios.Min();
+            precio.Text = importe.HasValue ? "Desde " + importe.Value.ToString("C0", CultureInfo.GetCultureInfo("es-AR")) : "Próximamente";
+            long restante = disponibles.Sum(opcion => (long)opcion.Cupo);
+            long capacidad = opciones.Sum(opcion => (long)opcion.Sector.Capacidad);
+            restantes = (int)Math.Min(int.MaxValue, restante);
+            bool suspendido = dato.Estado == GestorEventos.EstadoSuspendido;
+            bool poco = restantes > 0 && restante * 10 <= capacidad;
+            estado = suspendido ? "suspendido" : restantes == 0 ? "agotado" : poco ? "escaso" : "disponible";
+            disponibilidad.Text = suspendido ? "Suspendido" : restantes == 0 ? "Agotado" : poco ? "Últimas entradas" : "Disponible";
+            disponibilidad.BackColor = restantes == 0 || suspendido ? Tema.FondoDeshabilitado : poco ? Tema.AdvertenciaFondo : Tema.ExitoFondo;
             disponibilidad.ForeColor = Tema.Texto;
             AccessibleName=dato.Nombre;
         }
         internal object ModeloWeb()
         {
-            int tono = PortadaEvento.ColorDelNombre(evento.Nombre);
+            int tono = PortadaEvento.ColorDeCategoria(evento.Categoria);
             return new
             {
                 id = evento.Id,
                 nombre = titulo.Text,
                 fecha = fecha.Text,
-                lugar = lugar.Text,
+                ordenFecha = evento.Fecha.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture),
+                local = sala?.Nombre,
+                direccion = sala?.Direccion,
+                ciudad = CiudadDe(sala?.Direccion),
+                categoria = evento.Categoria,
+                importe,
+                restantes,
+                nuevo = reciente,
                 precio = precio.Text,
                 disponibilidad = disponibilidad.Text,
-                estado = disponibilidad.BackColor == Tema.ExitoFondo ? "disponible" :
-                    disponibilidad.BackColor == Tema.AdvertenciaFondo ? "escaso" : "agotado",
+                estado,
                 color = ColorTranslator.ToHtml(Tema.PaletaPortadas[tono]),
                 colorFinal = ColorTranslator.ToHtml(Tema.PaletaPortadas[(tono + 2) % Tema.PaletaPortadas.Length]),
-                imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada)
+                tieneImagen = evento.ImagenPortada?.Length > 0
             };
+        }
+
+        internal static string CiudadDe(string direccion)
+        {
+            var partes = (direccion ?? "").Split(',').Select(x => x.Trim()).Where(x => x.Length > 0).ToArray();
+            return partes.Length < 2 ? "" : partes[partes.Length - 1];
         }
 
         private void Distribuir(int ancho, int altoPortada)

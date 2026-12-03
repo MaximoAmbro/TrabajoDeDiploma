@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Entidades;
 using Microsoft.Data.SqlClient;
 
@@ -92,16 +93,51 @@ namespace Datos
             return sectores;
         }
 
+        internal List<(Sector Sector, int Disponible)> DisponibilidadParaEventos(IEnumerable<int> ids)
+        {
+            var salida = new List<(Sector Sector, int Disponible)>();
+            var eventos = ids.Distinct().ToArray();
+            if (eventos.Length == 0) return salida;
+            using (var conexion = AbrirConexion())
+            {
+                for (int inicio = 0; inicio < eventos.Length; inicio += 500)
+                {
+                    var lote = eventos.Skip(inicio).Take(500).ToArray();
+                    var nombres = lote.Select((id, i) => "@Evento" + i).ToArray();
+                    string consulta = "SELECT s.ID, s.EventoID, s.Nombre, s.Precio, s.Capacidad, s.CantidadReservada, "
+                        + CupoDisponible + " AS Disponible FROM Sectores s WHERE s.EventoID IN (" + string.Join(",", nombres) + ")";
+                    using (var comando = CrearComando(conexion, consulta))
+                    {
+                        for (int i = 0; i < lote.Length; i++) AgregarParametro(comando, nombres[i], lote[i]);
+                        using (var lector = comando.ExecuteReader())
+                        {
+                            while (lector.Read())
+                            {
+                                var sector = new Sector
+                                {
+                                    Id = LeerEntero(lector, "ID"), IdEvento = LeerEntero(lector, "EventoID"),
+                                    Nombre = LeerString(lector, "Nombre"), Precio = LeerDecimal(lector, "Precio"),
+                                    Capacidad = LeerEntero(lector, "Capacidad"), CantidadReservada = LeerEntero(lector, "CantidadReservada")
+                                };
+                                salida.Add((sector, Math.Max(0, LeerEntero(lector, "Disponible"))));
+                            }
+                        }
+                    }
+                }
+            }
+            return salida;
+        }
+
+        private const string CupoDisponible =
+            "s.Capacidad - ISNULL((SELECT SUM(e.CantidadVendida) FROM Entradas e " +
+            "WHERE e.ID_Sector = s.ID AND e.Estado = 'Confirmada'), 0) - s.CantidadReservada";
+
         // RN-08 + RN-15: capacidad menos vendidas confirmadas menos reservadas vigentes
         // (docs/03-esquema-datos.md, "Cupo disponible de un sector"). 0 si el sector no existe.
         public int ObtenerDisponibles(int idSector)
         {
             const string consulta =
-                "SELECT s.Capacidad " +
-                "     - ISNULL((SELECT SUM(e.CantidadVendida) FROM Entradas e " +
-                "               WHERE e.ID_Sector = s.ID AND e.Estado = 'Confirmada'), 0) " +
-                "     - s.CantidadReservada AS Disponible " +
-                "FROM Sectores s WHERE s.ID = @IdSector";
+                "SELECT " + CupoDisponible + " AS Disponible FROM Sectores s WHERE s.ID = @IdSector";
 
             using (SqlConnection conexion = AbrirConexion())
             using (SqlCommand comando = CrearComando(conexion, consulta))

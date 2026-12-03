@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Web.Script.Serialization;
 using Entidades;
 using Negocio;
 namespace Visual
@@ -17,6 +18,7 @@ namespace Visual
         public string NombreUsuario;
         private List<Evento> eventosMostrados = new List<Evento>();
         private bool vistaTabla;
+        private int revisionCatalogo;
         private bool fichaAbierta;
         private readonly Web.PanelWeb catalogoWeb = new Web.PanelWeb { Name = "catalogoWeb", EnfocarAlPreparar = false, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoCatalogoWeb", Dock = DockStyle.Top, Visible = false };
@@ -44,18 +46,36 @@ namespace Visual
                 Message mensaje = default(Message);
                 ProcessCmdKey(ref mensaje, Keys.Escape);
             };
-            catalogoWeb.Mensaje += texto =>
-            {
-                if (!catalogoWeb.Visible) return;
-                var tipo = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"tipo\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
-                var identificador = System.Text.RegularExpressions.Regex.Match(texto ?? "", "\\\"id\\\"\\s*:\\s*(\\d+)");
-                if (!tipo.Success || tipo.Groups[1].Value != "evento" || !identificador.Success ||
-                    !int.TryParse(identificador.Groups[1].Value, out int id)) return;
-                var evento = eventosMostrados.FirstOrDefault(item => item.Id == id);
-                if (evento != null) ElegirEvento(evento);
-            };
+            catalogoWeb.Mensaje += RecibirMensajeCatalogo;
             Shown += (s, e) => catalogoWeb.Cargar("catalogo.html");
         }
+        private sealed class MensajeCatalogo
+        {
+            public string tipo { get; set; }
+            public int id { get; set; }
+            public int revision { get; set; }
+            public int[] ids { get; set; }
+        }
+
+        private void RecibirMensajeCatalogo(string texto)
+        {
+            if (!catalogoWeb.Visible || fichaAbierta) return;
+            var mensaje = new JavaScriptSerializer().Deserialize<MensajeCatalogo>(texto);
+            if (mensaje?.tipo == "evento")
+            {
+                var evento = eventosMostrados.FirstOrDefault(item => item.Id == mensaje.id);
+                if (evento != null) ElegirEvento(evento);
+            }
+            if (mensaje?.tipo == "portadas" && mensaje.revision == revisionCatalogo &&
+                mensaje.ids != null && mensaje.ids.Length <= 18)
+            {
+                var ids = new HashSet<int>(mensaje.ids);
+                var portadas = eventosMostrados.Where(e => ids.Contains(e.Id) && e.ImagenPortada?.Length > 0)
+                    .Select(e => new { id = e.Id, datos = Convert.ToBase64String(e.ImagenPortada) }).ToArray();
+                catalogoWeb.Actualizar(new { revision = revisionCatalogo, portadas });
+            }
+        }
+
         private void PrepararFiltros()
         {
             var marco = new Panel { Name = "marcoBusqueda", Bounds = txtBuscar.Bounds, BackColor = Tema.Superficie };
@@ -192,13 +212,13 @@ namespace Visual
         private void CargarEventos(string texto, string categoria, DateTime? desde)
         {
             List<Evento> eventos = GestorEventos.Instance.Buscar(texto, categoria, desde);
-            var sectoresPorEvento = new Dictionary<int, Sector[]>();
-            eventos = eventos.Select((evento, indice) =>
+            var disponibilidad = GestorEventos.Instance.DisponibilidadCatalogo(eventos.Select(ev => ev.Id));
+            var sectoresPorEvento = disponibilidad.ToLookup(item => item.Sector.IdEvento);
+            var cupos = disponibilidad.ToDictionary(item => item.Sector.Id, item => item.Disponible);
+            eventos = eventos.Select((evento, indice) => new
                 {
-                    Sector[] sectores = GestorEventos.Instance.Sectores(evento.Id).ToArray();
-                    sectoresPorEvento[evento.Id] = sectores;
-                    bool agotado = sectores.Length == 0 || sectores.All(sector => GestorPaquetes.Instance.DisponiblesDe(sector.Id) <= 0);
-                    return new { Evento = evento, Indice = indice, Agotado = agotado };
+                    Evento = evento, Indice = indice,
+                    Agotado = !sectoresPorEvento[evento.Id].Any(item => item.Disponible > 0)
                 })
                 .OrderBy(item => item.Agotado)
                 .ThenBy(item => item.Agotado ? DateTime.MaxValue : item.Evento.Fecha)
@@ -206,6 +226,7 @@ namespace Visual
                 .Select(item => item.Evento)
                 .ToList();
             eventosMostrados = eventos;
+            revisionCatalogo++;
             foreach(Control anterior in tarjetas.Controls.Cast<Control>().ToArray()) anterior.Dispose();
             tarjetas.Controls.Clear();
             btnVista.Enabled = eventos.Count > 0;
@@ -250,13 +271,19 @@ namespace Visual
             dgveventos.Columns["Nombre"].FillWeight = 160;
             dgveventos.Columns["Ubicacion"].FillWeight = 140;
             dgveventos.Columns["Complejo"].FillWeight = 140;
+            var publicacionReciente = GestorEventos.Instance.PublicacionesRecientes();
             foreach(var ev in eventos) {
                 var tarjeta=new Componentes.TarjetaEvento();
-                tarjeta.Cargar(ev,locales[ev.IdLocal],sectoresPorEvento[ev.Id]);
+                tarjeta.Cargar(ev, locales[ev.IdLocal], sectoresPorEvento[ev.Id].Select(item => item.Sector),
+                    cupos, publicacionReciente.Contains(ev.Id));
                 tarjeta.VerEntradas+=ElegirEvento;
                 tarjetas.Controls.Add(tarjeta);
             }
-            catalogoWeb.Actualizar(tarjetas.Controls.OfType<Componentes.TarjetaEvento>().Select(tarjeta => tarjeta.ModeloWeb()).ToArray());
+            catalogoWeb.Actualizar(new
+            {
+                revision = revisionCatalogo,
+                eventos = tarjetas.Controls.OfType<Componentes.TarjetaEvento>().Select(tarjeta => tarjeta.ModeloWeb()).ToArray()
+            });
             MostrarVista(vistaTabla);
             DistribuirCatalogo();
         }

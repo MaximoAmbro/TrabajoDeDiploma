@@ -217,6 +217,12 @@ namespace Negocio
             return RepositorioEventos.Instance.ObtenerPorEstadoPosterioresA(EstadoPublicado, DateTime.Now);
         }
 
+        public List<(Sector Sector, int Disponible)> DisponibilidadCatalogo(IEnumerable<int> eventos)
+            => RepositorioSectores.Instance.DisponibilidadParaEventos(eventos);
+
+        public HashSet<int> PublicacionesRecientes()
+            => RepositorioEventos.Instance.PublicadosDesde(DateTime.UtcNow.AddDays(-14));
+
         // RF-03 + RN-09: solo eventos Publicado con fecha futura. Los filtros nulos o vacíos
         // no filtran. El texto se busca en el nombre del evento y en el nombre y la dirección del local.
         public List<Evento> Buscar(string texto, string categoria, DateTime? desde)

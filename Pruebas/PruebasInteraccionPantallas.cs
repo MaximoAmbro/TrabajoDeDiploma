@@ -758,6 +758,73 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-444 - Catalogo: foto diferida, fallback grafico y 40 eventos sin perder la navegacion.
+        [TestMethod("CP-444: El catalogo con 40 eventos usa fotos diferidas y fallback por categoria")]
+        public void CP444_CatalogoConPortadas()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var muestra = new List<Entidades.Evento>();
+                byte[] fotografia;
+                using (var bitmap = new Bitmap(640, 360))
+                using (var grafico = Graphics.FromImage(bitmap))
+                using (var memoria = new MemoryStream())
+                {
+                    grafico.Clear(Color.MidnightBlue);
+                    grafico.FillEllipse(Brushes.Salmon, 170, 45, 300, 270);
+                    bitmap.Save(memoria, System.Drawing.Imaging.ImageFormat.Jpeg);
+                    fotografia = memoria.ToArray();
+                }
+
+                for (int i = 0; i < 40; i++)
+                {
+                    var evento = Fake.EventoPublicadoPara(organizador, 1200 + i, 100);
+                    muestra.Add(evento);
+                    Fake.Ejecutar("UPDATE Eventos SET Nombre=@Nombre, ImagenPortada=CONVERT(varbinary(max),@Portada), Fecha=@Fecha WHERE ID=@Id",
+                        "@Nombre", "test Catalogo444 " + i.ToString("00"), "@Portada", i == 1 ? (object)DBNull.Value : fotografia,
+                        "@Fecha", DateTime.Today.AddDays(3 + i), "@Id", evento.Id);
+                }
+
+                Fake.Ejecutar("UPDATE Sectores SET CantidadReservada=90 WHERE EventoID=@Id", "@Id", muestra[0].Id);
+                Fake.Ejecutar("UPDATE Locales SET Direccion='Calle de prueba 123, Rosario' WHERE ID=@Id", "@Id", muestra[0].IdLocal);
+                Fake.ComoOrganizador(organizador);
+                GestorAuditoria.Instance.Registrar("Gestión de eventos: publicar", "Evento", muestra[0].Id);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    var reloj = Stopwatch.StartNew();
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe cargar el catalogo con portadas.");
+                    TestContext?.WriteLine("Catálogo inicial: " + reloj.ElapsedMilliseconds + " ms");
+                    ActivarVentana(ventana);
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(ventana, "txtBuscar"), "test Catalogo444");
+                    reloj.Restart();
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(ventana, "btnBuscar"));
+                    int primera = muestra[0].Id;
+                    int segunda = muestra[1].Id;
+                    Esperar(() => Ejecutar(web, $"!!document.querySelector('[data-evento=\"{primera}\"] img')") == "true",
+                        "La tarjeta debe recibir la foto guardada.");
+                    TestContext?.WriteLine("Catálogo filtrado hasta asignar foto: " + reloj.ElapsedMilliseconds + " ms");
+                    int fotoEnSql = Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND DATALENGTH(ImagenPortada)>0", "@Id", primera);
+                    Assert.AreEqual(1, fotoEnSql);
+                    string tarjeta = Ejecutar(web, $"document.querySelector('[data-evento=\"{primera}\"]').innerText");
+                    StringAssert.Contains(tarjeta, "Últimas entradas");
+                    StringAssert.Contains(tarjeta, "Nuevo");
+                    StringAssert.Contains(tarjeta, "Rosario");
+                    Assert.AreEqual("true", Ejecutar(web, $"(() => {{const p=document.querySelector('[data-evento=\"{primera}\"] .portada'),r=p.getBoundingClientRect();" +
+                        "return p.querySelector('img').loading==='lazy' && Math.abs(r.width/r.height-16/9)<0.02})()"));
+                    Assert.AreEqual("true", Ejecutar(web, $"!!document.querySelector('[data-evento=\"{segunda}\"] .portada svg') && !document.querySelector('[data-evento=\"{segunda}\"] .inicial')"));
+                    VerificarTextoRenderizado(web);
+                    CapturarSiSeSolicito(ventana, "catalogo-40");
+                    ClicWebReal(web, $"[data-evento=\"{primera}\"] .accion");
+                    Esperar(() => Descendientes(ventana).Any(c => c.Name == "fichaEventoWeb" && c.Visible), "La tarjeta debe abrir la ficha.");
+                }
+            });
+        }
+
         // CP-442 - T-147: el aviso de publicación deja accionable Cambiar portada.
         [TestMethod("CP-442: El aviso de publicar no cubre Cambiar portada y se descarta solo")]
         public void CP442_PublicarNoTapaPortada()
