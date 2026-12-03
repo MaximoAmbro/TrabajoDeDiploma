@@ -758,6 +758,54 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-445 - Catalogo: filtros, orden y paginacion conservan la vista de tabla.
+        [TestMethod("CP-445: Filtrar, ver mas y cambiar a tabla conservan los resultados")]
+        public void CP445_FiltrosCatalogo()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var ids = new List<int>();
+                for (int i = 0; i < 16; i++)
+                {
+                    var evento = Fake.EventoPublicadoPara(organizador, 2000 + i * 100, 100);
+                    ids.Add(evento.Id);
+                    Fake.Ejecutar("UPDATE Eventos SET Nombre='test Catalogo445', Fecha=@Fecha, Categoria=@Categoria WHERE ID=@Id",
+                        "@Fecha", DateTime.Today.AddDays(i + 1), "@Categoria", i % 2 == 0 ? "Concierto" : "Teatro", "@Id", evento.Id);
+                    Fake.Ejecutar("UPDATE Locales SET Direccion=@Direccion WHERE ID=@Id",
+                        "@Direccion", i % 2 == 0 ? "Calle 123, Rosario" : "Calle 456, Funes", "@Id", evento.IdLocal);
+                }
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe cargar el catalogo.");
+                    ActivarVentana(ventana);
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(ventana, "txtBuscar"), "test Catalogo445");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(ventana, "btnBuscar"));
+                    Assert.AreEqual(16, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre='test Catalogo445'"));
+                    Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados')?.dataset.total") == "\"16\"", "Debe informar los 16 resultados.");
+                    Assert.AreEqual("12", Ejecutar(web, "document.querySelectorAll('#catalogo .evento').length"));
+                    ClicWebReal(web, "#ver-mas");
+                    Esperar(() => Ejecutar(web, "document.querySelectorAll('#catalogo .evento').length") == "16", "Ver mas debe sumar las tarjetas restantes.");
+                    ClicWebReal(web, "button[data-categoria=Teatro]");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") == "\"8\"", "El chip Teatro debe filtrar a ocho.");
+                    ClicWebReal(web, "#filtros summary");
+                    ClicWebReal(web, "#precio-maximo");
+                    foreach (char c in "2150") EnviarTeclaReal((short)c, unicode: true);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") == "\"1\"", "El precio debe dejar solo un Teatro.");
+                    VerificarTextoRenderizado(web);
+                    CapturarSiSeSolicito(ventana, "catalogo-filtros");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(ventana, "btnVista"));
+                    var tabla = InterfazGrupoA.ControlDe<DataGridView>(ventana, "dgveventos");
+                    Esperar(() => tabla.Visible && tabla.Rows.Count == 1, "La tabla debe conservar los filtros.");
+                    Assert.AreEqual(ids[1], Convert.ToInt32(tabla.Rows[0].Cells["ID"].Value));
+                }
+            });
+        }
+
         // CP-444 - Catalogo: foto diferida, fallback grafico y 40 eventos sin perder la navegacion.
         [TestMethod("CP-444: El catalogo con 40 eventos usa fotos diferidas y fallback por categoria")]
         public void CP444_CatalogoConPortadas()

@@ -19,6 +19,9 @@ namespace Visual
         private List<Evento> eventosMostrados = new List<Evento>();
         private bool vistaTabla;
         private int revisionCatalogo;
+        private Dictionary<Control, Point> posicionesBusqueda;
+        private int altoBusqueda;
+        private readonly Dictionary<int, Local> locales = new Dictionary<int, Local>();
         private bool fichaAbierta;
         private readonly Web.PanelWeb catalogoWeb = new Web.PanelWeb { Name = "catalogoWeb", EnfocarAlPreparar = false, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoCatalogoWeb", Dock = DockStyle.Top, Visible = false };
@@ -66,6 +69,18 @@ namespace Visual
                 var evento = eventosMostrados.FirstOrDefault(item => item.Id == mensaje.id);
                 if (evento != null) ElegirEvento(evento);
             }
+            if (mensaje?.tipo == "limpiar")
+            {
+                btnLimpiar_Click(this, EventArgs.Empty);
+                return;
+            }
+            if (mensaje?.tipo == "filtros" && mensaje.revision == revisionCatalogo &&
+                mensaje.ids != null && mensaje.ids.Length <= eventosMostrados.Count)
+            {
+                var eventosPorId = eventosMostrados.ToDictionary(item => item.Id);
+                MostrarFilas(mensaje.ids.Distinct().Where(eventosPorId.ContainsKey).Select(id => eventosPorId[id]));
+                return;
+            }
             if (mensaje?.tipo == "portadas" && mensaje.revision == revisionCatalogo &&
                 mensaje.ids != null && mensaje.ids.Length <= 18)
             {
@@ -105,6 +120,8 @@ namespace Visual
                 foreach (Control filtro in pnlBusqueda.Controls)
                     if (filtro != label2) filtro.Top -= espacioTitulo;
                 pnlBusqueda.Height -= espacioTitulo;
+                posicionesBusqueda = pnlBusqueda.Controls.Cast<Control>().ToDictionary(c => c, c => c.Location);
+                altoBusqueda = pnlBusqueda.Height;
             }
             base.OnShown(e);
             if (TopLevel) Disposicion.AjustarAreaVisible(this);
@@ -141,7 +158,7 @@ namespace Visual
             txtBuscar.Clear();
             cmbCategoria.SelectedIndex = 0;
             dtpDesde.Checked = false;
-            CargarEventos(null, null, null);
+            CargarEventos(null, null, null, reiniciarFiltros: true);
         }
 
         private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
@@ -172,6 +189,7 @@ namespace Visual
             avisoWeb.Visible = mostrarTarjetas && avisoWeb.Tag != null;
             if (catalogoWeb.Visible) catalogoWeb.BringToFront();
             if (avisoWeb.Visible) avisoWeb.SendToBack();
+            DisponerBusqueda(catalogoWeb.Visible);
             tarjetas.TabStop = !catalogoWeb.Visible && mostrarTarjetas;
             foreach (var tarjeta in tarjetas.Controls.OfType<Componentes.TarjetaEvento>())
             {
@@ -179,6 +197,24 @@ namespace Visual
                 foreach (Button accion in tarjeta.Controls.OfType<Button>())
                     accion.TabStop = !catalogoWeb.Visible;
             }
+        }
+
+        private void DisponerBusqueda(bool compacta)
+        {
+            if (posicionesBusqueda == null) return;
+            foreach (var posicion in posicionesBusqueda) posicion.Key.Location = posicion.Value;
+            indicadorPasos.Visible = btnLimpiar.Visible = !compacta;
+            if (!compacta)
+            {
+                pnlBusqueda.Height = altoBusqueda;
+                return;
+            }
+
+            Control buscar = pnlBusqueda.Controls["marcoBusqueda"];
+            int arriba = Disposicion.Pixeles(this, Tema.Espacio.S);
+            buscar.Top = cmbCategoria.Top = dtpDesde.Top = arriba;
+            btnBuscar.Location = new Point(dtpDesde.Right + arriba, arriba);
+            pnlBusqueda.Height = btnBuscar.Bottom + arriba;
         }
 
         private void DistribuirCatalogo()
@@ -209,7 +245,7 @@ namespace Visual
             estado.AjustarA(area);
         }
 
-        private void CargarEventos(string texto, string categoria, DateTime? desde)
+        private void CargarEventos(string texto, string categoria, DateTime? desde, bool reiniciarFiltros = false)
         {
             List<Evento> eventos = GestorEventos.Instance.Buscar(texto, categoria, desde);
             var disponibilidad = GestorEventos.Instance.DisponibilidadCatalogo(eventos.Select(ev => ev.Id));
@@ -227,13 +263,15 @@ namespace Visual
                 .ToList();
             eventosMostrados = eventos;
             revisionCatalogo++;
+            locales.Clear();
             foreach(Control anterior in tarjetas.Controls.Cast<Control>().ToArray()) anterior.Dispose();
             tarjetas.Controls.Clear();
             btnVista.Enabled = eventos.Count > 0;
             if (eventos.Count == 0)
             {
+                catalogoWeb.Actualizar(new { revision = revisionCatalogo, eventos = Array.Empty<object>(), reiniciarFiltros });
                 var estado=new Componentes.EstadoVacio { Name = "estadoSinResultados" };
-                estado.Cargar("No encontramos eventos para esa búsqueda. Probá con otro nombre o quitá los filtros.","Ver todos");
+                estado.Cargar("No encontramos eventos con esos filtros. Probá con otro nombre o quitá los filtros.","Ver todos");
                 estado.Accion += () => btnLimpiar.PerformClick();
                 estado.Margin = Padding.Empty;
                 tarjetas.Controls.Add(estado);
@@ -244,33 +282,9 @@ namespace Visual
                 return;
             }
 
-            var locales = new Dictionary<int, Local>();
-            dgveventos.DataSource = eventos
-                .Select(ev =>
-                {
-                    Local local;
-                    if (!locales.TryGetValue(ev.IdLocal, out local))
-                    {
-                        local = GestorLocales.Instance.PorId(ev.IdLocal);
-                        locales[ev.IdLocal] = local;
-                    }
-                    return new
-                    {
-                        ID = ev.Id,
-                        ev.Nombre,
-                        ev.Fecha,
-                        ev.Categoria,
-                        Ubicacion = local?.Direccion,
-                        Complejo = local?.Nombre
-                    };
-                })
-                .ToList();
-            dgveventos.Columns["ID"].Visible = false;
-            dgveventos.Columns["Categoria"].HeaderText = "Categoría";
-            dgveventos.Columns["Ubicacion"].HeaderText = "Ubicación";
-            dgveventos.Columns["Nombre"].FillWeight = 160;
-            dgveventos.Columns["Ubicacion"].FillWeight = 140;
-            dgveventos.Columns["Complejo"].FillWeight = 140;
+            foreach (int idLocal in eventos.Select(ev => ev.IdLocal).Distinct())
+                locales[idLocal] = GestorLocales.Instance.PorId(idLocal);
+            MostrarFilas(eventos);
             var publicacionReciente = GestorEventos.Instance.PublicacionesRecientes();
             foreach(var ev in eventos) {
                 var tarjeta=new Componentes.TarjetaEvento();
@@ -282,10 +296,38 @@ namespace Visual
             catalogoWeb.Actualizar(new
             {
                 revision = revisionCatalogo,
+                categorias = GestorEventos.Categorias,
+                reiniciarFiltros,
                 eventos = tarjetas.Controls.OfType<Componentes.TarjetaEvento>().Select(tarjeta => tarjeta.ModeloWeb()).ToArray()
             });
             MostrarVista(vistaTabla);
             DistribuirCatalogo();
+        }
+
+        private void MostrarFilas(IEnumerable<Evento> eventos)
+        {
+            dgveventos.DataSource = eventos
+                .Select(ev =>
+                {
+                    locales.TryGetValue(ev.IdLocal, out Local local);
+                    return new
+                    {
+                        ID = ev.Id,
+                        ev.Nombre,
+                        ev.Fecha,
+                        ev.Categoria,
+                        Ubicacion = local?.Direccion,
+                        Complejo = local?.Nombre
+                    };
+                })
+                .ToList();
+            if (!dgveventos.Columns.Contains("ID")) return;
+            dgveventos.Columns["ID"].Visible = false;
+            dgveventos.Columns["Categoria"].HeaderText = "Categoría";
+            dgveventos.Columns["Ubicacion"].HeaderText = "Ubicación";
+            dgveventos.Columns["Nombre"].FillWeight = 160;
+            dgveventos.Columns["Ubicacion"].FillWeight = 140;
+            dgveventos.Columns["Complejo"].FillWeight = 140;
         }
 
         internal void ElegirEvento(Evento elegido)

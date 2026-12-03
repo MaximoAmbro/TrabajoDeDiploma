@@ -29,3 +29,19 @@
 .accion:active { background: var(--borde); }
 
 
+
+.filtros-catalogo { display: grid; gap: var(--e1); padding-bottom: var(--e2); }
+.encabezado-filtros { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--e2); }
+.categorias { display: flex; gap: var(--e1); flex-wrap: wrap; }
+.categorias .boton, #limpiar-filtros { height: 28px; padding-inline: var(--e2); font: var(--n5); }
+.categorias [aria-pressed=true] { color: var(--superficie); background: var(--seleccion); border-color: var(--seleccion); }
+#filtros summary { width: fit-content; display: list-item; min-height: var(--e5); color: var(--texto); cursor: pointer; font: var(--n5); padding: var(--e1); }
+.opciones-filtros { display: flex; align-items: end; flex-wrap: wrap; gap: var(--e2) var(--e4); padding: var(--e2) var(--e3); background: var(--fondo); border: 1px solid var(--borde); }
+.opciones-filtros label { display: grid; gap: var(--e1); font: var(--n5); }
+.opciones-filtros :is(select,input:not([type=checkbox])) { min-height: var(--e6); max-width: 100%; padding-inline: var(--e2); background: var(--superficie); border: 1px solid var(--borde-control); }
+.opciones-filtros .solo-disponibles { display: flex; align-items: center; min-height: var(--e6); }
+.solo-disponibles input { width: var(--e4); height: var(--e4); accent-color: var(--seleccion); }
+#rango-fechas { display: flex; flex-wrap: wrap; gap: var(--e2); }
+#cuenta-resultados { font: var(--n5); }
+#sin-resultados { display: grid; justify-items: center; text-align: center; gap: var(--e2); padding: var(--e6); background: var(--fondo); border: 1px solid var(--borde); }
+#ver-mas { display: flex; margin: var(--e4) auto; }

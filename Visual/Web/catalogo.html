@@ -9,5 +9,40 @@
 <link rel="stylesheet" href="catalogo.css">
 <script defer src="tema.js"></script><script defer src="catalogo.js"></script>
 </head>
-<body><main id="catalogo" aria-label="Eventos disponibles"></main></body>
+<body>
+<section class="filtros-catalogo" aria-label="Filtros del catálogo">
+  <div class="encabezado-filtros">
+    <div id="categorias" class="categorias" role="group" aria-label="Categorías"></div>
+    <button type="button" id="limpiar-filtros" class="boton boton-secundario">Limpiar filtros</button>
+  </div>
+  <details id="filtros">
+    <summary>Más filtros y orden</summary>
+    <div class="opciones-filtros">
+      <label>Ciudad <select id="ciudad"></select></label>
+      <label>Fecha <select id="periodo">
+        <option value="">Cualquier fecha</option><option value="fin-semana">Este fin de semana</option>
+        <option value="mes">Este mes</option><option value="elegir">Elegir fechas</option>
+      </select></label>
+      <div id="rango-fechas" class="oculto">
+        <label>Desde <input type="date" id="fecha-desde"></label>
+        <label>Hasta <input type="date" id="fecha-hasta"></label>
+      </div>
+      <label>Precio máximo ($) <input id="precio-maximo" type="number" min="0" step="any" placeholder="Sin límite"></label>
+      <label>Orden <select id="orden">
+        <option value="proximos">Más próximos</option><option value="lejanos">Fecha más lejana</option>
+        <option value="baratos">Menor precio</option><option value="caros">Mayor precio</option>
+      </select></label>
+      <label class="solo-disponibles"><input id="disponibles" type="checkbox"> Solo con entradas disponibles</label>
+    </div>
+  </details>
+  <p id="cuenta-resultados" class="secundario" role="status"></p>
+</section>
+<main id="catalogo" aria-label="Eventos disponibles"></main>
+<section id="sin-resultados" class="oculto" aria-label="Sin resultados">
+  <h2 class="n3">No encontramos eventos con esos filtros</h2>
+  <p class="secundario">Probá otra categoría, ciudad o rango de fechas.</p>
+  <button type="button" id="restablecer" class="boton boton-secundario">Limpiar filtros</button>
+</section>
+<button type="button" id="ver-mas" class="boton boton-secundario oculto">Ver más</button>
+</body>
 </html>
