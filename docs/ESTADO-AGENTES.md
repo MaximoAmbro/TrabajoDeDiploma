@@ -23,12 +23,11 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó T-144 (`e1bd119`) y las migraciones de T-68, T-69 y T-73 (`1928744` a `b9de1b4`). **Siguiente: T-146 (P2), tildes en `administrar-evento.html:36`.** Después, P3: T-147, T-148 y los anteriores |
-| **Codex, al volver** | T-146 (P2). Con eso, las cuatro migraciones pueden entrar en un `muestra-4` antes del 05/12, si JC lo decide |
-| **Claude Code** | Fase 1 terminada el 03/12 a las 00:10, sin usar el escritorio. **Fase 2:** verificó `b9de1b4` y `b577803` ejecutando: cierra T-144; T-69 y T-73 funcionan; T-68 abre T-146 (P2). Batería sobre `b577803`: 462/462, 461/462 (T-148) y 462/462 dos veces seguidas. **Creó `muestra-3` en `b577803` e hizo el push de la rama `JC` y del tag.** Pendiente: las capturas al 100 % con el tag (`docs/PLAN-DOCUMENTO.md`, B) |
-| **JC** | Probar con `docs/GUIA-PRUEBA-MAXIMO.md` y pasarle `muestra-3` a Máximo. Hacer `docs/PROCEDIMIENTO-150.md`. Contestar «T-02: A» o «B». Decidir si, con T-146 arreglado, va un `muestra-4` con las migraciones. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | **`muestra-3` = `b577803`** (03/12, 462/462 ×2). Duro: **05/12**. Entrega: **10/12** |
-| **Ramas** | `JC`: lo posterior a `5f71ccc` (código de Codex y documentos) está **sin publicar**; el push iba con `muestra-3`. Último tag, `muestra-2` |
+| **Codex** | Tanda de contenido de `muestra-4` cerrada en `deab854` (03/12, 18:17): portadas, filtros, mapa, RN-55 y T-149 a T-152. **Siguiente, en este orden: T-157, T-158 y T-159 (P1, la batería no pasa), T-153 y T-154 (P2).** Después: T-160 (repetir las intermitentes con el escritorio libre), T-155, T-156 y lo que quedó en `TestResults/*.patch` (relacionados de CP-450) |
+| **Claude Code** | Fase 2 de `muestra-4`, 03/12 (`docs/verificaciones/verificacion-db7904a/LEEME.md`). En pantalla, sobre `db7904a`: catálogo, filtros, orden, mapa, tope de 6, T-146, T-147 y T-149 bien; abrió T-153 a T-156. Batería sobre `db7904a` y `deab854`: **ninguna corrida al 100 %** (487/490 la mejor), con 3 fallas fijas, T-157 a T-159. **No creó el tag ni hizo push.** Corrigió la semilla: ahora siempre hay eventos «este fin de semana» |
+| **JC** | Pasarle a Codex T-157 a T-159 (P1) y T-153 y T-154 (P2). Decidir T-156 y, en T-157, si se puede ajustar la preparación de CP-104. Cuando Codex termine, pedir la verificación final y el tag. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | Último tag: **`muestra-3` = `b577803`**. `muestra-4` **bloqueado** por T-153, T-154 y T-157 a T-159. Contenido listo: **06/12**. Duro: **07/12**. Entrega: **10/12** |
+| **Ramas** | `JC`: lo posterior a `b577803` está **sin publicar**. Último tag publicado, `muestra-3` |
 
 ---
 

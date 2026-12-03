@@ -41,6 +41,22 @@ entradas, la suscripción, el cambio de contraseña, la solicitud de Organizador
 | 3 | Las 2 al 150 % (51 y 52) | **JC** | `docs/PROCEDIMIENTO-150.md`, paso 4 |
 | 4 | Pegarlas en el documento, según la columna «Figura del documento» | JC o Máximo | `docs/LISTA-CAPTURAS.md` |
 
+**Nuevas para `muestra-4` (03/12).** Con la base de demostración rearmada (`tools\RearmarDemostracion.ps1`) y
+**después de T-153 y T-154**: hoy el catálogo muestra bordes cortados detrás del panel y el armador una letra en
+lugar de la portada. Las de la verificación del 03/12 (`docs/verificaciones/verificacion-db7904a/`) sirven de
+referencia, no de figura.
+
+| # | Captura | Cuenta y pasos | Qué tiene que verse |
+|---|---|---|---|
+| N1 | Catálogo con portadas | Paula, **Eventos disponibles** | «34 eventos», chips de las ocho categorías, primera fila con fotos y sellos «Últimas entradas» / «Disponible» |
+| N2 | Filtros abiertos | Paula, **Más filtros y orden** | Ciudad, Fecha, Precio máximo, Orden y «Solo con entradas disponibles» |
+| N3 | Filtros combinados | Chip **Concierto**, Ciudad **Rosario**, Precio máximo **30000** | «4 eventos» |
+| N4 | Sin resultados | Precio máximo **1** | «No encontramos eventos con esos filtros» y «Limpiar filtros» |
+| N5 | Mapa de sectores | Buscar `Brisa`, **Ver entradas** | Escenario arriba; VIP, Platea y Campo, del más caro al más barato y cada vez más anchos |
+| N6 | Mapa deportivo y agotado | Buscar `Clásico`, **Ver entradas** | «Cancha», los tres sectores «Agotado» y **Ver lista de espera** |
+| N7 | Tope de 6 (RN-55) | Paula ya compró 4 en un evento; **Armar paquete** otra vez y sumar | «Podés comprar hasta 6 entradas por evento; ya tenés 4.» y «Llegaste al máximo de 2» |
+| N8 | Reporte por categoría | Administrador, **Inicio**, **Por categoría** | Las ocho categorías de la semilla con sus entradas |
+
 ## 1. Ya, sin esperar la interfaz
 
 - [ ] **Reglas de negocio** (pp. 25 a 27, 32, 33): 52 vigentes, RN-01 a RN-54, sin RN-27 ni RN-42.
