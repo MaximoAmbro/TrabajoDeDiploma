@@ -38,8 +38,9 @@ Cambiá `.\SQLEXPRESS` por tu instancia (la de tu PC; la de Máximo está en `Vi
 powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1 -Servidor '.\SQLEXPRESS'
 ```
 
-- **Borra y vuelve a crear `BddEventAura_Demostracion`.** No toca `BddEventAura`.
-- Al final tiene que decir: 25 eventos futuros, 2 en revisión, 2 con el ingreso abierto y 8 entradas `EA-HOY` sin usar.
+- **Borra y vuelve a crear `BddEventAura_Demostracion`.** No toca `BddEventAura` ni `BddEventAura_Pruebas`.
+- Al final tiene que decir: 2 con el ingreso abierto, 8 entradas `EA-HOY` sin usar, una tabla de eventos por categoría
+  con **TOTAL 42** (40 de cartelera y 2 en revisión), **34 eventos futuros en el catálogo** y **«Problemas: ninguno»**.
 - **Hacelo el mismo día que probás:** el control de ingreso cierra 12 horas después de que empieza el evento.
 
 Después abrí `Visual\bin\Debug\Visual.exe.config` con el Bloc de notas y, en `connectionString`, poné tu instancia en
@@ -69,7 +70,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 |---|---|---|---|
 | 0:00 | Bienvenida y acceso | **Iniciar sesión** y, **sin hacer clic**, escribí la cuenta de Paula; Enter | Lo que escribís aparece en «Mail». Entra sin pantalla negra. La contraseña no se ve; el ojo la muestra |
 | 0:45 | Inicio | Leé las tarjetas | «Plata», 5 % de descuento, próximas entradas, lista de espera. Nada cortado |
-| 1:15 | Eventos disponibles | Buscá `Taller`, **Ver entradas** | 25 eventos sin filtro; con `Taller`, uno. «Ver entradas» se ve entero |
+| 1:15 | Eventos disponibles | Buscá `jazz`, **Ver entradas** | 34 eventos sin filtro, cada uno con su foto; con `jazz`, uno, con pocas entradas. «Ver entradas» se ve entero |
 | 1:45 | Ficha del evento | Elegí el sector, **Armar paquete** | El mapa marca el sector elegido y cuántas quedan |
 | 2:15 | Armador | Sumá una entrada y, si hay, un servicio. **Continuar al pago** | El total cambia al tocar; descuento 5 %, cargo 15 %. El aviso del seguro no empuja el botón |
 | 3:00 | Pago | **Seguir sin seguro**, datos de prueba, **Pagar** | La barra del vencimiento se pone sola; el reloj baja desde 10:00 |

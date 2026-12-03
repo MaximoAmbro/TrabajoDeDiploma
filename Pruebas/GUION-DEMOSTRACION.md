@@ -61,7 +61,7 @@ por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, co
 |---|---|---|---|
 | 0:00 | — | **Bienvenida**, **Iniciar sesión** | «Una sola aplicación para tres perfiles. Lo de la izquierda es lo que la diferencia: entrada más todo lo que va alrededor, en una compra.» |
 | 0:30 | `plata@eventaura.com` / `Cliente123` (Paula, Plata) | **Inicio:** las tarjetas de fidelidad, próximas entradas y lista de espera | «Paula es Plata: tiene 5 % de descuento por sus compras del último año. El nivel se recalcula solo.» |
-| 1:00 | Paula | **Eventos disponibles**, buscá `Taller`, **Ver entradas** | «El catálogo muestra solo eventos publicados y futuros. Este tiene pocas entradas: el mapa lo marca.» |
+| 1:00 | Paula | **Eventos disponibles**, buscá `jazz`, **Ver entradas** («Noches de jazz en el puerto») | «El catálogo muestra solo eventos publicados y futuros: 34, en ocho categorías y seis ciudades. Este tiene pocas entradas: el mapa lo marca.» |
 | 1:45 | Paula | Elegí el sector, **Armar paquete**, sumá una entrada y un servicio si el evento lo ofrece | «El total se arma a la vista. El descuento es solo sobre las entradas; el cargo por servicio es el 15 % del subtotal con descuento.» |
 | 3:00 | Paula | **Continuar al pago**, **Seguir sin seguro** (si el botón queda abajo, desplazá: T-53). En **Pago seguro**: `Paula Plata`, `4111 1111 1111 1111`, `12/29`, `123`, **Pagar** | «El pago es simulado: se guarda un token, nunca el número.» |
 | 4:00 | Paula | **Compra confirmada** con el pedido `EA-…`; **Aceptar**. Después **Mis entradas** | «Cada entrada tiene su QR en un PDF, en Documentos. El código es el que se valida en la puerta.» |
@@ -73,7 +73,7 @@ por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, co
 | 10:00 | — | Fin | — |
 
 **Si sobra tiempo:**
-- la lista de espera de **Clásico Rosarino**, el único agotado (sección 6.4);
+- la lista de espera de **Clásico Rosarino**, uno de los tres agotados (sección 6.4);
 - la preventa (sección 6.3);
 - el rechazo de un evento en revisión con su motivo: queda el segundo, «Feria de diseño
   independiente».
@@ -93,13 +93,23 @@ El programa queda en `Visual\bin\Debug`. Para llevarlo a otra PC, copiá esa car
 
 ### Armar la base de demostración
 
-> **En un comando, el mismo día de la demostración** (menos de dos minutos; borra la base y la vuelve a
-> crear): con la aplicación cerrada, en la raíz del repositorio,
-> `powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1`. Al final muestra los eventos
-> futuros (25), los que están en revisión (2), los dos con el ingreso abierto y las entradas `EA-HOY`
-> sin usar (8). Si alguna cuenta no da, la semilla se detiene con un error. **No la armes más de diez horas
-> antes**: el ingreso de un evento cierra 12 horas después de empezar. Se probó el 29/11.
-> Lo que sigue es lo mismo a mano.
+> **Una sola orden, el mismo día de la demostración** (unos segundos; borra la base y la vuelve a crear):
+> con la aplicación cerrada, en la raíz del repositorio,
+>
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1
+> ```
+>
+> En otra instancia de SQL Server, agregá `-Servidor '<instancia>'` (por ejemplo `-Servidor '.\SQLEXPRESS'`).
+> Solo borra y crea una base cuyo nombre termine en `_Demostracion` (por defecto, `BddEventAura_Demostracion`):
+> **no toca `BddEventAura` ni `BddEventAura_Pruebas`**, la base de la batería. Corre el esquema, la semilla
+> base y la de demostración, carga las 42 portadas de `BaseDatos/portadas/` y al final corre
+> `tools/ComprobarDemostracion.sql`: muestra los eventos por categoría y estado, los totales y una lista de
+> datos rotos (acentos perdidos, nulos, fechas absurdas, cupos o capacidades imposibles, sectores fuera de
+> orden y portadas de más de 512 KB), que **tiene que decir «Problemas: ninguno»**. Si encuentra uno, termina
+> con código 1. Si la semilla no da alguna cuenta, se detiene con un error. **No la armes más de diez horas
+> antes**: el ingreso de un evento cierra 12 horas después de empezar. Verificado el 03/12.
+> Lo que sigue es lo mismo a mano, sin las portadas.
 
 Hace falta SQL Server 2017 o posterior. Todo esto se verificó el 24/11/2026 sobre SQL Server 2022 Express.
 
@@ -114,13 +124,16 @@ Hace falta SQL Server 2017 o posterior. Todo esto se verificó el 24/11/2026 sob
 4. **`03-datos-reporte.sql` no hace falta.** Es una carga grande para mediciones: suma unos 1.200 usuarios y 4.500 entradas, y llena los indicadores del Administrador con cifras que no son las de la demostración. Si se corre, la semilla de demostración carga igual encima.
 
 **Lo que deja la base:**
-- la semilla base: 5 cuentas, el local «Sala Demostrativa EventAura» y los eventos Duki en Rosario, Clásico Rosarino (agotado) y Noche de Teatro Independiente (pasado);
-- la demostración (rehecha el 26/11): 6 organizadores más, 8 sedes más en Rosario, Santa Fe, Paraná, Córdoba y Buenos Aires, 34 eventos más (11 pasados y 23 futuros), 964 entradas vendidas en total (308 compras), 58 clientes `@demo.eventaura.example` (unos 20 por nivel; los Oro, con 9 a 11 compras en el año), 3 personas en la lista de espera de Clásico Rosarino y solicitudes de Organizador en varios estados;
-- en el catálogo, **25 eventos futuros** de 7 organizadores. **Un solo evento agotado:** Clásico Rosarino. Con pocas entradas: «Muestra de cine rosarino» (Preferencial, 2 libres), «Taller de fotografía urbana» (3 libres) y «Hamlet en la costanera» (Platea baja, 4 libres). En cada evento, el precio de los sectores baja a medida que se alejan del escenario.
+- la semilla base: 5 cuentas, el local «Sala Demostrativa EventAura» (pasa a ser el Galpón 17) y tres eventos. La semilla de demostración renombra «Duki en Rosario» como **«Brisa Norte en Rosario»** (artistas y obras de la demostración son ficticios), lleva «Clásico Rosarino» (agotado) al Estadio Cubierto del Parque y deja «Noche de Teatro Independiente» (pasado);
+- la demostración (ampliada el 03/12): 8 organizadores más, 16 sedes más en Rosario, Buenos Aires, Córdoba, Santa Fe, Mendoza y Paraná, 35 eventos más con una descripción breve cada uno, unas 1.700 entradas vendidas (unas 550 compras), unos 110 clientes `@demo.eventaura.example` (alrededor de un tercio por nivel; `oro@` con 11 compras en el año), 3 personas en la lista de espera de Clásico Rosarino y solicitudes de Organizador en varios estados;
+- **40 eventos de cartelera en ocho categorías** (Concierto, Teatro, Stand-up, Deportivo, Festival, Infantil, Danza y Gastronomía): **34 futuros en el catálogo**, de 9 organizadores, con precios de $8.000 a $120.000. **Agotados:** «Clásico Rosarino», «Risas bajo cero» y «El circo de las burbujas». **Con pocas entradas:** «Noches de jazz en el puerto», «Contame otra», «Raíces: ballet contemporáneo» y «Noche de vinos de altura». **Suspendidos:** «Bajo la misma luna» y «Encuentro de vóley mixto». **Ya pasaron:** «Milonga de los andenes» y «Noche de Teatro Independiente». Más los dos con el ingreso abierto y los dos «En revisión». En cada evento, el precio de los sectores baja a medida que se alejan del escenario (Platea preferencial, Platea, Cabecera, Popular);
+- **las categorías Stand-up, Festival, Infantil, Danza y Gastronomía se ven en el catálogo, pero el filtro por categoría y el alta de eventos las ofrecen recién cuando Codex cierre T-149.**
 
-**Las fechas son relativas al día en que se corre cada semilla.** Duki queda 60 días adelante, Clásico Rosarino 30, y los eventos de la demostración entre seis meses atrás y cuatro adelante. El más próximo, «Muestra de cine rosarino», queda 3 días adelante. Corré las semillas en la semana de la presentación, no un mes antes.
+**Las fechas son relativas al día en que se corre cada semilla.** Brisa Norte queda 60 días adelante, Clásico Rosarino 30, y los eventos de la demostración entre 20 días atrás y cuatro meses adelante. El más próximo, «El circo de las burbujas», queda 6 días adelante. Corré las semillas en la semana de la presentación, no un mes antes.
 
-**Verificado el 26/11/2026 (semilla nueva):** sobre una base nueva, `semilla-demostracion.sql` corrida dos veces deja lo mismo que una sola: 37 eventos, 25 de ellos futuros y publicados, 964 entradas, 7 organizadores y 3 personas en lista de espera. La semilla misma comprueba al final los 25 eventos futuros, los 6 a 8 organizadores, el único agotado, el orden de precios de los sectores y que ningún cliente pase de 12 compras en el año, y se detiene con un error si algo no da. **No se volvió a recorrer el guion con la semilla nueva.**
+**Verificado el 03/12/2026 (semilla ampliada), solo por SQL:** `RearmarDemostracion.ps1` sobre una base nueva da 40 eventos de cartelera, 34 futuros, 8 categorías, 6 ciudades, 9 organizadores, 3 agotados, 4 con pocas entradas y «Problemas: ninguno». La semilla misma comprueba al final cada una de esas cuentas y se detiene con un error si alguna no da. **El guion con la semilla ampliada se recorre en pantalla en la Fase 2 de `muestra-4`.**
+
+**Verificado el 26/11/2026 (semilla anterior):** sobre una base nueva, `semilla-demostracion.sql` corrida dos veces deja lo mismo que una sola: 37 eventos, 25 de ellos futuros y publicados, 964 entradas, 7 organizadores y 3 personas en lista de espera. La semilla misma comprueba al final los 25 eventos futuros, los 6 a 8 organizadores, el único agotado, el orden de precios de los sectores y que ningún cliente pase de 12 compras en el año, y se detiene con un error si algo no da. **No se volvió a recorrer el guion con la semilla nueva.**
 
 **Verificado el 24/11/2026, con la semilla anterior:**
 - con `01` y `02`, el inicio no muestra el aviso de base desactualizada, y entran Ana y Paula;
@@ -221,7 +234,7 @@ Esos tres casos los cubren las pruebas automáticas de la batería.
 
 ## 3. Comprar de punta a punta
 
-1. **Abrir Duki.** Iniciá sesión como Paula (`plata@eventaura.com` / `Cliente123`) y, en el menú lateral, pulsá **Eventos disponibles**. Con la semilla de demostración hay 25 eventos futuros: escribí `Duki` en el buscador y pulsá **Buscar**. En la tarjeta **Duki en Rosario**, pulsá **Ver entradas**. **Vas a ver** la ficha con la portada generada, «sábado 23 de enero · 21:00», el local («Galpón 17 · Estévez Boero 600, Rosario») y el mapa con el escenario sobre las zonas de los sectores.
+1. **Abrir Brisa Norte.** Iniciá sesión como Paula (`plata@eventaura.com` / `Cliente123`) y, en el menú lateral, pulsá **Eventos disponibles**. Con la semilla de demostración hay 34 eventos futuros: escribí `Brisa` en el buscador y pulsá **Buscar**. En la tarjeta **Brisa Norte en Rosario**, pulsá **Ver entradas**. **Vas a ver** la ficha con su portada, la fecha (60 días después de armar la base) a las 21:00, el local («Galpón 17 · Estévez Boero 600, Rosario») y el mapa con el escenario sobre las zonas de los sectores.
 2. **Armar el paquete.** Pulsá la zona **Campo** y después **Armar paquete**. **Vas a ver** el indicador `2 Armá`, «Tu nivel: Plata · 5,0 % de descuento» y la grilla con VIP, Platea y Campo. En la columna **Cantidad (escribí aquí)** de la fila **Campo** escribí `2` y pulsá Enter. Elegir la zona en el mapa no carga la cantidad: hay que escribirla. Pulsá **Ver servicios** y marcá **Hospedaje · $ 45.000**, **Traslado · $ 12.000** y **Seguro de entrada (devolución hasta 48 h antes)**. Dejá **Merchandising** y **VIP** sin marcar.
 3. **Comprobar el resumen.** Con la base de la sección 1, el desglose es:
 
@@ -265,7 +278,7 @@ Esos tres casos los cubren las pruebas automáticas de la batería.
 
 ## 4. Seguro y devolución
 
-**Comprar sin seguro.** Iniciá otra compra de Duki (1 Campo) y dejá **Seguro de entrada** sin marcar. Al pulsar **Comprar** se abre el cuadro **Seguro de entrada**:
+**Comprar sin seguro.** Iniciá otra compra de Brisa Norte (1 Campo) y dejá **Seguro de entrada** sin marcar. Al pulsar **Comprar** se abre el cuadro **Seguro de entrada**:
 
 > No agregaste el seguro de entrada. Solo se puede contratar ahora: después de pagar no se puede incorporar.
 >

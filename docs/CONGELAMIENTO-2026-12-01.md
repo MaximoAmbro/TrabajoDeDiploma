@@ -1,5 +1,7 @@
 # Congelamiento del código: CONGELADO el 01/12/2026 con `muestra-2`
 
+**Vigente (03/12):** contenido listo el **06/12**, congelamiento duro el **07/12** y entrega el **10/12** (cronograma, abajo).
+
 Lista para mirar el **30/11**. Cada renglón se contesta con **sí** o **no**, sin interpretar. Se congela
 el 01/12 solo si los quince dicen sí. Con un solo no, no se congela, y JC decide qué hacer.
 
@@ -13,14 +15,25 @@ Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52
 Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
 Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** y siguen en sí (abajo). 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
 
-## Cronograma hasta la entrega (vigente; JC, 02/12, noche)
+## Cronograma hasta la entrega (vigente; JC, 03/12, tarde)
+
+JC probó `muestra-3` y la encontró vacía para una demostración: pocos eventos, sin fotos y pocos filtros. Se
+agrega una tanda de contenido (`muestra-4`) y el congelamiento duro pasa del 05/12 al **07/12**.
+
+| Fecha | Qué |
+|---|---|
+| **03/12 a 05/12** | **Tanda de contenido, `muestra-4`.** Claude Code: semilla de demostración con 40 eventos en ocho categorías, una portada por evento (`docs/CREDITOS-IMAGENES.md`), una sola orden para rearmarla y su comprobación por SQL. Codex, en la interfaz: filtros nuevos, orden, mapa de sectores y el tope de 6 entradas por cliente y por evento. Cuando Codex deja `.codex-listo`, Claude Code verifica en un clon limpio, corre dos baterías al 100 % y, si no queda ningún P1 ni P2, crea `muestra-4` y hace el push |
+| **06/12** | **Contenido listo:** semilla, portadas, filtros y documentos de la tanda, cerrados. JC prueba con `docs/GUIA-PRUEBA-MAXIMO.md` y le pasa `muestra-4` a Máximo. Se toman las capturas nuevas (`docs/PLAN-DOCUMENTO.md`) |
+| **07/12** | **Congelamiento duro:** desde ese día solo se corrigen errores bloqueantes |
+| **10/12** | Entrega |
+
+Antecedente, el cronograma del 02/12 a la noche:
 
 | Fecha | Qué |
 |---|---|
 | **Noche del 02/12 al 03/12** | **`muestra-3` candidato.** Codex cierra T-144 y anota «CANDIDATO muestra-3: <hash>» en `TestResults/codex-estado.md`. Después migra a la vista web T-68, T-69 y T-73. Claude Code verifica en un clon limpio, corre dos baterías al 100 %, y si no queda ningún P1 ni P2, crea el tag y hace el push. Lo migrado que salga peor o inconsistente no entra: se etiqueta el último commit bueno. T-68, T-69 y T-73 sin migrar no bloquean |
 | 03/12 a 04/12 | JC prueba con `docs/GUIA-PRUEBA-MAXIMO.md`, le pasa el tag a Máximo y hace `docs/PROCEDIMIENTO-150.md`. Se vuelven a tomar las capturas al 100 % con el tag |
-| **05/12** | **Congelamiento duro:** desde ese día solo se corrigen errores bloqueantes |
-| **10/12** | Entrega |
+| 05/12 | Congelamiento duro (pasó al 07/12) |
 
 ## `muestra-3`: CREADO el 03/12/2026, 01:10, en `b577803`
 

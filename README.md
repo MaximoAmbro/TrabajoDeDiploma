@@ -52,9 +52,11 @@ usuario.
    del 04 al 16 son para actualizar una base vieja, y el 03 es una carga grande para medir
    reportes.
 
-**Para la demostración** hay una base aparte con más datos (25 eventos futuros, 58 clientes, 964
-entradas vendidas): su nombre tiene que terminar en `_Demostracion`, y después de `01` y `02` se
-corre `BaseDatos/semilla-demostracion.sql`. El paso a paso y cómo apuntar la aplicación a ella y
+**Para la demostración** hay una base aparte con más datos: 40 eventos de cartelera en ocho categorías
+y seis ciudades (34 futuros en el catálogo), cada uno con descripción y portada, unos 110 clientes y unas
+1.700 entradas vendidas. Su nombre tiene que terminar en `_Demostracion`, y después de `01` y `02` se
+corre `BaseDatos/semilla-demostracion.sql`. Las portadas son fotos de licencia libre:
+autor, enlace y licencia de cada una en `docs/CREDITOS-IMAGENES.md`. El paso a paso y cómo apuntar la aplicación a ella y
 volver está en `Pruebas/GUION-DEMOSTRACION.md`, «Armar la base de demostración».
 
 **Rearmarla de cero en menos de dos minutos** (borra `BddEventAura_Demostracion` y la vuelve a crear;
@@ -64,6 +66,9 @@ no acepta una base que no termine en `_Demostracion`). Con la aplicación cerrad
 powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1
 ```
 
+Es una sola orden: arma la base, carga las portadas y corre `tools/ComprobarDemostracion.sql`, que
+muestra los eventos por categoría y estado y tiene que terminar en «Problemas: ninguno» (si no, sale con
+código 1). Solo borra una base cuyo nombre termine en `_Demostracion`: no toca `BddEventAura_Pruebas`.
 Con otra instancia, agregá `-Servidor '(localdb)\MSSQLLocalDB'`. **Hacelo el mismo día de la
 demostración, no más de diez horas antes:** los dos eventos con el ingreso abierto empiezan media hora
 y hora y media antes de armarla, y el ingreso cierra 12 horas después del inicio.
