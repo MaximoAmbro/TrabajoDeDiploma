@@ -1,70 +1,140 @@
-# Windows al 150 %: pruebas a 144 DPI y las dos capturas que faltan
+# Windows al 150 % (144 DPI): procedimiento para JC
 
-Lo hace JC, con la escala real. Claude Code no cambia la escala de Windows. Son unos 25 minutos. Hasta que se haga, los
-144 DPI figuran como **no verificado** (T-02, renglón 12 del congelamiento).
+Lo hace JC, con la escala real. Los agentes no cambian la escala de Windows. Son unos 40 minutos, contando los dos
+cierres de sesión. Hasta que se haga, los 144 DPI figuran como **no verificado** (T-02 y renglón 12 del congelamiento).
 
-## Antes
+**Revisado el 02/12/2026** contra los scripts de `abb785d`. Este procedimiento corrige un error de la versión anterior:
+`tools\Pantallas\Tomar.ps1` abre el ejecutable de `%TEMP%\eaclon`, que es un clon del 27/11. Sin el paso 0.4, las dos capturas
+del documento salen de un código viejo.
 
-1. Codex y Claude Code parados: sin `.escritorio.lock`, sin `Visual.exe` y sin pruebas corriendo.
-2. El código es el congelado: `git status` limpio en `Visual/`, `Repo/`, `Datos/` y `Pruebas/`, y anotás `git rev-parse --short HEAD`.
-3. Guardá lo abierto. En **Windows al 100 %**, compilá y corré la batería: deja los binarios y apunta las pruebas a tu servidor.
+## 0. Antes, con Windows al 100 %
+
+1. **Nadie más usa el escritorio.** No tiene que haber `.escritorio.lock` en la raíz del repositorio, ni `Visual.exe`,
+   `testhost.exe` o `vstest.console.exe` abiertos. Para comprobarlo:
 
    ```powershell
+   Get-Process Visual, testhost, vstest.console -ErrorAction SilentlyContinue   # no tiene que mostrar nada
+   ```
+
+2. **Elegí el commit.** Es `muestra-3` si ya existe. Si no, es el último candidato de `docs/CONGELAMIENTO-2026-12-01.md`.
+   Guardá lo que tengas abierto.
+3. **Clon limpio, en una ruta corta.** Con una ruta larga, la compilación falla.
+
+   ```powershell
+   $commit = 'muestra-3'      # o el hash del candidato
+   git clone https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EA\p150
+   cd C:\EA\p150
+   git checkout $commit
+   git rev-parse --short HEAD # anotalo
    powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Probar
    ```
 
-## 1. Pasar a 150 %
-
-1. Configuración → Sistema → Pantalla → Escala → **150 %**, en el monitor principal.
-2. **Cerrá sesión en Windows y volvé a entrar.** Visual.exe toma la escala con la que se inició la sesión.
-   Sin esto mide 96 DPI estirado, y la prueba no vale.
-3. Comprobá, en una terminal nueva, que diga **144**:
+   `Proyecto.ps1` compila, apunta las pruebas a `.\SQLEXPRESS` y a `BddEventAura_Pruebas`, y corre la batería. Tiene que
+   decir que pasaron todas. Si alguna falla, pará: el problema no es de escala. Si un commit todavía no está en GitHub,
+   cloná tu carpeta local (`git clone <tu carpeta del repositorio> C:\EA\p150`).
+4. **Que las capturas salgan de ese clon.** Corré esto en cada terminal que abras desde acá en adelante:
 
    ```powershell
-   Add-Type -AssemblyName System.Drawing; [Drawing.Graphics]::FromHwnd([IntPtr]::Zero).DpiX
+   $env:EA_CLON = 'C:\EA\p150'
+   ```
+
+5. Anotá la ruta de tu repositorio de trabajo, para copiar las capturas al final: `$repo = '<tu carpeta del repositorio>'`.
+
+## 1. Pasar a 150 %
+
+1. Configuración → Sistema → Pantalla → Escala → **150 %**, en el monitor principal. La resolución queda en 1920 × 1080.
+2. **Cerrá sesión en Windows y volvé a entrar.** Una aplicación toma la escala que había al iniciar la sesión. Si te
+   salteás este paso, mide 96 DPI estirado y la prueba no vale.
+3. En una terminal **nueva**, comprobá que el último número sea **144**:
+
+   ```powershell
    Add-Type 'using System.Runtime.InteropServices; public class D { [DllImport("user32.dll")] public static extern uint GetDpiForSystem(); [DllImport("user32.dll")] public static extern bool SetProcessDPIAware(); }'
    [void][D]::SetProcessDPIAware(); [D]::GetDpiForSystem()
    ```
 
-   Vale el segundo número: el primero puede decir 96 porque PowerShell no conoce la escala.
+   Si dice 96, falta el cierre de sesión del paso 1.2. **No sigas.**
 
-## 2. Los casos a 144 DPI
+## 2. Las pruebas a 144 DPI
 
-No toques el teclado ni el mouse mientras corren.
+Desde `C:\EA\p150`. Con `$env:EA_CLON` puesto, y **sin tocar el teclado ni el mouse mientras corren**:
 
 ```powershell
-# Las pantallas, con la vista web (CP-357)
-powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150
-# Las mismas, sin las bibliotecas de WebView2: el respaldo en Windows Forms
-powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150 -Respaldo
-# La compra con el paquete máximo
-powershell -ExecutionPolicy Bypass -File tools\CapturasInstructivo\VerificarEscala.ps1 -Nombre 150
+cd C:\EA\p150; $env:EA_CLON = 'C:\EA\p150'
+powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150;            "1: $LASTEXITCODE"
+powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150 -Respaldo;  "2: $LASTEXITCODE"
+powershell -ExecutionPolicy Bypass -File tools\CapturasInstructivo\VerificarEscala.ps1 -Nombre 150; "3: $LASTEXITCODE"
 ```
 
-- **Pasa** si los tres terminan con código 0 (`$LASTEXITCODE`). El primero se niega a seguir si Windows no informa 144.
-- Las imágenes quedan en `TestResults\Capturas-Reforma\150` y `150-Respaldo`, y en `docs\capturas\escalado`.
-- **Mirá las imágenes:** nada cortado, los botones de abajo a la vista y ningún texto encimado. El código de salida no ve todo eso.
+- Las tres líneas tienen que terminar en **0**. Anotá los tres códigos. El primer script se niega a seguir si Windows no
+  informa 144 DPI.
+- Las imágenes quedan en `C:\EA\p150\TestResults\Capturas-Reforma\150` y `…\150-Respaldo`, y en
+  `C:\EA\p150\docs\capturas\escalado`.
+- **Mirá cada imagen.** El código de salida no ve si algo está cortado. Revisá que no falte nada abajo ni a la derecha, que
+  los botones de abajo estén a la vista y que no haya textos encimados ni barras de desplazamiento de más. Anotá el nombre
+  de la imagen que esté mal.
 
-## 3. A mano
+## 3. A mano, unos 10 minutos
 
-- **JC-R12** (`docs/PRUEBAS-PENDIENTES.md`): catálogo, compra, reportes e inicio del Administrador sin WebView2.
-- Con la vista web: armar un paquete y llegar al Pago. El total y «Continuar al pago» se ven sin desplazar la ventana.
+Abrí `C:\EA\p150\Visual\bin\Debug\Visual.exe` con doble clic. Su configuración apunta a `BddEventAura_Pruebas`, que
+quedó armada en el paso 0.3.
+
+| Qué | Qué mirar |
+|---|---|
+| Acceso: escribí el mail sin hacer clic antes (T-144) | El texto aparece en «Mail» |
+| Cliente: catálogo, ficha, armador con el paquete máximo y Pago | El total y «Continuar al pago» se ven sin desplazar la ventana maximizada |
+| Organizador: Control de ingreso | El título y el campo, enteros |
+| Administrador: inicio y Reportes globales | Gráfico, tabla y botones enteros |
+| **JC-R12** (`docs/PRUEBAS-PENDIENTES.md`): lo mismo sin WebView2 | Se hace con las capturas `150-Respaldo` del paso 2; no hace falta repetirlo a mano |
 
 ## 4. Las dos capturas del documento (51 y 52)
 
 ```powershell
-tools\RearmarDemostracion.ps1 -Base BddEventAura_Capturas_Demostracion
+cd C:\EA\p150; $env:EA_CLON = 'C:\EA\p150'
+powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1 -Base BddEventAura_Capturas_Demostracion
 powershell -ExecutionPolicy Bypass -File tools\Pantallas\Tomar.ps1 -Escala 150 -Base BddEventAura_Capturas_Demostracion
 ```
 
-El script abre la aplicación como Paula y se detiene en cada captura. Armás el paquete máximo (2 entradas por sector, los cuatro
-servicios y el seguro), **maximizás la ventana** y apretás Enter en la terminal. Con 1080 px de alto, al 150 % quedan unos 690
-píxeles útiles: la ventana de 1200 × 760 del resto de las capturas no entra.
+- `RearmarDemostracion.ps1` borra y crea **solo** bases cuyo nombre termina en `_Demostracion`. No toca `BddEventAura`.
+- El script abre la aplicación como Paula y se detiene en cada captura. Armá el paquete máximo: 2 entradas por sector, los
+  cuatro servicios y el seguro. **Maximizá la ventana** y apretá Enter en la terminal. A 150 % quedan unos 690 píxeles
+  útiles de alto, y la ventana de 1200 × 760 del resto de las capturas no entra.
+- Las dos imágenes quedan en `C:\EA\p150\docs\capturas\final`. Copialas al repositorio:
 
-## 5. Volver a 100 %
+  ```powershell
+  Copy-Item C:\EA\p150\docs\capturas\final\*150* (Join-Path $repo 'docs\capturas\final')
+  ```
+
+## 5. Volver a 100 %. No te lo saltees
 
 1. Configuración → Pantalla → Escala → **100 %**.
-2. Cerrá sesión y volvé a entrar. El paso 1.3 tiene que decir **96**.
-3. Abrí la aplicación una vez y mirá que «Mi cuenta» se vea como siempre.
-4. Anotá en `docs/DECISIONES-PARA-JC-2026-11-30.md` el commit, los tres códigos de salida y lo que viste. Con eso, Claude Code pasa a
-   «sí» el renglón 12, o abre el ticket de lo que haya fallado.
+2. Cerrá sesión y volvé a entrar. El comando del paso 1.3 tiene que decir **96**.
+3. Abrí la aplicación una vez y comprobá que «Mi cuenta» se vea como siempre.
+4. **Los agentes no corren nada hasta este punto.** Si Windows queda al 150 %, la batería de Codex o de Claude Code falla
+   por motivos de escala.
+
+## 6. Qué anotar
+
+Agregalo al final de `docs/DECISIONES-PARA-JC-2026-11-30.md`, o pasáselo a Claude Code:
+
+```text
+150 %: commit ______  fecha ______
+DPI informado en 1.3: ____   en 5.2: ____
+Códigos de salida del paso 2:  1 = __   2 = __   3 = __
+Imágenes con problemas (nombre y qué se ve):
+A mano (paso 3): bien / mal, y qué:
+Capturas 51 y 52 copiadas: sí / no
+```
+
+Con eso, Claude Code pasa a «sí» el renglón 12 o abre un ticket por cada problema. **Si algo falla a 150 %, no es
+bloqueante para `muestra-3`:** se declara en el documento como limitación, salvo que deje una pantalla sin poder usarse.
+
+## Si algo sale mal
+
+| Qué pasa | Qué hacer |
+|---|---|
+| El paso 1.3 dice 96 | Cerrá sesión en Windows. Reiniciar la terminal no alcanza |
+| `CapturarReforma.ps1` dice que no es 144 | Lo mismo |
+| No compila en el paso 0.3 | Revisá que la ruta sea `C:\EA\p150`, que es corta, y que tengas Visual Studio 2022 con .NET 4.8 |
+| `Tomar.ps1` abre una versión vieja | Falta `$env:EA_CLON` en esa terminal (paso 0.4) |
+| Una ventana tapa la aplicación durante el paso 2 | El script puede capturar la ventana equivocada. Cerrala y repetí ese script |
+| Querés cortar a la mitad | Pasá directo al paso 5. Lo hecho hasta ahí sirve igual |

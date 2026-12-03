@@ -13,11 +13,12 @@ Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52
 Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
 Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** y siguen en sí (abajo). 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
 
-## Cronograma hasta la entrega (JC, 02/12)
+## Cronograma hasta la entrega (vigente; JC, 02/12, noche)
 
 | Fecha | Qué |
 |---|---|
-| Cuando cierre T-144 y JC decida T-68, T-69 y T-73 | `muestra-3`, candidato: batería en dos corridas al 100 % y push |
+| **Noche del 02/12 al 03/12** | **`muestra-3` candidato.** Codex cierra T-144 y anota «CANDIDATO muestra-3: <hash>» en `TestResults/codex-estado.md`. Después migra a la vista web T-68, T-69 y T-73. Claude Code verifica en un clon limpio, corre dos baterías al 100 %, y si no queda ningún P1 ni P2, crea el tag y hace el push. Lo migrado que salga peor o inconsistente no entra: se etiqueta el último commit bueno. T-68, T-69 y T-73 sin migrar no bloquean |
+| 03/12 a 04/12 | JC prueba con `docs/GUIA-PRUEBA-MAXIMO.md`, le pasa el tag a Máximo y hace `docs/PROCEDIMIENTO-150.md`. Se vuelven a tomar las capturas al 100 % con el tag |
 | **05/12** | **Congelamiento duro:** desde ese día solo se corrigen errores bloqueantes |
 | **10/12** | Entrega |
 

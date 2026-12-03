@@ -7,6 +7,40 @@ página está en `docs/LISTA-PARA-MAXIMO.md` y el de cada cifra en `docs/CIERRE-
 describe lo que se ve en una pantalla (un botón, un título, una captura), espera la interfaz final.
 Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
+## Lista cerrada para después del congelamiento (02/12)
+
+Claude Code, 02/12/2026. **Esta lista manda sobre las secciones 1 a 4**, que quedan como antecedente. Está ordenada:
+cada paso necesita el anterior. «Quién» dice quién lo resuelve; «Dónde» indica el marcador que se completa.
+
+### A. Datos que faltan
+
+| # | Dato | Quién | Dónde | Cuándo |
+|---|---|---|---|---|
+| 1 | Commit de `muestra-3` y el número final de pruebas (dos corridas al 100 %) | Claude Code | README, `GUIA-PRUEBA-MAXIMO.md` (`[[PRUEBAS]]`), `02-pruebas.md` (`[[DATO: N de N]]`, `[[DATO: commit]]`), `05-seguridad.md` | Al crear el tag |
+| 2 | Cantidad de casos `CP-xx` y los marcadores `[[CASOS]]`, `[[ULTIMO-CASO]]` y `[[RANGO-CASOS-FINALES]]` | Claude Code, contando sobre el código del tag | `02-pruebas.md`, `LISTA-PARA-MAXIMO.md` | Después del 1 |
+| 3 | Cantidad de pantallas con vista web (`[[VISTAS_WEB]]`) y si T-68, T-69 y T-73 entraron como web | Claude Code, sobre el código del tag | `CIERRE-DOCUMENTO.md` §4, `01-vistas-web-locales.md`, `03-mejoras-futuras.md` | Después del 1 |
+| 4 | Lista de limitaciones: quitar los tickets que se hayan cerrado | Claude Code | `03-mejoras-futuras.md`, «Limitaciones conocidas» | Después del 1 |
+| 5 | Contraste medido sobre el código congelado | Claude Code | `04-diseno-y-accesibilidad.md`, línea 25 | Después del 1 |
+| 6 | Resultado al 150 % (códigos de salida y qué se vio) | **JC**, con `docs/PROCEDIMIENTO-150.md` | `03-mejoras-futuras.md`, `02-pruebas.md` | Antes del 05/12 |
+| 7 | Las pruebas manuales de Máximo con la guía (o «no se hicieron») | **JC**, con lo que mande Máximo | `02-pruebas.md` | Antes del 08/12 |
+| 8 | La redacción sobre lo simulado (pago y correo) | **JC** | `01-vistas-web-locales.md` línea 22, `03-mejoras-futuras.md` | Cuando quiera |
+| 9 | Fechas del historial y del cronograma | **JC** | Documento, pp. 6 y 15 a 17 | Cuando quiera |
+| 10 | Fecha de consulta de cada enlace de la bibliografía, si la cátedra la pide | **JC** decide si va | `01-vistas-web-locales.md` línea 82, `04-diseno-y-accesibilidad.md` línea 60 | Cuando quiera |
+| 11 | **El fuente editable del documento** (Word). Sin él, plan B de `docs/DOCUMENTO-ENTREGABLE.md` | **JC**, con Máximo | — | **Lo antes posible:** bloquea pegar todo lo de arriba |
+
+### B. Capturas pendientes (`docs/LISTA-CAPTURAS.md`)
+
+Las 50 capturas al 100 % de `docs/capturas/final/` son de `muestra-2` (`7cc5c99`, 01/12). **Hay que tomarlas de nuevo
+con el código de `muestra-3`**, porque el pulido del 02/12 cambió el acceso, el alta, la recuperación, la ficha, Mis
+entradas, la suscripción, el cambio de contraseña, la solicitud de Organizador y los formularios de evento y sector.
+
+| # | Qué | Quién | Cómo |
+|---|---|---|---|
+| 1 | Las 50 al 100 %, en una sola pasada | Claude Code, con el escritorio libre, o JC | `tools\Pantallas\Tomar.ps1 -Auto -Base BddEventAura_Capturas_Demostracion`, con `$env:EA_CLON` apuntando a un clon compilado del tag (unos 10 minutos) |
+| 2 | Revisar las 50: ningún correo real y nada cortado | Claude Code | Mirando cada imagen; comparar con `registro.txt` que el hash sea el del tag |
+| 3 | Las 2 al 150 % (51 y 52) | **JC** | `docs/PROCEDIMIENTO-150.md`, paso 4 |
+| 4 | Pegarlas en el documento, según la columna «Figura del documento» | JC o Máximo | `docs/LISTA-CAPTURAS.md` |
+
 ## 1. Ya, sin esperar la interfaz
 
 - [ ] **Reglas de negocio** (pp. 25 a 27, 32, 33): 52 vigentes, RN-01 a RN-54, sin RN-27 ni RN-42.

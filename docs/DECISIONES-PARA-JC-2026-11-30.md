@@ -17,10 +17,24 @@
 - **Qué falta:** B-2, las etiquetas de estado de distinto alto en «Eventos del local», y B-3, la revisión de eventos que pierde los saltos de línea. Son una línea de CSS cada uno.
 - **Recomendación:** **hacer los dos** si Codex ya tiene abierto `gestion.css`; si no, dejarlos como P3 declarados. Ninguno impide usar la pantalla.
 
-## T-02 · Prueba automática del respaldo de WebView2
-- **Qué está:** CP-359 pasa, y `CapturarReforma.ps1` **ya tiene** el parámetro `-Respaldo` (`1897a98`, 26/11). El congelamiento decía que no: era un error mío.
-- **Qué falta:** la corrida a 144 DPI, que exige cambiar la escala de Windows con vos presente.
-- **Recomendación:** **declarar 144 DPI como no verificado en el respaldo** y cerrar T-02. Es el plan B de una función que Windows 11 ya trae, y CP-359 cubre lo importante: que no falle.
+## T-02 · El respaldo sin WebView2, a 150 % (actualizado 02/12)
+
+**Qué es.** Si a una PC le falta WebView2, la aplicación muestra las mismas pantallas en Windows Forms: es el
+respaldo. **Ya está probado al 100 %:** CP-359 pasa en cada batería, y `CapturarReforma.ps1 -Respaldo` lo captura.
+**Falta probarlo al 150 %**, y para eso hay que cambiar la escala de Windows, que solo hacés vos.
+
+**Qué tenés que decidir:** si el 150 % del respaldo bloquea la entrega o no.
+
+| Opción | Qué implica |
+|---|---|
+| **A. No bloquea; se declara «no verificado»** (recomendada) | Cerrado, como quedó el 01/12. Si hacés `docs/PROCEDIMIENTO-150.md`, el paso 2 lo prueba de paso (segunda línea, `-Respaldo`) y se pasa a «verificado» o se abre un P3 |
+| B. Bloquea | `muestra-3` espera a que hagas el procedimiento (unos 40 minutos con dos cierres de sesión) y a que se arregle lo que falle |
+
+**Recomendación: A.** Windows 11 ya trae WebView2, así que el respaldo casi nunca se usa. Lo importante, que no falle, ya
+lo cubre CP-359 en cada corrida. Igual conviene hacer el procedimiento antes del 05/12: con la misma pasada probás el
+150 % de las pantallas web, que sí ve todo el mundo.
+
+**Para cerrarlo, contestá:** «T-02: A» o «T-02: B».
 
 ## Archivos y carpetas para borrar a mano
 

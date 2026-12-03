@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **02/12/2026, 20:00**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
+Última actualización: **03/12/2026, 00:10**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,9 +23,9 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Terminó la tanda funcional y el pulido (`d8002ae` a `abb785d`) y creó `.codex-listo` |
+| **Codex** | Noche del 02/12: T-144 (bloqueante) y después la migración a la vista web de T-68, T-69 y T-73. Al cerrar T-144 anota «CANDIDATO muestra-3: <hash>» en `TestResults/codex-estado.md`; al terminar, `.codex-listo` nuevo |
 | **Codex, al volver** | **T-144 (P2): el acceso abre sin foco en «Mail».** Es lo único de Codex que frena `muestra-3`. Después, P3 |
-| **Claude Code** | Verificó `abb785d` ejecutando: cierran T-138, T-77, T-139, T-140, T-142, T-143 y T-134; el pulido, sin regresiones. Encontró T-144. **Dónde quedó:** batería en dos corridas sobre `abb785d` (resultado en `docs/04-casos-prueba.md`). Sin tag ni push. **Pendiente de la prioridad 2:** capturas al 100 % y 150 % y la guía para `PROCEDIMIENTO-150.md` |
+| **Claude Code** | **Fase 1 terminada el 03/12 a las 00:10, sin usar el escritorio:** `PROCEDIMIENTO-150.md` corregido (usaba un clon viejo), limitaciones y capítulo de seguridad en `borradores-documento/` (03 y 05), lista cerrada en `PLAN-DOCUMENTO.md`, cronograma en `CONGELAMIENTO`, T-02 en `DECISIONES-PARA-JC`, revisión de publicación sin hallazgos, y guía y README con los marcadores `[[COMMIT]]` y `[[PRUEBAS]]`. **Fase 2:** espera un `.codex-listo` nuevo o las 08:00; después verifica el candidato, corre la batería dos veces y, si no queda ningún P1 ni P2, crea el tag y hace el push |
 | **JC** | Decidir T-68, T-69 y T-73 (P2 porque aparecen en el guion; funcionan, solo no son web). Pasarle a Codex T-144. Con eso, `muestra-3`. Revisar T-02 y hacer `docs/PROCEDIMIENTO-150.md`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
 | **Congelamiento** | `muestra-2` (`7cc5c99`). `muestra-3`: pendiente de T-144 y de la decisión sobre T-68, T-69 y T-73. Duro: **05/12**. Entrega: **10/12** |
 | **Ramas** | `JC`: lo posterior a `5f71ccc` (código de Codex y documentos) está **sin publicar**; el push iba con `muestra-3`. Último tag, `muestra-2` |

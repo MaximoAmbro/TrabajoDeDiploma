@@ -53,10 +53,40 @@ separado.
 el código y no tienen caso propio, y probar los botones de las vistas web por su efecto y no solo por su presencia. En la
 verificación del 30/11/2026 esa diferencia había dejado pasar botones que se veían y no respondían.
 
-[[DATO: lo que JC quiera sumar o quitar, y los P2 y P3 de `docs/TICKETS.md` que queden abiertos al congelar]]
+**Pantallas de gestión en Windows Forms.** Las pantallas del cliente, el acceso y los paneles usan la vista web. Tres
+pantallas de gestión del Organizador y del Cliente (Administrar evento, Agregar evento y Agregar sector, y Solicitar ser
+Organizador) [[DATO: «siguen en Windows Forms» o «pasaron a la vista web», según lo que entre en `muestra-3`]], y Listas
+de espera sigue en Windows Forms. Todas usan el mismo tema visual, funcionan y tienen sus pruebas. Pasar a la vista web
+las que falten es trabajo futuro.
 
-**Pantallas de gestión en Windows Forms.** Las pantallas del cliente, el acceso y los paneles usan la vista web. Cuatro
-pantallas de gestión siguen en Windows Forms, con el mismo tema visual: Administrar evento, Agregar evento y Agregar sector,
-Listas de espera y Solicitar ser Organizador. Funcionan y tienen sus pruebas; pasarlas a la vista web es trabajo futuro.
-*(Decisión de JC del 02/12: Listas de espera queda fuera de la entrega; las otras tres aparecen en el guion de demostración y
-JC decide si quedan como están.)*
+### Limitaciones conocidas de la versión entregada
+
+Son defectos menores, registrados y sin efecto sobre las reglas de negocio. Ninguno impide completar una operación.
+
+- **Ventanas de tamaño fijo.** «Mi cuenta» y el panel del Organizador no se agrandan ni se maximizan, y no bajan de
+  1216 × 799 píxeles. Por eso la ficha del evento no se probó en ventanas más chicas (T-133, T-145).
+- **Detalles visuales.** Solicitar ser Organizador tiene rótulos y campos desalineados (T-135). En la ficha puede
+  aparecer una barra horizontal al elegir un sector, y quedan restos de dibujo después de un aviso (T-116). Pago no
+  ocupa todo el ancho (T-87). En el Armador, el desglose esconde el cargo por servicio detrás de una segunda barra
+  (T-88). En Crear administrador, los botones para ver la contraseña salen vacíos (T-84).
+- **Accesibilidad de teclado.** En seis pantallas, el foco inicial queda en el documento o en el título y no en el
+  primer campo (T-136). Los enlaces miden entre 19 y 21 píxeles de alto, no tienen letras de acceso y no se adaptan al
+  modo de contraste alto de Windows (T-137).
+- **Vista web.** El motor tarda unos 3 segundos en quedar listo en espera, no los 60 previstos. Quien vuelve después
+  de más tiempo espera una carga nueva (T-92).
+- **Escala de Windows.** La aplicación se verificó al 100 %. Al 150 % (144 DPI)
+  [[DATO: «no se verificó» o el resultado de `docs/PROCEDIMIENTO-150.md`]].
+- **Validaciones y sesión** (T-129, SEG-10 a SEG-21, detalladas en el capítulo de seguridad). Se aceptan un CBU de 22
+  ceros, un CUIT con un prefijo inexistente, un mail sin formato válido y textos más largos que la columna; en ese
+  último caso el aviso que se muestra es «No se pudo conectar con la base de datos», que no corresponde. Una solicitud
+  de Organizador se acepta sin el correo verificado. La política de contraseñas acepta claves comunes. La sesión no
+  vuelve a leer el perfil, y la inactividad se controla en la pantalla, no en `Negocio`. Ninguna se alcanza con un uso
+  normal de la interfaz.
+- **Un parámetro fijo en el código.** El tope de 5 códigos por hora está escrito en el código y no se lee de la tabla
+  `Parametros` (T-141).
+- **Listas de espera** quedó fuera de la migración a la vista web (decisión de JC del 02/12). Funciona en Windows Forms.
+
+*(Notas para quien edita, no se pegan: la fuente es `docs/TICKETS.md`, al congelar `muestra-3`. Si un ticket se cierra
+antes, se quita su renglón. Las decisiones vigentes: T-71 fuera de la entrega; T-84, T-87, T-88 y T-92 fuera del
+congelamiento; P3 abiertos: T-129, T-133, T-135, T-136, T-137, T-141 y T-145; T-68, T-69 y T-73, pendientes de migrar.
+T-116 también figura como fuera del congelamiento.)*

@@ -9,5 +9,6 @@ por página.
 |---|---|---|
 | `01-vistas-web-locales.md` | Arquitectura, después de la tabla de capas (p. 57), y bibliografía (p. 112) | La cantidad final de pantallas web y si se declara el límite del respaldo |
 | `02-pruebas.md` | Capítulo de pruebas, junto a «Metodología de verificación» (p. 109) | Las cifras del código congelado y las pruebas manuales de Máximo |
-| `03-mejoras-futuras.md` | Antes de «Conclusiones» (p. 110) | Qué más quiere declarar JC |
+| `03-mejoras-futuras.md` | Antes de «Conclusiones» (p. 110) | Si T-68, T-69 y T-73 pasaron a web, y el resultado del 150 %. Limitaciones al día con `TICKETS.md` (02/12) |
 | `04-diseno-y-accesibilidad.md` | Diseño de la interfaz | El contraste medido sobre el código congelado y qué límites se declaran |
+| `05-seguridad.md` | Capítulo de pruebas, después de «Metodología de verificación» (p. 109), o anexo | El commit de `muestra-3` |
