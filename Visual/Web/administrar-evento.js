@@ -6,6 +6,25 @@ const fin = $("#fin");
 const cuerpo = $("#sectores tbody");
 let sectorElegido;
 let ultimaPreventa;
+let tiempoAviso;
+let tiempoSalida;
+
+function mostrarAviso(texto, error) {
+  const aviso = $("#aviso-publicacion");
+  clearTimeout(tiempoAviso);
+  clearTimeout(tiempoSalida);
+  aviso.textContent = texto;
+  aviso.classList.toggle("aviso-error", error);
+  aviso.classList.remove("oculto", "saliendo");
+  tiempoAviso = setTimeout(() => {
+    const ocultar = () => { aviso.classList.add("oculto"); aviso.textContent = ""; };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ocultar();
+    else {
+      aviso.classList.add("saliendo");
+      tiempoSalida = setTimeout(ocultar, 160);
+    }
+  }, error ? 3000 : 6000);
+}
 
 document.querySelectorAll("[data-accion]").forEach(boton =>
   boton.addEventListener("click", () => enviar(boton.dataset.accion)));
@@ -41,6 +60,10 @@ function filaSector(sector) {
 }
 
 window.eventAuraDibujar = modelo => {
+  if (modelo.aviso) {
+    mostrarAviso(modelo.aviso, modelo.error);
+    return;
+  }
   $("#evento").textContent = modelo.nombre;
   $("#estado").textContent = [modelo.categoria, modelo.estado].filter(Boolean).join(" · ");
   $("#imagen").classList.toggle("oculto", !modelo.imagen);

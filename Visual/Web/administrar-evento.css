@@ -1,7 +1,11 @@
 body { background: var(--fondo); color: var(--texto); font: var(--n4); }
 main.pila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   align-items: start; padding: var(--e3) var(--e6) var(--e3); }
-header, footer { grid-column: 1 / -1; }
+header, footer, .aviso-evento { grid-column: 1 / -1; }
+.aviso-evento { background: var(--exito); color: var(--exito-texto); border-inline-start: var(--e1) solid currentColor; }
+.aviso-evento.aviso-error { background: var(--error); color: var(--error-texto); }
+.aviso-evento.saliendo { animation: ocultar-aviso var(--salida) both; }
+@keyframes ocultar-aviso { to { opacity: 0; } }
 @media (max-width: 645px) { main.pila { grid-template-columns: 1fr; } }
 header { padding: var(--e3) var(--e4); border-inline-start: var(--e1) solid var(--portada, var(--borde-control)); background: var(--superficie); }
 #imagen { width: var(--e8); height: var(--alto-control); object-fit: cover; }

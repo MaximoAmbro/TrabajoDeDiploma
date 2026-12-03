@@ -139,19 +139,25 @@ namespace Visual.Vendedor
             CargarDGV();
         }
 
+        private void MostrarAviso(string aviso, bool error = false)
+        {
+            if (administrarWeb.Preparado) administrarWeb.Actualizar(new { aviso, error });
+            else AvisosEnPantalla.Mostrar(this, aviso, error);
+        }
+
         private void PublicarEvento()
         {
             try
             {
                 GestorEventos.Instance.Publicar(IDEvento);
                 Evento actualizado = GestorEventos.Instance.ObtenerPorId(IDEvento);
-                Avisos.Informativo(this, actualizado.Estado == GestorEventos.EstadoEnRevision
+                CargarDGV();
+                MostrarAviso(actualizado.Estado == GestorEventos.EstadoEnRevision
                     ? "El primer evento se envió a revisión del Administrador."
                     : "El evento ya está publicado y aparece en el catálogo.");
-                CargarDGV();
             }
-            catch (ReglaNegocioException ex) { Avisos.Regla("Publicar evento", ex); }
-            catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException) { Avisos.Informativo(this, ex.Message); }
+            catch (ReglaNegocioException ex) { MostrarAviso(ex.Message, error: true); }
+            catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException) { MostrarAviso(ex.Message); }
         }
 
         private void CargarPortada()
@@ -173,8 +179,8 @@ namespace Visual.Vendedor
                     CargarPortada();
                     CargarDGV();
                 }
-                catch (ArgumentException ex) { Avisos.Informativo(this, ex.Message); }
-                catch (InvalidOperationException ex) { Avisos.Informativo(this, ex.Message); }
+                catch (ArgumentException ex) { MostrarAviso(ex.Message); }
+                catch (InvalidOperationException ex) { MostrarAviso(ex.Message); }
             }
         }
 
@@ -206,15 +212,15 @@ namespace Visual.Vendedor
             }
             catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
             {
-                Avisos.Informativo(this, ex.Message);
                 CargarPreventa();
                 CargarDGV();
+                MostrarAviso(ex.Message);
                 return;
             }
-            Avisos.Informativo(this, fin.HasValue
+            CargarDGV();
+            MostrarAviso(fin.HasValue
                 ? $"Preventa para suscriptores hasta el {fin.Value:dd/MM/yyyy HH:mm}."
                 : "El evento quedó sin preventa: pueden comprar todos los clientes.");
-            CargarDGV();
         }
         public void CargarDGV()
         {
@@ -271,8 +277,8 @@ namespace Visual.Vendedor
         private void EliminarSector(int idSector)
         {
             try { GestorEventos.Instance.EliminarSector(idSector); }
-            catch (ReglaNegocioException ex) { Avisos.Regla("Administrar evento", ex); }
-            catch (InvalidOperationException ex) { Avisos.Informativo(this, ex.Message); }
+            catch (ReglaNegocioException ex) { MostrarAviso(ex.Message, error: true); }
+            catch (InvalidOperationException ex) { MostrarAviso(ex.Message); }
             CargarDGV();
         }
 

@@ -758,6 +758,99 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-442 - T-147: el aviso de publicación deja accionable Cambiar portada.
+        [TestMethod("CP-442: El aviso de publicar no cubre Cambiar portada y se descarta solo")]
+        public void CP442_PublicarNoTapaPortada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                Fake.Ejecutar("UPDATE Propietario SET PrimerEventoAprobado=1 WHERE ID=@Id", "@Id", organizador.Id);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Capacidad = 10, Precio = 1000 });
+                using (var ventana = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "administrarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir la pantalla web.");
+                    ActivarVentana(ventana);
+                    Esperar(() => GetForegroundWindow() == ventana.Handle, "Publicar requiere la ventana de EventAura en primer plano.");
+                    ClicWebReal(web, "#publicar");
+                    const string aparece = "!!document.querySelector('#aviso-publicacion:not(.oculto)')";
+                    Control avisoNativo = null;
+                    Esperar(() => (avisoNativo = ventana.Controls["avisoSistema"])?.Visible == true ||
+                        Ejecutar(web, aparece) == "true", "Publicar debe informar el resultado.");
+                    Stopwatch relojAviso = Stopwatch.StartNew();
+                    Assert.AreEqual("Publicado", Fake.Escalar<string>("SELECT Estado FROM Eventos WHERE ID=@Id", "@Id", evento.Id));
+                    CapturarAvisoEnPrimerPlano(ventana);
+
+                    if (avisoNativo != null)
+                    {
+                        var coordenadas = Newtonsoft.Json.JsonConvert.DeserializeObject<double[]>(Ejecutar(web,
+                            "(() => {const r=document.querySelector('#portada').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()"));
+                        double escala = web.DeviceDpi / 96d;
+                        var punto = web.PointToScreen(new Point((int)(coordenadas[0] * escala), (int)(coordenadas[1] * escala)));
+                        var portada = new Rectangle(punto, new Size((int)(coordenadas[2] * escala), (int)(coordenadas[3] * escala)));
+                        Assert.IsFalse(avisoNativo.RectangleToScreen(avisoNativo.ClientRectangle).IntersectsWith(portada),
+                            "El aviso nativo se solapa con Cambiar portada.");
+                    }
+                    else
+                    {
+                        StringAssert.Contains(Ejecutar(web, "document.querySelector('#aviso-publicacion').innerText"),
+                            "El evento ya está publicado");
+                        Assert.AreEqual("true", Ejecutar(web, @"(() => {
+                            const aviso=document.querySelector('#aviso-publicacion').getBoundingClientRect();
+                            const controles=[...document.querySelectorAll('button,input')].filter(e=>e.getClientRects().length);
+                            return controles.every(e => {
+                                const r=e.getBoundingClientRect();
+                                return r.bottom<=aviso.top || r.top>=aviso.bottom || r.right<=aviso.left || r.left>=aviso.right;
+                            });
+                        })()"), "El aviso no debe cubrir controles.");
+                    }
+
+                    bool selectorAbierto = false;
+                    using (var timer = new System.Windows.Forms.Timer { Interval = 40 })
+                    {
+                        timer.Tick += (s, e) =>
+                        {
+                            IntPtr modal = GetForegroundWindow();
+                            var titulo = new System.Text.StringBuilder(100);
+                            if (modal == IntPtr.Zero || GetWindow(modal, 4) != ventana.Handle
+                                || GetWindowText(modal, titulo, titulo.Capacity) == 0 || titulo.ToString() != "Elegí una portada") return;
+                            timer.Stop();
+                            selectorAbierto = true;
+                            Assert.IsTrue(PostMessage(modal, 0x0010, IntPtr.Zero, IntPtr.Zero), "Debe cerrar el selector abierto por la prueba.");
+                        };
+                        timer.Start();
+                        Assert.AreEqual("true", Ejecutar(web, aparece), "El aviso debe seguir visible antes del clic.");
+                        ClicWebReal(web, "#portada");
+                        Esperar(() => selectorAbierto && GetForegroundWindow() == ventana.Handle,
+                            "El clic real sobre Cambiar portada debe abrir su selector.");
+                    }
+                    Esperar(() => Ejecutar(web, aparece) == "false", "El aviso debe desaparecer automáticamente.");
+                    Assert.IsTrue(relojAviso.Elapsed < TimeSpan.FromSeconds(10), "El aviso no debe quedar retenido tras publicar.");
+                }
+            });
+        }
+
+        private static void CapturarAvisoEnPrimerPlano(Form ventana)
+        {
+            string carpeta = Environment.GetEnvironmentVariable("EVENTAURA_CAPTURAS_UI");
+            if (string.IsNullOrWhiteSpace(carpeta)) return;
+            Assert.AreEqual(96u, GetDpiForWindow(ventana.Handle));
+            ExigirVentanaEventAura(ventana);
+            Assert.IsTrue(Screen.FromControl(ventana).Bounds.Contains(ventana.Bounds));
+            Directory.CreateDirectory(carpeta);
+            using (var imagen = new Bitmap(ventana.ClientSize.Width, ventana.ClientSize.Height))
+            using (var lienzo = Graphics.FromImage(imagen))
+            {
+                lienzo.CopyFromScreen(ventana.PointToScreen(Point.Empty), Point.Empty, imagen.Size);
+                imagen.Save(Path.Combine(carpeta, "T147-aviso-publicacion.png"));
+            }
+        }
+
         // CP-441 — T-146: el estado vacío conserva los caracteres en la vista web y su respaldo.
         [TestMethod("CP-441: El aviso sin sectores conserva las tildes en WebView2 y WinForms")]
         public void CP441_TextoDelEventoSinSectores()
@@ -1123,6 +1216,7 @@ namespace Pruebas
         }
 
         [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr ventana, uint relacion);
+        [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr ventana, uint mensaje, IntPtr wParam, IntPtr lParam);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern int GetWindowText(IntPtr ventana, System.Text.StringBuilder texto, int capacidad);
 
@@ -1397,13 +1491,9 @@ namespace Pruebas
                         "El pie de acciones debe verse sin desplazamiento horizontal.");
 
                     ClicWebReal(web, "#habilitada");
-                    DialogosPrueba.Comprobar(() =>
-                    {
-                        ClicWebReal(web, "#preventa button");
-                        Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL",
-                            "@Id", evento.Id) == 1, "Guardar preventa debe actualizar el evento.");
-                    },
-                        new DialogoEsperado { Texto = "El evento quedó sin preventa" });
+                    ClicWebReal(web, "#preventa button");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#aviso-publicacion:not(.oculto)')?.innerText.includes('sin preventa')") == "true",
+                        "Guardar preventa debe mostrar el aviso de confirmación sin salir de la vista web.");
                     Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id));
 
                     ClicWebReal(web, "#eliminar");
