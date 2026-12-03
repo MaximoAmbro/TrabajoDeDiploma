@@ -758,6 +758,50 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-446 - Ficha: mapa orientativo, sectores agotados y seleccion sincronizada.
+        [TestMethod("CP-446: El mapa de sectores sincroniza teclado, resumen y armado")]
+        public void CP446_MapaDeSectoresDesdeFicha()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(9000m, 100);
+                int campo = evento.Sectores.Single().Id;
+                int vip = Fake.Escalar<int>("INSERT INTO Sectores (EventoID,Nombre,Precio,Capacidad) OUTPUT INSERTED.ID "
+                    + "VALUES (@Id,'VIP',19000,50)", "@Id", evento.Id);
+                int platea = Fake.Escalar<int>("INSERT INTO Sectores (EventoID,Nombre,Precio,Capacidad,CantidadReservada) OUTPUT INSERTED.ID "
+                    + "VALUES (@Id,'Platea',14000,20,20)", "@Id", evento.Id);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var catalogo = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => catalogo.Preparado && catalogo.Visible, "Debe aparecer el catalogo.");
+                    ActivarVentana(ventana);
+                    ClicWebReal(catalogo, $"[data-evento=\"{evento.Id}\"] .accion");
+                    Visual.Web.PanelWeb web = null;
+                    Esperar(() => (web = Descendientes(ventana).OfType<Visual.Web.PanelWeb>()
+                        .FirstOrDefault(v => v.Name == "fichaEventoWeb" && v.Visible && v.Preparado)) != null, "Debe aparecer la ficha.");
+                    Assert.AreEqual("true", Ejecutar(web, "!!document.querySelector('.escenario-sector')"), "Debe existir el escenario orientativo.");
+                    Assert.AreEqual($"\"{vip},{platea},{campo}\"", Ejecutar(web, "[...document.querySelectorAll('.sector')].map(b=>b.dataset.sectorId).join(',')"));
+                    Assert.AreEqual("true", Ejecutar(web, $"document.querySelector('[data-sector-id=\"{platea}\"]').disabled"));
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT Capacidad-CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", platea));
+                    ClicWebReal(web, $"[data-sector-id=\"{vip}\"]");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#sector-elegido')?.textContent") == "\"VIP\"", "El clic debe actualizar el resumen.");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Ejecutar(web, "document.activeElement.dataset.sectorId") == $"\"{campo}\"", "Tab debe saltar el sector agotado.");
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#sector-elegido')?.textContent") == "\"Campo\"", "Enter debe seleccionar Campo.");
+                    StringAssert.Contains(Ejecutar(web, "document.querySelector('#resumen-sector').innerText"), "100");
+                    CapturarSiSeSolicito(ventana, "ficha-mapa");
+                    VerificarTextoRenderizado(web);
+                    ClicWebReal(web, ".acciones .boton-primario");
+                    var paquete = EsperarFormulario<Visual.FrmCompraCliente>("Debe abrir Armar paquete.");
+                    Assert.AreEqual((int?)campo, paquete.SectorInicial);
+                }
+            });
+        }
+
         // CP-445 - Catalogo: filtros, orden y paginacion conservan la vista de tabla.
         [TestMethod("CP-445: Filtrar, ver mas y cambiar a tabla conservan los resultados")]
         public void CP445_FiltrosCatalogo()

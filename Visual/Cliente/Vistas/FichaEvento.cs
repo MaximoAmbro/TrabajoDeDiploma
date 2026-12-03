@@ -56,7 +56,7 @@ namespace Visual.Componentes
             int indice = PortadaEvento.ColorDelNombre(evento.Nombre);
             var sectores = GestorEventos.Instance.Sectores(evento.Id).OrderByDescending(s => s.Precio).ThenBy(s => s.Id).Select(s => new
             {
-                id = s.Id, nombre = s.Nombre,
+                id = s.Id, nombre = s.Nombre, importe = s.Precio,
                 precio = s.Precio.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("es-AR")),
                 disponibles = Math.Max(0, GestorPaquetes.Instance.DisponiblesDe(s.Id)),
                 seleccionado = elegido == s.Id

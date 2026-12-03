@@ -7,8 +7,8 @@ function dibujar(m) {
   raiz.replaceChildren();
   const principal = crear("article", "ficha");
   const portada = crear("div", "portada");
-  portada.style.setProperty("--portada", m.portada || "var(--texto-secundario)");
-  portada.style.setProperty("--portada-final", m.portadaFinal || "var(--primario)");
+  principal.style.setProperty("--portada", m.portada || "var(--texto-secundario)");
+  principal.style.setProperty("--portada-final", m.portadaFinal || "var(--primario)");
   if (m.imagen) portada.style.backgroundImage = `linear-gradient(180deg,transparent 38%,rgba(12,10,18,.78)),url(data:image/jpeg;base64,${m.imagen})`;
   const categoria = crear("span", "categoria", m.categoria || "Evento");
   const titulo = crear("h1", "n1", m.nombre || "Evento");
@@ -23,20 +23,49 @@ function dibujar(m) {
 
   const seccion = crear("section", "sectores");
   seccion.append(crear("h2", "n3", "Elegí un sector"));
-  seccion.append(crear("p", "secundario", "Esquema orientativo; no representa ubicaciones numeradas."));
+  seccion.append(crear("p", "secundario", "Mapa orientativo: los sectores de mayor precio se muestran más cerca. Elegí la cantidad al armar tu paquete."));
+  const mapa = crear("div", "mapa-sectores");
+  const plano = crear("div", "plano-sectores");
   const grilla = crear("div", "grilla-sectores");
-  (m.sectores || []).forEach(s => {
+  const sectores = m.sectores || [];
+  const precios = [...new Set(sectores.map(s => s.importe))];
+  if (sectores.length) {
+    const escenario = crear("div", "escenario-sector", m.categoria === "Deportivo" ? "Cancha" : "Escenario");
+    plano.append(escenario);
+  }
+  sectores.forEach((s, indice) => {
     const disponible = Number(s.disponibles) > 0;
     const boton = crear("button", "sector" + (s.seleccionado ? " seleccionado" : "") + (!disponible ? " agotado" : ""));
     boton.dataset.sectorId = s.id;
+    const cercania = precios.length > 1 ? precios.indexOf(s.importe) / (precios.length - 1) : 0;
+    boton.style.setProperty("--densidad-sector", (22 - cercania * 14) + "%");
+    boton.style.setProperty("--ancho-sector", (sectores.length > 1 ? 72 + indice * 28 / (sectores.length - 1) : 100) + "%");
     boton.type = "button"; boton.disabled = !disponible; boton.setAttribute("aria-pressed", String(!!s.seleccionado));
     boton.addEventListener("click", () => enviar({ tipo: "seleccionarSector", id: s.id }));
-    boton.append(crear("strong", "n3", s.nombre), crear("span", "precio cifra", s.precio),
-      crear("span", "secundario", disponible ? `${s.disponibles} disponibles` : "Agotado"));
+    boton.append(crear("strong", "nombre-sector", s.nombre), crear("span", "cupo-sector secundario", disponible ? `${s.disponibles} disponibles` : "Agotado"),
+      crear("span", "precio cifra", s.precio));
     grilla.append(boton);
   });
   if (!grilla.children.length) grilla.append(crear("p", "secundario", "Este evento todavía no tiene sectores disponibles."));
-  seccion.append(grilla);
+  plano.append(grilla);
+  mapa.append(plano);
+  if (sectores.length) {
+    const resumen = crear("aside", "resumen-sector");
+    resumen.id = "resumen-sector";
+    resumen.setAttribute("aria-live", "polite");
+    resumen.append(crear("h3", "n6", "Tu sector"));
+    const elegido = sectores.find(s => s.seleccionado && s.disponibles > 0);
+    if (elegido) {
+      const nombre = crear("strong", "n3", elegido.nombre);
+      nombre.id = "sector-elegido";
+      resumen.append(nombre, crear("span", "precio cifra", elegido.precio),
+        crear("span", "secundario", `${elegido.disponibles} entradas disponibles`));
+    } else {
+      resumen.append(crear("p", "secundario", m.puedeComprar ? "Seleccioná un sector del mapa." : "No quedan entradas disponibles."));
+    }
+    mapa.append(resumen);
+  }
+  seccion.append(mapa);
 
   const acciones = crear("footer", "acciones");
   const volver = crear("button", "boton boton-secundario", "Volver a eventos"); volver.type = "button";
