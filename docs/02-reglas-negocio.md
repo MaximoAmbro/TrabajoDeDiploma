@@ -53,6 +53,7 @@ Tipo: **E** estructural (restricción de datos) · **D** derivación (cálculo) 
 | ID | Regla | T |
 |---|---|---|
 | RN-12 | Máximo 6 entradas por operación y por evento, sumando todos los sectores elegidos. | A |
+| RN-55 | Un cliente no puede tener más de 6 entradas para un mismo evento, sumando las de compras confirmadas que no devolvió, las pendientes con reserva vigente y las de la operación en curso, en cualquier sector. Una compra o un reintento que lo supere se rechaza sin crear compra ni reserva, con el mensaje «Podés comprar hasta 6 entradas por evento; ya tenés N.». El selector de cantidad muestra cuántas le quedan. Usa el mismo parámetro que RN-12. *(Nueva, 03/12/2026, `84dd13a`.)* | A |
 | RN-13 | Un paquete debe contener al menos una entrada; los servicios no se venden sueltos. | E |
 | RN-14 | Un servicio complementario solo se incorpora si el evento lo tiene habilitado. | A |
 | RN-15 | Al iniciar el pago las entradas quedan reservadas 10 minutos; vencido el plazo el cupo se libera. | A |
@@ -133,7 +134,7 @@ No escribir estos valores en el código. Van en la tabla `Parametros`.
 | `PWD_FORTALEZA_MIN` | RN-47 | 4 |
 | `LOGIN_INTENTOS_MAX` | RN-04 | 5 |
 | `LOGIN_BLOQUEO_MIN` | RN-04 | 15 |
-| `COMPRA_ENTRADAS_MAX` | RN-12 | 6 |
+| `COMPRA_ENTRADAS_MAX` | RN-12, RN-55 | 6 |
 | `RESERVA_MINUTOS` | RN-15 | 10 |
 | `FIDELIDAD_VENTANA_MESES` | RN-19 | 12 |
 | `FIDELIDAD_UMBRAL_PLATA` | RN-19 | 3 |
