@@ -73,7 +73,7 @@ Los siete de prioridad 2:
 - Se podía pagar un evento suspendido.
 
 Todos se corrigieron. Cada corrección se verificó ejecutando la operación original, que antes pasaba, y comprobando el
-resultado en la base. [[DATO: commit congelado de `muestra-3`; los arreglos son de `64573ae` y siguen en ese commit]]
+resultado en la base. Los arreglos son de `64573ae` y están en `muestra-3` (`b577803`).
 
 De prioridad 3, dos se resolvieron en la base: la cuenta de conexión ya no puede modificar ni borrar la tabla de
 auditoría, y se documentó el permiso mínimo de esa cuenta. Los otros doce (validaciones de CBU, CUIT, mail y largos;

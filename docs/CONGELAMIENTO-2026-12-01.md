@@ -22,6 +22,18 @@ Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** 
 | **05/12** | **Congelamiento duro:** desde ese día solo se corrigen errores bloqueantes |
 | **10/12** | Entrega |
 
+## `muestra-3`: CREADO el 03/12/2026, 01:10, en `b577803`
+
+**`muestra-3` = `b57780327143307edd73c31249f8ef2c03abbad6`.** Código de Codex `e1bd119` (T-144) y documentación de la Fase 1. **Batería: 462 de 462 en dos
+corridas seguidas** (la 3 y la 4), desde un clon limpio (`docs/verificaciones/verificacion-b577803/`). La corrida 2 dio
+461/462 por CP-125: es T-148, P3, una carrera que ya existía; la prueba no se tocó. **El código del tag no tiene P0, P1 ni P2 abiertos.**
+
+- T-144 cierra (acceso, alta y recuperar, con entrada real).
+- **Quedan fuera** las migraciones de T-68, T-69 y T-73 (`1928744` a `b9de1b4`), que están en la rama `JC` después del tag.
+  T-69 y T-73 funcionan. T-68 tiene **T-146 (P2): tildes perdidas** en Administrar evento, y como es el primer commit de los
+  cuatro, ninguno entra. Sin migrar no bloquean (regla de JC). Cuando Codex arregle T-146, se verifica y se decide si va un `muestra-4` antes del 05/12.
+- Riesgo aceptado: la instancia SQL de Máximo en commits viejos y en los `App.config`.
+
 ## `muestra-3`, tercer intento (02/12, `abb785d`): no se creó
 
 Cierran T-138, T-77, T-139, T-140, T-142, T-143 y T-134. El pulido de las 10 pantallas no empeora ninguna. **Frenan:** T-144 (P2, regresión del foco del acceso: Codex)

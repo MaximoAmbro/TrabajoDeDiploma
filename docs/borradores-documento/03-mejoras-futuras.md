@@ -55,7 +55,7 @@ verificación del 30/11/2026 esa diferencia había dejado pasar botones que se v
 
 **Pantallas de gestión en Windows Forms.** Las pantallas del cliente, el acceso y los paneles usan la vista web. Tres
 pantallas de gestión del Organizador y del Cliente (Administrar evento, Agregar evento y Agregar sector, y Solicitar ser
-Organizador) [[DATO: «siguen en Windows Forms» o «pasaron a la vista web», según lo que entre en `muestra-3`]], y Listas
+Organizador) siguen en Windows Forms, y Listas
 de espera sigue en Windows Forms. Todas usan el mismo tema visual, funcionan y tienen sus pruebas. Pasar a la vista web
 las que falten es trabajo futuro.
 

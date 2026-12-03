@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **03/12/2026, 00:10**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
+Última actualización: **03/12/2026, 01:15**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
@@ -23,11 +23,11 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Noche del 02/12: T-144 (bloqueante) y después la migración a la vista web de T-68, T-69 y T-73. Al cerrar T-144 anota «CANDIDATO muestra-3: <hash>» en `TestResults/codex-estado.md`; al terminar, `.codex-listo` nuevo |
-| **Codex, al volver** | **T-144 (P2): el acceso abre sin foco en «Mail».** Es lo único de Codex que frena `muestra-3`. Después, P3 |
-| **Claude Code** | **Fase 1 terminada el 03/12 a las 00:10, sin usar el escritorio:** `PROCEDIMIENTO-150.md` corregido (usaba un clon viejo), limitaciones y capítulo de seguridad en `borradores-documento/` (03 y 05), lista cerrada en `PLAN-DOCUMENTO.md`, cronograma en `CONGELAMIENTO`, T-02 en `DECISIONES-PARA-JC`, revisión de publicación sin hallazgos, y guía y README con los marcadores `[[COMMIT]]` y `[[PRUEBAS]]`. **Fase 2:** espera un `.codex-listo` nuevo o las 08:00; después verifica el candidato, corre la batería dos veces y, si no queda ningún P1 ni P2, crea el tag y hace el push |
-| **JC** | Decidir T-68, T-69 y T-73 (P2 porque aparecen en el guion; funcionan, solo no son web). Pasarle a Codex T-144. Con eso, `muestra-3`. Revisar T-02 y hacer `docs/PROCEDIMIENTO-150.md`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | `muestra-2` (`7cc5c99`). `muestra-3`: pendiente de T-144 y de la decisión sobre T-68, T-69 y T-73. Duro: **05/12**. Entrega: **10/12** |
+| **Codex** | Terminó T-144 (`e1bd119`) y las migraciones de T-68, T-69 y T-73 (`1928744` a `b9de1b4`). **Siguiente: T-146 (P2), tildes en `administrar-evento.html:36`.** Después, P3: T-147, T-148 y los anteriores |
+| **Codex, al volver** | T-146 (P2). Con eso, las cuatro migraciones pueden entrar en un `muestra-4` antes del 05/12, si JC lo decide |
+| **Claude Code** | Fase 1 terminada el 03/12 a las 00:10, sin usar el escritorio. **Fase 2:** verificó `b9de1b4` y `b577803` ejecutando: cierra T-144; T-69 y T-73 funcionan; T-68 abre T-146 (P2). Batería sobre `b577803`: 462/462, 461/462 (T-148) y 462/462 dos veces seguidas. **Creó `muestra-3` en `b577803` e hizo el push de la rama `JC` y del tag.** Pendiente: las capturas al 100 % con el tag (`docs/PLAN-DOCUMENTO.md`, B) |
+| **JC** | Probar con `docs/GUIA-PRUEBA-MAXIMO.md` y pasarle `muestra-3` a Máximo. Hacer `docs/PROCEDIMIENTO-150.md`. Contestar «T-02: A» o «B». Decidir si, con T-146 arreglado, va un `muestra-4` con las migraciones. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | **`muestra-3` = `b577803`** (03/12, 462/462 ×2). Duro: **05/12**. Entrega: **10/12** |
 | **Ramas** | `JC`: lo posterior a `5f71ccc` (código de Codex y documentos) está **sin publicar**; el push iba con `muestra-3`. Último tag, `muestra-2` |
 
 ---

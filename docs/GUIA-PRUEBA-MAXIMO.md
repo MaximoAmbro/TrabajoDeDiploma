@@ -4,16 +4,17 @@ Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minu
 Los pasos 1 a 3 se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-3`:** el commit `[[COMMIT]]`, del 03/12. Batería: **[[PRUEBAS]] de [[PRUEBAS]]**, en dos corridas seguidas desde un
-clon limpio. Sin P0, P1 ni P2 abiertos. Trae los arreglos de la auditoría de seguridad del 01/12 y el pulido de 10 pantallas.
-*(Claude Code completa `[[COMMIT]]` y `[[PRUEBAS]]` al crear el tag. Mientras tengan corchetes, el tag no existe: no uses esta guía.)*
+**Qué es `muestra-3`:** el commit `b577803`, del 03/12. Batería: **462 de 462** en dos corridas seguidas, desde un clon limpio. El
+código del tag no tiene P0, P1 ni P2 abiertos. Trae los arreglos de la auditoría de seguridad del 01/12, el pulido de 10 pantallas
+y el foco del acceso (T-144). Administrar evento, Agregar evento y sector y Solicitar ser Organizador siguen en Windows Forms.
+*(Si en el clon del paso 1 esta guía dice `[[COMMIT]]`, es la copia del tag: vale la de la rama `JC` en GitHub.)*
 
 ## 1. Clonar en una carpeta corta
 
 ```powershell
 git clone -b muestra-3 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git rev-parse --short HEAD      # tiene que decir [[COMMIT]]
+git rev-parse --short HEAD      # tiene que decir b577803
 ```
 
 - Git avisa «refs/tags/muestra-3 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
