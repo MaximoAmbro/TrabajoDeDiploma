@@ -257,6 +257,14 @@ INSERT @agenda (Pos, Nombre, Dias, Hora, Categoria, Sede, Estado, Descripcion) V
 (35,'Asado criollo a cielo abierto',        66,13,'Gastronomía','Predio Ferial del Suquía','Publicado',
     N'Asadores de cinco provincias, fuegos encendidos desde temprano y música folclórica durante la tarde.');
 
+-- Siempre hay algo «este fin de semana» (el filtro de Fecha del catálogo): los títeres (26) van al
+-- sábado y la feria (34) al domingo de la semana en que se arma la base. Si se arma un sábado, los
+-- dos van al domingo; si se arma un domingo, a los del fin de semana siguiente. Nunca quedan en el
+-- pasado: como mínimo, al día siguiente. 1900-01-06 fue sábado; no depende de SET DATEFIRST.
+DECLARE @diaSemana INT = DATEDIFF(DAY, '19000106', @hoy) % 7;   -- 0 sábado, 1 domingo, 2 lunes…
+UPDATE @agenda SET Dias = CASE @diaSemana WHEN 0 THEN 1 WHEN 1 THEN 6 ELSE 7 - @diaSemana END WHERE Pos = 26;
+UPDATE @agenda SET Dias = CASE @diaSemana WHEN 0 THEN 1 WHEN 1 THEN 7 ELSE 8 - @diaSemana END WHERE Pos = 34;
+
 -- Sectores por evento, del más cercano al escenario al más lejano: el precio baja en ese orden.
 -- Vendidas = entradas que se cargan. Agotados: 12 y 25 (y «Clásico Rosarino», de la semilla
 -- base). Pocas entradas, con todos sus sectores al 10 % o menos de lugar: 2, 13, 29 y 33.

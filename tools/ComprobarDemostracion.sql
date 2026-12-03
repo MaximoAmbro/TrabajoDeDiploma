@@ -56,6 +56,7 @@ ORDER BY IIF(Categoria = 'TOTAL', 1, 0), Categoria;
 SELECT Dato, Valor FROM (VALUES
  (1, 'Eventos de cartelera (publicados o suspendidos)', (SELECT COUNT(*) FROM Eventos WHERE Estado IN ('Publicado', 'Suspendido'))),
  (2, 'Eventos futuros en el catálogo', (SELECT COUNT(*) FROM Eventos WHERE Estado = 'Publicado' AND Fecha > @ahora)),
+ (2.5, 'Eventos del catálogo en los próximos 7 días', (SELECT COUNT(*) FROM Eventos WHERE Estado = 'Publicado' AND Fecha > @ahora AND Fecha < DATEADD(DAY, 7, @ahora))),
  (3, 'Categorías en cartelera', (SELECT COUNT(DISTINCT Categoria) FROM Eventos WHERE Estado IN ('Publicado', 'Suspendido'))),
  (4, 'Ciudades con eventos', (SELECT COUNT(DISTINCT LTRIM(RIGHT(l.Direccion, CHARINDEX(',', REVERSE(l.Direccion)) - 1)))
                               FROM Locales l JOIN Eventos e ON e.LocalID = l.ID WHERE CHARINDEX(',', l.Direccion) > 0)),
