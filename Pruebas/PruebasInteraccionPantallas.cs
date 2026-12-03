@@ -1066,6 +1066,42 @@ namespace Pruebas
             });
         }
 
+        // CP-436 — T-144: las primeras teclas llegan al campo sin enfocar con el mouse.
+        [TestMethod]
+        [DataRow("acceso", DisplayName = "CP-436: Correo enfocado al abrir Acceso")]
+        [DataRow("alta", DisplayName = "CP-436: Primer campo enfocado al pasar a los datos del alta")]
+        [DataRow("recuperacion", DisplayName = "CP-436: Correo enfocado al abrir Recuperar contraseña")]
+        public void CP436_EntradaRealDesdeElFocoInicial(string vista)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                using (Form ventana = vista == "alta" ? (Form)new Visual.frmCrearUsuario()
+                    : vista == "recuperacion" ? (Form)new Visual.frmCambiarContraseña(true) : new Visual.frmInicio())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    string panel = vista == "alta" ? "altaCuentaWeb" : vista == "recuperacion" ? "recuperacionWeb" : "accesoWeb";
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, panel);
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == ventana.Handle,
+                        "Debe abrir la vista web en primer plano.");
+                    if (vista == "alta")
+                    {
+                        Assert.AreEqual("\"cliente\"", Ejecutar(web, "document.activeElement.value"),
+                            "La elección inicial debe recibir el foco en el perfil Cliente.");
+                        ClicWebReal(web, "#continuar");
+                        Esperar(() => Ejecutar(web, "document.querySelector('[data-vista=datos]').getClientRects().length > 0") == "true",
+                            "El clic real debe abrir el paso de datos.");
+                    }
+
+                    string campo = vista == "alta" ? "nombre" : "mail";
+                    foreach (char caracter in "abc")
+                        EnviarTeclaReal((short)caracter, unicode: true);
+                    Esperar(() => Ejecutar(web, "document.getElementById('" + campo + "').value") == "\"abc\"",
+                        "Las primeras teclas deben quedar en #" + campo + " de " + vista + ".");
+                    Assert.AreEqual("\"" + campo + "\"", Ejecutar(web, "document.activeElement.id"));
+                }
+            });
+        }
+
         // CP-418: el acceso real no usa el historial de formularios del perfil WebView2.
         [TestMethod("CP-418: El correo del acceso no activa autocompletado de otros usuarios")]
         public void CP418_AccesoSinAutocompletado()

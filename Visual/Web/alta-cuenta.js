@@ -29,7 +29,9 @@
             if (i === actual) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
         });
         const vista = document.querySelector('[data-vista="' + paso + '"]');
-        const foco = vista.querySelector("input:not([type=radio]):not([type=checkbox]), h1");
+        const foco = vista.querySelector('input[type="radio"]:checked')
+            || vista.querySelector('input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not(:disabled):not([readonly])')
+            || vista.querySelector("h1");
         if (foco) foco.focus({ preventScroll: true });
     }
 
