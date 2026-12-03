@@ -758,6 +758,113 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-451 - RF-03, RF-12: alta real con cada categoria usada en demostracion.
+        [TestMethod]
+        [DataRow("Concierto")]
+        [DataRow("Teatro")]
+        [DataRow("Stand-up")]
+        [DataRow("Deportivo")]
+        [DataRow("Festival")]
+        [DataRow("Infantil")]
+        [DataRow("Danza")]
+        [DataRow("Gastronomía")]
+        [DataRow("Cultural")]
+        public void CP451_AltaConCategoriasDeLaSemilla(string categoria)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var muestra = Fake.EventoBorradorSinSectores(organizador);
+                string nombre = "test Categoria " + categoria;
+                using (var origen = new Visual.Vendedor.frmEventosLocal { IDlocal = muestra.IdLocal, IDUsuario = organizador.Id })
+                using (var alta = new Visual.Propietario.frmAgregarEvento { IDlocal = muestra.IdLocal, IDUsuario = organizador.Id, Retorno = origen })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(alta);
+                    origen.Hide();
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir el alta web.");
+                    ActivarVentana(alta);
+                    ElegirCategoriaReal(web, "categoria", categoria);
+                    ClicWebReal(web, "#nombre");
+                    foreach (char c in nombre) EnviarTeclaReal((short)c, unicode: true);
+                    ClicWebReal(web, "#guardar");
+                    Esperar(() => alta.IsDisposed && origen.Visible, "El alta debe volver al listado.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE LocalID=@Id AND Nombre=@Nombre AND Categoria=@Categoria AND Estado='Borrador'",
+                        "@Id", muestra.IdLocal, "@Nombre", nombre, "@Categoria", categoria));
+                }
+            });
+        }
+
+        // CP-452 - RF-03, RF-11, RF-12: editar y reportar las categorias nuevas.
+        [TestMethod]
+        [DataRow("Stand-up", "Gastronomía")]
+        [DataRow("Gastronomía", "Stand-up")]
+        public void CP452_EditarCategoriaYReportarla(string anterior, string nueva)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(organizador, 5000m, 30);
+                Fake.Ejecutar("UPDATE Eventos SET Categoria=@Categoria WHERE ID=@Id", "@Categoria", anterior, "@Id", evento.Id);
+                Fake.ComoOrganizador(organizador);
+                using (var editar = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(editar);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(editar, "administrarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir la edicion web.");
+                    ActivarVentana(editar);
+                    ElegirCategoriaReal(web, "categoria-evento", nueva);
+                    ClicWebReal(web, "#editar-categoria button");
+                    Esperar(() => Fake.Escalar<string>("SELECT Categoria FROM Eventos WHERE ID=@Id", "@Id", evento.Id) == nueva,
+                        "La categoria editada debe quedar persistida.");
+                    VerificarTextoRenderizado(web);
+
+                    InterfazGrupoA.PrepararRespaldo(editar, "administrarEventoWeb");
+                    var respaldo = InterfazGrupoA.ControlDe<ComboBox>(editar, "cmbCategoriaEvento");
+                    Assert.IsTrue(respaldo.Visible);
+                    Assert.AreEqual(nueva, respaldo.SelectedItem);
+                    CollectionAssert.AreEqual(GestorEventos.Categorias.ToArray(), respaldo.Items.Cast<string>().ToArray());
+                }
+
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.CompraConfirmada(cliente, evento, 1, false);
+                Fake.ComoCliente(cliente);
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir el catalogo.");
+                    ActivarVentana(ventana);
+                    ClicWebReal(web, $"button[data-categoria=\"{nueva}\"]");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") == "\"1\"", "El chip debe encontrar el evento de la categoria nueva.");
+                    VerificarTextoRenderizado(web);
+                }
+
+                Fake.ComoAdministrador();
+                var reporte = (ReporteVentasPorEvento)GestorReportes.Instance.Crear(ReporteVentasPorEvento.CodigoReporte,
+                    evento.Fecha.Date, evento.Fecha.Date.AddDays(1));
+                reporte.Categoria = nueva;
+                var fila = GestorReportes.Instance.Ejecutar(reporte).Rows.Cast<System.Data.DataRow>().Single(r => (string)r["Evento"] == evento.Nombre);
+                Assert.AreEqual(1, Convert.ToInt32(fila["Entradas"]));
+            });
+        }
+
+        private static void ElegirCategoriaReal(Visual.Web.PanelWeb web, string id, string categoria)
+        {
+            string indice = Ejecutar(web, $"[...document.getElementById('{id}')?.options || []].findIndex(o => o.value === " +
+                Newtonsoft.Json.JsonConvert.SerializeObject(categoria) + ")");
+            Assert.IsTrue(int.TryParse(indice, out int opcion) && opcion >= 0, "La vista debe ofrecer " + categoria + ".");
+            ClicWebReal(web, "#" + id);
+            EnviarTeclaReal(0x24);
+            for (int i = 0; i < opcion; i++) EnviarTeclaReal(0x28);
+            EnviarTeclaReal(0x0D);
+            Esperar(() => Ejecutar(web, $"document.getElementById('{id}').value") == Newtonsoft.Json.JsonConvert.SerializeObject(categoria),
+                "El teclado debe elegir " + categoria + ".");
+        }
+
         // CP-447 - Tope acumulado por evento: regla, selector real y ausencia de reservas rechazadas.
         [TestMethod]
         [DataRow(0, 7, DisplayName = "CP-447: Siete entradas no crean compra ni reserva")]

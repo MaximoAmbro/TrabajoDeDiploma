@@ -19,7 +19,8 @@ namespace Negocio
 
         // Valores admitidos en Eventos.Categoria (docs/03-esquema-datos.md). RF-03 filtra por ellos.
         public static readonly IReadOnlyList<string> Categorias =
-            new[] { "Concierto", "Deportivo", "Teatro", "Cultural" };
+            Array.AsReadOnly(new[] { "Concierto", "Deportivo", "Teatro", "Cultural",
+                "Stand-up", "Festival", "Infantil", "Danza", "Gastronomía" });
 
         private static GestorEventos _instance;
 
@@ -191,6 +192,16 @@ namespace Negocio
             ValidarPreventa(evento);
             RepositorioEventos.Instance.ActualizarPreventa(idEvento, finPreventa);
             GestorAuditoria.Instance.Registrar("Gestión de eventos: preventa", "Evento", idEvento);
+        }
+
+        public void CambiarCategoria(int idEvento, string categoria)
+        {
+            GestorSesion.Instance.RequerirOrganizador();
+            RequerirEventoPropio(idEvento);
+            ValidarCategoria(categoria);
+            if (!RepositorioEventos.Instance.ActualizarCategoria(idEvento, categoria))
+                throw new InvalidOperationException("No se encontró el evento para guardar su categoría.");
+            GestorAuditoria.Instance.Registrar("Gestión de eventos: categoría", "Evento", idEvento);
         }
 
         public void CambiarImagenPortada(int idEvento, byte[] imagen)
@@ -371,12 +382,17 @@ namespace Negocio
             {
                 throw new ArgumentException("El evento debe tener nombre.");
             }
-            if (!Categorias.Contains(e.Categoria))
+            ValidarCategoria(e.Categoria);
+            ValidarPreventa(e);
+        }
+
+        private static void ValidarCategoria(string categoria)
+        {
+            if (!Categorias.Contains(categoria))
             {
                 throw new ArgumentException(
                     "El evento debe tener categoría: " + string.Join(", ", Categorias) + ".");
             }
-            ValidarPreventa(e);
         }
 
         // RN-39: una preventa que termina después del evento dejaría la venta entera solo para

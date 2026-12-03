@@ -32,6 +32,10 @@ habilitada.addEventListener("change", () => {
   fin.disabled = !habilitada.checked;
   fin.required = habilitada.checked;
 });
+$("#editar-categoria").addEventListener("submit", evento => {
+  evento.preventDefault();
+  enviar("categoria", { categoria: $("#categoria-evento").value });
+});
 $("#preventa").addEventListener("submit", evento => {
   evento.preventDefault();
   enviar("guardar", { preventa: habilitada.checked ? fin.value : "" });
@@ -65,6 +69,10 @@ window.eventAuraDibujar = modelo => {
     return;
   }
   $("#evento").textContent = modelo.nombre;
+  const categoria = $("#categoria-evento");
+  if (!categoria.options.length)
+    categoria.replaceChildren(...modelo.categorias.map(valor => new Option(valor, valor)));
+  categoria.value = modelo.categoria;
   $("#estado").textContent = [modelo.categoria, modelo.estado].filter(Boolean).join(" · ");
   $("#imagen").classList.toggle("oculto", !modelo.imagen);
   if (modelo.imagen) $("#imagen").src = "data:image/jpeg;base64," + modelo.imagen;

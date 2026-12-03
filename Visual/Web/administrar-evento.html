@@ -21,6 +21,14 @@
     <button type="button" id="portada" class="boton boton-secundario" data-accion="portada">Cambiar portada</button>
   </header>
   <p id="aviso-publicacion" class="aviso aviso-evento oculto" role="status"></p>
+  <div class="pila pila-2">
+  <form id="editar-categoria" class="recuadro">
+    <div class="pila pila-1">
+      <label class="rotulo" for="categoria-evento">Categoría</label>
+      <select id="categoria-evento" class="entrada-texto"></select>
+    </div>
+    <button type="submit" class="boton boton-secundario">Guardar categoría</button>
+  </form>
   <form id="preventa" class="recuadro">
     <div class="pila pila-1">
       <label class="rotulo" for="fin">Fin de preventa para suscriptores</label>
@@ -29,6 +37,7 @@
     </div>
     <button type="submit" class="boton boton-secundario">Guardar preventa</button>
   </form>
+  </div>
   <section class="pila pila-2" aria-labelledby="titulo-sectores">
     <div class="fila-extremos">
       <h2 id="titulo-sectores" class="n3">Sectores</h2>

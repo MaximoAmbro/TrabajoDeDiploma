@@ -22,6 +22,11 @@ namespace Visual.Vendedor
         {
             Name = "avisoAdministrarEventoWeb", Text = "Vista web no disponible. Se muestra el formulario de Windows Forms.", AutoSize = true, Visible = false
         };
+        private readonly ComboBox cmbCategoriaEvento = new ComboBox
+        {
+            Name = "cmbCategoriaEvento", AccessibleName = "Categoría", DropDownStyle = ComboBoxStyle.DropDownList,
+            Bounds = new Rectangle(24, 172, 352, 32)
+        };
         private Control[] respaldo;
         private Visual.Componentes.EstadoVacio estadoSinSectores;
         private readonly Button btnPublicar = new Componentes.BotonPrimario { Name = "btnPublicarEvento", Text = "Publicar", Location = new Point(184, 444), Size = new Size(240, 40) };
@@ -33,9 +38,21 @@ namespace Visual.Vendedor
         public frmAdministrarEvento()
         {
             InitializeComponent();
+            var rotuloCategoria = new Componentes.EtiquetaRotulo { Text = "Categoría", AutoSize = true, Location = new Point(24, 152) };
+            var guardarCategoria = new Componentes.BotonSecundario
+            {
+                Name = "btnGuardarCategoria", Text = "Guardar categoría", Bounds = new Rectangle(400, 168, 208, 36)
+            };
+            cmbCategoriaEvento.Items.AddRange(GestorEventos.Categorias.ToArray<object>());
+            guardarCategoria.Click += (s, e) => GuardarCategoria(cmbCategoriaEvento.SelectedItem as string);
+            Controls.AddRange(new Control[] { rotuloCategoria, cmbCategoriaEvento, guardarCategoria });
+            dtpFinPreventa.Top = 228;
+            btnGuardarPreventa.Top = 222;
             Shown += (s, e) =>
             {
                 ColocarTitulo(label1);
+                Tema.EstiloSelector(cmbCategoriaEvento);
+                ColocarRotulo(rotuloCategoria, cmbCategoriaEvento);
                 ColocarRotulo(lblPreventa, dtpFinPreventa);
                 AjustarVistaWeb();
                 administrarWeb.Cargar("administrar-evento.html");
@@ -85,6 +102,7 @@ namespace Visual.Vendedor
             {
                 nombre = evento.Nombre,
                 categoria = evento.Categoria,
+                categorias = GestorEventos.Categorias,
                 estado = evento.Estado,
                 color = ColorTranslator.ToHtml(Tema.PaletaPortadas[color]),
                 imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada),
@@ -99,6 +117,7 @@ namespace Visual.Vendedor
             public string tipo { get; set; }
             public int id { get; set; }
             public string preventa { get; set; }
+            public string categoria { get; set; }
         }
 
         private void RecibirMensajeWeb(string json)
@@ -108,6 +127,7 @@ namespace Visual.Vendedor
             {
                 case "volver": btnVolver_Click1(this, EventArgs.Empty); break;
                 case "publicar": PublicarEvento(); break;
+                case "categoria": GuardarCategoria(mensaje.categoria); break;
                 case "portada": btnElegirPortada_Click(this, EventArgs.Empty); break;
                 case "agregar": AbrirAltaSector(); break;
                 case "eliminar":
@@ -143,6 +163,21 @@ namespace Visual.Vendedor
         {
             if (administrarWeb.Preparado) administrarWeb.Actualizar(new { aviso, error });
             else AvisosEnPantalla.Mostrar(this, aviso, error);
+        }
+
+        private void GuardarCategoria(string categoria)
+        {
+            try
+            {
+                GestorEventos.Instance.CambiarCategoria(IDEvento, categoria);
+                CargarPortada();
+                CargarDGV();
+                MostrarAviso("Categoría actualizada.");
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is ReglaNegocioException)
+            {
+                MostrarAviso(ex.Message, error: true);
+            }
         }
 
         private void PublicarEvento()
@@ -228,6 +263,7 @@ namespace Visual.Vendedor
             List<Sector> sectores = GestorEventos.Instance.Sectores(IDEvento);
             MostrarDatosWeb(evento, sectores);
             if (administrarWeb.Preparado) return;
+            cmbCategoriaEvento.SelectedItem = evento?.Categoria;
             btnPublicar.Visible = evento != null && evento.Estado == GestorEventos.EstadoBorrador;
             if (sectores.Count == 0)
             {

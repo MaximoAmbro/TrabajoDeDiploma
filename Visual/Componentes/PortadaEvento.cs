@@ -46,6 +46,11 @@ namespace Visual.Componentes
                 case "Deportivo": return 5;
                 case "Teatro": return 2;
                 case "Cultural": return 3;
+                case "Stand-up": return 1;
+                case "Festival": return 2;
+                case "Infantil": return 5;
+                case "Danza": return 4;
+                case "Gastronomía": return 3;
                 default: return 1;
             }
         }

@@ -298,6 +298,17 @@ namespace Datos
             }
         }
 
+        public bool ActualizarCategoria(int idEvento, string categoria)
+        {
+            using (var conexion = AbrirConexion())
+            using (var comando = CrearComando(conexion, "UPDATE Eventos SET Categoria=@Categoria WHERE ID=@ID"))
+            {
+                AgregarParametro(comando, "@Categoria", categoria);
+                AgregarParametro(comando, "@ID", idEvento);
+                return comando.ExecuteNonQuery() == 1;
+            }
+        }
+
         public bool ActualizarImagenPortada(int idEvento, byte[] imagen)
         {
             const string consulta = "UPDATE dbo.Eventos SET ImagenPortada=@Imagen WHERE ID=@ID";
