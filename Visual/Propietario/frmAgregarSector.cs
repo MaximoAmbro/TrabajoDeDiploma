@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Web.Script.Serialization;
 using Entidades;
 using Negocio;
 
@@ -17,6 +18,7 @@ namespace Visual.Vendedor
     {
         public string NombreUsuario; public int IDlocal; public int IDEvento; public string NombreLocal; public int IDUsuario;
         public string NombreEvento;
+        private readonly Web.PanelWeb altaWeb = new Web.PanelWeb { Name = "agregarSectorWeb", Visible = false };
         public frmAgregarSector()
         {
             InitializeComponent();
@@ -40,10 +42,51 @@ namespace Visual.Vendedor
                 lblVolver.SetBounds(margen, filaAcciones, ancho, lblVolver.Height);
                 btnregistrarse.SetBounds(margen + ancho + separacion, filaAcciones, ancho, btnregistrarse.Height);
                 ReconfigurarTeclado();
+                altaWeb.Actualizar(new { nombreEvento = NombreEvento });
+                altaWeb.CargarFormulario(this, label1, "agregar-sector.html");
+            };
+            altaWeb.Mensaje += RecibirMensajeWeb;
+            altaWeb.Escape += () =>
+            {
+                (Retorno as frmAdministrarEvento)?.CargarDGV();
+                Close();
             };
             txtNombre.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtNombre);
             txtCapacidad.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtCapacidad);
             txtPrecio.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtPrecio);
+        }
+
+        private sealed class MensajeWeb
+        {
+            public string tipo { get; set; }
+            public string nombre { get; set; }
+            public string capacidad { get; set; }
+            public string precio { get; set; }
+        }
+
+        private void RecibirMensajeWeb(string json)
+        {
+            MensajeWeb mensaje = new JavaScriptSerializer().Deserialize<MensajeWeb>(json);
+            switch (mensaje?.tipo)
+            {
+                case "volver": lblVolver_Click(this, EventArgs.Empty); break;
+                case "registrar":
+                    txtNombre.Text = mensaje.nombre ?? "";
+                    txtCapacidad.Text = mensaje.capacidad ?? "";
+                    txtPrecio.Text = mensaje.precio ?? "";
+                    btnregistrarse_Click(this, EventArgs.Empty);
+                    break;
+            }
+        }
+
+        private void InformarCampo(Control nativo, string campo, string error)
+        {
+            if (altaWeb.Preparado) altaWeb.Actualizar(new { campo, error });
+            else
+            {
+                ValidacionCampo.Mostrar(nativo, error);
+                nativo.Focus();
+            }
         }
 
         private void btnregistrarse_Click(object sender, EventArgs e)
@@ -61,6 +104,7 @@ namespace Visual.Vendedor
                     GestorEventos.Instance.AgregarSector(IDEvento, sector);
                     Avisos.Informativo(this, "Sector agregado correctamente. Ya podés asignarle entradas.");
                     txtCapacidad.Clear(); txtNombre.Clear(); txtPrecio.Clear();
+                    if (altaWeb.Preparado) altaWeb.Actualizar(new { limpiar = true });
                 }
                 catch (ReglaNegocioException ex)
                 {
@@ -99,9 +143,9 @@ namespace Visual.Vendedor
         // ------------------------------------- metodos -------------------------------------
         public bool Comprobarcampos()
         {
-            if (string.IsNullOrWhiteSpace(txtNombre.Text)) { ValidacionCampo.Mostrar(txtNombre, "Escribí el nombre del sector."); txtNombre.Focus(); return false; }
-            if (string.IsNullOrWhiteSpace(txtCapacidad.Text)) { ValidacionCampo.Mostrar(txtCapacidad, "Ingresá la capacidad del sector."); txtCapacidad.Focus(); return false; }
-            if (string.IsNullOrWhiteSpace(txtPrecio.Text)) { ValidacionCampo.Mostrar(txtPrecio, "Ingresá el precio del sector."); txtPrecio.Focus(); return false; }
+            if (string.IsNullOrWhiteSpace(txtNombre.Text)) { InformarCampo(txtNombre, "nombre", "Escribí el nombre del sector."); return false; }
+            if (string.IsNullOrWhiteSpace(txtCapacidad.Text)) { InformarCampo(txtCapacidad, "capacidad", "Ingresá la capacidad del sector."); return false; }
+            if (string.IsNullOrWhiteSpace(txtPrecio.Text)) { InformarCampo(txtPrecio, "precio", "Ingresá el precio del sector."); return false; }
             return true;
         }
 
@@ -112,20 +156,19 @@ namespace Visual.Vendedor
             int capacidad;
             if (!int.TryParse(txtCapacidad.Text.Trim(), out capacidad))
             {
-                ValidacionCampo.Mostrar(txtCapacidad, "Usá un número entero para la capacidad."); txtCapacidad.Focus();
+                InformarCampo(txtCapacidad, "capacidad", "Usá un número entero para la capacidad.");
                 return false;
             }
             if (capacidad > GestorLocales.CapacidadMaxima)
             {
-                ValidacionCampo.Mostrar(txtCapacidad, GestorLocales.MensajeCapacidadMaxima);
-                txtCapacidad.Focus();
+                InformarCampo(txtCapacidad, "capacidad", GestorLocales.MensajeCapacidadMaxima);
                 return false;
             }
             decimal precio;
             string textoPrecio = txtPrecio.Text.Trim().Replace(',', '.');
             if (!decimal.TryParse(textoPrecio, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out precio))
             {
-                ValidacionCampo.Mostrar(txtPrecio, "Escribí un precio, por ejemplo 12500,50."); txtPrecio.Focus();
+                InformarCampo(txtPrecio, "precio", "Escribí un precio, por ejemplo 12500,50.");
                 return false;
             }
             sector = new Sector

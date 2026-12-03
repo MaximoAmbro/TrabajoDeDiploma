@@ -414,7 +414,7 @@ namespace Pruebas
                 Evento evento = Fake.EventoBorradorSinSectores();
                 using (var form = SectorPara(evento))
                 {
-                    Mostrar(form);
+                    MostrarRespaldo(form, "agregarSectorWeb");
                     Button boton = ControlDe<Button>(form, "btnregistrarse");
                     if (precio == "boton") { Assert.AreEqual("Agregar sector", boton.Text); return; }
                     CompletarSector(form, "Decimal", "10", precio);
@@ -511,7 +511,9 @@ namespace Pruebas
                 {
                     MostrarRespaldo(administrar, "administrarEventoWeb");
                     DialogosPrueba.Comprobar(() => ControlDe<Button>(ControlDe<Visual.Componentes.EstadoVacio>(administrar, "estadoSinSectores"), "accionVacio").PerformClick());
+                    Application.DoEvents();
                     Visual.Vendedor.frmAgregarSector sector = Application.OpenForms.OfType<Visual.Vendedor.frmAgregarSector>().Single(f => f.Visible);
+                    PrepararRespaldo(sector, "agregarSectorWeb");
                     CompletarSector(sector, "Nuevo", capacidad.ToString(), "1000");
                     DialogosPrueba.Comprobar(() => ControlDe<Button>(sector, "btnregistrarse").PerformClick(),
                         new DialogoEsperado { Titulo = "Agregar sector", Texto = "Sector agregado correctamente." });
@@ -557,7 +559,7 @@ namespace Pruebas
                     Fake.CambiarCapacidadDeLocal(local.Id, 1000);
                     using (var form = SectorPara(evento))
                     {
-                        Mostrar(form);
+                        MostrarRespaldo(form, "agregarSectorWeb");
                         CompletarSector(form, "Excesivo", "1001", "1000");
                         DialogosPrueba.Comprobar(() => ControlDe<Button>(form, "btnregistrarse").PerformClick(),
                             new DialogoEsperado { Titulo = "Agregar sector", Texto = "Capacidad disponible para este evento: 1000." });

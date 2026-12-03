@@ -744,7 +744,7 @@ namespace Pruebas
                 using (var form = new Visual.Vendedor.frmAgregarSector { IDEvento = evento.Id,
                     IDlocal = evento.IdLocal, IDUsuario = organizador.Id })
                 {
-                    InterfazGrupoA.Mostrar(form);
+                    InterfazGrupoA.MostrarRespaldo(form, "agregarSectorWeb");
                     ActivarVentana(form);
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(form, "txtNombre"), "Campo");
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(form, "txtCapacidad"), "error");
@@ -1062,6 +1062,56 @@ namespace Pruebas
                     Fake.Ejecutar("DELETE FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id);
                     Fake.CambiarCapacidadDeLocal(evento.IdLocal, 100000);
                     GestorSesion.Instance.Cerrar();
+                }
+            });
+        }
+
+        // CP-439 - T-69: el sector web muestra el aviso de capacidad y persiste el precio decimal.
+        [TestMethod("CP-439: Agregar sector web valida y conserva capacidad y precio")]
+        public void CP439_AgregarSectorWeb()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                using (var origen = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                using (var alta = new Visual.Vendedor.frmAgregarSector
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre, Retorno = origen })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(alta);
+                    origen.Hide();
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarSectorWeb");
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == alta.Handle, "No cargó Agregar sector.");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"nombre\"", "El foco inicial va en Nombre.");
+                    foreach (char c in "Campo") EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"capacidad\"", "Tab debe llegar a Capacidad.");
+                    EnviarTeclaReal(0x09, shift: true);
+                    Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"nombre\"", "Shift+Tab debe volver a Nombre.");
+                    EnviarTeclaReal(0x09);
+                    foreach (char c in "error") EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x09);
+                    foreach (char c in "12500,50") EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Ejecutar(web, "document.activeElement.id === 'capacidad' && document.querySelector('#estado-capacidad').textContent.length > 0") == "true",
+                        "El error debe enfocar Capacidad y mostrar su aviso.");
+                    Assert.AreEqual("true", Ejecutar(web,
+                        "(() => {const a=document.querySelector('#estado-capacidad'),p=document.querySelector('label[for=precio]');" +
+                        "return a.textContent.length>0 && a.getBoundingClientRect().bottom<=p.getBoundingClientRect().top;})()"));
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                    foreach (char c in "10") EnviarTeclaReal((short)c, unicode: true);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#capacidad').value") == "\"10\"",
+                        "La corrección real debe sustituir el texto inválido.");
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE EventoID=@Id AND Nombre='Campo' "
+                        + "AND Capacidad=10 AND Precio=12500.50", "@Id", evento.Id) == 1, "El sector debe persistir ambos valores.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND Estado='Borrador'", "@Id", evento.Id));
+                    Esperar(() => Ejecutar(web, "document.querySelector('#nombre').value === ''") == "true", "El formulario debe limpiarse al guardar.");
+                    EnviarTeclaReal(0x1B);
+                    Esperar(() => alta.IsDisposed && origen.Visible, "Escape debe volver a Administrar evento.");
                 }
             });
         }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="sistema.css">
+  <link rel="stylesheet" href="altas-organizador.css">
+  <title>Agregar sector</title>
+</head>
+<body>
+<main>
+  <form id="alta" class="formulario-organizador edicion-sector">
+    <p id="evento" class="n5 secundario oculto"></p>
+    <div class="campo">
+      <label class="rotulo" for="nombre">Nombre</label>
+      <input class="entrada-texto" id="nombre" data-foco-inicial aria-describedby="estado-nombre">
+      <p class="estado" id="estado-nombre" role="status"></p>
+    </div>
+    <div class="campo">
+      <label class="rotulo" for="capacidad">Capacidad</label>
+      <input class="entrada-texto cifra" id="capacidad" inputmode="numeric" aria-describedby="estado-capacidad">
+      <p class="estado" id="estado-capacidad" role="status"></p>
+    </div>
+    <div class="campo">
+      <label class="rotulo" for="precio">Precio</label>
+      <input class="entrada-texto cifra" id="precio" inputmode="decimal" aria-describedby="estado-precio">
+      <p class="estado" id="estado-precio" role="status"></p>
+    </div>
+    <footer class="acciones">
+      <button type="button" id="volver" class="boton boton-secundario">Volver</button>
+      <button type="submit" id="guardar" class="boton boton-primario">Agregar sector</button>
+    </footer>
+  </form>
+</main>
+<script src="tema.js"></script>
+<script src="agregar-sector.js"></script>
+</body>
+</html>

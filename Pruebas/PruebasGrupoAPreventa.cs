@@ -105,7 +105,9 @@ namespace Pruebas
                     {
                         MostrarRespaldo(administrar, "administrarEventoWeb");
                         DialogosPrueba.Comprobar(() => ControlDe<Button>(ControlDe<Visual.Componentes.EstadoVacio>(administrar, "estadoSinSectores"), "accionVacio").PerformClick());
+                        Application.DoEvents();
                         Visual.Vendedor.frmAgregarSector sector = Application.OpenForms.OfType<Visual.Vendedor.frmAgregarSector>().Single(f => f.Visible);
+                        PrepararRespaldo(sector, "agregarSectorWeb");
                         ControlDe<TextBox>(sector, "txtNombre").Text = "Campo";
                         ControlDe<TextBox>(sector, "txtCapacidad").Text = "10";
                         ControlDe<TextBox>(sector, "txtPrecio").Text = "1000";
