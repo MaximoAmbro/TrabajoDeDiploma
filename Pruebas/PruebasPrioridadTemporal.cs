@@ -8,6 +8,50 @@ namespace Pruebas {
  [TestClass] public class PruebasPrioridadTemporal {
   [TestInitialize] public void Preparar(){GestorSesion.Instance.Cerrar();Fake.Limpiar();}
   [TestCleanup] public void Limpiar(){GestorSesion.Instance.Cerrar();Fake.Limpiar();}
+  // CP-443 — T-148, RN-35: la prioridad empieza al liberar el cupo con el reloj de SQL Server.
+  [TestMethod("CP-443: Reserva vencida activa prioridad aunque el reloj de la aplicación esté adelantado")]
+  public void CP443_LiberacionVencidaUsaElRelojDeSql()
+  {
+   var evento = Fake.EventoPublicado(1000m, 1);
+   var compradorOriginal = Fake.Cliente(NivelFidelidad.Bronce);
+   Fake.ComoCliente(compradorOriginal);
+   var compraOriginal = Fake.CompraConfirmada(compradorOriginal, evento, 1, true);
+
+   var preferido = Fake.Cliente(NivelFidelidad.Bronce);
+   Fake.SuscripcionActiva(preferido, GestorSuscripciones.PlanMensual);
+   Fake.ComoCliente(preferido);
+   GestorListaEspera.Instance.Inscribir(evento.Id, preferido.Id);
+
+   var comun = Fake.Cliente(NivelFidelidad.Bronce);
+   Fake.ComoCliente(comun);
+   GestorListaEspera.Instance.Inscribir(evento.Id, comun.Id);
+   Fake.ComoCliente(compradorOriginal);
+   GestorCompras.Instance.Reembolsar(GestorCompras.Instance.EntradasDe(compraOriginal));
+
+   Fake.ComoCliente(preferido);
+   var reserva = GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 1, false), preferido);
+   Fake.VencerReserva(reserva.Id);
+
+   DateTime inicioSql = Fake.Escalar<DateTime>("SELECT GETDATE()");
+   DateTime relojAplicacionAdelantado = inicioSql.AddMinutes(2);
+   int minutos = GestorParametros.Instance.ObtenerEntero("RESERVA_MINUTOS");
+   Assert.IsTrue(RepositorioCompras.Instance.MarcarVencidas(relojAplicacionAdelantado, minutos) >= 1);
+   Assert.AreEqual("Vencida", Fake.Escalar<string>("SELECT Estado FROM Compras WHERE ID=@Id", "@Id", reserva.Id));
+   int sector = evento.Sectores.Single().Id;
+   Assert.AreEqual(1, RepositorioSectores.Instance.ObtenerDisponibles(sector));
+
+   int ventanaActiva = Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE ID=@Id "
+    + "AND CupoLiberadoEl >= @Inicio AND CupoLiberadoEl <= GETDATE()", "@Id", sector, "@Inicio", inicioSql);
+   Console.WriteLine("El inicio de prioridad está dentro del intervalo del reloj de SQL: " + (ventanaActiva == 1));
+   Fake.ComoCliente(comun);
+   var error = Assert.ThrowsException<ReglaNegocioException>(() =>
+    GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 1, false), comun));
+   Assert.AreEqual("RN-35", error.Regla);
+   Assert.AreEqual(1, ventanaActiva);
+   Assert.AreEqual(1, RepositorioSectores.Instance.ObtenerDisponibles(sector));
+   Assert.IsFalse(RepositorioCompras.Instance.ObtenerPorUsuario(comun.Id, new[] { EstadoCompra.Pendiente }).Any());
+  }
+
   // CP-125 — RF-10, RN-35: aplica la ventana de prioridad por sector y rechaza fuera del grupo prioritario.
   [TestMethod("CP-125: Prioridad temporal por sector")]
   [DataRow("reembolso",false,false,DisplayName="CP-125: Reembolso rechaza no suscriptor dentro de la ventana")]

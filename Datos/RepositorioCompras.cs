@@ -474,6 +474,7 @@ namespace Datos
         // que todavía lo retenían. El plazo es ReservaVence; si ya es NULL (cupo devuelto por un
         // rechazo), FechaCompra + minutosReserva. El UPDATE con OUTPUT toma cada compra una sola
         // vez aunque dos pantallas corran esto a la vez. Devuelve cuántas compras venció.
+        // La prioridad empieza con el reloj de SQL Server, el mismo que usa la siguiente reserva.
         public int MarcarVencidas(DateTime ahora, int minutosReserva)
         {
             const string consulta =
@@ -483,7 +484,7 @@ namespace Datos
                 "WHERE Estado = 'Pendiente' " +
                 "  AND (   (ReservaVence IS NOT NULL AND ReservaVence <= @Ahora) " +
                 "       OR (ReservaVence IS NULL AND DATEADD(MINUTE, @Minutos, FechaCompra) <= @Ahora)); " +
-                "UPDATE s SET s.CantidadReservada = s.CantidadReservada - r.Cantidad, CupoLiberadoEl=@Ahora " +
+                "UPDATE s SET s.CantidadReservada = s.CantidadReservada - r.Cantidad, CupoLiberadoEl=GETDATE() " +
                 "FROM Sectores s " +
                 "JOIN (SELECT e.ID_Sector, SUM(e.CantidadVendida) AS Cantidad " +
                 "      FROM Entradas e JOIN @Vencidas v ON v.ID = e.ID_Compra AND v.TeniaReserva = 1 " +
