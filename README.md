@@ -122,7 +122,7 @@ tarjetas y una tabla. Comprobado el 27/11 haciendo que la aplicación no encuent
 
 ## Cómo correr las pruebas
 
-El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **414 ejecuciones** (01/12/2026, `muestra-2`). El
+El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **[[PRUEBAS]] ejecuciones** (`muestra-3`, `[[COMMIT]]`; se completa al crear el tag. `muestra-2`: 414). El
 detalle de cada caso está en [docs/04-casos-prueba.md](docs/04-casos-prueba.md).
 
 Son **pruebas de integración contra SQL Server**, no unitarias: usan los mismos gestores y la
@@ -185,7 +185,7 @@ $vstest = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.
 
 ### 3. Qué esperar
 
-Una corrida completa informa **414 pruebas superadas** y tarda entre 3 y 4 minutos. Muchas abren las
+Una corrida completa informa **[[PRUEBAS]] pruebas superadas** y tarda unos 6 minutos. Muchas abren las
 pantallas reales: **no uses el teclado ni el mouse mientras corren**, y dejá la sesión de
 Windows abierta y sin bloquear. Las capturas que guardan van a `TestResults/`.
 
