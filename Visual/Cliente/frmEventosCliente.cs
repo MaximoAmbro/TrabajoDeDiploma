@@ -120,9 +120,9 @@ namespace Visual
                 foreach (Control filtro in pnlBusqueda.Controls)
                     if (filtro != label2) filtro.Top -= espacioTitulo;
                 pnlBusqueda.Height -= espacioTitulo;
-                posicionesBusqueda = pnlBusqueda.Controls.Cast<Control>().ToDictionary(c => c, c => c.Location);
-                altoBusqueda = pnlBusqueda.Height;
             }
+            posicionesBusqueda = pnlBusqueda.Controls.Cast<Control>().ToDictionary(c => c, c => c.Location);
+            altoBusqueda = pnlBusqueda.Height;
             base.OnShown(e);
             if (TopLevel) Disposicion.AjustarAreaVisible(this);
         }
@@ -148,8 +148,8 @@ namespace Visual
         // RF-03. Buscar aplica siempre RN-09: solo eventos Publicado con fecha futura.
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            string categoria = cmbCategoria.SelectedIndex > 0 ? cmbCategoria.SelectedItem.ToString() : null;
-            DateTime? desde = dtpDesde.Checked ? dtpDesde.Value.Date : (DateTime?)null;
+            string categoria = cmbCategoria.Visible && cmbCategoria.SelectedIndex > 0 ? cmbCategoria.SelectedItem.ToString() : null;
+            DateTime? desde = dtpDesde.Visible && dtpDesde.Checked ? dtpDesde.Value.Date : (DateTime?)null;
             CargarEventos(txtBuscar.Text, categoria, desde);
         }
 
@@ -185,11 +185,13 @@ namespace Visual
             label2.Text = "Eventos disponibles";
             label2.Visible = !NavegacionCliente.Activa;
             bool mostrarTarjetas = !vistaTabla && !fichaAbierta;
-            catalogoWeb.Visible = mostrarTarjetas && catalogoWeb.Preparado && eventosMostrados.Count > 0;
+            bool vistaWebDisponible = catalogoWeb.Preparado && avisoWeb.Tag == null;
+            catalogoWeb.Visible = mostrarTarjetas && vistaWebDisponible;
+            tarjetas.Visible = mostrarTarjetas && !catalogoWeb.Visible;
             avisoWeb.Visible = mostrarTarjetas && avisoWeb.Tag != null;
             if (catalogoWeb.Visible) catalogoWeb.BringToFront();
             if (avisoWeb.Visible) avisoWeb.SendToBack();
-            DisponerBusqueda(catalogoWeb.Visible);
+            DisponerBusqueda(vistaWebDisponible);
             tarjetas.TabStop = !catalogoWeb.Visible && mostrarTarjetas;
             foreach (var tarjeta in tarjetas.Controls.OfType<Componentes.TarjetaEvento>())
             {
@@ -203,7 +205,7 @@ namespace Visual
         {
             if (posicionesBusqueda == null) return;
             foreach (var posicion in posicionesBusqueda) posicion.Key.Location = posicion.Value;
-            indicadorPasos.Visible = btnLimpiar.Visible = !compacta;
+            indicadorPasos.Visible = btnLimpiar.Visible = cmbCategoria.Visible = dtpDesde.Visible = !compacta;
             if (!compacta)
             {
                 pnlBusqueda.Height = altoBusqueda;
@@ -211,10 +213,12 @@ namespace Visual
             }
 
             Control buscar = pnlBusqueda.Controls["marcoBusqueda"];
-            int arriba = Disposicion.Pixeles(this, Tema.Espacio.S);
-            buscar.Top = cmbCategoria.Top = dtpDesde.Top = arriba;
-            btnBuscar.Location = new Point(dtpDesde.Right + arriba, arriba);
-            pnlBusqueda.Height = btnBuscar.Bottom + arriba;
+            int margen = Disposicion.Pixeles(this, Tema.Espacio.S);
+            int arriba = label2.Visible ? label2.Bottom + margen : margen;
+            int alto = Math.Max(buscar.Height, btnBuscar.Height);
+            buscar.Top = arriba + (alto - buscar.Height) / 2;
+            btnBuscar.Location = new Point(buscar.Right + margen, arriba + (alto - btnBuscar.Height) / 2);
+            pnlBusqueda.Height = arriba + alto + margen;
         }
 
         private void DistribuirCatalogo()
@@ -269,7 +273,7 @@ namespace Visual
             btnVista.Enabled = eventos.Count > 0;
             if (eventos.Count == 0)
             {
-                catalogoWeb.Actualizar(new { revision = revisionCatalogo, eventos = Array.Empty<object>(), reiniciarFiltros });
+                catalogoWeb.Actualizar(new { revision = revisionCatalogo, eventos = Array.Empty<object>(), categorias = GestorEventos.Categorias, reiniciarFiltros });
                 var estado=new Componentes.EstadoVacio { Name = "estadoSinResultados" };
                 estado.Cargar("No encontramos eventos con esos filtros. Probá con otro nombre o quitá los filtros.","Ver todos");
                 estado.Accion += () => btnLimpiar.PerformClick();

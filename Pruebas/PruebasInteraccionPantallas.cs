@@ -539,7 +539,7 @@ namespace Pruebas
                 ");b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2].join(',')})()");
             var partes = coordenadas.Trim('"').Split(',')
                 .Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-            double escala = panel.DeviceDpi / 96d;
+            double escala = GetDpiForWindow(panel.Handle) / 96d;
             ClicReal(panel.PointToScreen(new Point((int)(partes[0] * escala), (int)(partes[1] * escala))));
         }
 
@@ -756,6 +756,62 @@ namespace Pruebas
             var corrupcion = System.Text.RegularExpressions.Regex.Match(texto, @"\uFFFD|\p{L}\?\p{L}");
             Assert.IsFalse(corrupcion.Success, panel.Name + " tiene caracteres sustituidos: " + corrupcion.Value);
             return texto;
+        }
+
+        // CP-455 - RF-03: un solo conjunto de filtros y respaldo nativo al retirar WebView2.
+        [TestMethod("CP-455: El catálogo no duplica filtros ni corta la barra de búsqueda")]
+        public void CP455_CatalogoSinFiltrosDuplicados()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var concierto = Fake.EventoPublicado(1500m, 20);
+                var teatro = Fake.EventoPublicado(2000m, 20);
+                string prefijo = "Agenda" + Guid.NewGuid().ToString("N").Substring(0, 8);
+                Fake.Ejecutar("UPDATE Eventos SET Nombre=@Nombre WHERE ID=@Id; UPDATE Eventos SET Nombre=@Otro, Categoria='Teatro' WHERE ID=@IdOtro",
+                    "@Nombre", prefijo + " concierto", "@Id", concierto.Id, "@Otro", prefijo + " teatro", "@IdOtro", teatro.Id);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                using (var eventos = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(eventos);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(eventos, "catalogoWeb");
+                    Esperar(() => web.Preparado && web.Visible, "Debe abrir el catálogo web.");
+                    ActivarVentana(menu);
+                    var controles = InterfazGrupoA.ControlDe<Panel>(eventos, "pnlBusqueda");
+                    var marco = InterfazGrupoA.ControlDe<Panel>(eventos, "marcoBusqueda");
+                    var buscar = InterfazGrupoA.ControlDe<Button>(eventos, "btnBuscar");
+                    var categoria = InterfazGrupoA.ControlDe<ComboBox>(eventos, "cmbCategoria");
+                    var fecha = InterfazGrupoA.ControlDe<DateTimePicker>(eventos, "dtpDesde");
+                    foreach (FormWindowState estado in new[] { FormWindowState.Normal, FormWindowState.Maximized })
+                    {
+                        menu.WindowState = estado;
+                        if (estado == FormWindowState.Normal) menu.Size = menu.MinimumSize;
+                        Application.DoEvents();
+                        CapturarSiSeSolicito(menu, "t153-" + estado);
+                        Assert.IsFalse(categoria.Visible || fecha.Visible, "Los filtros antiguos no deben verse junto con el catálogo web.");
+                        Assert.IsTrue(controles.ClientRectangle.Contains(marco.Bounds) && controles.ClientRectangle.Contains(buscar.Bounds)
+                            && !marco.Bounds.IntersectsWith(buscar.Bounds), "El buscador y Buscar deben caber en su fila.");
+                        Assert.IsTrue(controles.PointToScreen(new Point(0, controles.Height)).Y <= web.PointToScreen(Point.Empty).Y,
+                            "WebView2 empieza después de la barra nativa.");
+                    }
+                    EscribirReal(InterfazGrupoA.ControlDe<TextBox>(eventos, "txtBuscar"), prefijo);
+                    PulsarBotonReal(buscar);
+                    Esperar(() => Ejecutar(web, "Number(document.querySelector('#cuenta-resultados').dataset.total)") == "2", "La búsqueda debe encontrar dos eventos.");
+                    Assert.AreEqual(2, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre LIKE @Prefijo", "@Prefijo", prefijo + "%"));
+                    ClicWebReal(web, "button[data-categoria=Teatro]");
+                    var tabla = InterfazGrupoA.ControlDe<DataGridView>(eventos, "dgveventos");
+                    Esperar(() => tabla.Rows.Count == 1, "La tabla debe recibir el filtro de categoría de la vista web.");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(eventos, "btnVista"));
+                    Esperar(() => tabla.Visible && !fecha.Visible && !categoria.Visible, "La tabla conserva el filtro sin volver a mostrar controles duplicados.");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(eventos, "btnVista"));
+                    Esperar(() => web.Visible, "Debe volver a las tarjetas antes de verificar el respaldo.");
+                    InterfazGrupoA.PrepararRespaldo(eventos, "catalogoWeb");
+                    Assert.IsTrue(categoria.Visible && fecha.Visible, "El respaldo recupera sus filtros nativos.");
+                    CapturarSiSeSolicito(menu, "t153-respaldo");
+                }
+            });
         }
 
         // CP-451 - RF-03, RF-12: alta real con cada categoria usada en demostracion.
@@ -3551,12 +3607,17 @@ namespace Pruebas
             ActivarVentana(formulario);
             var monitor = Screen.FromControl(formulario);
             var area = monitor.WorkingArea;
-            if (formulario.Width > area.Width || formulario.Height > area.Height) area = monitor.Bounds;
-            Assert.IsTrue(formulario.Width <= area.Width && formulario.Height <= area.Height,
-                "La ventana tiene que caber entera en el monitor para capturarla.");
-            formulario.Location = new Point(
-                Math.Max(area.Left, Math.Min(formulario.Left, area.Right - formulario.Width)),
-                Math.Max(area.Top, Math.Min(formulario.Top, area.Bottom - formulario.Height)));
+            if (formulario.WindowState != FormWindowState.Maximized)
+            {
+                if (formulario.Width > area.Width || formulario.Height > area.Height) area = monitor.Bounds;
+                Assert.IsTrue(formulario.Width <= area.Width && formulario.Height <= area.Height,
+                    "La ventana tiene que caber entera en el monitor para capturarla.");
+                formulario.Location = new Point(
+                    Math.Max(area.Left, Math.Min(formulario.Left, area.Right - formulario.Width)),
+                    Math.Max(area.Top, Math.Min(formulario.Top, area.Bottom - formulario.Height)));
+            }
+            Assert.IsTrue(monitor.Bounds.Contains(formulario.RectangleToScreen(formulario.ClientRectangle)),
+                "El área cliente capturada debe quedar dentro del monitor.");
             Application.DoEvents();
             var vistasWeb = Descendientes(formulario).OfType<Visual.Web.PanelWeb>().ToArray();
             var esperaWeb = Stopwatch.StartNew();

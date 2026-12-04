@@ -41,6 +41,9 @@ namespace Pruebas
             Assert.IsFalse(panel.Visible, "El formulario nativo debe quedar al frente.");
         }
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr contexto);
+
         public static void EnSta(Action accion)
         {
             Fake.Limpiar();
@@ -48,7 +51,13 @@ namespace Pruebas
             Exception error = null;
             var hilo = new Thread(() =>
             {
-                try { Application.EnableVisualStyles(); accion(); }
+                try
+                {
+                    if (Environment.GetEnvironmentVariable("EVENTAURA_CAPTURAS_DPI") == "144")
+                        SetThreadDpiAwarenessContext(new IntPtr(-4));
+                    Application.EnableVisualStyles();
+                    accion();
+                }
                 catch (Exception ex) { error = ex; }
                 finally
                 {
