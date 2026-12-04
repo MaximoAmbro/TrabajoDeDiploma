@@ -828,19 +828,9 @@ namespace Pruebas
                 {
                     InterfazGrupoA.Mostrar(menu);
                     ActivarVentana(menu);
-                    foreach (var destino in new[] {
-                        new { Boton = "btnEventos", Titulo = "Eventos disponibles" },
-                        new { Boton = "btnHistorial", Titulo = "Mis entradas" },
-                        new { Boton = "btnSuscripcion", Titulo = "Mi suscripción" },
-                        new { Boton = "btnCambiarContrasena", Titulo = "Cambiar contraseña" },
-                        new { Boton = "btnInicio", Titulo = "Mi cuenta" }
-                    })
-                    {
-                        PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, destino.Boton));
-                        Esperar(() => TituloNativo(menu) == destino.Titulo + " · Pruebas",
-                            "La barra debe indicar la pantalla y el entorno Pruebas: " + destino.Titulo + ".");
-                    }
                     PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, "btnEventos"));
+                    Esperar(() => TituloNativo(menu) == "Eventos disponibles · Pruebas",
+                        "La barra debe indicar Eventos disponibles y el entorno Pruebas.");
                     Visual.Web.PanelWeb web = null;
                     Esperar(() => (web = Descendientes(menu).OfType<Visual.Web.PanelWeb>()
                         .FirstOrDefault(p => p.Name == "catalogoWeb" && p.Visible && p.Preparado)) != null, "Debe abrir el catálogo.");
@@ -851,6 +841,17 @@ namespace Pruebas
                         && TituloNativo(menu) == "Ficha del evento · Pruebas", "La ficha debe tener su propio título.");
                     ClicWebReal(ficha, ".acciones .boton-primario");
                     Esperar(() => TituloNativo(menu) == "Armar paquete · Pruebas", "El armador debe tener su propio título.");
+                    foreach (var destino in new[] {
+                        new { Boton = "btnHistorial", Titulo = "Mis entradas" },
+                        new { Boton = "btnSuscripcion", Titulo = "Mi suscripción" },
+                        new { Boton = "btnCambiarContrasena", Titulo = "Cambiar contraseña" },
+                        new { Boton = "btnInicio", Titulo = "Mi cuenta" }
+                    })
+                    {
+                        PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, destino.Boton));
+                        Esperar(() => TituloNativo(menu) == destino.Titulo + " · Pruebas",
+                            "La barra debe indicar la pantalla y el entorno Pruebas: " + destino.Titulo + ".");
+                    }
                 }
             });
         }
