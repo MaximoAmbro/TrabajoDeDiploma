@@ -124,7 +124,7 @@ namespace Pruebas
                     alternarVista.PerformClick();
                     Assert.IsTrue(tarjetas.Visible);
                     form.GetType().GetMethod("CargarEventos", BindingFlags.Instance | BindingFlags.NonPublic)
-                        .Invoke(form, new object[] { "evento-inexistente-prueba", null, null });
+                        .Invoke(form, new object[] { "evento-inexistente-prueba", null, null, false });
                     Assert.AreEqual(0, grilla.Rows.Count);
                     Assert.IsFalse(grilla.AllowUserToAddRows);
                     Assert.IsTrue(grilla.ReadOnly);
