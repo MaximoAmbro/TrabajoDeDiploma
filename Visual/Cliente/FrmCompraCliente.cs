@@ -784,7 +784,7 @@ namespace Visual
             Importe("Cargo por servicio", resumen.CargoServicio);
             // RN-37: con suscripción activa el seguro sale sin cargo.
             string seguro = cantidad > 0 && resumen.Seguro == 0m ? "Seguro sin cargo" : "Seguro";
-            if (paquete.ConSeguro) Importe($"{seguro} ({cantidad} entradas)", resumen.Seguro);
+            if (paquete.ConSeguro) Importe($"{seguro} ({cantidad} {(cantidad == 1 ? "entrada" : "entradas")})", resumen.Seguro);
             else Linea("Seguro: no");
 
             string total = resumen.Total.ToString("C2", Pesos);

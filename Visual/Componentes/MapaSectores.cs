@@ -90,7 +90,7 @@ namespace Visual.Componentes
                         e.Graphics.FillRectangle(patron, rect);
                 using (var borde = new Pen(s.Id == seleccionado ? Tema.Texto : Tema.BordeControl,
                     s.Id == seleccionado ? Tema.BordeFoco : Tema.BordeNormal)) e.Graphics.DrawRectangle(borde, rect);
-                string estado = quedan == 0 ? "AGOTADO" : pocos ? "POCAS · " + quedan + " disponibles" : quedan + " disponibles";
+                string estado = quedan == 0 ? "AGOTADO" : quedan == 1 ? "1 disponible" : (pocos ? "POCAS · " : "") + quedan + " disponibles";
                 var contenido = Rectangle.Inflate(rect, -4, -2);
                 contenido.Height = Math.Max(1, contenido.Height - Font.Height - 4);
                 TextRenderer.DrawText(e.Graphics, s.Nombre + " · " + s.Precio.ToString("C0", CultureInfo.GetCultureInfo("es-AR")) +
@@ -122,7 +122,7 @@ namespace Visual.Componentes
             sobre = indice;
             ayuda.SetToolTip(this, indice < 0 ? "Esquema calculado; no representa ubicaciones numeradas." :
                 sectores[indice].Nombre + " · " + sectores[indice].Precio.ToString("C2", CultureInfo.GetCultureInfo("es-AR")) +
-                " · " + disponibles[sectores[indice].Id] + " disponibles");
+                " · " + (disponibles[sectores[indice].Id] == 1 ? "1 disponible" : disponibles[sectores[indice].Id] + " disponibles"));
         }
         protected override void OnMouseClick(MouseEventArgs e)
         {

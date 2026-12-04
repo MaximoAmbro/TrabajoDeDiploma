@@ -43,7 +43,7 @@ function dibujar(m) {
     boton.style.setProperty("--ancho-sector", (sectores.length > 1 ? 72 + indice * 28 / (sectores.length - 1) : 100) + "%");
     boton.type = "button"; boton.disabled = !disponible; boton.setAttribute("aria-pressed", String(!!s.seleccionado));
     boton.addEventListener("click", () => enviar({ tipo: "seleccionarSector", id: s.id }));
-    boton.append(crear("strong", "nombre-sector", s.nombre), crear("span", "cupo-sector secundario", disponible ? `${s.disponibles} disponibles` : "Agotado"),
+    boton.append(crear("strong", "nombre-sector", s.nombre), crear("span", "cupo-sector secundario", disponible ? (s.disponibles === 1 ? "1 disponible" : `${s.disponibles} disponibles`) : "Agotado"),
       crear("span", "precio cifra", s.precio));
     grilla.append(boton);
   });
@@ -60,7 +60,7 @@ function dibujar(m) {
       const nombre = crear("strong", "n3", elegido.nombre);
       nombre.id = "sector-elegido";
       resumen.append(nombre, crear("span", "precio cifra", elegido.precio),
-        crear("span", "secundario", `${elegido.disponibles} entradas disponibles`));
+        crear("span", "secundario", elegido.disponibles === 1 ? "1 entrada disponible" : `${elegido.disponibles} entradas disponibles`));
     } else {
       resumen.append(crear("p", "secundario", m.puedeComprar ? "Seleccioná un sector del mapa." : "No quedan entradas disponibles."));
     }

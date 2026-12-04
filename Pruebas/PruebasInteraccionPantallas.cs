@@ -1083,7 +1083,7 @@ namespace Pruebas
                 var evento = Fake.EventoPublicado(9000m, 100);
                 int campo = evento.Sectores.Single().Id;
                 int vip = Fake.Escalar<int>("INSERT INTO Sectores (EventoID,Nombre,Precio,Capacidad) OUTPUT INSERTED.ID "
-                    + "VALUES (@Id,'VIP',19000,50)", "@Id", evento.Id);
+                    + "VALUES (@Id,'VIP',19000,1)", "@Id", evento.Id);
                 int platea = Fake.Escalar<int>("INSERT INTO Sectores (EventoID,Nombre,Precio,Capacidad,CantidadReservada) OUTPUT INSERTED.ID "
                     + "VALUES (@Id,'Platea',14000,20,20)", "@Id", evento.Id);
                 var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
@@ -1102,8 +1102,11 @@ namespace Pruebas
                     Assert.AreEqual($"\"{vip},{platea},{campo}\"", Ejecutar(web, "[...document.querySelectorAll('.sector')].map(b=>b.dataset.sectorId).join(',')"));
                     Assert.AreEqual("true", Ejecutar(web, $"document.querySelector('[data-sector-id=\"{platea}\"]').disabled"));
                     Assert.AreEqual(0, Fake.Escalar<int>("SELECT Capacidad-CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", platea));
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT Capacidad-CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", vip));
+                    StringAssert.Contains(Ejecutar(web, "document.querySelector('.cupo-sector').textContent"), "\"1 disponible\"");
                     ClicWebReal(web, $"[data-sector-id=\"{vip}\"]");
                     Esperar(() => Ejecutar(web, "document.querySelector('#sector-elegido')?.textContent") == "\"VIP\"", "El clic debe actualizar el resumen.");
+                    StringAssert.Contains(Ejecutar(web, "document.querySelector('#resumen-sector').innerText"), "1 entrada disponible");
                     EnviarTeclaReal(0x09);
                     Esperar(() => Ejecutar(web, "document.activeElement.dataset.sectorId") == $"\"{campo}\"", "Tab debe saltar el sector agotado.");
                     EnviarTeclaReal(0x0D);
