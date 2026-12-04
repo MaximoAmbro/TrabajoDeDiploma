@@ -378,18 +378,20 @@ namespace Pruebas
                     Assert.IsTrue(Visual.NavegacionCliente.AbrirDesdeMenu(catalogo));
                     var webInicial = ControlDe<Visual.Web.PanelWeb>(catalogo, "catalogoWeb");
                     EsperarVistaWeb(webInicial);
-                    var tarjeta = ControlDe<FlowLayoutPanel>(catalogo, "tarjetasEventos").Controls.OfType<TarjetaEvento>()
-                        .Single(t => t.AccessibleName == evento.Nombre);
-                    ControlDe<Button>(tarjeta, "verEntradas").PerformClick();
-                    ControlDe<Button>(ControlDe<FichaEvento>(catalogo, "fichaEvento"), "comprarFicha").PerformClick();
+                    menu.Activate();
+                    PruebasInteraccionPantallas.ClicWebReal(webInicial, $"[data-evento=\"{evento.Id}\"] .accion");
+                    Esperar(() => catalogo.Controls.Find("fichaEventoWeb", true).Length == 1, "Debe abrir la ficha web.");
+                    var ficha = ControlDe<Visual.Web.PanelWeb>(catalogo, "fichaEventoWeb");
+                    EsperarVistaWeb(ficha);
+                    PruebasInteraccionPantallas.ClicWebReal(ficha, ".acciones .boton-primario");
                     Esperar(() => ControlDe<Button>(menu, "btnVerificarCorreoSesion").Visible,
                         "El rechazo RN-43 debe mostrar la acción de verificación.");
                     Assert.IsTrue(ReferenceEquals(catalogo, ControlDe<Visual.frmEventosCliente>(menu, "frmEventosCliente")),
                         "La vuelta del rechazo debe restaurar el catálogo existente, no crear un segundo WebView2.");
                     Assert.IsTrue(webInicial.Preparado,
                         "El catálogo web previo debe conservar su controlador después del rechazo.");
-                    ControlDe<Button>(ControlDe<FichaEvento>(catalogo, "fichaEvento"), "volverFicha").PerformClick();
-                    Assert.IsTrue(webInicial.Preparado && webInicial.Visible,
+                    PruebasInteraccionPantallas.ClicWebReal(ficha, ".acciones .boton-secundario");
+                    Esperar(() => webInicial.Preparado && webInicial.Visible,
                         "Al volver a la lista, el catálogo web debe seguir activo y no caer al respaldo.");
                     Assert.IsTrue(ControlDe<Panel>(menu, "avisoClienteEnLinea").Visible);
                 }

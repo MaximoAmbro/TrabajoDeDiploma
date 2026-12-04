@@ -381,7 +381,7 @@ namespace Pruebas
                     Assert.IsTrue(botonAlta.RectangleToScreen(botonAlta.ClientRectangle).IntersectsWith(menu.Bounds), "El botón de alta debe quedar dentro de la ventana.");
                     botonAlta.PerformClick();
                     var alta=System.Windows.Forms.Application.OpenForms.OfType<Visual.frmCrearUsuario>().Single(f=>f.Visible);
-                    Assert.AreEqual("Crear administrador",alta.Text);
+                    Assert.AreEqual("Crear administrador · Pruebas",alta.Text);
                     ControlDe<TextBox>(alta,"txtNombre").Text="Admin";
                     ControlDe<TextBox>(alta,"txtApellido").Text="Nuevo";
                     ControlDe<TextBox>(alta,"txtmail").Text=mail;
