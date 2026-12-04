@@ -846,6 +846,10 @@ namespace Pruebas
                     PulsarBotonReal(buscar);
                     Esperar(() => Ejecutar(web, "Number(document.querySelector('#cuenta-resultados').dataset.total)") == "2", "La búsqueda debe encontrar dos eventos.");
                     Assert.AreEqual(2, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre LIKE @Prefijo", "@Prefijo", prefijo + "%"));
+                    CollectionAssert.AreEquivalent(new[] { "Concierto", "Teatro" },
+                        Newtonsoft.Json.JsonConvert.DeserializeObject<string[]>(Ejecutar(web,
+                            "[...document.querySelectorAll('button[data-categoria]')].map(b=>b.dataset.categoria).filter(Boolean)")),
+                        "Solo los dos eventos visibles aportan chips de categoría.");
                     ClicWebReal(web, "button[data-categoria=Teatro]");
                     var tabla = InterfazGrupoA.ControlDe<DataGridView>(eventos, "dgveventos");
                     Esperar(() => tabla.Rows.Count == 1, "La tabla debe recibir el filtro de categoría de la vista web.");
