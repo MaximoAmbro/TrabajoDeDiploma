@@ -6,6 +6,11 @@ Plataforma de venta de entradas para espectáculos de Rosario, con armado person
 paquetes (entrada + hospedaje + traslado + merchandising + experiencia VIP).
 Trabajo de Campo I — Universidad Abierta Interamericana.
 
+**Para ver la demostración, ejecutá `tools\IniciarDemostracion.ps1`** desde la raíz
+(`powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1`). Arma la base de demostración,
+compila si hace falta, abre la aplicación apuntada a esa base e imprime las cuentas.
+**Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
+
 **Para probar la aplicación en 10 minutos, por perfil:** [docs/GUIA-PRUEBA-MAXIMO.md](docs/GUIA-PRUEBA-MAXIMO.md).
 
 ## Abrir la aplicación desde cero
@@ -56,22 +61,37 @@ usuario.
 y seis ciudades (34 futuros en el catálogo), cada uno con descripción y portada, unos 110 clientes y unas
 1.700 entradas vendidas. Su nombre tiene que terminar en `_Demostracion`, y después de `01` y `02` se
 corre `BaseDatos/semilla-demostracion.sql`. Las portadas son fotos de licencia libre:
-autor, enlace y licencia de cada una en `docs/CREDITOS-IMAGENES.md`. El paso a paso y cómo apuntar la aplicación a ella y
-volver está en `Pruebas/GUION-DEMOSTRACION.md`, «Armar la base de demostración».
+autor, enlace y licencia de cada una en `docs/CREDITOS-IMAGENES.md`.
 
-**Rearmarla de cero en menos de dos minutos** (borra `BddEventAura_Demostracion` y la vuelve a crear;
-no acepta una base que no termine en `_Demostracion`). Con la aplicación cerrada, en la raíz:
+**Para ver la demostración, ejecutá `tools\IniciarDemostracion.ps1`.** Es el único camino. En la raíz del
+repositorio:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1
+powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1
 ```
 
-Es una sola orden: arma la base, carga las portadas y corre `tools/ComprobarDemostracion.sql`, que
-muestra los eventos por categoría y estado y tiene que terminar en «Problemas: ninguno» (si no, sale con
-código 1). Solo borra una base cuyo nombre termine en `_Demostracion`: no toca `BddEventAura_Pruebas`.
-Con otra instancia, agregá `-Servidor '(localdb)\MSSQLLocalDB'`. **Hacelo el mismo día de la
-demostración, no más de diez horas antes:** los dos eventos con el ingreso abierto empiezan media hora
-y hora y media antes de armarla, y el ingreso cierra 12 horas después del inicio.
+Con otra instancia, agregá `-Servidor '<tu instancia>'`. Si no lo indicás, prueba `.\SQLEXPRESS`, la
+instancia del `Visual.exe.config` compilado y `(localdb)\MSSQLLocalDB`, en ese orden. La orden:
+
+1. comprueba que SQL Server responde;
+2. rearma `BddEventAura_Demostracion` con fechas relativas a hoy, carga las portadas y corre la
+   comprobación por SQL, que tiene que decir «Problemas: ninguno»;
+3. compila si hace falta;
+4. copia el ejecutable a `%LOCALAPPDATA%\EventAura\Demostracion` y apunta **solo esa copia** a la base
+   de demostración;
+5. abre la aplicación e imprime las cuentas de prueba y qué mirar con cada una.
+
+Solo borra una base cuyo nombre termine en `_Demostracion`. No toca tu base de trabajo,
+`BddEventAura_Pruebas`, `Visual\bin\Debug` ni los `App.config`. Tarda alrededor de un minuto, más la
+primera compilación. Corrala el mismo día de la demostración: el control de ingreso cierra 12 horas
+después de que empiezan los dos eventos de hoy. Con `-SinRearmar`, abre la misma base sin borrar lo
+que hiciste en ella.
+
+> **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla
+> que imprime la orden.** Si con tu cuenta ves dos eventos y no 34, estás en tu base de trabajo y no en
+> la de demostración. Hoy la ventana no dice a qué base está conectada (T-161).
+
+El detalle de la base está en `Pruebas/GUION-DEMOSTRACION.md`, «Armar la base de demostración».
 
 ### 3. Compilar
 

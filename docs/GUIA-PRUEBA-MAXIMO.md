@@ -1,7 +1,7 @@
 # Guía para probar EventAura (`muestra-3`)
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
-Los pasos 1 a 3 se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
+Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
 **Qué es `muestra-3`:** el commit `b577803`, del 03/12. Batería: **462 de 462** en dos corridas seguidas, desde un clon limpio. El
@@ -21,34 +21,38 @@ git rev-parse --short HEAD      # tiene que decir b577803
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 
-## 2. Compilar
+## 2. Abrir la demostración: una sola orden
+
+**Para ver la demostración, ejecutá `tools\IniciarDemostracion.ps1`.** Es el único camino: no hace falta compilar
+aparte, ni armar la base a mano, ni editar ningún `.config`. En la carpeta del paso 1:
 
 ```powershell
-& 'C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe' SistemaEntradas.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Debug -v:minimal -nologo
+powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor '<tu instancia>'
 ```
 
-También sirve abrir `SistemaEntradas.sln` en Visual Studio y usar **Compilar → Compilar solución**. Con otra edición,
-cambiá `Community` por la tuya. Requisitos y detalles, en el `README.md`.
-
-## 3. Armar la base y apuntar la aplicación
-
-Cambiá `.\SQLEXPRESS` por tu instancia (la de tu PC; la de Máximo está en `Visual/App.config`):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1 -Servidor '.\SQLEXPRESS'
-```
-
-- **Borra y vuelve a crear `BddEventAura_Demostracion`.** No toca `BddEventAura` ni `BddEventAura_Pruebas`.
-- Al final tiene que decir: 2 con el ingreso abierto, 8 entradas `EA-HOY` sin usar, una tabla de eventos por categoría
-  con **TOTAL 42** (40 de cartelera y 2 en revisión), **34 eventos futuros en el catálogo** y **«Problemas: ninguno»**.
+- **`-Servidor`:** la instancia de SQL Server de tu PC. Si no lo ponés, prueba `.\SQLEXPRESS`, la instancia del
+  `Visual.exe.config` compilado y `(localdb)\MSSQLLocalDB`, en ese orden, y usa la primera que responde.
+- **Qué hace:**
+  1. comprueba SQL Server;
+  2. **borra y vuelve a crear `BddEventAura_Demostracion`** con fechas relativas a hoy. No toca `BddEventAura` ni
+     `BddEventAura_Pruebas`;
+  3. compila si hace falta. La primera vez tarda unos minutos porque descarga los paquetes;
+  4. copia el ejecutable a `%LOCALAPPDATA%\EventAura\Demostracion` y apunta **solo esa copia** a la base de
+     demostración. Tu `Visual\bin\Debug` y tu `App.config` quedan como estaban;
+  5. abre la aplicación e imprime la tabla de cuentas.
+- **Qué tiene que decir antes de abrir:** 2 eventos con el ingreso abierto, 8 entradas `EA-HOY` sin usar, una tabla
+  de eventos por categoría con **TOTAL 42** (40 de cartelera y 2 en revisión), **34 eventos futuros en el
+  catálogo** y **«Problemas: ninguno»**. Si encuentra un problema, no abre la aplicación.
 - **Hacelo el mismo día que probás:** el control de ingreso cierra 12 horas después de que empieza el evento.
+- **Para volver a empezar de cero**, cerrá la aplicación y repetí la orden. **Para volver a abrirla sin perder lo
+  que hiciste**, agregá `-SinRearmar`.
+- Si dice que la demostración ya está abierta, cerrala con la X y repetí.
 
-Después abrí `Visual\bin\Debug\Visual.exe.config` con el Bloc de notas y, en `connectionString`, poné tu instancia en
-`Data Source=` y `BddEventAura_Demostracion` en `Initial Catalog=`.
+> **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
+> Si al entrar con tu cuenta ves 2 eventos y no 34, abriste tu base de trabajo y no la de demostración: cerrá esa
+> ventana y usá la orden de arriba. Hoy la ventana no dice a qué base está conectada (T-161).
 
-Abrí **`Visual\bin\Debug\Visual.exe` con doble clic**, nunca desde Visual Studio.
-
-## 4. Cuentas
+## 3. Cuentas
 
 | Perfil | Mail | Contraseña |
 |---|---|---|
@@ -60,9 +64,9 @@ Abrí **`Visual\bin\Debug\Visual.exe` con doble clic**, nunca desde Visual Studi
 Cinco contraseñas mal bloquean la cuenta 15 minutos. Quince minutos sin usar la aplicación cierran la sesión.
 **Tarjeta de prueba:** `Paula Plata`, `4111 1111 1111 1111`, `12/29`, `123`. La terminada en `0000` se rechaza. Nunca una real.
 
-## 5. El recorrido de 10 minutos
+## 4. El recorrido de 10 minutos
 
-La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo con la plantilla del punto 7.
+La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo con la plantilla del punto 6.
 
 ### Cliente (5 minutos): `plata@eventaura.com`
 
@@ -98,7 +102,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 | 9:15 | Registro de auditoría | Buscá la aprobación recién hecha | Está, con el correo y la hora de la PC |
 | 9:40 | Reportes globales | RPT-01, **Generar**, **Exportar PDF** | Gráfico y tabla; el PDF queda en `Documentos\A1.Reportes EVENTAURA` |
 
-## 6. Ya anotado: no hace falta reportarlo
+## 5. Ya anotado: no hace falta reportarlo
 
 | Qué vas a ver | Ticket |
 |---|---|
@@ -115,7 +119,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 **Con escala de Windows al 150 % nadie lo probó todavía.** Si tu PC está al 150 %, decilo en el reporte.
 
-## 7. Plantilla para reportar un problema
+## 6. Plantilla para reportar un problema
 
 Copiá esto, uno por problema. Máximo se los pasa a JC.
 
@@ -136,4 +140,4 @@ Captura: solo la ventana de EventAura (Alt + Impr Pant)
 - **La captura, con Alt + Impr Pant**: copia solo la ventana activa. No mandes el escritorio completo: el repositorio es público.
 - Si la aplicación se cerró sola o mostró «Ocurrió un error inesperado», sumá las últimas líneas de
   `%LOCALAPPDATA%\EventAura\errores.log`. Ese archivo no guarda contraseñas ni códigos.
-- Para empezar de cero, cerrá la aplicación y repetí el paso 3.
+- Para empezar de cero, cerrá la aplicación y repetí la orden del paso 2.

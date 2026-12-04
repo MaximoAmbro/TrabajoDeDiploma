@@ -27,12 +27,12 @@ Guion para recorrer el sistema sin ayuda. Es el documento del operador: dice qu�
     pasos. Como recorrido completo de punta a punta no lo hice: lo hace JC;
   - **144 DPI: sigue pendiente, con JC presente.**
 
-> **La base de la demo, en una línea:** está armada y lista desde el 27/11 como
-> `BddEventAura_Demostracion`, en `.\SQLEXPRESS`. Para usarla, en el `Visual.exe.config` de la copia
-> cambiá `Initial Catalog=BddEventAura;` por `Initial Catalog=BddEventAura_Demostracion;`. Para volver,
-> hacé el cambio inverso. Detalle abajo, en «Apuntar la aplicación a la base».
+> **Para ver la demostración, ejecutá `tools\IniciarDemostracion.ps1`** (sección 1, «Una sola orden»). Arma
+> `BddEventAura_Demostracion` con las fechas de hoy, compila si hace falta, abre una copia del ejecutable
+> apuntada a esa base e imprime las cuentas. **Las cuentas que creaste en otra base no existen en la
+> demostración; usá las cuentas de la tabla.**
 >
-> **La demo se corre desde el ejecutable compilado (`Visual\bin\Debug\Visual.exe`), nunca desde Visual
+> **La demo se corre desde el ejecutable compilado que abre esa orden, nunca desde Visual
 > Studio**, ni con F5 ni con «Iniciar sin depurar». T-38 se cerró como «no reproducible fuera del
 > depurador»: una vez, la aplicación lanzada desde Visual Studio se cerró sola sin dejar rastro.
 - **Secciones 3 a 8:** reescritas y recorridas el 24/11/2026 sobre el ejecutable compilado a las 16:29 (`942b451`), contra la misma base. Cada sección termina con lo verificado y lo que quedó sin verificar. La tabla de la sección 8 dice, fila por fila, qué rechazos se vieron en pantalla.
@@ -44,10 +44,11 @@ Para JC. Cada paso dice con qué cuenta entrar, qué tocar y qué decir. Los pas
 por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, con reloj, no.
 
 **Antes, el mismo día:**
-1. Rearmá `BddEventAura_Demostracion` con `tools\RearmarDemostracion.ps1` («Armar la base de demostración», abajo). Tiene que ser
-   **el mismo día**: los dos eventos con el ingreso abierto empiezan media hora y hora y media
-   después de armarla, y el ingreso cierra 12 horas después del inicio.
-2. Abrí `Visual\bin\Debug\Visual.exe` con doble clic, **no desde Visual Studio** (T-38).
+1. Ejecutá `tools\IniciarDemostracion.ps1` (sección 1, «Una sola orden»): rearma la base y abre la
+   aplicación. Tiene que ser **el mismo día**: los dos eventos con el ingreso abierto empiezan media hora
+   y hora y media antes de armarla, y el ingreso cierra 12 horas después del inicio.
+2. No abras `Visual\bin\Debug\Visual.exe` con doble clic ni desde Visual Studio (T-38): esa copia apunta a
+   tu base de trabajo y no a la de demostración. Con tu cuenta verías 2 eventos y no 34.
 
 **Tres cosas de `muestra-1` que conviene saber antes de empezar:**
 - **Cada vista web tarda unos 2 segundos.** Mientras tanto se ve una versión vieja de la pantalla y, en
@@ -80,6 +81,43 @@ por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, co
 
 ## 1. Preparar y abrir
 
+### Una sola orden
+
+**Para ver la demostración, ejecutá `tools\IniciarDemostracion.ps1`.** En PowerShell, en la raíz del repositorio:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1
+```
+
+En otra PC, agregá `-Servidor '<instancia>'`. Sin `-Servidor`, prueba `.\SQLEXPRESS`, la instancia del
+`Visual.exe.config` compilado y `(localdb)\MSSQLLocalDB`, en ese orden. La orden:
+
+1. comprueba que SQL Server responde;
+2. rearma `BddEventAura_Demostracion` con las fechas de hoy y corre la comprobación por SQL («Armar la base
+   de demostración», abajo). Si la comprobación encuentra un problema, se detiene sin abrir nada;
+3. compila si el ejecutable no existe o es más viejo que el código. Con `-Compilar`, compila siempre;
+4. copia `Visual\bin\Debug` a `%LOCALAPPDATA%\EventAura\Demostracion` y apunta **solo esa copia** a la base de
+   demostración. La aplicación lee la conexión de `Visual.exe.config` y no de una variable de entorno, así que
+   la copia es lo que deja intactos `Visual\bin\Debug`, los `App.config` y tu base de trabajo;
+5. abre la copia e imprime las cuentas, qué mirar con cada una y los códigos del control de ingreso de hoy.
+
+- **Con `-SinRearmar`**, abre la misma base sin borrar lo que se hizo en ella. Avisa si tiene más de diez horas.
+- **Si la demostración ya está abierta**, la orden se detiene y lo dice: cerrala y repetí.
+- **Probado el 03/12 sin abrir la aplicación** (`-SinAbrir`), sobre un clon limpio:
+  - la base quedó rearmada con «Problemas: ninguno»;
+  - compiló, y la copia quedó apuntada a `.\SQLEXPRESS` y `BddEventAura_Demostracion`;
+  - imprimió la tabla de cuentas;
+  - con una instancia inexistente se detiene con «No se pudo conectar con SQL Server…»;
+  - con una base que no termina en `_Demostracion` se detiene sin tocar nada.
+
+  **La apertura en pantalla se verifica en la Fase 2 de `muestra-4`.**
+
+> **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.** La
+> ventana todavía no dice a qué base está conectada (T-161). La señal más rápida es el catálogo: en la
+> demostración tiene 34 eventos.
+
+Lo que sigue explica qué hace la orden por dentro. Hace falta solo si la orden falla o para armar la base a mano.
+
 ### Compilar
 
 En PowerShell, desde `D:\proyectos\TrabajoDeDiploma`:
@@ -93,8 +131,8 @@ El programa queda en `Visual\bin\Debug`. Para llevarlo a otra PC, copiá esa car
 
 ### Armar la base de demostración
 
-> **Una sola orden, el mismo día de la demostración** (unos segundos; borra la base y la vuelve a crear):
-> con la aplicación cerrada, en la raíz del repositorio,
+> `tools\IniciarDemostracion.ps1` llama a `tools\RearmarDemostracion.ps1`, que también se puede correr solo.
+> Tarda unos segundos, borra la base y la vuelve a crear, pero no compila ni abre la aplicación:
 >
 > ```powershell
 > powershell -ExecutionPolicy Bypass -File tools\RearmarDemostracion.ps1
@@ -155,7 +193,7 @@ La cadena de conexión está en `Visual.exe.config`, junto al ejecutable. En la 
 
 No edites `Visual/App.config` ni `Pruebas/App.config` del repositorio: guardan la configuración de cada máquina y no se publican.
 
-**Ir a la base de demostración y volver, en una línea:** en el `Visual.exe.config` de la copia, cambiá `Initial Catalog=BddEventAura;` por `Initial Catalog=BddEventAura_Demostracion;`, guardá y abrí `Visual.exe`; para volver, poné de nuevo `BddEventAura`, guardá y volvé a abrir. La aplicación lee la cadena solo al arrancar, así que el cambio vale desde la próxima vez que la abrís.
+**Ir a la base de demostración y volver:** no hace falta editar nada. `tools\IniciarDemostracion.ps1` abre su propia copia, apuntada a la demostración, y `Visual\bin\Debug\Visual.exe` sigue apuntando a tu base de trabajo.
 
 ### Abrir
 
