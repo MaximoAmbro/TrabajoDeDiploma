@@ -1858,7 +1858,13 @@ namespace Pruebas
                         "El pie de acciones debe verse sin desplazamiento horizontal.");
 
                     ClicWebReal(web, "#habilitada");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#habilitada').checked") == "false", "El clic debe desactivar la preventa.");
+                    Assert.AreEqual("true", Ejecutar(web, "(() => { const b=document.querySelector('#preventa button'); b.scrollIntoView({block:'nearest'}); " +
+                        "const r=b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)); })()"),
+                        "El pie de acciones no debe tapar Guardar preventa.");
                     ClicWebReal(web, "#preventa button");
+                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id) == 1,
+                        "El clic en Guardar preventa debe persistir el cambio.");
                     Esperar(() => Ejecutar(web, "document.querySelector('#aviso-publicacion:not(.oculto)')?.innerText.includes('sin preventa')") == "true",
                         "Guardar preventa debe mostrar el aviso de confirmación sin salir de la vista web.");
                     Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id));
