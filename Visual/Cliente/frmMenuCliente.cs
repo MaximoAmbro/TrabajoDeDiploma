@@ -188,19 +188,26 @@ namespace Visual
             if (pagina is Componentes.HostFormularioCliente host)
             {
                 host.Activar();
-                label1.Text = TituloDeNavegacion(host.Pantalla);
+                ActualizarTitulo(host.Pantalla);
             }
-            else label1.Text = "Mi cuenta";
+            else Text = label1.Text = "Mi cuenta";
             ActualizarActivo(pagina);
             MarcarEstadoAtras();
+        }
+
+        internal void ActualizarTitulo(Form pantalla)
+        {
+            if (!(paginaActual is Componentes.HostFormularioCliente host) || host.Pantalla != pantalla) return;
+            label1.Text = TituloDeNavegacion(pantalla);
+            Text = pantalla is frmEventosCliente catalogo ? catalogo.TituloActual
+                : pantalla is FrmCompraCliente ? "Armar paquete" : label1.Text;
         }
 
         private static string TituloDeNavegacion(Form pantalla)
         {
             if (pantalla is frmPago) return "Pago";
             if (pantalla is frmConfirmacion) return "Compra confirmada";
-            if (pantalla is frmEventosCliente || pantalla is FrmCompraCliente)
-                return "Eventos disponibles";
+            if (pantalla is frmEventosCliente || pantalla is FrmCompraCliente) return "Eventos disponibles";
             if (pantalla is frmHistorialCliente) return "Mis entradas";
             if (pantalla is frmSuscripcion) return "Mi suscripción";
             if (pantalla is frmCambiarContraseña) return "Cambiar contraseña";

@@ -23,6 +23,7 @@ namespace Visual
         private int altoBusqueda;
         private readonly Dictionary<int, Local> locales = new Dictionary<int, Local>();
         private bool fichaAbierta;
+        internal string TituloActual => fichaAbierta ? "Ficha del evento" : "Eventos disponibles";
         private readonly Web.PanelWeb catalogoWeb = new Web.PanelWeb { Name = "catalogoWeb", EnfocarAlPreparar = false, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoCatalogoWeb", Dock = DockStyle.Top, Visible = false };
         private bool distribuyendoTarjetas;
@@ -182,6 +183,8 @@ namespace Visual
 
         private void ActualizarVistaWeb()
         {
+            Text = TituloActual;
+            NavegacionCliente.ActualizarTitulo(this);
             label2.Text = "Eventos disponibles";
             label2.Visible = !NavegacionCliente.Activa;
             bool mostrarTarjetas = !vistaTabla && !fichaAbierta;

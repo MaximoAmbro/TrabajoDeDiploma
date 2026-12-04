@@ -29,6 +29,11 @@ namespace Visual
             return true;
         }
 
+        internal static void ActualizarTitulo(Form pantalla)
+        {
+            if (Activa) contenedor.ActualizarTitulo(pantalla);
+        }
+
         public static bool Volver()
         {
             if (!Activa) return false;

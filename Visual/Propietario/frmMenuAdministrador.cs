@@ -95,6 +95,7 @@ namespace Visual
             GestorSesion.Instance.RequerirAdministrador();
             if (reportes != null) { reportes.Focus(); return; }
             string tituloInicio = titulo.Text;
+            string tituloVentana = Text;
             reportes = new frmReportes { IDUsuario = IDUsuario, NombreUsuario = NombreUsuario,
                 TopLevel = false, FormBorderStyle = FormBorderStyle.None, MinimumSize = Size.Empty };
             reportes.FormClosed += (s, args) =>
@@ -102,13 +103,14 @@ namespace Visual
                 reportes = null;
                 if (Disposing || IsDisposed) return;
                 titulo.Text = tituloInicio;
+                Text = tituloVentana;
                 btnReportesGlobales.MarcarOpcionActual(false);
                 inicio.MarcarOpcionActual(true);
                 panel.Show();
                 inicio.Focus();
             };
             Controls.Add(reportes);
-            titulo.Text = btnReportesGlobales.Text;
+            Text = titulo.Text = btnReportesGlobales.Text;
             inicio.MarcarOpcionActual(false);
             btnReportesGlobales.MarcarOpcionActual(true);
             panel.Hide();

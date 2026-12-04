@@ -758,6 +758,45 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-457 - RF-03, RF-07: la barra de título indica la vista activa del shell.
+        [TestMethod("CP-457: La barra de título del cliente sigue la navegación")]
+        public void CP457_TituloNativoDeLaPantallaActiva()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(2000m, 20);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    ActivarVentana(menu);
+                    foreach (var destino in new[] {
+                        new { Boton = "btnEventos", Titulo = "Eventos disponibles" },
+                        new { Boton = "btnHistorial", Titulo = "Mis entradas" },
+                        new { Boton = "btnSuscripcion", Titulo = "Mi suscripción" },
+                        new { Boton = "btnCambiarContrasena", Titulo = "Cambiar contraseña" },
+                        new { Boton = "btnInicio", Titulo = "Mi cuenta" }
+                    })
+                    {
+                        PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, destino.Boton));
+                        Esperar(() => menu.Text == destino.Titulo, "La barra debe indicar " + destino.Titulo + ".");
+                    }
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, "btnEventos"));
+                    Visual.Web.PanelWeb web = null;
+                    Esperar(() => (web = Descendientes(menu).OfType<Visual.Web.PanelWeb>()
+                        .FirstOrDefault(p => p.Name == "catalogoWeb" && p.Visible && p.Preparado)) != null, "Debe abrir el catálogo.");
+                    ClicWebReal(web, $"[data-evento=\"{evento.Id}\"] .accion");
+                    Visual.Web.PanelWeb ficha = null;
+                    Esperar(() => (ficha = Descendientes(menu).OfType<Visual.Web.PanelWeb>()
+                        .FirstOrDefault(p => p.Name == "fichaEventoWeb" && p.Visible && p.Preparado)) != null
+                        && menu.Text == "Ficha del evento", "La ficha debe tener su propio título.");
+                    ClicWebReal(ficha, ".acciones .boton-primario");
+                    Esperar(() => menu.Text == "Armar paquete", "El armador debe tener su propio título.");
+                }
+            });
+        }
+
         // CP-456 - RF-04, RF-11: portadas reales o un icono, incluso antes de elegir archivo.
         [TestMethod("CP-456: Las portadas muestran la foto de SQL o el icono de la categoría")]
         public void CP456_PortadasSinIniciales()
