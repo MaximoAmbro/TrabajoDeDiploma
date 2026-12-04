@@ -543,13 +543,19 @@ namespace Pruebas
             ClicReal(panel.PointToScreen(new Point((int)(partes[0] * escala), (int)(partes[1] * escala))));
         }
 
-        private static void ClicReal(Point punto)
+        private static void ClicReal(Point punto, IntPtr dialogoArchivo = default)
         {
-            ExigirVentanaEventAura();
+            void ExigirPrimerPlano()
+            {
+                if (dialogoArchivo == IntPtr.Zero) ExigirVentanaEventAura();
+                else Assert.AreEqual(dialogoArchivo, GetForegroundWindow(), "El selector de EventAura debe seguir al frente.");
+            }
+
+            ExigirPrimerPlano();
             Assert.AreEqual(GetForegroundWindow(), GetAncestor(WindowFromPoint(punto), 2u),
                 "El punto del clic debe pertenecer a la ventana en primer plano.");
             Assert.IsTrue(SetCursorPos(punto.X, punto.Y));
-            ExigirVentanaEventAura();
+            ExigirPrimerPlano();
             int size = IntPtr.Size == 8 ? 40 : 28;
             int union = IntPtr.Size == 8 ? 8 : 4;
             IntPtr entradas = Marshal.AllocHGlobal(size * 2);
@@ -558,7 +564,7 @@ namespace Pruebas
                 Marshal.Copy(new byte[size * 2], 0, entradas, size * 2);
                 Marshal.WriteInt32(entradas, union + 12, 2); // MOUSEEVENTF_LEFTDOWN
                 Marshal.WriteInt32(entradas, size + union + 12, 4); // MOUSEEVENTF_LEFTUP
-                ExigirVentanaEventAura();
+                ExigirPrimerPlano();
                 Assert.AreEqual(GetForegroundWindow(), GetAncestor(WindowFromPoint(punto), 2u));
                 Assert.AreEqual(2u, SendInput(2, entradas, size));
             }
@@ -1774,10 +1780,33 @@ namespace Pruebas
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern int GetWindowText(IntPtr ventana, System.Text.StringBuilder texto, int capacidad);
 
+        private delegate bool EnumerarControlNativo(IntPtr ventana, IntPtr datos);
+        [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr ventana, EnumerarControlNativo callback, IntPtr datos);
+        [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr ventana);
+        [DllImport("user32.dll")] private static extern IntPtr GetFocus();
+
+        private static IntPtr CampoNombreArchivo(IntPtr dialogo)
+        {
+            GetWindowRect(dialogo, out Rectangle marco);
+            int mitad = marco.Y + (marco.Height - marco.Y) / 2;
+            var candidatos = new List<IntPtr>();
+            EnumChildWindows(dialogo, (ventana, _) =>
+            {
+                var clase = new System.Text.StringBuilder(32);
+                GetClassName(ventana, clase, clase.Capacity);
+                if (clase.ToString() == "Edit" && IsWindowVisible(ventana) &&
+                    GetWindowRect(ventana, out Rectangle limites) && limites.Y > mitad && limites.Width - limites.X > 100)
+                    candidatos.Add(ventana);
+                return true;
+            }, IntPtr.Zero);
+            return candidatos.Count == 1 ? candidatos[0] : IntPtr.Zero;
+        }
+
         private static void AdjuntarImagenReal(Form solicitud, Visual.Web.PanelWeb web, string ruta)
         {
             IntPtr propietaria = solicitud.Handle;
             Exception error = null;
+            bool rutaEscrita = false;
             bool enviado = false;
             Stopwatch reloj = Stopwatch.StartNew();
             using (var timer = new System.Windows.Forms.Timer { Interval = 50 })
@@ -1790,20 +1819,41 @@ namespace Pruebas
                         GetWindowText(modal, titulo, titulo.Capacity) == 0 || titulo.ToString() != "Elegí la documentación") return;
                     try
                     {
-                        if (!enviado)
+                        if (reloj.ElapsedMilliseconds > 8000)
+                            throw new AssertFailedException(enviado ? "El selector no aceptó la ruta de prueba." :
+                                "El selector no dejó listo el campo Nombre de archivo.");
+                        if (enviado) return;
+
+                        IntPtr campo = CampoNombreArchivo(modal);
+                        if (campo == IntPtr.Zero) return;
+                        if (GetFocus() != campo)
                         {
-                            enviado = true;
+                            Assert.IsTrue(GetWindowRect(campo, out Rectangle bordes));
+                            ClicReal(new Point((bordes.X + bordes.Width) / 2, (bordes.Y + bordes.Height) / 2), modal);
+                            return;
+                        }
+
+                        if (!rutaEscrita)
+                        {
+                            EnviarTeclaReal(0x24, dialogoArchivo: modal);
+                            EnviarTeclaReal(0x23, shift: true, dialogoArchivo: modal);
                             foreach (char c in ruta) EnviarTeclaReal((short)c, unicode: true, dialogoArchivo: modal);
-                            EnviarTeclaReal(0x0D, dialogoArchivo: modal);
+                            rutaEscrita = true;
+                            return;
                         }
-                        else if (reloj.ElapsedMilliseconds > 8000)
-                        {
-                            timer.Stop();
-                            EnviarTeclaReal(0x1B, dialogoArchivo: modal);
-                            error = new AssertFailedException("El selector de archivos no aceptó la ruta de prueba.");
-                        }
+
+                        var contenidoArchivo = new System.Text.StringBuilder(ruta.Length + 2);
+                        GetWindowText(campo, contenidoArchivo, contenidoArchivo.Capacity);
+                        if (contenidoArchivo.ToString() != ruta) return;
+                        EnviarTeclaReal(0x0D, dialogoArchivo: modal);
+                        enviado = true;
                     }
-                    catch (Exception ex) { timer.Stop(); error = ex; }
+                    catch (Exception ex)
+                    {
+                        timer.Stop();
+                        error = ex;
+                        PostMessage(modal, 0x0010, IntPtr.Zero, IntPtr.Zero); // WM_CLOSE del selector propio.
+                    }
                 };
                 timer.Start();
                 ClicWebReal(web, "#adjuntar");
