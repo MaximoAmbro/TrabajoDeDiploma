@@ -14,8 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **03/12/2026, 01:15**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
-archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
+Última actualización: **04/12/2026, 16:40**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
 
@@ -23,10 +22,10 @@ archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKET
 
 | | |
 |---|---|
-| **Codex** | Tanda de contenido de `muestra-4` cerrada en `deab854` (03/12, 18:17): portadas, filtros, mapa, RN-55 y T-149 a T-152. **Siguiente, en este orden: T-157, T-158 y T-159 (P1, la batería no pasa), T-153 y T-154 (P2).** Después: T-160 (repetir las intermitentes con el escritorio libre), T-155, T-156 y lo que quedó en `TestResults/*.patch` (relacionados de CP-450) |
-| **Claude Code** | Fase 2 de `muestra-4`, 03/12 (`docs/verificaciones/verificacion-db7904a/LEEME.md`). En pantalla, sobre `db7904a`: catálogo, filtros, orden, mapa, tope de 6, T-146, T-147 y T-149 bien; abrió T-153 a T-156. Batería sobre `db7904a` y `deab854`: **ninguna corrida al 100 %** (487/490 la mejor), con 3 fallas fijas, T-157 a T-159. **No creó el tag ni hizo push.** Corrigió la semilla: ahora siempre hay eventos «este fin de semana» |
-| **JC** | Pasarle a Codex T-157 a T-159 (P1) y T-153 y T-154 (P2). Decidir T-156 y, en T-157, si se puede ajustar la preparación de CP-104. Cuando Codex termine, pedir la verificación final y el tag. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | Último tag: **`muestra-3` = `b577803`**. `muestra-4` **bloqueado** por T-153, T-154 y T-157 a T-159. Contenido listo: **06/12**. Duro: **07/12**. Entrega: **10/12** |
+| **Codex** | Tanda de estabilización cerrada en `7c51812` (04/12): T-153 a T-161 y relacionados de CP-450. **Siguiente, en este orden:** T-162, T-165 y T-163 (P2); T-164 cuando decida JC; después los P3 T-166 a T-173 (`docs/AUDITORIA-RECORRIDO-2026-12-04.md`) |
+| **Claude Code** | Fase 2 de `muestra-4` sobre `7c51812` (`docs/verificaciones/verificacion-7c51812/LEEME.md`). Verificados en pantalla T-153 a T-156, T-161 y los nombres. Dos baterías seguidas: **500/500 y 500/500**. Abrió T-162 (P2): T-159 está cerrado a medias. **Sin tag ni push, por decisión de JC.** Recorrido exploratorio hecho: T-163 a T-173. Agregó `tools/IniciarDemostracion.ps1` |
+| **JC** | Pasarle a Codex T-162, T-165 y T-163. Decidir T-164 (perfil único y entradas pagadas). Cuando Codex termine, pedir la verificación de esos tickets, las dos corridas, el tag y el push. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | Último tag: **`muestra-3` = `b577803`**. `muestra-4` **bloqueado** por T-162 (P2) y los P2 del recorrido. Contenido listo: **06/12**. Duro: **07/12**, con `main` adelantado al tag final. Entrega: **10/12** |
 | **Ramas** | `JC`: lo posterior a `b577803` está **sin publicar**. Último tag publicado, `muestra-3` |
 
 ---
