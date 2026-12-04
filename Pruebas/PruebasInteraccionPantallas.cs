@@ -1839,12 +1839,15 @@ namespace Pruebas
                             try
                             {
                                 var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(solicitud, "solicitudOrganizadorWeb");
-                                Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == solicitud.Handle, "No cargó la solicitud web.");
+                                Esperar(() => web.Visible && web.Preparado, "No cargó la solicitud web.");
+                                ActivarVentana(solicitud);
+                                Esperar(() => GetForegroundWindow() == solicitud.Handle, "La solicitud modal debe tomar el primer plano.");
                                 Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"responsable\"", "Responsable debe recibir el foco inicial.");
                                 EnviarTeclaReal(0x09);
                                 Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"cuit\"", "Tab debe llegar al CUIT.");
                                 EnviarTeclaReal(0x09, shift: true);
                                 Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"responsable\"", "Shift+Tab debe volver a Responsable.");
+                                CapturarSiSeSolicito(solicitud, "solicitud-organizador");
                                 if (!enviar)
                                 {
                                     EnviarTeclaReal(0x1B);
