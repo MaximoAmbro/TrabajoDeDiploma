@@ -416,11 +416,13 @@ namespace Pruebas
             SendKeys.SendWait(tecla);
         }
 
-        internal static void EnviarTeclaReal(short tecla, bool unicode = false, bool shift = false, IntPtr dialogoArchivo = default)
+        internal static void EnviarTeclaReal(short tecla, bool unicode = false, bool shift = false, IntPtr dialogoArchivo = default, bool control = false)
         {
             int size = IntPtr.Size == 8 ? 40 : 28;
             int union = IntPtr.Size == 8 ? 8 : 4;
-            int cantidad = shift ? 4 : 2;
+            bool modificada = shift || control;
+            short modificadora = control ? (short)0x11 : (short)0x10;
+            int cantidad = modificada ? 4 : 2;
             IntPtr entrada = Marshal.AllocHGlobal(size * cantidad);
             try
             {
@@ -432,10 +434,10 @@ namespace Pruebas
                     Marshal.WriteInt16(entrada, offset + union + (texto ? 2 : 0), codigo);
                     Marshal.WriteInt32(entrada, offset + union + 4, (texto ? 4 : 0) | (soltar ? 2 : 0));
                 }
-                if (shift) Tecla(0, 0x10, false, false);
-                Tecla(shift ? 1 : 0, tecla, false, unicode);
-                Tecla(shift ? 2 : 1, tecla, true, unicode);
-                if (shift) Tecla(3, 0x10, true, false);
+                if (modificada) Tecla(0, modificadora, false, false);
+                Tecla(modificada ? 1 : 0, tecla, false, unicode);
+                Tecla(modificada ? 2 : 1, tecla, true, unicode);
+                if (modificada) Tecla(3, modificadora, true, false);
                 if (dialogoArchivo == IntPtr.Zero) ExigirVentanaEventAura();
                 else Assert.AreEqual(dialogoArchivo, GetForegroundWindow(), "El selector de EventAura debe conservar el primer plano.");
                 Assert.AreEqual((uint)cantidad, SendInput((uint)cantidad, entrada, size));
@@ -1851,7 +1853,9 @@ namespace Pruebas
         {
             IntPtr propietaria = solicitud.Handle;
             Exception error = null;
-            bool rutaEscrita = false;
+            int intentos = 0;
+            int caracteresLeidos = 0;
+            long siguienteIntento = 0;
             bool enviado = false;
             Stopwatch reloj = Stopwatch.StartNew();
             using (var timer = new System.Windows.Forms.Timer { Interval = 50 })
@@ -1864,9 +1868,9 @@ namespace Pruebas
                         GetWindowText(modal, titulo, titulo.Capacity) == 0 || titulo.ToString() != "Elegí la documentación") return;
                     try
                     {
-                        if (reloj.ElapsedMilliseconds > 8000)
+                        if (reloj.ElapsedMilliseconds > 15000)
                             throw new AssertFailedException(enviado ? "El selector no aceptó la ruta de prueba." :
-                                "El selector no dejó listo el campo Nombre de archivo.");
+                                $"Nombre de archivo no recibió la ruta completa ({caracteresLeidos}/{ruta.Length} caracteres, {intentos} intentos).");
                         if (enviado) return;
 
                         IntPtr campo = CampoNombreArchivo(modal);
@@ -1878,20 +1882,22 @@ namespace Pruebas
                             return;
                         }
 
-                        if (!rutaEscrita)
+                        var contenidoArchivo = new System.Text.StringBuilder(ruta.Length + 2);
+                        caracteresLeidos = GetWindowText(campo, contenidoArchivo, contenidoArchivo.Capacity);
+                        if (contenidoArchivo.ToString() == ruta)
                         {
-                            EnviarTeclaReal(0x24, dialogoArchivo: modal);
-                            EnviarTeclaReal(0x23, shift: true, dialogoArchivo: modal);
-                            foreach (char c in ruta) EnviarTeclaReal((short)c, unicode: true, dialogoArchivo: modal);
-                            rutaEscrita = true;
+                            EnviarTeclaReal(0x0D, dialogoArchivo: modal);
+                            enviado = true;
                             return;
                         }
 
-                        var contenidoArchivo = new System.Text.StringBuilder(ruta.Length + 2);
-                        GetWindowText(campo, contenidoArchivo, contenidoArchivo.Capacity);
-                        if (contenidoArchivo.ToString() != ruta) return;
-                        EnviarTeclaReal(0x0D, dialogoArchivo: modal);
-                        enviado = true;
+                        // El selector puede cambiar el foco mientras carga Explorer. Solo confirmamos
+                        // la ruta completa, reintentando la escritura si el control no la recibió.
+                        if (intentos == 3 || reloj.ElapsedMilliseconds < siguienteIntento) return;
+                        EnviarTeclaReal(0x41, dialogoArchivo: modal, control: true);
+                        foreach (char c in ruta) EnviarTeclaReal((short)c, unicode: true, dialogoArchivo: modal);
+                        intentos++;
+                        siguienteIntento = reloj.ElapsedMilliseconds + 300;
                     }
                     catch (Exception ex)
                     {
