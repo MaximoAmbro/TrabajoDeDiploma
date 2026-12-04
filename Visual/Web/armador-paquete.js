@@ -57,8 +57,7 @@
         $("#evento-nombre").textContent = e.nombre;
         $("#evento-categoria").textContent = e.categoria + " · " + e.lugar;
         $("#evento-detalle").textContent = e.fecha + " · " + e.direccion;
-        $("#evento-inicial").textContent = Array.from(e.nombre)[0];
-        $("#evento-portada").style.background = "linear-gradient(135deg, var(--portada-" + e.colorIndice + "), var(--portada-" + ((e.colorIndice + 2) % 6) + "))";
+        Portadas.pintar($("#evento-portada"), e.categoria, e.imagen, e.colorIndice);
     }
 
     const icono = { menos: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',

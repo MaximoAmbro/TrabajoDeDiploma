@@ -12,6 +12,7 @@ function dibujar(m) {
   if (m.imagen) portada.style.backgroundImage = `linear-gradient(180deg,transparent 38%,rgba(12,10,18,.78)),url(data:image/jpeg;base64,${m.imagen})`;
   const categoria = crear("span", "categoria", m.categoria || "Evento");
   const titulo = crear("h1", "n1", m.nombre || "Evento");
+  if (!m.imagen) portada.append(Portadas.icono(m.categoria));
   portada.append(categoria, titulo);
 
   const datos = crear("section", "datos");

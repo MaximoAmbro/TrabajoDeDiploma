@@ -1,9 +1,5 @@
 "use strict";
-// El muro de portadas del panel oscuro (PRINCIPIOS-DISENO.md §7). Replica Visual/Componentes/PortadaEvento.cs:
-// degradado a 45° de PaletaPortadas[i] a PaletaPortadas[(i + 2) % 6], la inicial al 28 % abajo a la izquierda
-// (la cápsula blanca de la categoría se omite: atenuada, es lo más claro de la portada y compite con el
-// texto del panel). El índice i es ColorDelNombre: SHA-256(nombre)[0] % 6, calculado de
-// antemano para los eventos de la semilla de demostración (no hace falta criptografía en la página).
+// Portadas decorativas de los eventos de demostración.
 (function () {
     const eventos = [
         ["Brisa Norte en Rosario", "Concierto", 1], ["Clásico Rosarino", "Deportivo", 4], ["Noche de Teatro Independiente", "Teatro", 3],
@@ -21,11 +17,8 @@
             const [nombre, categoria, i] = eventos[(n * 7) % eventos.length];
             const portada = document.createElement("div");
             portada.className = "portada";
-            portada.style.background = "linear-gradient(135deg, var(--portada-" + i + "), var(--portada-" + ((i + 2) % 6) + "))";
-            const inicial = document.createElement("span");
-            inicial.className = "inicial";
-            inicial.textContent = Array.from(nombre)[0];
-            portada.append(inicial);
+            portada.dataset.evento = nombre;
+            Portadas.pintar(portada, categoria, null, i);
             muro.append(portada);
         }
         muro.setAttribute("aria-hidden", "true");

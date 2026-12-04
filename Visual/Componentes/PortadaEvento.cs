@@ -1,7 +1,6 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
@@ -13,13 +12,11 @@ namespace Visual.Componentes
         private string nombre=string.Empty,categoria=string.Empty;
         private Bitmap imagen;
         private byte[] imagenDiferida;
-        private bool usarCategoria;
         public PortadaEvento(){SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer,true);}
         public bool TieneImagen { get { return imagen != null; } }
         public void Cargar(string titulo,string tipo){Cargar(titulo,tipo,null);}
         public void Cargar(string titulo,string tipo,byte[] datos)
         {
-            usarCategoria = false;
             imagenDiferida = null;
             nombre=titulo??string.Empty;categoria=tipo??string.Empty;AccessibleName=nombre;
             Bitmap nueva=null;
@@ -34,7 +31,6 @@ namespace Visual.Componentes
         internal void CargarCatalogo(string titulo, string tipo, byte[] datos)
         {
             Cargar(titulo, tipo, null);
-            usarCategoria = true;
             imagenDiferida = datos;
         }
 
@@ -75,7 +71,7 @@ namespace Visual.Componentes
             }
             if(imagen==null)
             {
-                int indice=usarCategoria ? ColorDeCategoria(categoria) : ColorDelNombre(nombre);
+                int indice=ColorDeCategoria(categoria);
                 using(var fondo=new LinearGradientBrush(ClientRectangle,Tema.PaletaPortadas[indice],
                     Tema.PaletaPortadas[(indice+2)%Tema.PaletaPortadas.Length],45f)) e.Graphics.FillRectangle(fondo,ClientRectangle);
             }
@@ -87,15 +83,13 @@ namespace Visual.Componentes
                 e.Graphics.DrawImage(imagen,new RectangleF((Width-anchoImagen)/2f,(Height-altoImagen)/2f,anchoImagen,altoImagen));
             }
             e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
-            if (imagen == null && usarCategoria)
+            if (imagen == null)
             {
                 string icono = categoria == "Deportivo" ? "\uE91B" : categoria == "Teatro" ? "\uE8FE"
                     : categoria == "Cultural" ? "\uE8D2" : "\uE8D6";
                 TextRenderer.DrawText(e.Graphics, icono, Tema.IconosInterfaz, ClientRectangle, Color.White,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             }
-            if(imagen==null && !usarCategoria && nombre.Length>0) using(var fuente=Tema.FuenteInicialPortada(Height)) using(var pincel=new SolidBrush(Tema.MarcaAguaPortada))
-                e.Graphics.DrawString(StringInfo.GetNextTextElement(nombre),fuente,pincel,new PointF(12,Height-fuente.Height));
             int margen=Math.Max(8,Font.Height/2);
             int ancho=Math.Min(Width-margen*2,TextRenderer.MeasureText(e.Graphics,categoria,Tema.Ayuda).Width+margen*2);
             var caja=new Rectangle(Width-ancho-margen,margen,ancho,Tema.Ayuda.Height+margen*2);

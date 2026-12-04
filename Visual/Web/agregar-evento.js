@@ -5,14 +5,15 @@ const nombre = $("nombre");
 const fin = $("fin-preventa");
 const categoria = $("categoria");
 const habilitar = $("habilitar");
-function portada() { $("inicial").textContent = Array.from(nombre.value.trim())[0]?.toLocaleUpperCase("es") || "E"; }
+let imagenPortada;
+function portada() { Portadas.pintar(document.querySelector(".portada-previa"), categoria.value, imagenPortada); }
 function limpiar(campo) {
   $(campo).removeAttribute("aria-invalid");
   $("estado-" + campo).textContent = "";
 }
 for (const campo of ["nombre", "categoria", "fecha", "fin-preventa"])
   $(campo).addEventListener("input", () => limpiar(campo));
-nombre.addEventListener("input", portada);
+categoria.addEventListener("change", portada);
 habilitar.addEventListener("change", () => {
   fin.disabled = !habilitar.checked;
   if (fin.disabled) limpiar(fin.id);
@@ -32,8 +33,8 @@ window.eventAuraDibujar = datos => {
     portada();
   }
   if (datos.portada) {
-    $("imagen").src = "data:image/jpeg;base64," + datos.portada;
-    $("imagen").classList.remove("oculto");
+    imagenPortada = datos.portada;
+    portada();
   }
   if (datos.error) {
     const campo = $(datos.campo);

@@ -758,6 +758,52 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-456 - RF-04, RF-11: portadas reales o un icono, incluso antes de elegir archivo.
+        [TestMethod("CP-456: Las portadas muestran la foto de SQL o el icono de la categoría")]
+        public void CP456_PortadasSinIniciales()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoPublicadoPara(organizador, 2000m, 20);
+                using (var alta = new Visual.Propietario.frmAgregarEvento { IDlocal = evento.IdLocal, IDUsuario = organizador.Id })
+                {
+                    InterfazGrupoA.Mostrar(alta);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir el alta.");
+                    ActivarVentana(alta);
+                    ElegirCategoriaReal(web, "categoria", "Teatro");
+                    CapturarSiSeSolicito(alta, "t154-agregar-evento");
+                    Assert.AreEqual("true", Ejecutar(web, "!!document.querySelector('.portada-previa svg') && !document.querySelector('.portada-previa').textContent.trim()"));
+                }
+
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                string foto = Directory.GetFiles(Path.Combine(BaseDePrueba.RaizDelRepositorio(), "BaseDatos", "portadas"), "*.jpg")
+                    .OrderBy(archivo => archivo, StringComparer.Ordinal).First();
+                byte[] datos = File.ReadAllBytes(foto);
+                foreach (bool conFoto in new[] { false, true })
+                {
+                    if (conFoto)
+                        Fake.Ejecutar("UPDATE Eventos SET ImagenPortada=@Imagen WHERE ID=@Id", "@Imagen", datos, "@Id", evento.Id);
+                    Assert.AreEqual(conFoto ? datos.Length : 0, Fake.Escalar<int>("SELECT COALESCE(DATALENGTH(ImagenPortada),0) FROM Eventos WHERE ID=@Id", "@Id", evento.Id));
+                    Fake.ComoCliente(cliente);
+                    using (var compra = new Visual.FrmCompraCliente { IDEvento = evento.Id, IDUsuario = cliente.Id })
+                    {
+                        InterfazGrupoA.Mostrar(compra);
+                        var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(compra, "resumenCompraWeb");
+                        Esperar(() => web.Visible && web.Preparado, "Debe abrir el armador.");
+                        CapturarSiSeSolicito(compra, conFoto ? "t154-armador-foto" : "t154-armador-icono");
+                        Assert.AreEqual("true", Ejecutar(web, "!!document.querySelector('#evento-portada svg') && !document.querySelector('#evento-portada').textContent.trim()"));
+                        if (conFoto)
+                            Esperar(() => Ejecutar(web, "document.querySelector('#evento-portada img')?.naturalWidth>0") == "true",
+                                "Debe decodificar la foto guardada.");
+                        VerificarTextoRenderizado(web);
+                    }
+                }
+            });
+        }
+
         // CP-455 - RF-03: un solo conjunto de filtros y respaldo nativo al retirar WebView2.
         [TestMethod("CP-455: El catálogo no duplica filtros ni corta la barra de búsqueda")]
         public void CP455_CatalogoSinFiltrosDuplicados()
@@ -963,8 +1009,10 @@ namespace Pruebas
                     InterfazGrupoA.Mostrar(bienvenida);
                     var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(bienvenida, "bienvenidaWeb");
                     Esperar(() => web.Visible && web.Preparado, "Debe abrir la bienvenida.");
-                    Assert.AreEqual("\"B\"", Ejecutar(web, "document.querySelector('.muro .inicial').textContent"));
+                    Assert.AreEqual("\"Brisa Norte en Rosario\"", Ejecutar(web, "document.querySelector('.muro .portada').dataset.evento"));
+                    Assert.AreEqual("true", Ejecutar(web, "!!document.querySelector('.muro .portada svg') && !document.querySelector('.muro .portada').textContent.trim()"));
                     VerificarTextoRenderizado(web);
+                    CapturarSiSeSolicito(bienvenida, "t154-bienvenida");
                 }
                 using (var ventana = new Form { Text = "EventAura", ClientSize = new Size(1100, 720) })
                 using (var web = new Visual.Web.PanelWeb { Dock = DockStyle.Fill })
@@ -1968,6 +2016,8 @@ namespace Pruebas
                     Esperar(() => Ejecutar(web, "document.getElementById('" + campo + "').value") == "\"abc\"",
                         "Las primeras teclas deben quedar en #" + campo + " de " + vista + ".");
                     Assert.AreEqual("\"" + campo + "\"", Ejecutar(web, "document.activeElement.id"));
+                    VerificarTextoRenderizado(web);
+                    CapturarSiSeSolicito(ventana, "t154-" + vista);
                 }
             });
         }

@@ -74,8 +74,7 @@ window.eventAuraDibujar = modelo => {
     categoria.replaceChildren(...modelo.categorias.map(valor => new Option(valor, valor)));
   categoria.value = modelo.categoria;
   $("#estado").textContent = [modelo.categoria, modelo.estado].filter(Boolean).join(" · ");
-  $("#imagen").classList.toggle("oculto", !modelo.imagen);
-  if (modelo.imagen) $("#imagen").src = "data:image/jpeg;base64," + modelo.imagen;
+  Portadas.pintar($("#imagen"), modelo.categoria, modelo.imagen);
   document.querySelector("header").style.setProperty("--portada", modelo.color);
   if (modelo.preventa !== ultimaPreventa) {
     ultimaPreventa = modelo.preventa;

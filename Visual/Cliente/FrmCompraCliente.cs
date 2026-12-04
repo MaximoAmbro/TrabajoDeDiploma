@@ -823,7 +823,8 @@ namespace Visual
                     lugar = local?.Nombre ?? "Local",
                     direccion = local?.Direccion ?? string.Empty,
                     fecha = evento.Fecha.Date.Add(evento.Hora).ToString("dddd d 'de' MMMM · HH:mm", Pesos),
-                    colorIndice = Componentes.PortadaEvento.ColorDelNombre(evento.Nombre)
+                    colorIndice = Componentes.PortadaEvento.ColorDeCategoria(evento.Categoria),
+                    imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada)
                 },
                 cliente = new
                 {

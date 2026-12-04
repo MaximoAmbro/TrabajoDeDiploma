@@ -196,18 +196,18 @@ input::-ms-reveal, input::-ms-clear { display: none !important; }
     box-shadow: 0 0 0 var(--e1) var(--lateral-fondo), 0 0 var(--e5) var(--e3) var(--lateral-fondo); }
 
 /* El muro de portadas (motivo): ver muro.js y PRINCIPIOS-DISENO.md §7 */
-/* Una sola columna de portadas más anchas que el panel (552 × 420): no hay borde vertical dentro del panel,
-   y la inicial de cada portada queda adentro. Entre una portada y la siguiente no hay corte: cada una se
-   desvanece arriba y abajo sobre --lateral-fondo. En 720 a 900 px de alto se ven dos o tres iniciales. */
+/* El muro usa una columna de portadas anchas que se desvanecen sobre --lateral-fondo. */
 .muro { position: absolute; inset: -48px -88px auto -24px; z-index: 0; display: grid;
     grid-template-columns: 552px; grid-auto-rows: 420px; }
-/* Velo del 82 %: el peor caso (una inicial sobre la portada más clara) deja --lateral-texto en 7,4:1 y el
-   blanco en 11,9:1. Ver PRINCIPIOS-DISENO.md §7. */
+/* Velo del 82 % para preservar el contraste del texto sobre la portada más clara. */
 .muro::after { content: ""; position: absolute; inset: 0; background: rgba(36, 29, 48, 0.82); }
 .muro > .portada { position: relative; overflow: hidden;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
-.muro > .portada .inicial { position: absolute; left: var(--e7); bottom: var(--e7); font: 700 252px/0.75 var(--familia); color: rgba(255, 255, 255, 0.28); }
+.arte-portada { display: grid; place-items: center; position: relative; overflow: hidden; }
+.arte-portada .icono-portada { width: min(36%, var(--e7)); height: auto; color: white; opacity: .72; }
+.arte-portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.muro > .portada .icono-portada { width: 42%; }
 
 /* Centrado vertical seguro: si la columna no entra, se desplaza desde arriba en vez de recortarse.
    Es el único margin del sistema, y es de maquetación (auto), no una separación. */

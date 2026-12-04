@@ -62,7 +62,7 @@ namespace Visual.Componentes
         {
             if (evento == null) return;
             var local = GestorLocales.Instance.PorId(evento.IdLocal);
-            int indice = PortadaEvento.ColorDelNombre(evento.Nombre);
+            int indice = PortadaEvento.ColorDeCategoria(evento.Categoria);
             var sectores = GestorEventos.Instance.Sectores(evento.Id).OrderByDescending(s => s.Precio).ThenBy(s => s.Id).Select(s => new
             {
                 id = s.Id, nombre = s.Nombre, importe = s.Precio,

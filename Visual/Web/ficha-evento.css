@@ -4,8 +4,9 @@ body { margin: 0; padding: var(--e3); color: var(--texto); background: var(--sup
 #ficha { min-height: 100%; }
 .ficha { height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; display: grid; grid-template-columns: minmax(160px, .75fr) minmax(0, 1.25fr); gap: var(--e4); align-content: stretch; }
 .detalle-ficha { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e4); min-width: 0; overflow: hidden auto; align-content: start; }
-.portada { grid-column: 1 / -1; min-height: 144px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+.portada { position: relative; grid-column: 1 / -1; min-height: 144px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
   padding: var(--e4); border-radius: var(--radio-tarjeta); color: #fff; background: linear-gradient(135deg,var(--portada),var(--portada-final)); background-size: cover; background-position: center; }
+.portada .icono-portada { position: absolute; top: var(--e4); right: var(--e4); width: var(--e7); height: var(--e7); color: white; opacity: .65; }
 .categoria { padding: var(--e1) var(--e2); border-radius: var(--radio-control); background: var(--superficie); color: var(--texto); font: var(--n5); }
 .portada h1 { margin: auto 0 0; max-width: 22ch; font: var(--n1); }
 .datos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: var(--e1) var(--e4); }

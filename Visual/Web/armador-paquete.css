@@ -22,7 +22,6 @@
     padding-bottom: var(--e5); border-bottom: 1px solid var(--borde); }
 .evento { display: flex; align-items: center; gap: var(--e4); min-width: 0; }
 .portada-chica { position: relative; flex: none; width: 96px; height: 64px; overflow: hidden; border-radius: var(--radio-tarjeta); }
-.portada-chica span { position: absolute; left: 8px; bottom: -4px; font: 700 48px/1 var(--familia); color: rgba(255, 255, 255, 0.28); }
 
 .pasos-compra { display: flex; gap: var(--e5); counter-reset: paso; }
 .pasos-compra li { counter-increment: paso; display: flex; align-items: center; gap: var(--e2); font: var(--n5); color: var(--texto-secundario); }
