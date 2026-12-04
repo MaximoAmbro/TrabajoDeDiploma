@@ -1973,10 +1973,12 @@ namespace Pruebas
                     ClicWebReal(web, "#preventa button");
                     Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id) == 1,
                         "El clic en Guardar preventa debe persistir el cambio.");
-                    Esperar(() => Ejecutar(web, "document.querySelector('#aviso-publicacion:not(.oculto)')?.innerText.includes('sin preventa')") == "true",
+                    Esperar(() => Ejecutar(web, "(() => { const aviso=document.querySelector('#aviso-publicacion:not(.oculto)'); if(!aviso)return false; " +
+                        "const r=aviso.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && aviso.innerText.includes('sin preventa'); })()") == "true",
                         "Guardar preventa debe mostrar el aviso de confirmación sin salir de la vista web.");
                     Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id));
 
+                    CapturarSiSeSolicito(ventana, "t159-confirmacion-preventa");
                     ClicWebReal(web, "#eliminar");
                     Esperar(() => Ejecutar(web, "document.querySelectorAll('#sectores tbody tr').length") == "0",
                         "El sector eliminado debe desaparecer de la tabla.");
