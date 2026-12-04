@@ -128,7 +128,6 @@ namespace Pruebas
         public void Concurrentes()
         {
             const int rondas = 100, puertas = 10;
-            var cliente = Fake.Cliente(NivelFidelidad.Bronce);
             var eventoLote = Fake.EventoPublicado(1000m, rondas);
             Fake.CambiarFechaDeEvento(eventoLote.Id, DateTime.Now.AddMinutes(10));
             string carpeta = System.IO.Path.Combine(BaseDePrueba.RaizDelRepositorio(), "TestResults", "Seguridad");
@@ -137,6 +136,8 @@ namespace Pruebas
             System.IO.File.WriteAllText(archivo, "Ronda;Validos;YaUsados;IngresosPersistidos\r\n");
             for (int ronda = 0; ronda < rondas; ronda++)
             {
+                // Cada entrada tiene un titular distinto. RN-55 no altera la contienda por un mismo QR.
+                var cliente = Fake.Cliente(NivelFidelidad.Bronce);
                 var compraLote = Fake.CompraConfirmada(cliente, eventoLote, 1, false);
                 var ticket = GestorCompras.Instance.EntradasDe(compraLote).Single();
                 Fake.ComoOrganizador();
