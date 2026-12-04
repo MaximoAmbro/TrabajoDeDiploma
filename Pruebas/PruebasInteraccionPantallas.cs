@@ -932,6 +932,7 @@ namespace Pruebas
                         Newtonsoft.Json.JsonConvert.DeserializeObject<string[]>(Ejecutar(web,
                             "[...document.querySelectorAll('button[data-categoria]')].map(b=>b.dataset.categoria).filter(Boolean)")),
                         "Solo los dos eventos visibles aportan chips de categoría.");
+                    CapturarSiSeSolicito(menu, "catalogo-dos-eventos");
                     ClicWebReal(web, "button[data-categoria=Teatro]");
                     var tabla = InterfazGrupoA.ControlDe<DataGridView>(eventos, "dgveventos");
                     Esperar(() => tabla.Rows.Count == 1, "La tabla debe recibir el filtro de categoría de la vista web.");
@@ -1109,6 +1110,50 @@ namespace Pruebas
                     Esperar(() => web.Preparado, "Debe cargar el ejemplo del armador.");
                     Assert.AreEqual("\"Brisa Norte en Rosario\"", Ejecutar(web, "document.querySelector('#evento-nombre').textContent"));
                     VerificarTextoRenderizado(web);
+                }
+            });
+        }
+
+        // CP-450 - RF-04: Ficha ampliada: descripcion persistida, relacionados por ciudad y estado publicado.
+        [TestMethod("CP-450: La ficha lee la descripcion y navega a una sugerencia de la misma ciudad")]
+        public void CP450_FichaConInformacionYRelacionados()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var principal = Fake.EventoPublicado(2700m, 100);
+                var sugerido = Fake.EventoPublicado(3900m, 50);
+                var suspendido = Fake.EventoPublicado(1900m, 50);
+                const string descripcion = "Música y proyecciones en vivo — Ciudad de Funes. ¡Entrá temprano!";
+                Fake.Ejecutar("UPDATE Eventos SET Descripcion=@Descripcion WHERE ID=@Id", "@Descripcion", descripcion, "@Id", principal.Id);
+                Fake.Ejecutar("UPDATE Eventos SET Categoria='Teatro' WHERE ID=@Id; UPDATE Eventos SET Estado='Suspendido' WHERE ID=@Oculto",
+                    "@Id", sugerido.Id, "@Oculto", suspendido.Id);
+                foreach (int local in new[] { principal.IdLocal, sugerido.IdLocal, suspendido.IdLocal })
+                    Fake.Ejecutar("UPDATE Locales SET Direccion='Calle del Lago 123, Funes' WHERE ID=@Id", "@Id", local);
+                Assert.AreEqual(descripcion, Fake.Escalar<string>("SELECT Descripcion FROM Eventos WHERE ID=@Id", "@Id", principal.Id));
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var catalogo = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => catalogo.Visible && catalogo.Preparado, "Debe aparecer el catalogo.");
+                    ActivarVentana(ventana);
+                    ClicWebReal(catalogo, $"[data-evento=\"{principal.Id}\"] .accion");
+                    Visual.Web.PanelWeb ficha = null;
+                    Esperar(() => (ficha = Descendientes(ventana).OfType<Visual.Web.PanelWeb>()
+                        .FirstOrDefault(p => p.Name == "fichaEventoWeb" && p.Preparado && p.Visible)) != null, "Debe aparecer la ficha.");
+                    string texto = VerificarTextoRenderizado(ficha);
+                    StringAssert.Contains(texto, descripcion);
+                    StringAssert.Contains(texto, "Calle del Lago 123, Funes");
+                    Assert.AreEqual("false", Ejecutar(ficha, $"!!document.querySelector('[data-relacionado=\"{suspendido.Id}\"]')"));
+                    Assert.AreEqual("true", Ejecutar(ficha, $"!!document.querySelector('[data-relacionado=\"{sugerido.Id}\"]')"),
+                        "Debe aparecer el evento publicado de la misma ciudad.");
+                    CapturarSiSeSolicito(ventana, "ficha-ampliada");
+                    ClicWebReal(ficha, $"[data-relacionado=\"{sugerido.Id}\"]");
+                    Esperar(() => Descendientes(ventana).OfType<Visual.Web.PanelWeb>().Any(p => p != ficha
+                        && p.Name == "fichaEventoWeb" && p.Preparado && p.Visible &&
+                        Ejecutar(p, "document.querySelector('h1').textContent") == Newtonsoft.Json.JsonConvert.SerializeObject(sugerido.Nombre)),
+                        "El clic debe abrir la ficha relacionada, dentro del catalogo.");
                 }
             });
         }
@@ -2395,7 +2440,8 @@ namespace Pruebas
                     var item = InterfazGrupoA.ControlDe<Button>(menu, "btnReportesGlobales");
                     ClicReal(item.PointToScreen(new Point(item.Width / 2, item.Height / 2)));
                     var titulo = menu.Controls.OfType<Visual.Componentes.EtiquetaTitulo>().Single();
-                    Esperar(() => titulo.Text == "Reportes globales", "No se abrieron los reportes globales.");
+                    Esperar(() => titulo.Text == "Reportes globales" && menu.Text == titulo.Text,
+                        "La barra de título y el encabezado deben indicar Reportes globales.");
                     Assert.IsTrue(titulo.Height >= titulo.PreferredHeight,
                         $"El título usa {titulo.Height} px y su altura preferida es {titulo.PreferredHeight} px.");
                 }

@@ -85,6 +85,23 @@ function dibujar(m) {
     detalle.append(descripcion);
   }
   detalle.append(seccion);
+  const relacionados = crear("section", "relacionados");
+  relacionados.append(crear("h2", "n3", "Eventos relacionados"));
+  if (m.relacionados?.length) {
+    const grilla = crear("div", "grilla-relacionados");
+    for (const evento of m.relacionados) {
+      const tarjeta = crear("button", "boton relacionado");
+      tarjeta.type = "button";
+      tarjeta.dataset.relacionado = evento.id;
+      tarjeta.append(crear("strong", "", evento.nombre), crear("span", "secundario", evento.fecha + " · " + evento.categoria));
+      tarjeta.addEventListener("click", () => enviar({ tipo: "relacionado", id: evento.id }));
+      grilla.append(tarjeta);
+    }
+    relacionados.append(grilla);
+  } else {
+    relacionados.append(crear("p", "secundario", "Por ahora no hay otros eventos relacionados."));
+  }
+  detalle.append(relacionados);
   principal.append(detalle, acciones);
   raiz.append(principal);
   const primerSectorDisponible = grilla.querySelector("button:not(:disabled)");

@@ -77,6 +77,25 @@ namespace Datos
             return eventos.Count == 0 ? null : eventos[0];
         }
 
+        public List<Evento> Relacionados(int idEvento, string categoria, string ciudad, DateTime ahora)
+        {
+            const string consulta = @"
+SELECT TOP (3) e.ID, e.Nombre, e.Fecha, e.LocalID, e.Categoria, e.Estado, e.FinPreventa,
+       CAST(NULL AS varbinary(max)) AS ImagenPortada, e.MotivoRechazo
+FROM Eventos e JOIN Locales l ON l.ID=e.LocalID
+CROSS APPLY (VALUES (CASE WHEN CHARINDEX(',', l.Direccion)>0 THEN
+    LTRIM(RTRIM(RIGHT(l.Direccion, CHARINDEX(',', REVERSE(l.Direccion)+',')-1))) END)) ubicacion(Ciudad)
+WHERE e.Estado='Publicado' AND e.Fecha>@Valor AND e.ID<>@Id
+    AND (e.Categoria=@Categoria OR (@Ciudad<>'' AND ubicacion.Ciudad=@Ciudad))
+ORDER BY CASE WHEN ubicacion.Ciudad=@Ciudad THEN 0 ELSE 1 END, e.Fecha, e.ID;";
+            return Consultar(consulta, ahora, comando =>
+            {
+                AgregarParametro(comando, "@Id", idEvento);
+                AgregarParametro(comando, "@Categoria", categoria);
+                AgregarParametro(comando, "@Ciudad", ciudad);
+            });
+        }
+
         public string DescripcionPublica(int idEvento)
         {
             // La descripción es información adicional: las bases anteriores a la migración 17 siguen permitiendo comprar.

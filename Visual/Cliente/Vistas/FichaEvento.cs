@@ -10,9 +10,11 @@ namespace Visual.Componentes
         private Evento evento;
         private int? elegido;
         private string descripcion;
+        private System.Collections.Generic.IReadOnlyList<Evento> relacionados = Array.Empty<Evento>();
         private readonly EtiquetaAyuda descripcionNativa = new EtiquetaAyuda { Name = "descripcionFicha", AutoSize = true };
         private readonly Web.PanelWeb vistaWeb = new Web.PanelWeb { Name = "fichaEventoWeb", Visible = false };
         public event Action Volver;
+        public event Action<Evento> Relacionado;
         public event Action<Evento,int?> Comprar;
         public FichaEvento()
         {
@@ -34,6 +36,7 @@ namespace Visual.Componentes
             var local=GestorLocales.Instance.PorId(dato.IdLocal);
             titulo.Text=dato.Nombre;
             descripcion = GestorEventos.Instance.DescripcionPublica(dato.Id);
+            relacionados = GestorEventos.Instance.Relacionados(dato, TarjetaEvento.CiudadDe(local?.Direccion));
             detalle.Text=dato.Fecha.ToString("dddd d 'de' MMMM · HH:mm",System.Globalization.CultureInfo.GetCultureInfo("es-AR"))+Environment.NewLine+
                 (local==null?"":local.Nombre+Environment.NewLine+local.Direccion)+Environment.NewLine+Environment.NewLine+
                 (dato.FinPreventa.HasValue && dato.FinPreventa.Value>DateTime.Now?"Preventa para suscriptores hasta "+dato.FinPreventa.Value.ToString("dd/MM HH:mm"):"Venta general")+Environment.NewLine+
@@ -80,7 +83,12 @@ namespace Visual.Componentes
                 imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada),
                 portada = ColorTranslator.ToHtml(Tema.PaletaPortadas[indice]),
                 portadaFinal = ColorTranslator.ToHtml(Tema.PaletaPortadas[(indice + 2) % Tema.PaletaPortadas.Length]),
-                sectores, puedeComprar = sectores.Any(s => s.disponibles > 0)
+                sectores, puedeComprar = sectores.Any(s => s.disponibles > 0),
+                relacionados = relacionados.Select(e => new
+                {
+                    id = e.Id, nombre = e.Nombre, categoria = e.Categoria,
+                    fecha = e.Fecha.ToString("dd/MM · HH:mm")
+                })
             });
         }
 
@@ -100,6 +108,17 @@ namespace Visual.Componentes
                     ActualizarModeloWeb();
                 }
                 return;
+            }
+            if (tipo.Groups[1].Value == "relacionado")
+            {
+                var dato = Newtonsoft.Json.Linq.JObject.Parse(texto)["id"];
+                if (dato?.Type == Newtonsoft.Json.Linq.JTokenType.Integer &&
+                    int.TryParse(dato.ToString(), out int id) && relacionados.Any(x => x.Id == id))
+                {
+                    var destino = GestorEventos.Instance.ObtenerPorId(id);
+                    if (destino != null && destino.Estado == GestorEventos.EstadoPublicado && destino.Fecha > DateTime.Now)
+                        Relacionado?.Invoke(destino);
+                }
             }
             if (tipo.Groups[1].Value == "comprar") Comprar?.Invoke(evento, elegido);
         }

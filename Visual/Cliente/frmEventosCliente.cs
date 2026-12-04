@@ -342,6 +342,11 @@ namespace Visual
             var fila=dgveventos.Rows.Cast<DataGridViewRow>().FirstOrDefault(f=>Convert.ToInt32(f.Cells["ID"].Value)==elegido.Id);
             if (fila == null) return;
             dgveventos.CurrentCell=fila.Cells["Nombre"];
+            MostrarFicha(elegido);
+        }
+
+        private void MostrarFicha(Evento elegido)
+        {
             var ficha=new Componentes.FichaEvento {Name="fichaEvento",Dock=DockStyle.Fill};
             ficha.Cargar(elegido);
             fichaAbierta = true;
@@ -350,6 +355,11 @@ namespace Visual
             pnlExplorar.Controls.Add(ficha);ficha.BringToFront();
             ficha.Volver+=()=>{ficha.Dispose();fichaAbierta=false;pnlBusqueda.Visible=true;pnlAcciones.Visible=true;MostrarVista(vistaTabla);};
             ficha.Comprar+=(ev,sector)=>AbrirCompra(ev.Id,sector);
+            ficha.Relacionado += destino =>
+            {
+                ficha.Dispose();
+                MostrarFicha(destino);
+            };
         }
 
         private void AbrirCompra(int idEvento,int? sector=null)

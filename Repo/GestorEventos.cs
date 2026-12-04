@@ -20,6 +20,9 @@ namespace Negocio
         // Valores admitidos en Eventos.Categoria (docs/03-esquema-datos.md). RF-03 filtra por ellos.
         public string DescripcionPublica(int idEvento) => RepositorioEventos.Instance.DescripcionPublica(idEvento);
 
+        public IReadOnlyList<Evento> Relacionados(Evento evento, string ciudad) =>
+            RepositorioEventos.Instance.Relacionados(evento.Id, evento.Categoria, ciudad, DateTime.Now);
+
         public static readonly IReadOnlyList<string> Categorias =
             Array.AsReadOnly(new[] { "Concierto", "Deportivo", "Teatro", "Cultural",
                 "Stand-up", "Festival", "Infantil", "Danza", "Gastronomía" });
