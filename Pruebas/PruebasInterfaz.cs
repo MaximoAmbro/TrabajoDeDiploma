@@ -111,6 +111,7 @@ namespace Pruebas
                 using (var form = new Visual.frmEventosCliente())
                 {
                     Cargar(form);
+                    InterfazGrupoA.PrepararRespaldo(form, "catalogoWeb");
                     var grilla = Control<DataGridView>(form, "dgveventos");
                     Assert.AreEqual("Categoría", grilla.Columns["Categoria"].HeaderText);
                     Assert.AreEqual("Ubicación", grilla.Columns["Ubicacion"].HeaderText);
