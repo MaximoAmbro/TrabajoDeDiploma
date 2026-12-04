@@ -12,7 +12,7 @@ body { margin: 0; padding: var(--e3); color: var(--texto); background: var(--sup
 .relacionados { display: grid; gap: var(--e2); }
 .relacionados h2, .relacionados p { margin: 0; }
 .grilla-relacionados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--e2); }
-.grilla-relacionados .relacionado { display: grid; gap: var(--e1); min-width: 0; padding: var(--e2) var(--e3);
+.grilla-relacionados .relacionado { display: grid; gap: var(--e1); min-width: 0; height: auto; padding: var(--e2) var(--e3);
   overflow-wrap: anywhere; text-align: left; color: var(--texto); background: var(--fondo); }
 .relacionado span { font: var(--n5); }
 .relacionado:hover { border-color: var(--borde-control); background: var(--superficie); }

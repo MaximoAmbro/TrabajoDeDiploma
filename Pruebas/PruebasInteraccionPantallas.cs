@@ -1150,6 +1150,9 @@ namespace Pruebas
                     Assert.AreEqual("false", Ejecutar(ficha, $"!!document.querySelector('[data-relacionado=\"{suspendido.Id}\"]')"));
                     Assert.AreEqual("true", Ejecutar(ficha, $"!!document.querySelector('[data-relacionado=\"{sugerido.Id}\"]')"),
                         "Debe aparecer el evento publicado de la misma ciudad.");
+                    Assert.AreEqual("true", Ejecutar(ficha,
+                        "[...document.querySelectorAll('.relacionado')].every(b=>b.lastElementChild.getBoundingClientRect().bottom<=b.getBoundingClientRect().bottom)"),
+                        "La fecha del evento relacionado debe quedar dentro de su tarjeta.");
                     CapturarSiSeSolicito(ventana, "ficha-ampliada");
                     ClicWebReal(ficha, $"[data-relacionado=\"{sugerido.Id}\"]");
                     Esperar(() => Descendientes(ventana).OfType<Visual.Web.PanelWeb>().Any(p => p != ficha
