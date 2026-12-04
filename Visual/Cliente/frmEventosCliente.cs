@@ -207,21 +207,31 @@ namespace Visual
         private void DisponerBusqueda(bool compacta)
         {
             if (posicionesBusqueda == null) return;
-            foreach (var posicion in posicionesBusqueda) posicion.Key.Location = posicion.Value;
-            indicadorPasos.Visible = btnLimpiar.Visible = cmbCategoria.Visible = dtpDesde.Visible = !compacta;
-            if (!compacta)
+            pnlBusqueda.SuspendLayout();
+            try
             {
-                pnlBusqueda.Height = altoBusqueda;
-                return;
+                if (compacta)
+                {
+                    indicadorPasos.Visible = btnLimpiar.Visible = cmbCategoria.Visible = dtpDesde.Visible = false;
+                    Control buscar = pnlBusqueda.Controls["marcoBusqueda"];
+                    int margen = Disposicion.Pixeles(this, Tema.Espacio.S);
+                    int arriba = label2.Visible ? label2.Bottom + margen : margen;
+                    int alto = Math.Max(buscar.Height, btnBuscar.Height);
+                    buscar.Top = arriba + (alto - buscar.Height) / 2;
+                    btnBuscar.Location = new Point(buscar.Right + margen, arriba + (alto - btnBuscar.Height) / 2);
+                    pnlBusqueda.Height = arriba + alto + margen;
+                }
+                else
+                {
+                    foreach (var posicion in posicionesBusqueda) posicion.Key.Location = posicion.Value;
+                    pnlBusqueda.Height = altoBusqueda;
+                    indicadorPasos.Visible = btnLimpiar.Visible = cmbCategoria.Visible = dtpDesde.Visible = true;
+                }
             }
-
-            Control buscar = pnlBusqueda.Controls["marcoBusqueda"];
-            int margen = Disposicion.Pixeles(this, Tema.Espacio.S);
-            int arriba = label2.Visible ? label2.Bottom + margen : margen;
-            int alto = Math.Max(buscar.Height, btnBuscar.Height);
-            buscar.Top = arriba + (alto - buscar.Height) / 2;
-            btnBuscar.Location = new Point(buscar.Right + margen, arriba + (alto - btnBuscar.Height) / 2);
-            pnlBusqueda.Height = arriba + alto + margen;
+            finally { pnlBusqueda.ResumeLayout(); }
+            // Los marcos de Tema se pintan fuera del rectángulo de cada selector.
+            // Ocultarlos invalida el control, pero no sus píxeles exteriores.
+            pnlBusqueda.Invalidate(true);
         }
 
         private void DistribuirCatalogo()
