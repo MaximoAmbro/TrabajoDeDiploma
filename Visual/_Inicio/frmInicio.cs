@@ -350,7 +350,7 @@ namespace Visual
             if (usuario.TipoUsuario == "Cliente")
             {
                 var avisos = GestorListaEspera.Instance.AvisosAlIngresar(usuario.Id);
-                var menu = new frmMenuCliente { IDUsuario = usuario.Id, NombreUsuario = usuario.Nombre };
+                var menu = new frmMenuCliente { IDUsuario = usuario.Id, NombreUsuario = GestorUsuarios.NormalizarNombre(usuario.Nombre) };
                 menu.Show();
                 if (avisos.Count > 0)
                     Avisos.Informativo(menu, "Hay lugares disponibles en " + string.Join(", ", avisos) +
@@ -359,13 +359,13 @@ namespace Visual
             }
             else if (usuario.TipoUsuario == "Organizador")
             {
-                var menu = new frmMenuPropietario { IDUsuario = usuario.Id, NombreUsuario = usuario.Nombre };
+                var menu = new frmMenuPropietario { IDUsuario = usuario.Id, NombreUsuario = GestorUsuarios.NormalizarNombre(usuario.Nombre) };
                 menu.Show();
                 Hide();
             }
             else if (usuario.TipoUsuario == "Administrador")
             {
-                var menu = new frmMenuAdministrador { IDUsuario = usuario.Id, NombreUsuario = usuario.Nombre };
+                var menu = new frmMenuAdministrador { IDUsuario = usuario.Id, NombreUsuario = GestorUsuarios.NormalizarNombre(usuario.Nombre) };
                 menu.Show();
                 Hide();
             }

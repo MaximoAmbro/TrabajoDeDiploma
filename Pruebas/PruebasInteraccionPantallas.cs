@@ -758,6 +758,43 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-458 - RF-14: normalización de nombres en el alta real.
+        [TestMethod("CP-458: El alta guarda nombres y apellidos con espacios y mayúsculas normalizados")]
+        public void CP458_NombreNormalizadoEnAlta()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                string mail = "test_nombre_" + Guid.NewGuid().ToString("N") + "@example.test";
+                using (var alta = new Visual.frmCrearUsuario())
+                {
+                    InterfazGrupoA.Mostrar(alta);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "altaCuentaWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir el alta web.");
+                    ActivarVentana(alta);
+                    ClicWebReal(web, "#continuar");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#nombre').offsetParent!==null") == "true", "Debe abrir el paso de datos.");
+                    foreach (var dato in new[] {
+                        new { Selector = "#nombre", Texto = "  juan  cruz  " },
+                        new { Selector = "#apellido", Texto = "  riggio  " },
+                        new { Selector = "#mail", Texto = mail },
+                        new { Selector = "#contrasena", Texto = "EventAura2026!Alta" },
+                        new { Selector = "#confirmar", Texto = "EventAura2026!Alta" }
+                    })
+                    {
+                        ClicWebReal(web, dato.Selector);
+                        foreach (char caracter in dato.Texto) EnviarTeclaReal((short)caracter, unicode: true);
+                    }
+                    ClicWebReal(web, "#crear");
+                    Esperar(() => Ejecutar(web, "!document.querySelector('[data-vista=correo]').classList.contains('oculto')") == "true",
+                        "El alta debe persistir la cuenta y pasar al código de correo.");
+                    Assert.AreEqual("Juan Cruz Riggio", Fake.Escalar<string>("SELECT Nombre+' '+Apellido FROM Usuario WHERE Mail=@Mail", "@Mail", mail));
+                    Assert.AreEqual("María de la Cruz", GestorUsuarios.NombreCompleto(" maría ", " DE   la cruz "));
+                    VerificarTextoRenderizado(web);
+                    CapturarSiSeSolicito(alta, "nombre-alta");
+                }
+            });
+        }
+
         // CP-457 - RF-03, RF-07: la barra de título indica la vista activa del shell.
         [TestMethod("CP-457: La barra de título del cliente sigue la navegación")]
         public void CP457_TituloNativoDeLaPantallaActiva()

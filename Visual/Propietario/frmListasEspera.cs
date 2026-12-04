@@ -138,7 +138,7 @@ namespace Visual
             {
                 posicion++;
                 dgvLista.Rows.Add(posicion,
-                    $"{inscripcion.Usuario.Nombre} {inscripcion.Usuario.Apellido}".Trim(),
+                    GestorUsuarios.NombreCompleto(inscripcion.Usuario.Nombre, inscripcion.Usuario.Apellido),
                     inscripcion.Usuario.Mail,
                     inscripcion.ConSuscripcion ? "Sí" : "No",
                     inscripcion.FechaAlta.ToString("dd/MM/yyyy HH:mm"));

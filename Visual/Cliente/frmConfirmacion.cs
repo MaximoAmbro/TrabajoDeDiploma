@@ -181,7 +181,7 @@ namespace Visual
             if (NavegacionCliente.AbrirDesdeMenu(new frmEventosCliente
             {
                 IDUsuario = usuario?.Id ?? 0,
-                NombreUsuario = usuario?.Nombre
+                NombreUsuario = GestorUsuarios.NormalizarNombre(usuario?.Nombre)
             })) return;
             DialogResult = DialogResult.OK;
         }

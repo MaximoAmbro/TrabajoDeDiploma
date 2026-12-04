@@ -138,6 +138,26 @@ namespace Negocio
             GestorAuditoria.Instance.Registrar("Crear administrador", "Usuario", id);
         }
 
+        public static string NormalizarNombre(string valor)
+        {
+            if (valor == null) return null;
+            var cultura = System.Globalization.CultureInfo.GetCultureInfo("es-AR");
+            return string.Join(" ", valor.Split((char[])null, StringSplitOptions.RemoveEmptyEntries).Select(palabra =>
+            {
+                string minuscula = palabra.ToLower(cultura);
+                switch (minuscula)
+                {
+                    case "de": case "del": case "la": case "las": case "los": case "el": case "y": case "e":
+                        return minuscula;
+                    default:
+                        return cultura.TextInfo.ToTitleCase(minuscula);
+                }
+            }));
+        }
+
+        public static string NombreCompleto(string nombre, string apellido) =>
+            (NormalizarNombre(nombre) + " " + NormalizarNombre(apellido)).Trim();
+
         internal int Registrar(string mail, string pwd, string nombre, string apellido, string tipoUsuario)
         {
             if (string.IsNullOrWhiteSpace(mail))
@@ -159,8 +179,8 @@ namespace Negocio
 
             var usuario = new Usuario
             {
-                Nombre = nombre,
-                Apellido = apellido,
+                Nombre = NormalizarNombre(nombre),
+                Apellido = NormalizarNombre(apellido),
                 Mail = mail,
                 Contraseña = Seguridad.Hash(pwd),
                 TipoUsuario = tipoUsuario

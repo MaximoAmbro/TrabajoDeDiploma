@@ -28,7 +28,7 @@ namespace Visual.Componentes
             if (!MostrarSesion || usuario == null || !GestorUsuarios.Instance.ExisteUsuarioDeSesion()) { Invalidate(); return; }
             else
             {
-                persona = usuario.Nombre + " " + usuario.Apellido;
+                persona = GestorUsuarios.NombreCompleto(usuario.Nombre, usuario.Apellido);
                 if (usuario.TipoUsuario == "Administrador") beneficio = "Administrador de plataforma";
                 else if (usuario.TipoUsuario == "Organizador") beneficio = "Organizador";
                 else

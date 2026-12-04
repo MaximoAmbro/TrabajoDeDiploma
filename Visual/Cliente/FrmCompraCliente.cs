@@ -828,7 +828,7 @@ namespace Visual
                 },
                 cliente = new
                 {
-                    nombre = ((cliente.Nombre ?? string.Empty) + " " + (cliente.Apellido ?? string.Empty)).Trim(),
+                    nombre = GestorUsuarios.NombreCompleto(cliente.Nombre, cliente.Apellido),
                     nivel = cliente.Nivel.ToString(),
                     porcentaje = GestorFidelizacion.Instance.PorcentajePara(cliente.Nivel),
                     suscripcionActiva = suscripcion
