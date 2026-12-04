@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
+using System.Data.Common;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -11,6 +13,51 @@ namespace Visual
     public class FormularioEventAura : Form
     {
         public Form Retorno { get; set; }
+        private string etiquetaDeBase;
+
+        internal static string EtiquetaDeBase(string cadena)
+        {
+            if (string.IsNullOrWhiteSpace(cadena)) return null;
+            try
+            {
+                var parametros = new DbConnectionStringBuilder { ConnectionString = cadena };
+                if (!parametros.TryGetValue("Initial Catalog", out object baseConfigurada) &&
+                    !parametros.TryGetValue("Database", out baseConfigurada)) return null;
+                string catalogo = Convert.ToString(baseConfigurada);
+                if (string.IsNullOrWhiteSpace(catalogo)) return null;
+                if (catalogo.EndsWith("_Demostracion", StringComparison.OrdinalIgnoreCase)) return "Demostración";
+                if (catalogo.EndsWith("_Pruebas", StringComparison.OrdinalIgnoreCase)) return "Pruebas";
+                return "Trabajo";
+            }
+            catch (ArgumentException) { return null; }
+        }
+
+        private static string LeerEtiquetaDeBase()
+        {
+            try
+            {
+                return EtiquetaDeBase(ConfigurationManager
+                    .ConnectionStrings["Visual.Properties.Settings.BddEventAura"]?.ConnectionString);
+            }
+            catch (ConfigurationErrorsException) { return null; }
+        }
+
+        internal static string AgregarEtiquetaDeBase(string titulo) => AgregarEtiqueta(titulo, LeerEtiquetaDeBase());
+
+        private static string AgregarEtiqueta(string titulo, string etiqueta)
+        {
+            if (string.IsNullOrEmpty(etiqueta)) return titulo;
+            string sufijo = " · " + etiqueta;
+            return titulo?.EndsWith(sufijo, StringComparison.Ordinal) == true ? titulo :
+                (string.IsNullOrWhiteSpace(titulo) ? "EventAura" : titulo) + sufijo;
+        }
+
+        protected override void OnTextChanged(EventArgs e)
+        {
+            string titulo = AgregarEtiqueta(Text, etiquetaDeBase);
+            if (titulo != Text) Text = titulo;
+            else base.OnTextChanged(e);
+        }
 
         public FormularioEventAura()
         {
@@ -22,7 +69,14 @@ namespace Visual
         protected override void OnLoad(EventArgs e)
         {
             if (!DesignMode && LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+            {
+                if (TopLevel)
+                {
+                    etiquetaDeBase = LeerEtiquetaDeBase();
+                    Text = AgregarEtiqueta(Text, etiquetaDeBase);
+                }
                 Tema.Normalizar(this);
+            }
             base.OnLoad(e);
             if (!DesignMode && LicenseManager.UsageMode != LicenseUsageMode.Designtime)
             {

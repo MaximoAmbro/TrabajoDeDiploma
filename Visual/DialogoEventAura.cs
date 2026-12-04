@@ -23,7 +23,7 @@ namespace Visual
             TituloDialogo = titulo ?? "EventAura";
             MensajeDialogo = mensaje ?? string.Empty;
             Name = "dialogoEventAura";
-            Text = TituloDialogo;
+            Text = FormularioEventAura.AgregarEtiquetaDeBase(TituloDialogo);
             StartPosition = FormStartPosition.CenterParent;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             ShowInTaskbar = false;

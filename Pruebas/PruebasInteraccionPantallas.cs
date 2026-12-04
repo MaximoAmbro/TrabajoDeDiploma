@@ -766,6 +766,18 @@ namespace Pruebas
             return texto;
         }
 
+        // CP-459 - RF-18: la barra identifica el entorno sin exponer la cadena de conexión.
+        [TestMethod("CP-459: La etiqueta de entorno se obtiene del catálogo configurado")]
+        [DataRow("Data Source=.\\SQLEXPRESS;Initial Catalog=EventAura_Demostracion", "Demostración")]
+        [DataRow("Data Source=PC;Database=BddEventAura_Pruebas", "Pruebas")]
+        [DataRow("Data Source=PC;Initial Catalog=BddEventAura", "Trabajo")]
+        [DataRow("Data Source=PC", null)]
+        [DataRow("mal configurada", null)]
+        public void CP459_EtiquetaDeBaseConfigurada(string cadena, string etiqueta)
+        {
+            Assert.AreEqual(etiqueta, Visual.FormularioEventAura.EtiquetaDeBase(cadena));
+        }
+
         // CP-458 - RF-14: normalización de nombres en el alta real.
         [TestMethod("CP-458: El alta guarda nombres y apellidos con espacios y mayúsculas normalizados")]
         public void CP458_NombreNormalizadoEnAlta()
@@ -825,7 +837,8 @@ namespace Pruebas
                     })
                     {
                         PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, destino.Boton));
-                        Esperar(() => menu.Text == destino.Titulo, "La barra debe indicar " + destino.Titulo + ".");
+                        Esperar(() => TituloNativo(menu) == destino.Titulo + " · Pruebas",
+                            "La barra debe indicar la pantalla y el entorno Pruebas: " + destino.Titulo + ".");
                     }
                     PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, "btnEventos"));
                     Visual.Web.PanelWeb web = null;
@@ -835,9 +848,9 @@ namespace Pruebas
                     Visual.Web.PanelWeb ficha = null;
                     Esperar(() => (ficha = Descendientes(menu).OfType<Visual.Web.PanelWeb>()
                         .FirstOrDefault(p => p.Name == "fichaEventoWeb" && p.Visible && p.Preparado)) != null
-                        && menu.Text == "Ficha del evento", "La ficha debe tener su propio título.");
+                        && TituloNativo(menu) == "Ficha del evento · Pruebas", "La ficha debe tener su propio título.");
                     ClicWebReal(ficha, ".acciones .boton-primario");
-                    Esperar(() => menu.Text == "Armar paquete", "El armador debe tener su propio título.");
+                    Esperar(() => TituloNativo(menu) == "Armar paquete · Pruebas", "El armador debe tener su propio título.");
                 }
             });
         }
@@ -1830,6 +1843,13 @@ namespace Pruebas
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern int GetWindowText(IntPtr ventana, System.Text.StringBuilder texto, int capacidad);
 
+        private static string TituloNativo(Form ventana)
+        {
+            var texto = new System.Text.StringBuilder(256);
+            GetWindowText(ventana.Handle, texto, texto.Capacity);
+            return texto.ToString();
+        }
+
         private delegate bool EnumerarControlNativo(IntPtr ventana, IntPtr datos);
         [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr ventana, EnumerarControlNativo callback, IntPtr datos);
         [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr ventana);
@@ -2449,7 +2469,7 @@ namespace Pruebas
                     var item = InterfazGrupoA.ControlDe<Button>(menu, "btnReportesGlobales");
                     ClicReal(item.PointToScreen(new Point(item.Width / 2, item.Height / 2)));
                     var titulo = menu.Controls.OfType<Visual.Componentes.EtiquetaTitulo>().Single();
-                    Esperar(() => titulo.Text == "Reportes globales" && menu.Text == titulo.Text,
+                    Esperar(() => titulo.Text == "Reportes globales" && TituloNativo(menu) == titulo.Text + " · Pruebas",
                         "La barra de título y el encabezado deben indicar Reportes globales.");
                     Assert.IsTrue(titulo.Height >= titulo.PreferredHeight,
                         $"El título usa {titulo.Height} px y su altura preferida es {titulo.PreferredHeight} px.");
