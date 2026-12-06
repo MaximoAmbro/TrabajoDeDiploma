@@ -138,6 +138,7 @@ namespace Pruebas
                 {
                     InterfazGrupoA.MostrarRespaldo(form, "solicitudOrganizadorWeb");
                     CargarCamposSolicitud(form, "20-12345678-6");
+                    InterfazGrupoA.ControlDe<CheckBox>(form, "aceptoPerfil").Checked = true;
                     form.Controls.OfType<Button>().Single(b => b.Text == "Enviar solicitud").PerformClick();
                     Assert.AreEqual(error.Message, InterfazGrupoA.ControlDe<Label>(form, "avisoSistema").Text);
                 }

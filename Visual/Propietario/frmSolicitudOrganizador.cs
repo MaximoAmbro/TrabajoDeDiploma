@@ -10,6 +10,10 @@ namespace Visual
 {
     public sealed class frmSolicitudOrganizador : FormularioEventAura
     {
+        private const string AvisoCambioPerfil = "Si aprueban la solicitud, tu perfil cambia a Organizador y perdés acceso a tus entradas y a tu suscripción de Cliente. Cada cuenta tiene un solo perfil (RN-05).";
+        private const string EtiquetaAceptacion = "Entiendo y quiero continuar";
+        private const string ErrorConsentimiento = "Confirmá que entendés el cambio de perfil antes de enviar la solicitud.";
+        private readonly CheckBox aceptoPerfil = new CheckBox { Name = "aceptoPerfil", Text = EtiquetaAceptacion };
         private const int EspacioErrorCuit = Tema.Espacio.L;
         private readonly Web.PanelWeb solicitudWeb = new Web.PanelWeb { Name = "solicitudOrganizadorWeb", Visible = false };
         private const int Margen = Tema.Espacio.XXL;
@@ -64,10 +68,12 @@ namespace Visual
             adjuntar.Click += Adjuntar;
             var nota = new Componentes.EtiquetaAyuda { Text = "La identidad externa se simula por formato; la aprobación final la realiza una persona administradora.", Location = new Point(Margen, 516 + EspacioErrorCuit), Size = new Size(820, 50) };
             var enviarSolicitud = new Componentes.BotonPrimario { Text = "Enviar solicitud", Location = new Point(ColumnaDerecha + AnchoBotonTelefono + Tema.Espacio.S, 576 + EspacioErrorCuit), Size = new Size(AnchoBotonTelefono, Tema.AltoBoton) };
-            enviarSolicitud.Click += (s,e)=>CrearSolicitud();
+            enviarSolicitud.Click += (s, e) => CrearSolicitud(aceptaPerfil: aceptoPerfil.Checked);
+            aceptoPerfil.CheckedChanged += (s, e) => ValidacionCampo.Limpiar(aceptoPerfil);
+            var avisoPerfil = new Componentes.EtiquetaAyuda { Text = AvisoCambioPerfil, Size = new Size(820, 36) };
             var cancelar = new Componentes.BotonSecundario { Text = "Cerrar", Location = new Point(ColumnaDerecha, 576 + EspacioErrorCuit), Size = new Size(AnchoBotonTelefono, Tema.AltoBoton) };
             cancelar.Click += (s,e)=>Close();
-            Controls.AddRange(new Control[] { adjuntar, archivo, nota, enviarSolicitud, cancelar });
+            Controls.AddRange(new Control[] { adjuntar, archivo, nota, avisoPerfil, aceptoPerfil, enviarSolicitud, cancelar });
             AutoScaleDimensions = new SizeF(96, 96);
             AutoScaleMode = AutoScaleMode.Dpi;
             Shown += (s, e) =>
@@ -78,11 +84,16 @@ namespace Visual
                 int espacio = Disposicion.Pixeles(this, Tema.Espacio.S);
                 nota.Top = Math.Max(nota.Top, archivo.Bottom + espacio);
                 nota.Height = nota.GetPreferredSize(new Size(nota.Width, 0)).Height;
-                enviarSolicitud.Top = Math.Max(enviarSolicitud.Top, nota.Bottom + espacio);
+                avisoPerfil.Location = new Point(nota.Left, nota.Bottom + espacio);
+                avisoPerfil.Height = avisoPerfil.GetPreferredSize(new Size(avisoPerfil.Width, 0)).Height;
+                aceptoPerfil.SetBounds(nota.Left, avisoPerfil.Bottom + espacio, nota.Width, Disposicion.Pixeles(this, Tema.AltoCampo));
+                enviarSolicitud.Top = Math.Max(enviarSolicitud.Top,
+                    aceptoPerfil.Bottom + Disposicion.Pixeles(this, Tema.Espacio.XL));
                 cancelar.Top = enviarSolicitud.Top;
                 ClientSize = new Size(ClientSize.Width, Math.Max(ClientSize.Height, enviarSolicitud.Bottom + espacio));
                 ReconfigurarTeclado();
-                solicitudWeb.Actualizar(new { capacidad = capacidad.Value, maximo = capacidad.Maximum, adjunto = archivo.Text });
+                solicitudWeb.Actualizar(new { capacidad = capacidad.Value, maximo = capacidad.Maximum, adjunto = archivo.Text,
+                    avisoPerfil = AvisoCambioPerfil, etiquetaAceptacion = EtiquetaAceptacion });
                 solicitudWeb.CargarFormulario(this, titulo, "solicitud-organizador.html");
             };
             solicitudWeb.Escape += () => Close();
@@ -100,6 +111,7 @@ namespace Visual
             public string direccion { get; set; }
             public string capacidad { get; set; }
             public string cbu { get; set; }
+            public bool aceptaPerfil { get; set; }
         }
 
         private void RecibirMensajeWeb(string json, Button enviar, Button confirmar, Button adjuntar)
@@ -129,7 +141,7 @@ namespace Visual
                     Adjuntar(adjuntar, EventArgs.Empty);
                     solicitudWeb.Actualizar(new { adjunto = imagen != null ? archivo.Text : "No seleccionaste documentación." });
                     break;
-                case "solicitar": CrearSolicitud(mensaje.capacidad ?? ""); break;
+                case "solicitar": CrearSolicitud(mensaje.capacidad ?? "", mensaje.aceptaPerfil); break;
             }
         }
 
@@ -163,7 +175,7 @@ namespace Visual
             catch (Exception ex) { imagen = null; Avisos.Error(this, ManejadorErrores.MensajeParaUsuario(ex)); }
             }
         }
-        private void CrearSolicitud(string capacidadWeb = null)
+        private void CrearSolicitud(string capacidadWeb = null, bool aceptaPerfil = false)
         {
             string numero = cuit.Text.Trim();
             if (!System.Text.RegularExpressions.Regex.IsMatch(numero, @"\A(?:[0-9]{11}|[0-9]{2}-[0-9]{8}-[0-9])\z") ||
@@ -189,6 +201,17 @@ namespace Visual
                     return;
                 }
                 capacidad.Value = cantidad;
+            }
+            if (!aceptaPerfil)
+            {
+                if (solicitudWeb.Preparado)
+                    solicitudWeb.Actualizar(new { campo = "acepto-perfil", error = ErrorConsentimiento });
+                else
+                {
+                    ValidacionCampo.Mostrar(aceptoPerfil, ErrorConsentimiento);
+                    aceptoPerfil.Focus();
+                }
+                return;
             }
             try
             {

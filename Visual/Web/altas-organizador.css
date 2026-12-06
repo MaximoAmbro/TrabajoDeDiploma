@@ -19,13 +19,17 @@ body { margin: 0; background: var(--fondo); color: var(--texto); font: var(--n4)
 .control-preventa label { display: flex; align-items: center; gap: var(--e1); min-height: var(--alto-control); }
 .control-preventa input[type=datetime-local] { flex: 1 1 0; min-width: 0; }
 .control-preventa input:disabled { background: var(--fondo); }
-.edicion-solicitud { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2) var(--e5); }
+.solicitud-contenedor { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.edicion-solicitud { overflow-y: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2) var(--e5); }
 .edicion-solicitud .ancho-completo { grid-column: 1 / -1; }
 .edicion-solicitud .telefono-acciones { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); }
 .edicion-solicitud .telefono-acciones .boton { min-width: 0; padding-inline: var(--e2); }
 .edicion-solicitud [role=status]:empty { display: none; }
 .edicion-solicitud .titulo-seccion { border-top: 1px solid var(--borde); padding-top: var(--e2); }
-.edicion-solicitud footer { padding-top: var(--e2); }
+.consentimiento-perfil { min-height: var(--alto-control); }
+.acciones-solicitud { display: flex; flex-wrap: wrap; gap: var(--e4); justify-content: flex-end;
+  padding: var(--e2) var(--e6) var(--e4); border-top: 1px solid var(--borde); }
+.acciones-solicitud .boton { min-width: 160px; }
 @media (max-width: 620px) {
   .edicion-solicitud { grid-template-columns: 1fr; }
   .edicion-solicitud .telefono-acciones { grid-column: 1; }

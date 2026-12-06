@@ -9,7 +9,7 @@
   <title>Solicitar perfil de Organizador</title>
 </head>
 <body>
-<main>
+<main class="solicitud-contenedor">
   <form id="solicitud" class="formulario-organizador edicion-solicitud" novalidate>
     <div class="campo">
       <label class="rotulo" for="responsable">Responsable · nombre completo</label>
@@ -45,11 +45,20 @@
     <button type="button" id="adjuntar" class="boton boton-secundario" data-accion="adjuntar">Adjuntar documentación</button>
     <p id="archivo" class="fila n5 secundario" role="status"></p>
     <p class="n5 secundario ancho-completo">La identidad externa se simula por formato; la aprobación final la realiza una persona administradora.</p>
-    <footer class="acciones ancho-completo">
-      <button type="button" id="cerrar" class="boton boton-secundario" data-accion="cerrar">Cerrar</button>
-      <button type="submit" id="guardar" class="boton boton-primario">Enviar solicitud</button>
-    </footer>
+    <div class="aviso aviso-atencion ancho-completo">
+      <strong>Cambio de perfil</strong>
+      <p id="aviso-perfil"></p>
+      <label class="fila consentimiento-perfil">
+        <input type="checkbox" id="acepto-perfil" aria-describedby="aviso-perfil estado-acepto-perfil">
+        <span id="etiqueta-aceptacion"></span>
+      </label>
+      <p id="estado-acepto-perfil" class="estado" role="status"></p>
+    </div>
   </form>
+  <footer class="acciones-solicitud">
+    <button type="button" id="cerrar" class="boton boton-secundario" data-accion="cerrar">Cerrar</button>
+    <button type="submit" id="guardar" form="solicitud" class="boton boton-primario">Enviar solicitud</button>
+  </footer>
 </main>
 <script src="tema.js"></script>
 <script src="solicitud-organizador.js"></script>

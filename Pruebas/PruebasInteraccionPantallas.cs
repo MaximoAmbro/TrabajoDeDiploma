@@ -2069,6 +2069,26 @@ namespace Pruebas
                                 Escribir("#cbu", new string('0', 22));
                                 AdjuntarImagenReal(solicitud, web, ruta);
                                 ClicWebReal(web, "#guardar");
+                                Esperar(() => solicitud.DialogResult == DialogResult.OK ||
+                                    Ejecutar(web, "!!document.querySelector('#estado-acepto-perfil')?.textContent") == "true",
+                                    "Enviar sin confirmar debe explicar la consecuencia del cambio de perfil.");
+                                Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM SolicitudesOrganizador WHERE UsuarioID=@Id", "@Id", cliente.Id),
+                                    "Una solicitud válida sin consentimiento no debe persistirse.");
+                                Assert.AreEqual("\"acepto-perfil\"", Ejecutar(web, "document.activeElement.id"));
+                                string aviso = VerificarTextoRenderizado(web);
+                                StringAssert.Contains(aviso, "suscripción");
+                                StringAssert.Contains(aviso, "entradas");
+                                StringAssert.Contains(aviso, "Entiendo y quiero continuar");
+                                Assert.AreEqual("true", Ejecutar(web,
+                                    "(()=>{const r=document.querySelector('#guardar').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"),
+                                    "El botón Enviar solicitud queda entero en la ventana mínima.");
+                                CapturarSiSeSolicito(solicitud, "t164-minimo");
+                                solicitud.WindowState = FormWindowState.Maximized;
+                                CapturarSiSeSolicito(solicitud, "t164-maximizado");
+                                ClicWebReal(web, "#acepto-perfil");
+                                Esperar(() => Ejecutar(web, "document.querySelector('#acepto-perfil').checked") == "true",
+                                    "El consentimiento tiene que ser explícito.");
+                                ClicWebReal(web, "#guardar");
                                 Esperar(() => solicitud.DialogResult == DialogResult.OK, "La solicitud guardada debe confirmar el diálogo.");
                                 Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM SolicitudesOrganizador WHERE UsuarioID=@Id "
                                     + "AND Estado='Pendiente' AND TelefonoVerificado=1 AND DATALENGTH(Documentacion)>0", "@Id", cliente.Id));
