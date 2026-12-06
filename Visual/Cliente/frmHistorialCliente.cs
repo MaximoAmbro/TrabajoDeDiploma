@@ -237,7 +237,8 @@ namespace Visual
                 return new { id = c.Id, pedido = Convert.ToString(r.Cells["Pedido"].Value), evento = Convert.ToString(r.Cells["Evento"].Value),
                     fecha = Convert.ToString(r.Cells["Fecha"].Value), estado = Convert.ToString(r.Cells["Estado"].Value),
                     entradas = Convert.ToString(r.Cells["Entradas"].Value), total = Convert.ToDecimal(r.Cells["Total"].Value).ToString("C2", Pesos),
-                    devuelto = Convert.ToDecimal(r.Cells["Devuelto"].Value).ToString("C2", Pesos) };
+                    devuelto = Convert.ToDecimal(r.Cells["Devuelto"].Value) > 0
+                        ? Convert.ToDecimal(r.Cells["Devuelto"].Value).ToString("C2", Pesos) : null };
             }).ToArray();
             int? seleccionada = dgvCompras.SelectedRows.Count == 0 ? (int?)null : ((Compra)dgvCompras.SelectedRows[0].Tag).Id;
             var entradas = dgvEntradas.Rows.Cast<DataGridViewRow>().Select(r => new
@@ -246,11 +247,19 @@ namespace Visual
                 sector = Convert.ToString(r.Cells["Sector"].Value),
                 precio = Convert.ToDecimal(r.Cells["Precio"].Value).ToString("C2", Pesos),
                 estado = Convert.ToString(r.Cells["Estado"].Value), seguro = Convert.ToString(r.Cells["Seguro"].Value),
-                codigo = Convert.ToString(r.Cells["Codigo"].Value), puedeDevolver = !r.Cells["Devolver"].ReadOnly,
+                codigo = Convert.ToString(r.Cells["Codigo"].Value),
+                qr = ImagenEntrada((Entrada)r.Tag),
+                puedeDevolver = !r.Cells["Devolver"].ReadOnly,
                 devolver = Convert.ToBoolean(r.Cells["Devolver"].Value)
             }).ToArray();
             historialWeb.Actualizar(new { vista = "historial", compras, seleccionada, detalle = lblDetalle.Text, entradas,
                 puedeDevolver = btnDevolver.Enabled, textoDevolver = btnDevolver.Text });
+        }
+
+        private static string ImagenEntrada(Entrada entrada)
+        {
+            if (entrada.Estado != EstadoEntrada.Confirmada || string.IsNullOrWhiteSpace(entrada.CodigoQR)) return null;
+            return Convert.ToBase64String(GeneradorQR.Instance.Imagen(entrada.CodigoQR));
         }
 
         private void RecibirMensajeHistorial(string texto)

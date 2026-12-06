@@ -211,6 +211,54 @@ namespace Pruebas
             });
         }
 
+        // CP-462: cada entrada del pedido permite mostrar el QR del código persistido (RN-18).
+        [TestMethod("CP-462: Mis entradas muestra el QR de cada entrada")]
+        public void CP462_HistorialMuestraQrDeCadaEntrada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var evento = Fake.EventoPublicado(25000m, 100);
+                var compra = Fake.CompraConfirmada(cliente, evento, 2, true);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible &&
+                        Ejecutar(panel, "!!document.querySelector('.grilla .principal')") == "true",
+                        "Mis entradas debe mostrar el pedido comprado.");
+                    ClicWebReal(panel, ".grilla .principal");
+                    Assert.AreEqual("2", Ejecutar(panel, "document.querySelectorAll('details.qr-entrada').length"),
+                        "Cada entrada confirmada debe permitir mostrar su QR.");
+                    var entradas = GestorCompras.Instance.EntradasDe(compra);
+                    for (int i = 0; i < entradas.Count; i++)
+                    {
+                        string selector = "details.qr-entrada[data-entrada='" + entradas[i].Id + "']";
+                        ClicWebReal(panel, selector + " summary");
+                        string codigo = Fake.Escalar<string>("SELECT CodigoQR FROM Entradas WHERE ID=@Id", "@Id", entradas[i].Id);
+                        string imagen = Convert.ToBase64String(GeneradorQR.Instance.Imagen(codigo));
+                        Esperar(() => Ejecutar(panel,
+                            "(()=>{const d=document.querySelector(\"" + selector + "\");const img=d.querySelector('img');" +
+                            "return d.open&&img.naturalWidth>0&&img.src==='data:image/png;base64," + imagen +
+                            "'&&d.innerText.includes('" + codigo + "')})()") == "true",
+                            "El QR visible y el código de la tarjeta deben corresponder a la misma entrada en SQL.");
+                        if (i == 0)
+                        {
+                            Assert.AreEqual("true", Ejecutar(panel,
+                                "document.querySelector('#devolver-entradas').getBoundingClientRect().bottom<=innerHeight&&" +
+                                "!document.querySelector('.importe-devuelto')"),
+                                "Con el QR abierto para un pedido de dos entradas, las acciones siguen enteras y no se muestra un reintegro en cero.");
+                            VerificarTextoRenderizado(panel);
+                            CapturarSiSeSolicito(historial, "t169-minimo");
+                            historial.WindowState = FormWindowState.Maximized;
+                            CapturarSiSeSolicito(historial, "t169-maximizado");
+                        }
+                    }
+                }
+            });
+        }
+
         // CP-398 — T-66: la ficha del evento usa la vista web y conserva la selección de sector.
         [TestMethod("CP-398: La ficha web conserva el sector elegido al armar el paquete")]
         public void CP398_FichaEventoWebYSectorSeleccionado()

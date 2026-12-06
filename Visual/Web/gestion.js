@@ -18,8 +18,8 @@ function dibujarHistorial(m) {
     b.addEventListener("click", () => enviar({ tipo: "compra", id: c.id }));
     t.append(b, nodo("span", "secundario", "Pedido " + c.pedido + " · " + c.fecha + " · " + c.estado));
     const importes = nodo("div", "dato importes-compra");
-    importes.append(nodo("span", "", cantidadEntradas(c.entradas) + " ·"), nodo("span", "", c.total),
-      nodo("span", "", "devuelto " + c.devuelto));
+    importes.append(nodo("span", "", cantidadEntradas(c.entradas) + " ·"), nodo("span", "", c.total));
+    if (c.devuelto) importes.append(nodo("span", "importe-devuelto", "Devuelto " + c.devuelto));
     t.append(importes); lista.append(t);
   });
   if (!m.compras || !m.compras.length) lista.append(estadoVacio("Todavía no compraste entradas.", "Ver eventos", "eventos"));
@@ -28,7 +28,27 @@ function dibujarHistorial(m) {
   (m.entradas || []).forEach(e => {
     const f = nodo("label", "entrada-ticket"); const check = document.createElement("input"); check.type = "checkbox"; check.checked = e.devolver; check.disabled = !e.puedeDevolver;
     check.addEventListener("change", () => enviar({ tipo: "entrada", id: e.id, devolver: check.checked }));
-    f.append(check, nodo("span", "", e.sector + " · " + e.precio + " · " + e.estado + " · seguro " + e.seguro), nodo("span", "codigo", e.codigo)); filas.append(f);
+    f.append(check, nodo("span", "", e.sector + " · " + e.precio + " · " + e.estado + " · seguro " + e.seguro));
+    const tarjeta = nodo("article", "entrada-historial");
+    tarjeta.append(f);
+    if (e.qr) {
+      const detalleQr = nodo("details", "qr-entrada");
+      detalleQr.dataset.entrada = e.id;
+      detalleQr.setAttribute("name", "qr-del-pedido");
+      const titulo = nodo("summary", "", "Ver QR");
+      titulo.setAttribute("aria-label", "Ver QR de la entrada " + e.codigo);
+      const contenido = nodo("div", "qr-contenido");
+      const imagen = nodo("img");
+      imagen.src = "data:image/png;base64," + e.qr;
+      imagen.alt = "QR de ingreso";
+      imagen.loading = "lazy";
+      contenido.append(imagen, nodo("span", "codigo", e.codigo));
+      detalleQr.append(titulo, contenido);
+      tarjeta.append(detalleQr);
+    } else {
+      f.append(nodo("span", "codigo", e.codigo));
+    }
+    filas.append(tarjeta);
   });
   if (!m.entradas || !m.entradas.length) filas.append(nodo("div", "vacio secundario", "Elegí un pedido para ver sus entradas."));
   detalle.append(filas);

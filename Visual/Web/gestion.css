@@ -18,11 +18,17 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 .dato { font-variant-numeric: tabular-nums; }
 .importes-compra { display: flex; flex-wrap: wrap; column-gap: var(--e2); row-gap: var(--e1); }
 .importes-compra > span { white-space: nowrap; }
-.importes-compra > span:last-child { flex-basis: 100%; color: var(--texto-secundario); }
+.importes-compra > .importe-devuelto { flex-basis: 100%; color: var(--texto-secundario); }
 .entradas { display: grid; gap: var(--e1); }
+.entrada-historial { border-top: 1px solid var(--borde); }
 .entrada-ticket { display: grid; grid-template-columns: var(--e4) minmax(var(--e8), 1fr) auto; gap: var(--e2); align-items: center;
-    padding: var(--e2); border-top: 1px solid var(--borde); }
+    padding: var(--e2); }
 .entrada-ticket input { width: var(--e4); height: var(--e4); accent-color: var(--seleccion); }
+.qr-entrada { margin: 0 var(--e2) var(--e2) var(--e6); }
+.qr-entrada:not([open]) { margin-bottom: 0; }
+.qr-entrada summary { width: fit-content; min-height: var(--e5); cursor: pointer; text-decoration: underline; }
+.qr-contenido { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); }
+.qr-contenido img { width: 132px; height: 132px; image-rendering: pixelated; }
 .codigo { font: var(--n5); color: var(--texto-secundario); overflow-wrap: anywhere; }
 .vacio { border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie);
     padding: var(--e5); display: grid; gap: var(--e2); }
