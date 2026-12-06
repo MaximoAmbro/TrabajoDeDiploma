@@ -18,6 +18,7 @@ namespace Visual
         private DateTime vence;
         private bool cerrada;   // pagada o vencida: ya no hay reserva que liberar al cerrar
         private bool procesandoPago;
+        private bool cupoLiberadoPorRechazo;
         private bool ajustandoVencimiento;
         private readonly Web.PanelWeb pagoWeb = new Web.PanelWeb { Name = "pagoWeb", Dock = DockStyle.None, Visible = false };
         public event Action<DialogResult> Terminado;
@@ -125,16 +126,17 @@ namespace Visual
         private void ActualizarTemporizador()
         {
             TimeSpan restante = vence - DateTime.Now;
+            string rotulo = cupoLiberadoPorRechazo ? "Reintento" : "Reserva";
             if (restante <= TimeSpan.Zero)
             {
                 tmrReserva.Stop();
-                lblTemporizador.Text = "Reserva: 00:00";
+                lblTemporizador.Text = rotulo + ": 00:00";
                 GestorCompras.Instance.LiberarVencidas();
                 cerrada = true;
                 Terminar(DialogResult.Abort);
                 return;
             }
-            lblTemporizador.Text = $"Reserva: {(int)restante.TotalMinutes:00}:{restante.Seconds:00}";
+            lblTemporizador.Text = $"{rotulo}: {(int)restante.TotalMinutes:00}:{restante.Seconds:00}";
             lblTemporizador.ForeColor = Tema.ColorTemporizador(restante);
             ActualizarModeloPago();
         }
@@ -212,13 +214,14 @@ namespace Visual
                 return;
             }
 
-            // RN-32: el cupo ya se liberó. Se puede reintentar dentro del plazo.
+            // RN-32: el reloj que queda marca el plazo para reintentar con el cupo ya liberado.
+            cupoLiberadoPorRechazo = true;
             Pago rechazo = GestorCompras.Instance.PagosDe(Compra).LastOrDefault();
             lblEstado.Text = "Pago rechazado: " + rechazo?.Motivo + "\n" +
-                             "Se liberaron las entradas. Podés reintentar antes de que venza la reserva.";
+                             "Cupo liberado. Podés reintentar si queda cupo.";
             txtNumero.Clear();
             txtNumero.Focus();
-            ActualizarModeloPago();
+            ActualizarTemporizador();
         }
 
         private void btnCancelar_Click(object sender, EventArgs e) => CancelarPago();

@@ -2614,6 +2614,64 @@ namespace Pruebas
             });
         }
 
+        // CP-464: un pago rechazado mantiene el plazo de reintento, con el cupo libre (RN-32).
+        [TestMethod("CP-464: El pago rechazado distingue reintento de reserva")]
+        public void CP464_PagoRechazadoIndicaPlazoDeReintento()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(25000m, 20);
+                int sector = evento.Sectores.Single().Id;
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var compra = GestorCompras.Instance.Iniciar(Fake.Paquete(evento, 2, false), cliente);
+                int Reservadas() => Fake.Escalar<int>("SELECT CantidadReservada FROM Sectores WHERE ID=@Id", "@Id", sector);
+                using (var pago = new Visual.frmPago { Compra = compra })
+                {
+                    InterfazGrupoA.Mostrar(pago);
+                    pago.Size = pago.MinimumSize;
+                    ActivarVentana(pago);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrirse el pago.");
+                    Assert.AreEqual(2, Reservadas());
+                    StringAssert.Contains(Ejecutar(web, "document.querySelector('#temporizador').textContent"), "Reserva:");
+                    void Escribir(string selector, string texto)
+                    {
+                        ClicWebReal(web, selector);
+                        EnviarTeclaReal(0x41, control: true);
+                        foreach (char c in texto) EnviarTeclaReal((short)c, unicode: true);
+                    }
+                    var tarjeta = Fake.Tarjeta();
+                    Escribir("#titular", tarjeta.Titular);
+                    Escribir("#numero", "4111111111110000");
+                    Escribir("#vencimiento", tarjeta.Vencimiento);
+                    Escribir("#cvv", tarjeta.Cvv);
+                    ClicWebReal(web, "#pagar");
+                    Esperar(() => Ejecutar(web, "document.querySelector('#estado').textContent").Contains("Pago rechazado"),
+                        "La pasarela simulada debe rechazar la tarjeta terminada en 0000.");
+                    Assert.AreEqual(0, Reservadas());
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID=@Id AND ReservaVence IS NULL", "@Id", compra.Id));
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Pagos WHERE ID_Compra=@Id AND Estado='Rechazado'", "@Id", compra.Id));
+                    StringAssert.Contains(Ejecutar(web, "document.querySelector('#temporizador').textContent"), "Reintento:");
+                    string aviso = VerificarTextoRenderizado(web);
+                    StringAssert.Contains(aviso, "si queda cupo");
+                    Assert.IsFalse(aviso.Contains("venza la reserva"));
+                    Assert.AreEqual("true", Ejecutar(web,
+                        "document.querySelector('#pagar').getBoundingClientRect().bottom<=innerHeight"),
+                        "El aviso de rechazo y el botón de reintento deben entrar juntos en la ventana mínima.");
+                    CapturarSiSeSolicito(pago, "t168-minimo");
+                    pago.WindowState = FormWindowState.Maximized;
+                    CapturarSiSeSolicito(pago, "t168-maximizado");
+                    Escribir("#numero", tarjeta.Numero);
+                    Escribir("#cvv", tarjeta.Cvv);
+                    ClicWebReal(web, "#pagar");
+                    Esperar(() => pago.DialogResult == DialogResult.OK,
+                        "Dentro del plazo se debe poder reintentar y confirmar si existe cupo.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Pagos WHERE ID_Compra=@Id AND Estado='Aprobado'", "@Id", compra.Id));
+                }
+            });
+        }
+
         // CP-427: suspender el evento durante la reserva debe impedir el pago y liberar el cupo.
         [TestMethod("CP-427: Pago de evento suspendido no registra cobro y libera la reserva")]
         public void CP427_ReservaDeEventoSuspendido()

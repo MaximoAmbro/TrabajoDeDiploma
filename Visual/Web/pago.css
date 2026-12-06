@@ -15,6 +15,11 @@ body.en-shell #titulo-pago { display: none; }
 .estado { min-height: 0; color: var(--error-texto); white-space: pre-line; }
 .estado:empty { display: none; }
 .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4); }
+@media (max-height: 620px) {
+  .pagina-pago { padding-block: var(--e3); gap: var(--e3); }
+  .formulario-pago { padding-block: var(--e3); }
+  .formulario-pago, #form-pago { gap: var(--e2); }
+}
 @media (max-width: 620px) {
   .pagina-pago { padding: var(--e4); }
   .campos-cortos, .acciones { display: flex; flex-direction: column; align-items: stretch; }
