@@ -2142,16 +2142,23 @@ namespace Pruebas
 
         // CP-437 — T-68: las acciones de Administrar evento funcionan en la vista web real.
         [TestMethod("CP-437: Administrar evento conserva preventa, sectores y Escape en la vista web")]
-        public void CP437_AdministrarEventoWeb()
+        [DataRow(false)]
+        [DataRow(true)]
+        public void CP437_AdministrarEventoWeb(bool tresSectores)
         {
             InterfazGrupoA.EnSta(() =>
             {
                 var organizador = Fake.PropietarioSinLocales();
                 Fake.ComoOrganizador(organizador);
                 var evento = Fake.EventoBorradorSinSectores(organizador);
-                GestorEventos.Instance.CambiarPreventa(evento.Id, evento.Fecha.AddDays(-1));
+                GestorEventos.Instance.CambiarPreventa(evento.Id, evento.Fecha.AddDays(tresSectores ? -5 : -1));
                 GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Capacidad = 10, Precio = 1000 });
                 int idSector = GestorEventos.Instance.Sectores(evento.Id).Single().Id;
+                if (tresSectores)
+                {
+                    GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Platea", Capacidad = 10, Precio = 1100 });
+                    GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Palco", Capacidad = 10, Precio = 1200 });
+                }
                 using (var origen = new Visual.Vendedor.frmEventosLocal { IDlocal = evento.IdLocal, IDUsuario = organizador.Id })
                 using (var ventana = new Visual.Vendedor.frmAdministrarEvento
                 {
@@ -2172,22 +2179,54 @@ namespace Pruebas
                     Assert.AreEqual("true", Ejecutar(web, "(() => {const b=document.querySelector('#volver').getBoundingClientRect();return b.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;})()"),
                         "El pie de acciones debe verse sin desplazamiento horizontal.");
 
-                    ClicWebReal(web, "#habilitada");
-                    Esperar(() => Ejecutar(web, "document.querySelector('#habilitada').checked") == "false", "El clic debe desactivar la preventa.");
+                    DateTime? esperado = null;
+                    if (tresSectores)
+                    {
+                        ClicWebReal(web, "#habilitada");
+                        Esperar(() => Ejecutar(web, "document.querySelector('#habilitada').checked") == "false", "Debe poder deshabilitarse.");
+                        EnviarTeclaReal(0x20);
+                        Esperar(() => Ejecutar(web, "document.querySelector('#habilitada').checked") == "true", "Espacio debe habilitar la preventa.");
+                        EnviarTeclaReal(0x09);
+                        Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"fin\"", "Tab debe llegar al fin de preventa.");
+                        string anterior = Ejecutar(web, "document.querySelector('#fin').value");
+                        EnviarTeclaReal(0x26);
+                        Esperar(() => Ejecutar(web, "document.querySelector('#fin').value") != anterior, "Flecha arriba debe cambiar la fecha.");
+                        esperado = DateTime.Parse(Newtonsoft.Json.JsonConvert.DeserializeObject<string>(Ejecutar(web, "document.querySelector('#fin').value")),
+                            System.Globalization.CultureInfo.InvariantCulture);
+                    }
+                    else
+                    {
+                        ClicWebReal(web, "#habilitada");
+                        Esperar(() => Ejecutar(web, "document.querySelector('#habilitada').checked") == "false", "El clic debe desactivar la preventa.");
+                    }
                     Assert.AreEqual("true", Ejecutar(web, "(() => { const b=document.querySelector('#preventa button'); b.scrollIntoView({block:'nearest'}); " +
                         "const r=b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)); })()"),
                         "El pie de acciones no debe tapar Guardar preventa.");
                     ClicWebReal(web, "#preventa button");
-                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id) == 1,
-                        "El clic en Guardar preventa debe persistir el cambio.");
+                    Func<int> filasGuardadas = () => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND " +
+                        (esperado.HasValue ? "FinPreventa = @Fecha" : "FinPreventa IS NULL"), "@Id", evento.Id, "@Fecha", (object)esperado ?? DBNull.Value);
+                    Esperar(() => filasGuardadas() == 1, "El clic en Guardar preventa debe persistir el cambio.");
+                    if (tresSectores)
+                    {
+                        Esperar(() => Ejecutar(web, "document.querySelector('#aviso-publicacion').textContent.includes('Preventa para suscriptores hasta')") == "true",
+                            "Debe llegar la confirmación de la preventa habilitada.");
+                        EnviarTeclaReal(0x23);
+                        Esperar(() => Ejecutar(web, "(()=>{const d=document.querySelector('.contenido-edicion');return d.scrollTop>0 && d.scrollTop+d.clientHeight>=d.scrollHeight-1})()") == "true",
+                            "End debe desplazar el editor hasta el pie.");
+                    }
+                    CapturarSiSeSolicito(ventana, tresSectores ? "t162-minimo" : "t159-confirmacion-preventa");
                     Esperar(() => Ejecutar(web, "(() => { const aviso=document.querySelector('#aviso-publicacion:not(.oculto)'); if(!aviso)return false; " +
-                        "const r=aviso.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && aviso.innerText.includes('sin preventa'); })()") == "true",
+                        "const r=aviso.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && aviso.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)) && aviso.innerText.includes('" + (tresSectores ? "Preventa para suscriptores hasta" : "sin preventa") + "'); })()") == "true",
                         "Guardar preventa debe mostrar el aviso de confirmación sin salir de la vista web.");
-                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL", "@Id", evento.Id));
-
-                    CapturarSiSeSolicito(ventana, "t159-confirmacion-preventa");
+                    Assert.AreEqual(1, filasGuardadas());
+                    if (tresSectores)
+                    {
+                        ventana.WindowState = FormWindowState.Maximized;
+                        CapturarSiSeSolicito(ventana, "t162-maximizado");
+                        ClicWebReal(web, "input[name=sector][value='" + idSector + "']");
+                    }
                     ClicWebReal(web, "#eliminar");
-                    Esperar(() => Ejecutar(web, "document.querySelectorAll('#sectores tbody tr').length") == "0",
+                    Esperar(() => Ejecutar(web, "document.querySelectorAll('#sectores tbody tr').length") == (tresSectores ? "2" : "0"),
                         "El sector eliminado debe desaparecer de la tabla.");
                     Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE ID=@Id", "@Id", idSector));
                     Assert.AreEqual("1", Ejecutar(web, "document.querySelectorAll('[data-accion=agregar]').length"));

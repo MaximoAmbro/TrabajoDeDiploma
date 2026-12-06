@@ -1,9 +1,9 @@
 body { background: var(--fondo); color: var(--texto); font: var(--n4); }
-main { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.contenido-edicion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+main { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.contenido-edicion { grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   align-content: start; align-items: start; overflow: auto; padding: var(--e3) var(--e6); }
-header, .aviso-evento { grid-column: 1 / -1; }
-.aviso-evento { background: var(--exito); color: var(--exito-texto); border-inline-start: var(--e1) solid currentColor; }
+header { grid-column: 1 / -1; }
+.aviso-evento { grid-row: 1; margin: var(--e2) var(--e6) 0; background: var(--exito); color: var(--exito-texto); border-inline-start: var(--e1) solid currentColor; }
 .aviso-evento.aviso-error { background: var(--error); color: var(--error-texto); }
 .aviso-evento.saliendo { animation: ocultar-aviso var(--salida) both; }
 @keyframes ocultar-aviso { to { opacity: 0; } }
@@ -23,4 +23,4 @@ header { padding: var(--e3) var(--e4); border-inline-start: var(--e1) solid var(
 #sectores tr:has(:checked) { box-shadow: inset var(--e1) 0 var(--seleccion); background: var(--fondo); }
 #eliminar { margin-inline-end: auto; }
 #vacio { background: var(--superficie); padding: var(--e4); border: 1px solid var(--borde); }
-footer { background: var(--fondo); padding: var(--e2) var(--e6); justify-content: flex-end; flex-wrap: wrap; }
+footer { grid-row: 3; background: var(--fondo); padding: var(--e2) var(--e6); justify-content: flex-end; flex-wrap: wrap; }
