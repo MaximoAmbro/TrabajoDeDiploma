@@ -89,15 +89,20 @@ namespace Pruebas
                         DateTimePicker selector = ControlDe<DateTimePicker>(alta, "dtpFinPreventa");
                         selector.Value = fin;
                         selector.Checked = true;
-                        DialogosPrueba.Comprobar(() => ControlDe<Button>(alta, "btnRegistrar").PerformClick(),
-                            new DialogoEsperado { Titulo = "Agregar evento", Texto = escenario == "alta" ?
-                                "Evento guardado como borrador." : "La preventa tiene que terminar antes de la fecha del evento." });
+                        var registrar = ControlDe<Button>(alta, "btnRegistrar");
                         if (escenario == "posterior")
                         {
+                            DialogosPrueba.Comprobar(registrar.PerformClick, new DialogoEsperado
+                            {
+                                Titulo = "Agregar evento", Texto = "La preventa tiene que terminar antes de la fecha del evento."
+                            });
                             Assert.AreEqual(antes, GestorEventos.Instance.PorLocal(local.Id).Count);
                             Assert.IsTrue(alta.Visible);
                             return;
                         }
+                        DialogosPrueba.Comprobar(registrar.PerformClick);
+                        var listado = Application.OpenForms.OfType<Visual.Vendedor.frmEventosLocal>().Single(f => f.Visible);
+                        VerificarConfirmacionBorradorNativa(listado);
                     }
                     Evento creado = GestorEventos.Instance.PorLocal(local.Id).Single(e => e.Nombre == nombre);
                     Assert.AreEqual(fin, creado.FinPreventa);

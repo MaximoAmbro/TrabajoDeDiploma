@@ -227,7 +227,7 @@ namespace Visual.Vendedor
             bool web = eventosWeb.Preparado;
             label2.Text = "Eventos del local";
             label2.Visible = !web;
-            lblNombre.Visible = !web;
+            lblNombre.Visible = !web && !string.IsNullOrWhiteSpace(NombreLocal);
             btnVolver.Visible = btnEliminarEvento.Visible = btnAdministrarEvento.Visible = btnAgregarEvento.Visible = !web;
             eventosWeb.Visible = web;
             avisoWeb.Visible = eventosWeb.InicializacionTerminada && !web;

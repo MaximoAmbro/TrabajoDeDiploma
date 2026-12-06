@@ -41,6 +41,11 @@ namespace Visual.Propietario
                 }
                 ColocarCampo(label1, txtNombre);
                 ColocarRotulo(label2, dtEvento);
+                int filaValidacion = Disposicion.Pixeles(this, Tema.Espacio.XL);
+                cmbCategoria.Top += filaValidacion;
+                dtpFinPreventa.Top += filaValidacion;
+                btnRegistrar.Top += filaValidacion;
+                lblVolver.Top += filaValidacion;
                 ColocarRotulo(lblCategoria, cmbCategoria);
                 ColocarRotulo(lblPreventa, dtpFinPreventa);
                 ColocarRotulo(lblPortada, btnElegirPortada);

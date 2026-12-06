@@ -26,6 +26,23 @@ namespace Pruebas
             PrepararRespaldo(formulario, nombreVista);
         }
 
+        internal static void VerificarConfirmacionBorradorNativa(Form listado)
+        {
+            PrepararRespaldo(listado, "eventosLocalWeb");
+            var aviso = ControlDe<Label>(listado, "avisoBorradorNativo");
+            var grilla = ControlDe<DataGridView>(listado, "dgvEventos");
+            Assert.IsTrue(aviso.Visible && aviso.Height > 0, "Debe verse la confirmación al volver al listado.");
+            StringAssert.Contains(aviso.Text, "Evento guardado como borrador.");
+            var respaldo = ControlDe<Label>(listado, "avisoEventosLocalWeb");
+            Assert.IsTrue(respaldo.Visible && !respaldo.Bounds.IntersectsWith(aviso.Bounds),
+                "El aviso del respaldo debe tener su propia fila y no tapar la confirmación.");
+            var local = ControlDe<Label>(listado, "lblNombre");
+            Assert.IsFalse(local.Visible && local.Bounds.IntersectsWith(aviso.Bounds),
+                "Un rótulo de local vacío no puede tapar la confirmación.");
+            Assert.IsTrue(aviso.Bottom <= grilla.Top && listado.ClientRectangle.Contains(aviso.Bounds),
+                "La confirmación debe quedar dentro de la ventana y sin tapar el listado.");
+        }
+
         public static void PrepararRespaldo(Form formulario, string nombreVista)
         {
             var panel = ControlDe<Visual.Web.PanelWeb>(formulario, nombreVista);

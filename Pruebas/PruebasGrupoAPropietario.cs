@@ -448,19 +448,27 @@ namespace Pruebas
                     Assert.IsTrue(selectorFecha.Value > DateTime.Now, "El horario sugerido debe ser la próxima hora completa.");
                     ControlDe<TextBox>(form, "txtNombre").Text = nombre;
                     selectorFecha.Value = DateTime.Today.AddDays(30).AddHours(21).AddMinutes(17);
-                    if (categoria) ControlDe<ComboBox>(form, "cmbCategoria").SelectedIndex = 0;
-                    DialogosPrueba.Comprobar(() => ControlDe<Button>(form, "btnRegistrar").PerformClick(),
-                        new DialogoEsperado { Texto = categoria ? "Evento guardado como borrador." : "Seleccioná la categoría del evento." });
+                    var registrar = ControlDe<Button>(form, "btnRegistrar");
                     if (!categoria)
                     {
+                        DialogosPrueba.Comprobar(registrar.PerformClick,
+                            new DialogoEsperado { Texto = "Seleccioná la categoría del evento." });
                         Assert.AreEqual(antes, GestorEventos.Instance.PorLocal(local.Id).Count);
                         Assert.IsTrue(form.Visible);
                         return;
                     }
+                    ControlDe<ComboBox>(form, "cmbCategoria").SelectedIndex = 0;
+                    DialogosPrueba.Comprobar(registrar.PerformClick);
                     Evento creado = GestorEventos.Instance.PorLocal(local.Id).Single(e => e.Nombre == nombre);
                     Assert.AreEqual(GestorEventos.EstadoBorrador, creado.Estado);
                     Assert.AreEqual(selectorFecha.Value, creado.Fecha, "Se debe conservar la hora elegida al guardar el evento.");
                     Visual.Vendedor.frmEventosLocal listado = Application.OpenForms.OfType<Visual.Vendedor.frmEventosLocal>().Single(f => f.Visible);
+                    listado.Size = listado.MinimumSize;
+                    VerificarConfirmacionBorradorNativa(listado);
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(listado, "t165-respaldo-borrador-minimo");
+                    listado.WindowState = FormWindowState.Maximized;
+                    VerificarConfirmacionBorradorNativa(listado);
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(listado, "t165-respaldo-borrador-maximizado");
                     DataGridViewRow fila = ControlDe<DataGridView>(listado, "dgvEventos").Rows.Cast<DataGridViewRow>()
                         .Single(f => Convert.ToInt32(f.Cells["ID"].Value) == creado.Id);
                     Assert.AreEqual("Borrador", Convert.ToString(fila.Cells["Estado"].Value));
@@ -485,9 +493,16 @@ namespace Pruebas
                     ControlDe<DateTimePicker>(form, "dtEvento").Value = DateTime.Now.AddDays(-1);
                     ControlDe<ComboBox>(form, "cmbCategoria").SelectedIndex = 0;
                     ControlDe<Button>(form, "btnRegistrar").PerformClick();
-                    var aviso = ControlDe<Control>(form, "avisoSistema");
+                    var fecha = ControlDe<DateTimePicker>(form, "dtEvento");
+                    var aviso = ControlDe<Label>(form, "errorInline_dtEvento");
                     Assert.IsTrue(aviso.Visible);
+                    Assert.IsTrue(fecha.Focused, "La validación debe devolver el foco a la fecha.");
+                    Assert.IsTrue(aviso.Top >= fecha.Bottom && aviso.Bottom <= ControlDe<Label>(form, "lblCategoria").Top,
+                        "El error debe verse debajo de la fecha sin tapar el rótulo Categoría.");
                     StringAssert.Contains(aviso.Text, "La fecha del evento debe ser futura.");
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "t165-respaldo-fecha-minimo");
+                    form.WindowState = FormWindowState.Maximized;
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "t165-respaldo-fecha-maximizado");
                     Assert.IsTrue(form.Visible, "El alta debe conservar los datos para corregir la fecha.");
                     Assert.AreEqual(cantidadAntes, GestorEventos.Instance.PorLocal(local.Id).Count,
                         "Una fecha pasada no debe crear el borrador.");
