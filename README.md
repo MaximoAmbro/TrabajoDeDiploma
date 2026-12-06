@@ -12,6 +12,8 @@ compila si hace falta, abre la aplicación apuntada a esa base e imprime las cue
 **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
 
 **Para probar la aplicación en 10 minutos, por perfil:** [docs/GUIA-PRUEBA-MAXIMO.md](docs/GUIA-PRUEBA-MAXIMO.md).
+**Versión vigente:** `muestra-4`, provisional. Lo que trae y los defectos conocidos, con su prioridad:
+[docs/NOTAS-MUESTRA-4.md](docs/NOTAS-MUESTRA-4.md).
 
 ## Abrir la aplicación desde cero
 
@@ -88,8 +90,9 @@ después de que empiezan los dos eventos de hoy. Con `-SinRearmar`, abre la mism
 que hiciste en ella.
 
 > **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla
-> que imprime la orden.** Si con tu cuenta ves dos eventos y no 34, estás en tu base de trabajo y no en
-> la de demostración. Hoy la ventana no dice a qué base está conectada (T-161).
+> que imprime la orden.** La barra de título dice a qué base está conectada: tiene que terminar en
+> «· Demostración». Si dice «· Trabajo», o si con tu cuenta ves dos eventos y no 34, estás en tu base de
+> trabajo y no en la de demostración.
 
 El detalle de la base está en `Pruebas/GUION-DEMOSTRACION.md`, «Armar la base de demostración».
 
@@ -147,7 +150,7 @@ tarjetas y una tabla. Comprobado el 27/11 haciendo que la aplicación no encuent
 
 ## Cómo correr las pruebas
 
-El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **462 ejecuciones** (03/12/2026, `muestra-3`, `b577803`: 462/462 en dos corridas seguidas). El
+El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **500 ejecuciones** (04/12/2026, código de `muestra-4`, `7c51812`: 500/500 en dos corridas seguidas). El
 detalle de cada caso está en [docs/04-casos-prueba.md](docs/04-casos-prueba.md).
 
 Son **pruebas de integración contra SQL Server**, no unitarias: usan los mismos gestores y la
@@ -210,7 +213,7 @@ $vstest = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.
 
 ### 3. Qué esperar
 
-Una corrida completa informa **462 pruebas superadas** y tarda unos 6 minutos. Muchas abren las
+Una corrida completa informa **500 pruebas superadas** y tarda unos 7 minutos. Muchas abren las
 pantallas reales: **no uses el teclado ni el mouse mientras corren**, y dejá la sesión de
 Windows abierta y sin bloquear. Las capturas que guardan van a `TestResults/`.
 

@@ -1,23 +1,24 @@
-# Guía para probar EventAura (`muestra-3`)
+# Guía para probar EventAura (`muestra-4`, provisional)
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-3`:** el commit `b577803`, del 03/12. Batería: **462 de 462** en dos corridas seguidas, desde un clon limpio. El
-código del tag no tiene P0, P1 ni P2 abiertos. Trae los arreglos de la auditoría de seguridad del 01/12, el pulido de 10 pantallas
-y el foco del acceso (T-144). Administrar evento, Agregar evento y sector y Solicitar ser Organizador siguen en Windows Forms.
-*(Si en el clon del paso 1 esta guía dice `[[COMMIT]]`, es la copia del tag: vale la de la rama `JC` en GitHub.)*
+**Qué es `muestra-4`:** una versión **provisional**, para empezar a probar. El código es el de `7c51812` (04/12):
+**500 de 500** pruebas en dos corridas seguidas, desde un clon limpio. Trae la cartelera de demostración con 40 eventos y fotos,
+filtros y orden en el catálogo, el mapa de sectores, el tope de 6 entradas por evento y la base en la barra de título.
+**Tiene 4 defectos P2 conocidos** (T-162 a T-165); la versión definitiva será `muestra-5`. Todo lo que ya se sabe está en
+`docs/NOTAS-MUESTRA-4.md` y en el punto 5: **no hace falta reportarlo**.
 
 ## 1. Clonar en una carpeta corta
 
 ```powershell
-git clone -b muestra-3 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-4 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git rev-parse --short HEAD      # tiene que decir b577803
+git describe --tags             # tiene que decir muestra-4
 ```
 
-- Git avisa «refs/tags/muestra-3 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
+- Git avisa «refs/tags/muestra-4 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 
@@ -49,8 +50,8 @@ powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor
 - Si dice que la demostración ya está abierta, cerrala con la X y repetí.
 
 > **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
-> Si al entrar con tu cuenta ves 2 eventos y no 34, abriste tu base de trabajo y no la de demostración: cerrá esa
-> ventana y usá la orden de arriba. Hoy la ventana no dice a qué base está conectada (T-161).
+> **Mirá la barra de título:** tiene que terminar en «· Demostración». Si dice «· Trabajo», o si ves 2 eventos y no
+> 34, abriste tu base de trabajo y no la de demostración: cerrá esa ventana y usá la orden de arriba.
 
 ## 3. Cuentas
 
@@ -104,8 +105,19 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 ## 5. Ya anotado: no hace falta reportarlo
 
+La lista completa, con prioridad, está en `docs/NOTAS-MUESTRA-4.md`. Las más visibles:
+
 | Qué vas a ver | Ticket |
 |---|---|
+| Administrar evento: tras **Guardar preventa**, el aviso queda arriba, fuera de la vista (se guarda igual) | T-162 (P2) |
+| Catálogo sin resultados: aparece un botón **Comprar** de más y un aviso verde al tocarlo | T-163 (P2) |
+| Un Cliente aprobado como Organizador deja de ver sus entradas y su suscripción, sin aviso previo | T-164 (P2) |
+| Agregar evento: con fecha pasada no dice nada; con fecha futura guarda sin decir «guardado como borrador» | T-165 (P2) |
+| Los formularios marcan un error por vez | T-166 |
+| La búsqueda distingue tildes (`raices` no encuentra «Raíces») | T-167 |
+| Pago rechazado: «Se liberaron las entradas» con el reloj de la reserva corriendo | T-168 |
+| Mis entradas muestra el código en texto, sin el QR | T-169 |
+| Auditoría con nombres internos («TelefonoOrg») | T-172 |
 | «Mi cuenta» y el panel del Organizador no se agrandan ni se maximizan | T-133 |
 | Solicitar ser Organizador: rótulos y campos un poco desalineados | T-135 |
 | Al abrir algunas pantallas, el foco queda en el título y no en el primer campo: hacé clic en el campo | T-136 |

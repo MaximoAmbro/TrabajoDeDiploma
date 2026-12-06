@@ -1,6 +1,7 @@
 # Congelamiento del código: CONGELADO el 01/12/2026 con `muestra-2`
 
-**Vigente (03/12):** contenido listo el **06/12**, congelamiento duro el **07/12** y entrega el **10/12** (cronograma, abajo).
+**Vigente (06/12): sin fecha fija.** El congelamiento lo declara JC cuando se cumple el criterio de abajo. Las fechas
+del 06/12, 07/12 y 10/12 quedaron sin efecto; el cronograma se conserva como antecedente.
 
 Lista para mirar el **30/11**. Cada renglón se contesta con **sí** o **no**, sin interpretar. Se congela
 el 01/12 solo si los quince dicen sí. Con un solo no, no se congela, y JC decide qué hacer.
@@ -15,7 +16,28 @@ Cerraron T-80, T-114, T-29 (B-2 y B-3), T-110, T-111, T-112, T-113 y T-115; T-52
 Capturas del documento: las 50 del 100 % se tomaron sobre ese código (`docs/LISTA-CAPTURAS.md`); las 2 del 150 % las hace JC.
 Los renglones 3, 4, 6, 6a, 6b y 6c **se repitieron el 01/12 sobre ese código** y siguen en sí (abajo). 144 DPI: **no verificado** (`docs/PROCEDIMIENTO-150.md`). El renglón 12 (T-02) se decidió por delegación: JC lo revisa.
 
-## Cronograma hasta la entrega (vigente; JC, 03/12, tarde)
+## Criterio vigente para congelar (JC, 06/12)
+
+No hay fecha de entrega fija: manda la calidad. **El congelamiento lo declara JC**, y solo cuando se cumplen las
+tres condiciones:
+
+1. **Ni P1 ni P2 abiertos** en `docs/TICKETS.md`. Un P3 abierto no frena, pero queda listado en la nota de
+   versión del tag para que nadie lo reporte de nuevo.
+2. **Dos baterías completas seguidas al 100 %**, en un clon limpio del commit que se va a etiquetar. Una corrida
+   cortada porque alguien usó el teclado o el mouse no cuenta.
+3. **La guía probada por Máximo:** Máximo recorrió `docs/GUIA-PRUEBA-MAXIMO.md` en su PC, desde el tag, con
+   `tools\IniciarDemostracion.ps1`, y lo que encontró quedó cerrado o anotado con prioridad.
+
+**Versiones:**
+- **`muestra-4`:** provisional, para que Máximo empiece a probar. Tiene 4 P2 conocidos (T-162 a T-165, en
+  `docs/NOTAS-MUESTRA-4.md`).
+- **`muestra-5`:** la candidata a definitiva. Se etiqueta solo si se cumplen las condiciones 1 y 2. La 3 se
+  cumple con Máximo probando `muestra-5`.
+
+**`main`:** se actualiza a la versión final **solo con el OK explícito de JC**, con fast-forward desde el tag
+final (`git merge --ff-only <tag>`). Nunca con un merge que mezcle commits fuera del tag ni con `push --force`.
+
+## Cronograma hasta la entrega (antecedente: sin efecto desde el 06/12)
 
 JC probó `muestra-3` y la encontró vacía para una demostración: pocos eventos, sin fotos y pocos filtros. Se
 agrega una tanda de contenido (`muestra-4`) y el congelamiento duro pasa del 05/12 al **07/12**.
