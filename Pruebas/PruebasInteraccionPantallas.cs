@@ -902,6 +902,64 @@ namespace Pruebas
             });
         }
 
+        // CP-461 - T-163: vacío de texto y de filtros, resultado único y limpieza con clics reales.
+        [TestMethod("CP-461: El catálogo web nunca ofrece Comprar sobre una lista vacía")]
+        public void CP461_CatalogoVacioSinCompraNativa()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(2500m, 20);
+                string nombre = "test cartelera " + Guid.NewGuid().ToString("N");
+                Fake.Ejecutar("UPDATE Eventos SET Nombre=@Nombre, Categoria='Teatro' WHERE ID=@Id", "@Nombre", nombre, "@Id", evento.Id);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(ventana);
+                    menu.Size = menu.MinimumSize;
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => web.Preparado && web.Visible, "Debe abrir el catálogo web.");
+                    ActivarVentana(menu);
+                    var buscar = InterfazGrupoA.ControlDe<TextBox>(ventana, "txtBuscar");
+                    var buscarBoton = InterfazGrupoA.ControlDe<Button>(ventana, "btnBuscar");
+                    var comprar = InterfazGrupoA.ControlDe<Button>(ventana, "btnComprar");
+                    void Buscar(string texto, string total)
+                    {
+                        EscribirReal(buscar, texto);
+                        PulsarBotonReal(buscarBoton);
+                        Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject(total), "Debe verse el nuevo total.");
+                    }
+
+                    Buscar("zzzz" + nombre, "0");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre LIKE '%zzzz%' AND Estado='Publicado'"));
+                    CapturarSiSeSolicito(menu, "t163-vacio-minimo");
+                    Assert.IsFalse(comprar.Visible, "Comprar de Windows Forms no debe aparecer sin resultados.");
+                    Assert.AreEqual("true", Ejecutar(web, "document.querySelector('#restablecer').offsetParent!==null"));
+                    ClicWebReal(web, "#restablecer");
+                    Esperar(() => buscar.Text == "", "Limpiar filtros debe limpiar también la búsqueda.");
+                    Buscar(nombre, "1");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre=@Nombre AND Estado='Publicado'", "@Nombre", nombre));
+                    Assert.IsFalse(comprar.Visible, "La tarjeta es la acción del resultado único.");
+                    Assert.AreEqual("1", Ejecutar(web, "document.querySelectorAll('#catalogo .accion').length"));
+
+                    menu.WindowState = FormWindowState.Maximized;
+                    ClicWebReal(web, "button[data-categoria=Teatro]");
+                    ClicWebReal(web, "details summary");
+                    ClicWebReal(web, "#precio-maximo");
+                    EnviarTeclaReal(0x31);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") == "\"0\"",
+                        "Chips y precio deben poder producir un estado vacío.");
+                    Assert.IsFalse(comprar.Visible);
+                    Assert.AreEqual("true", Ejecutar(web, "document.querySelector('#restablecer').offsetParent!==null"));
+                    VerificarTextoRenderizado(web);
+                    CapturarSiSeSolicito(menu, "t163-vacio-maximizado");
+                }
+            });
+        }
+
         // CP-455 - RF-03: un solo conjunto de filtros y respaldo nativo al retirar WebView2.
         [TestMethod("CP-455: El catálogo no duplica filtros ni corta la barra de búsqueda")]
         public void CP455_CatalogoSinFiltrosDuplicados()

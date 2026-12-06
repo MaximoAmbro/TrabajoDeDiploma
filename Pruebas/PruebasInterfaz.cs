@@ -153,19 +153,24 @@ namespace Pruebas
             });
         }
 
-        // CP-17 — RF-03: aviso al comprar sin resultados.
-        [TestMethod("CP-17: Aviso al comprar sin resultados")]
-        public void Eventos_ComprarSinResultadosMuestraAvisoCorrecto()
+        // CP-17 — RF-03: el respaldo nativo vacío ofrece limpiar filtros y no permite comprar.
+        [TestMethod("CP-17: El catálogo nativo sin resultados no permite comprar")]
+        public void Eventos_ComprarSinResultadosOcultaAccion()
         {
             EnSta(() =>
             {
                 using (var form = new Visual.frmEventosCliente())
                 {
                     Cargar(form);
+                    InterfazGrupoA.PrepararRespaldo(form, "catalogoWeb");
                     Control<TextBox>(form, "txtBuscar").Text = "evento-inexistente-prueba";
                     Control<Button>(form, "btnBuscar").PerformClick();
-                    DialogosPrueba.Comprobar(() => Control<Button>(form, "btnComprar").PerformClick(),
-                        new DialogoEsperado { Texto = "Elegí un evento de la lista para ver sus entradas." });
+                    var comprar = Control<Button>(form, "btnComprar");
+                    Assert.IsFalse(comprar.Visible);
+                    var estado = Control<Visual.Componentes.EstadoVacio>(form, "estadoSinResultados");
+                    Assert.IsTrue(estado.Controls.OfType<Button>().Any(b => b.Visible && b.Text == "Limpiar filtros"));
+                    comprar.PerformClick();
+                    Assert.IsNull(form.Controls["avisoSistema"]);
                     Assert.IsTrue(form.Visible);
                     Assert.IsFalse(Application.OpenForms.Cast<Form>().Any(f => f is Visual.FrmCompraCliente));
                 }

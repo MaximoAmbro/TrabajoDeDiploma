@@ -107,6 +107,7 @@ function actualizarResultados(enviarFiltros = true) {
     $("cuenta-resultados").dataset.total = filtrados.length;
     $("cuenta-resultados").textContent = filtrados.length === 1 ? "1 evento" : `${filtrados.length} eventos`;
     $("sin-resultados").classList.toggle("oculto", filtrados.length !== 0);
+    $("limpiar-filtros").classList.toggle("oculto", filtrados.length === 0);
     $("ver-mas").classList.toggle("oculto", filtrados.length <= limite);
     if (enviarFiltros) enviar({ tipo: "filtros", revision, ids: filtrados.map(ev => ev.id) });
 }

@@ -176,9 +176,16 @@ namespace Visual
             vistaTabla = tabla;
             tarjetas.Visible = !tabla;
             dgveventos.Visible = tabla;
-            btnComprar.Visible = tabla || !btnVista.Enabled;
+            ActualizarAccionesCatalogo();
             btnVista.Text = tabla ? "Ver tarjetas" : "Ver como tabla";
             ActualizarVistaWeb();
+        }
+
+        private void ActualizarAccionesCatalogo()
+        {
+            bool hayFilas = dgveventos.Rows.Count > 0;
+            btnComprar.Visible = vistaTabla && hayFilas;
+            btnVista.Visible = btnVista.Enabled = hayFilas || vistaTabla;
         }
 
         private void ActualizarVistaWeb()
@@ -283,18 +290,17 @@ namespace Visual
             locales.Clear();
             foreach(Control anterior in tarjetas.Controls.Cast<Control>().ToArray()) anterior.Dispose();
             tarjetas.Controls.Clear();
-            btnVista.Enabled = eventos.Count > 0;
             if (eventos.Count == 0)
             {
                 catalogoWeb.Actualizar(new { revision = revisionCatalogo, eventos = Array.Empty<object>(), categorias = GestorEventos.Categorias, reiniciarFiltros });
                 var estado=new Componentes.EstadoVacio { Name = "estadoSinResultados" };
-                estado.Cargar("No encontramos eventos con esos filtros. Probá con otro nombre o quitá los filtros.","Ver todos");
-                estado.Accion += () => btnLimpiar.PerformClick();
+                estado.Cargar("No encontramos eventos con esos filtros. Probá con otro nombre o limpiá los filtros.", "Limpiar filtros");
+                estado.Accion += () => btnLimpiar_Click(this, EventArgs.Empty);
                 estado.Margin = Padding.Empty;
                 tarjetas.Controls.Add(estado);
+                dgveventos.DataSource = null;
                 MostrarVista(false);
                 CentrarEstadoSinResultados();
-                dgveventos.DataSource = null;
                 dgveventos.Visible = false;
                 return;
             }
@@ -338,6 +344,7 @@ namespace Visual
                     };
                 })
                 .ToList();
+            ActualizarAccionesCatalogo();
             if (!dgveventos.Columns.Contains("ID")) return;
             dgveventos.Columns["ID"].Visible = false;
             dgveventos.Columns["Categoria"].HeaderText = "Categoría";
@@ -391,14 +398,8 @@ namespace Visual
 
         private void btnComprar_Click(object sender, EventArgs e)
         {
-            if (dgveventos.CurrentRow != null && dgveventos.Columns.Contains("ID"))
-            {
+            if (vistaTabla && dgveventos.CurrentRow != null && dgveventos.Columns.Contains("ID"))
                 AbrirCompra(Convert.ToInt32(dgveventos.CurrentRow.Cells["ID"].Value));
-            }
-            else
-            {
-                Avisos.Informativo(this, "Elegí un evento de la lista para ver sus entradas.");
-            }
         }
 
         // --------------------------------------LLAMADO A OTROS FORMULARIOS--------------------------------------
