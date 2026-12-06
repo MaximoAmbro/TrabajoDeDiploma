@@ -66,6 +66,7 @@ namespace Visual.Propietario
             cmbCategoria.SelectedIndexChanged += (s, e) => portadaEvento.Cargar(string.IsNullOrWhiteSpace(txtNombre.Text) ? "Tu evento" : txtNombre.Text, CategoriaActual(), _imagenPortada);
             txtNombre.TextChanged += (s, e) => ValidacionCampo.Limpiar(txtNombre);
             cmbCategoria.SelectedIndexChanged += (s, e) => ValidacionCampo.Limpiar(cmbCategoria);
+            dtEvento.ValueChanged += (s, e) => ValidacionCampo.Limpiar(dtEvento);
         }
 
         private sealed class MensajeWeb
@@ -167,6 +168,11 @@ namespace Visual.Propietario
             {
                 GestorEventos.Instance.Crear(evento);
             }
+            catch (ReglaNegocioException ex) when (ex.Regla == "RN-09")
+            {
+                InformarCampo(dtEvento, "fecha", ex.Message);
+                return;
+            }
             catch (ReglaNegocioException ex)
             {
                 Avisos.Regla(this, "Crear evento", ex);
@@ -178,7 +184,7 @@ namespace Visual.Propietario
                 return;
             }
             var listado = VolverAlListado();
-            Avisos.Informativo(listado, "Evento guardado como borrador. Agregale un sector para publicarlo.");
+            listado.ConfirmarBorrador();
         }
 
         private void lblVolver_Click(object sender, EventArgs e)

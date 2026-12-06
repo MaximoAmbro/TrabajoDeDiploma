@@ -2086,6 +2086,72 @@ namespace Pruebas
             });
         }
 
+        // CP-460 - T-165, RN-09: fecha pasada rechazada en su campo y borrador confirmado al regresar.
+        [TestMethod("CP-460: La fecha pasada muestra validación y el alta futura confirma el borrador")]
+        public void CP460_AltaInformaFechaYBorrador()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var referencia = Fake.EventoBorradorSinSectores(organizador);
+                string nombre = "test T165 " + Guid.NewGuid().ToString("N");
+                using (var origen = new Visual.Vendedor.frmEventosLocal { IDlocal = referencia.IdLocal, IDUsuario = organizador.Id })
+                using (var alta = new Visual.Propietario.frmAgregarEvento { IDlocal = referencia.IdLocal, IDUsuario = organizador.Id, Retorno = origen })
+                {
+                    InterfazGrupoA.Mostrar(origen);
+                    InterfazGrupoA.Mostrar(alta);
+                    origen.Hide();
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe cargar el alta.");
+                    ActivarVentana(alta);
+                    ElegirCategoriaReal(web, "categoria", "Teatro");
+                    ClicWebReal(web, "#nombre");
+                    foreach (char c in nombre) EnviarTeclaReal((short)c, unicode: true);
+                    string fechaInicial = Ejecutar(web, "document.querySelector('#fecha').value");
+                    void MoverAnio(short flecha)
+                    {
+                        ClicWebReal(web, "#nombre");
+                        EnviarTeclaReal(0x09);
+                        Esperar(() => Ejecutar(web, "document.activeElement.id") == "\"fecha\"", "Tab debe entrar en la fecha.");
+                        EnviarTeclaReal(0x27);
+                        EnviarTeclaReal(0x27);
+                        EnviarTeclaReal(flecha);
+                        EnviarTeclaReal(flecha);
+                    }
+                    MoverAnio(0x28);
+                    Esperar(() => Ejecutar(web, "new Date(document.querySelector('#fecha').value).getTime()<Date.now()") == "true",
+                        "El teclado debe dejar una fecha pasada.");
+                    ClicWebReal(web, "#guardar");
+                    var errorNegocio = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.Crear(new Entidades.Evento
+                    {
+                        IdLocal = referencia.IdLocal, Nombre = nombre, Categoria = "Teatro", Fecha = DateTime.Now.AddDays(-1)
+                    }));
+                    Assert.AreEqual("RN-09", errorNegocio.Regla);
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre=@Nombre", "@Nombre", nombre));
+                    CapturarSiSeSolicito(alta, "t165-fecha-minimo");
+                    Esperar(() => Ejecutar(web, "document.activeElement.id==='fecha' && document.querySelector('#estado-fecha').textContent.includes('futura')") == "true",
+                        "El mensaje de fecha debe verse junto al campo y devolverle el foco.");
+                    VerificarTextoRenderizado(web);
+                    Assert.AreEqual("true", Ejecutar(web, "document.querySelector('#guardar').getBoundingClientRect().bottom<=innerHeight"),
+                        "Registrar debe seguir entero en la ventana mínima con el error visible.");
+                    alta.WindowState = FormWindowState.Maximized;
+                    CapturarSiSeSolicito(alta, "t165-fecha-maximizado");
+                    MoverAnio(0x26);
+                    Esperar(() => Ejecutar(web, "document.querySelector('#fecha').value") == fechaInicial, "La fecha corregida debe ser futura.");
+                    ClicWebReal(web, "#guardar");
+                    Esperar(() => alta.IsDisposed && origen.Visible, "Debe volver al listado.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre=@Nombre AND Estado='Borrador' AND Fecha>GETDATE()", "@Nombre", nombre));
+                    var listado = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(origen, "eventosLocalWeb");
+                    Esperar(() => listado.Visible && listado.Preparado, "Debe volver al listado web.");
+                    Esperar(() => Ejecutar(listado, "document.querySelector('#aviso-borrador')?.textContent.includes('Evento guardado como borrador')") == "true",
+                        "El listado debe mostrar la confirmación del borrador.");
+                    CapturarSiSeSolicito(origen, "t165-borrador");
+                    VerificarTextoRenderizado(listado);
+                }
+            });
+        }
+
         // CP-438 - T-69: agregar un evento con teclado y mouse reales persiste el borrador.
         [TestMethod("CP-438: Agregar evento web valida y guarda un borrador desde el teclado")]
         public void CP438_AgregarEventoWeb()

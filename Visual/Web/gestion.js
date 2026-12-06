@@ -55,6 +55,13 @@ function dibujarLocales(m) {
 function dibujarEventosLocal(m) {
   app.replaceChildren(); const s = seccion("Eventos del local");
   if (m.local) s.append(nodo("p", "secundario", m.local));
+  if (m.aviso) {
+    const aviso = nodo("p", "aviso aviso-borrador", m.aviso);
+    aviso.id = "aviso-borrador";
+    aviso.setAttribute("role", "status");
+    s.append(aviso);
+    setTimeout(() => aviso.remove(), 6000);
+  }
   const grilla = nodo("div", "grilla eventos-local");
   (m.eventos || []).forEach(e => {
     const t = nodo("button", "tarjeta seleccionable" + (e.id === m.seleccionado ? " activa" : "")); t.type = "button";

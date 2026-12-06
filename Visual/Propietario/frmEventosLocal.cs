@@ -17,6 +17,10 @@ namespace Visual.Vendedor
         public int IDUsuario; public int IDlocal;
         public string NombreLocal { get; set; } public string NombreUsuario { get; set; }
         private Componentes.EstadoVacio estadoSinEventos;
+        private const string ConfirmacionBorrador = "Evento guardado como borrador. Agregale un sector para publicarlo.";
+        private string avisoBorradorWeb;
+        private readonly Componentes.EtiquetaAyuda avisoBorradorNativo = new Componentes.EtiquetaAyuda
+            { Name = "avisoBorradorNativo", Visible = false, AccessibleRole = AccessibleRole.Alert, Padding = new Padding(8) };
         private readonly Web.PanelWeb eventosWeb = new Web.PanelWeb { Name = "eventosLocalWeb", Dock = DockStyle.None, Visible = false };
         private readonly Label avisoWeb = new Label { Name = "avisoEventosLocalWeb", AutoSize = true, ForeColor = Tema.TextoSecundario, Text = "Vista web no disponible. Se muestra la lista de Windows Forms.", Visible = false };
         public frmEventosLocal()
@@ -32,6 +36,8 @@ namespace Visual.Vendedor
             };
             Controls.Add(eventosWeb);
             Controls.Add(avisoWeb);
+            Tema.EstiloAviso(avisoBorradorNativo, error: false);
+            Controls.Add(avisoBorradorNativo);
             eventosWeb.VistaLista += ActualizarVistaEventos;
             eventosWeb.VistaNoDisponible += ActualizarVistaEventos;
             eventosWeb.Escape += VolverAMisLocales;
@@ -73,6 +79,13 @@ namespace Visual.Vendedor
                 finalEncabezado = lblNombre.Bottom;
             }
             int separacion = Disposicion.Pixeles(this, Tema.Espacio.XL);
+            if (avisoBorradorNativo.Visible)
+            {
+                int ancho = Math.Max(1, ClientSize.Width - margen - dgvEventos.Left);
+                avisoBorradorNativo.SetBounds(dgvEventos.Left, finalEncabezado + Disposicion.Pixeles(this, Tema.Espacio.S),
+                    ancho, avisoBorradorNativo.GetPreferredSize(new Size(ancho, 0)).Height);
+                finalEncabezado = avisoBorradorNativo.Bottom;
+            }
             dgvEventos.Top = finalEncabezado + separacion;
             Disposicion.ExtenderGrilla(dgvEventos, btnVolver);
             estadoSinEventos?.AjustarA(dgvEventos);
@@ -190,6 +203,14 @@ namespace Visual.Vendedor
             ActualizarModeloEventos(eventos);
         }
 
+        internal void ConfirmarBorrador()
+        {
+            avisoBorradorNativo.Text = ConfirmacionBorrador;
+            avisoBorradorWeb = ConfirmacionBorrador;
+            ActualizarVistaEventos();
+            ActualizarModeloEventos();
+        }
+
         private void AjustarWebEventos()
         {
             if (eventosWeb == null || IsDisposed) return;
@@ -210,6 +231,8 @@ namespace Visual.Vendedor
             btnVolver.Visible = btnEliminarEvento.Visible = btnAdministrarEvento.Visible = btnAgregarEvento.Visible = !web;
             eventosWeb.Visible = web;
             avisoWeb.Visible = eventosWeb.InicializacionTerminada && !web;
+            avisoBorradorNativo.Visible = !web && avisoBorradorNativo.Text.Length > 0;
+            DistribuirContenidoEventos();
             dgvEventos.TabStop = !web;
             dgvEventos.Visible = dgvEventos.Rows.Count > 0;
             estadoSinEventos.Visible = !web && dgvEventos.Rows.Count == 0;
@@ -221,10 +244,11 @@ namespace Visual.Vendedor
             var eventos = origen?.ToArray() ?? GestorEventos.Instance.PorLocal(IDlocal).ToArray();
             int? seleccionado = dgvEventos.CurrentRow == null || !dgvEventos.Columns.Contains("ID")
                 ? (int?)null : Convert.ToInt32(dgvEventos.CurrentRow.Cells["ID"].Value);
-            eventosWeb.Actualizar(new { vista = "eventosLocal", local = NombreLocal, seleccionado,
+            eventosWeb.Actualizar(new { vista = "eventosLocal", local = NombreLocal, seleccionado, aviso = avisoBorradorWeb,
                 eventos = eventos.Select(e => new { id = e.Id, nombre = e.Nombre,
                     fecha = e.Fecha.ToString("dd/MM/yyyy HH:mm"), estado = e.Estado,
                     motivo = e.MotivoRechazo }).ToArray() });
+            if (eventosWeb.Preparado) avisoBorradorWeb = null;
         }
 
         private void RecibirMensajeEventos(string texto)
