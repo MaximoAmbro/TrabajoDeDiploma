@@ -7,7 +7,80 @@ página está en `docs/LISTA-PARA-MAXIMO.md` y el de cada cifra en `docs/CIERRE-
 describe lo que se ve en una pantalla (un botón, un título, una captura), espera la interfaz final.
 Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
-## Lista cerrada para después del congelamiento (02/12)
+## Lista cerrada y ordenada (vigente desde el 06/12)
+
+Claude Code, 06/12/2026. **Esta lista manda sobre todo lo de abajo**, que queda como antecedente. **No tiene fechas:**
+la entrega no tiene fecha fija y el congelamiento lo declara JC (`docs/CONGELAMIENTO-2026-12-01.md`, «Criterio
+vigente»). Está ordenada por prioridad: cada paso necesita los anteriores o pesa más en la nota.
+
+### (a) Datos que tiene que aportar JC
+
+| Orden | Dato | Para qué | Dónde se usa |
+|---|---|---|---|
+| 1 | **El fuente editable del documento (Word) y cuánto de `docs/CORRECCIONES-DOCUMENTO.md` ya aplicó Máximo** (T-17) | Sin el fuente no se puede pegar nada de esta lista. Si no aparece, vale el plan B de `docs/DOCUMENTO-ENTREGABLE.md` | Todo el documento |
+| 2 | **Resultado de las pruebas de Máximo con la guía**, desde el tag | Es la condición 3 del congelamiento, y el capítulo de pruebas lo cita | `docs/borradores-documento/02-pruebas.md`; `docs/TICKETS.md` |
+| 3 | **Resultado al 150 %** con `docs/PROCEDIMIENTO-150.md`, o la decisión de declararlo «no verificado» | Limitaciones y pruebas | `03-mejoras-futuras.md` y `02-pruebas.md`, marcador `[[DATO]]` |
+| 4 | **Las capturas con «· Demostración» en la barra de título** (ver (b)): ¿se aceptan, se recortan o se le pide a Codex una forma de ocultarlo (T-174)? | Todas las capturas de ventana llevan la barra | `docs/LISTA-CAPTURAS.md` |
+| 5 | **Las alternativas descartadas a WebView2**: confirmarlas o quitarlas. Son el razonamiento de Claude Code, no una decisión escrita en su momento | Arquitectura (p. 57) | `01-vistas-web-locales.md`, `[[DATO: JC confirma]]` |
+| 6 | **Si se declara el límite del respaldo** (sin WebView2 el aspecto es el de Windows Forms, y a 144 DPI no se verificó) | Arquitectura | `01-vistas-web-locales.md`, «Límite conocido» |
+| 7 | **La redacción sobre lo simulado:** pago, correo y SMS | Arquitectura y mejoras futuras | `01-vistas-web-locales.md`, `03-mejoras-futuras.md` |
+| 8 | **Duración de la exposición** y si el aula tiene proyector e internet | El guion de Máximo está armado para 20 minutos | `docs/GUION-PRESENTACION.md` |
+| 9 | **El video**, grabado con `docs/GUION-GRABACION.md`, y con qué tag se grabó | Plan B de la defensa | `docs/GUION-PRESENTACION.md`, sección 6 |
+| 10 | Fechas del historial de versiones y del cronograma | Carátula y planificación | Documento, pp. 6 y 15 a 17 |
+| 11 | Fecha de consulta de cada enlace de la bibliografía, **solo si la cátedra la pide** | Bibliografía | `01-vistas-web-locales.md` y `04-diseno-y-accesibilidad.md` |
+
+### (b) Capturas pendientes
+
+**Todas se toman desde el tag final (`muestra-5`)**, en una sola pasada, con la base de demostración rearmada el mismo
+día y Windows al 100 %. Las 50 que hay en `docs/capturas/final/` son de `muestra-2` (`7cc5c99`, 01/12): **sirven
+de referencia, no de figura.** Las de `docs/verificaciones/` tampoco son figuras.
+
+**Antes de tomarlas, el dato 4 de (a).** Desde `muestra-4`, la barra de título dice la base: con cualquier base de
+demostración, «Mi cuenta · Demostración». `tools/Pantallas/Tomar.ps1` guarda la ventana entera, con la barra.
+
+| Grupo | Capturas | Pantallas | Estado | Por qué hay que rehacerlas |
+|---|---|---|---|---|
+| 1 | 01 a 07, 30 y 31 | Bienvenida, acceso, alta (datos y código), recuperación, inicio del cliente, cambio de contraseña, cuenta sin verificar | De `muestra-2`: **rehacer** | Pulido del 02/12 y la barra de título |
+| 2 | 08 a 20 | Catálogo, filtrado, agotado, ficha, armador, pago, confirmación y ticket PDF | De `muestra-2`: **rehacer** | Catálogo nuevo con fotos y filtros, ficha con mapa y armador con la foto (`muestra-4`). La 20, el PDF, no lleva barra |
+| 3 | 21 a 27 | Mis entradas, devolución, suscripción, lista de espera del cliente | De `muestra-2`: **rehacer** | Pulido del 02/12. La 21, Mis entradas, espera T-169 (el QR) |
+| 4 | 28, 29 y 47 | Solicitar ser Organizador y solicitudes del Administrador | De `muestra-2`: **rehacer** | Pasó a vista web (T-73). La 28 espera T-164 (el aviso previo) |
+| 5 | 32 a 43 | Inicio del Organizador, locales, eventos, Agregar evento, Administrar evento, Agregar sector, control de ingreso, listas de espera, reportes | De `muestra-2`: **rehacer** | Pasaron a vista web (T-68, T-69). La 36 espera T-165 y la 37, T-162 |
+| 6 | 44 a 46 y 48 a 50 | Panel, reportes globales, crear administrador, revisión con motivo, auditoría | De `muestra-2`: **rehacer** | La barra de título. La 50, la auditoría, espera T-172 si se quiere sin nombres internos |
+| 7 | N1 a N8 | Catálogo con portadas, filtros, filtros combinados, sin resultados, mapa de sectores, mapa agotado, tope de 6, reporte por categoría | **Nuevas, sin tomar** | Funciones de `muestra-4`. N4, sin resultados, espera T-163 |
+| 8 | 51 y 52, al 150 % | Las que diga `docs/PROCEDIMIENTO-150.md` | **Sin tomar** | Las toma JC: Claude Code no cambia la escala de Windows |
+
+La correspondencia de cada captura con su figura del documento está en `docs/LISTA-CAPTURAS.md`, columna «Figura del
+documento». Las N1 a N8 están descritas en la sección «Nuevas para `muestra-4`», más abajo.
+
+### (c) Capítulos del borrador
+
+Los borradores están en `docs/borradores-documento/`. Se pega lo que está debajo de «Texto para el documento».
+
+| Capítulo | Estado | Qué falta |
+|---|---|---|
+| `05-seguridad.md` | **Listo** | Nada: no tiene marcadores |
+| `03-mejoras-futuras.md` (incluye las butacas numeradas) | **Listo salvo un dato** | El 150 % (dato 3) y poner las limitaciones al día con `docs/NOTAS-MUESTRA-4.md` o la nota de `muestra-5` |
+| `01-vistas-web-locales.md` | **Falta poco** | La cantidad de pantallas web en el tag (hoy 17 páginas HTML en `Visual/Web/`), y los datos 5, 6 y 11 |
+| `02-pruebas.md` | **Espera el tag final** | Las cifras de la batería y el commit de `muestra-5`, la cantidad de casos y las pruebas de Máximo (dato 2) |
+| `04-diseno-y-accesibilidad.md` | **Espera el tag final** | El contraste medido de nuevo sobre `muestra-5`, y la fecha de consulta |
+| Matriz y cobertura (pp. 106 a 111) | **Lista para regenerar** | `docs/MATRIZ-TRAZABILIDAD.md` se genera con `python tools/GenerarMatrizTrazabilidad.py`: hoy, 51 de 53 reglas con caso; RN-07 y RN-33 sin caso. Regenerarla sobre el tag final |
+| Reglas, requerimientos, DER, diagramas y A02 | **Listos** desde el 27/11 (sección 1 de abajo) | Pegarlos. Las reglas son ahora 53 vigentes (RN-01 a RN-55, sin RN-27 ni RN-42): sumar RN-55 |
+| Instructivo, especificaciones CU, anexo de pantallas | **Esperan las capturas** de (b) | Los nombres de botones y títulos, contra la interfaz del tag |
+
+### Orden de trabajo
+
+1. **JC:** el dato 1 (el fuente). Sin él, el resto se prepara pero no se pega.
+2. **Codex:** cierra los P2 (T-162 a T-165). **Claude Code:** verifica, corre las dos baterías y etiqueta `muestra-5`.
+3. **Máximo:** prueba `muestra-5` con la guía (dato 2). **JC:** decide el dato 4, el de la barra de título.
+4. **Claude Code:** toma las capturas de (b), grupos 1 a 7, desde `muestra-5`. **JC:** las del grupo 8, al 150 %.
+5. **Claude Code:** completa los marcadores de `02-pruebas.md`, `04-diseno-y-accesibilidad.md` y `01-vistas-web-locales.md`, y regenera la matriz.
+6. **Máximo, en el Word:** primero lo que no depende de la interfaz (reglas con RN-55, matriz, seguridad, mejoras
+   futuras); después las capturas, el instructivo y las especificaciones.
+7. **JC:** datos 5 a 11, en cualquier orden, antes de cerrar el Word.
+
+---
+
+## Lista cerrada para después del congelamiento (02/12, antecedente)
 
 Claude Code, 02/12/2026. **Esta lista manda sobre las secciones 1 a 4**, que quedan como antecedente. Está ordenada:
 cada paso necesita el anterior. «Quién» dice quién lo resuelve; «Dónde» indica el marcador que se completa.

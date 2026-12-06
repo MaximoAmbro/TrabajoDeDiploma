@@ -1,5 +1,9 @@
 # Lista de capturas del documento
 
+> **06/12: el estado vigente de cada captura** (las 50 son de `muestra-2` y se rehacen desde `muestra-5`, más las N1 a N8
+> nuevas) **está en `docs/PLAN-DOCUMENTO.md`, «(b) Capturas pendientes».** Antes de tomarlas, JC decide T-174 (la
+> barra de título dice «· Demostración»).
+
 Claude Code, 29/11/2026. Son las 52 capturas que necesita el documento, en el orden en que se toman:
 **50 al 100 % y 2 al 150 %.** Salen de las figuras P1 a P28 y 1 a 4 de `docs/LISTA-PARA-MAXIMO.md`.
 

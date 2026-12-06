@@ -1,5 +1,9 @@
 # Hoja de la defensa
 
+> **Desactualizada desde el 06/12.** Para la defensa vale `docs/GUION-PRESENTACION.md`: la base y la configuración
+> se arman con `tools\IniciarDemostracion.ps1`, y los pasos 3 y 4 de abajo ya no se hacen a mano. Lo que sigue
+> (qué llevar, riesgos de la PC del aula) se conserva como lista de control.
+
 Detalle y evidencia de cada punto: `docs/AUDITORIA-RIESGOS-DEFENSA.md`.
 
 ## Qué llevar

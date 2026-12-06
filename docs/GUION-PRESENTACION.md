@@ -1,0 +1,173 @@
+# Guion de la presentación
+
+**Para Máximo, que presenta solo** (JC viaja). Sirve aunque no hayas escrito cada parte: dice qué mostrar, en qué
+orden, qué decir, qué no tocar y qué hacer si algo falla. Las respuestas a las preguntas del jurado están en
+`docs/PREGUNTAS-DE-DEFENSA.md`; leelas antes.
+
+Escrito por Claude Code el 06/12/2026 sobre `muestra-4`. **Cuando exista `muestra-5`, usá esa**, con el mismo guion:
+la única diferencia es que los defectos de «Qué no tocar» que se hayan cerrado ya se pueden mostrar.
+
+> **No sabemos cuánto dura la exposición.** El guion está armado para **20 minutos más preguntas**. Si te dan 15,
+> sacá lo marcado «recortable». Si te dan 30, sumá lo de «Si sobra tiempo».
+
+---
+
+## 1. Antes de empezar: la mañana de la defensa
+
+**Presentá desde tu notebook**, con el repositorio clonado del tag (`docs/GUIA-PRUEBA-MAXIMO.md`, punto 1). Una PC
+del aula sin Visual Studio ni SQL Server no puede compilar ni armar la base.
+
+| # | Qué hacés | Qué tiene que pasar |
+|---|---|---|
+| 1 | Cerrá todo lo que no sea EventAura. Desactivá las notificaciones de Windows (Asistente de concentración) | Nada aparece encima de la demostración |
+| 2 | En la carpeta del clon: `powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor '<tu instancia>'` | Imprime «Problemas: ninguno», 34 eventos en el catálogo y la tabla de cuentas, y abre la aplicación |
+| 3 | Mirá la barra de título | Termina en **«· Demostración»**. Si dice «· Trabajo», cerrala y repetí el paso 2 |
+| 4 | Hacé el recorrido de la sección 3 **una vez completo**, de punta a punta | Todo responde. Anotá cualquier sorpresa |
+| 5 | Cerrá la aplicación y **repetí el paso 2** | La base vuelve a estar limpia, sin la compra del ensayo |
+| 6 | Dejá abierta la carpeta `%LOCALAPPDATA%\EventAura\BandejaSimulada` en el Explorador, minimizada | Ahí están los códigos de verificación si alguien pide crear una cuenta en vivo |
+| 7 | Tené a mano, abiertos y minimizados, el plan B: el video y la carpeta de capturas (sección 5) | Podés pasar a ellos en 5 segundos |
+
+**Tiene que ser el mismo día.** El control de ingreso usa dos eventos que empiezan media hora y hora y media antes
+de armar la base, y el ingreso cierra 12 horas después del inicio. Si armás la base a las 8, sirve hasta la noche.
+
+**Cuentas** (también las imprime la orden):
+
+| Perfil | Mail | Contraseña |
+|---|---|---|
+| Cliente Plata (Paula) | `plata@eventaura.com` | `Cliente123` |
+| Cliente Oro | `oro@eventaura.com` | `Cliente123` |
+| Organizador | `organizador@eventaura.com` | `Cliente123` |
+| Administrador (Ana) | `admin@eventaura.com` | `Admin1234` |
+
+**Tarjeta de prueba:** `Paula Plata` · `4111 1111 1111 1111` · `12/29` · `123`. La misma terminada en `0000` se rechaza.
+
+## 2. Estructura y tiempos
+
+| Parte | Min. | Qué | Material |
+|---|---|---|---|
+| 1. El problema y la propuesta | 2 | Comprar una entrada y, aparte, el hotel, el traslado y el VIP. EventAura lo arma en una sola operación | Pantalla de bienvenida de la aplicación |
+| 2. Cómo está construido | 3 | Cuatro capas; Windows Forms con vistas web; SQL Server; las reglas en una tabla de parámetros | Diagrama de capas del documento |
+| 3. Demostración en vivo | 10 | Cliente, Organizador, Administrador (sección 3) | La aplicación |
+| 4. Cómo se aseguró la calidad | 3 | 500 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
+| 5. Límites y trabajo futuro | 2 | Lo que no está y por qué; butacas numeradas | `docs/NOTAS-MUESTRA-4.md` |
+| Preguntas | — | | `docs/PREGUNTAS-DE-DEFENSA.md` |
+
+### Qué decir en las partes 1, 2, 4 y 5
+
+**1. El problema.** «Quien va a un espectáculo en Rosario compra la entrada en un lado, el hotel en otro y el traslado
+en otro. EventAura vende entradas y arma el paquete completo en una sola compra, con el total a la vista antes de pagar.
+Tiene tres perfiles: el cliente que compra, el organizador que publica sus eventos y controla el ingreso, y el
+administrador de la plataforma.»
+
+**2. Cómo está construido.**
+- «Son cuatro capas. La interfaz nunca toca la base: le pide todo a la capa de negocio, que es la única que conoce
+  las reglas, y la de datos es la única que escribe SQL, siempre con parámetros.»
+- «Varias pantallas son páginas web locales dentro de la aplicación, con WebView2, el motor de Edge. Lo elegimos para
+  poder hacer el armador del paquete sin dibujar cada control a mano. Si la PC no tiene WebView2, cada pantalla usa
+  su versión en Windows Forms.»
+- «Los números de las reglas, como el 15 % de cargo, los 10 minutos de reserva o el tope de 6 entradas, están en una
+  tabla de la base, no en el código.»
+
+**4. Calidad.**
+- «Hay 500 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
+  desde una copia limpia, y pasaron todas.»
+- «Cada regla de negocio está ligada a sus casos en una matriz. De 53 reglas, 51 tienen pruebas; las dos que no las
+  tienen son de formato y de cálculo derivado, y lo decimos.»
+- «Para saber si las pruebas detectan errores, rompimos a propósito 77 defensas de seguridad: detectaron 73.»
+- «Lo que pasa cuando dos personas hacen lo mismo a la vez está probado: dos compradores por la última entrada, diez
+  puertas escaneando el mismo QR, dos ventanas del mismo cliente pasando el tope.»
+
+**5. Límites.**
+- «El pago, los correos y los SMS son simulados.»
+- «Hoy se compra por sector, no por butaca: las butacas numeradas están diseñadas y estimadas, pero no construidas.»
+- «Los anexos de permisos y de idiomas no están hechos.»
+- «Los defectos conocidos están listados con su prioridad.» Mostrá `docs/NOTAS-MUESTRA-4.md` si preguntan.
+
+## 3. La demostración en vivo (10 minutos)
+
+Cada fila dice con qué cuenta, qué tocás y qué decís. **Antes de tocar, esperá a que la pantalla termine de
+cambiar**: las vistas web tardan menos de un segundo, pero si tocás durante la transición el clic se pierde.
+
+### Cliente (5 minutos): `plata@eventaura.com`
+
+| Min. | Qué hacés | Qué decís |
+|---|---|---|
+| 0:00 | **Iniciar sesión**, escribí la cuenta de Paula, Enter | «Paula es una clienta Plata.» |
+| 0:30 | **Inicio:** señalá el nivel y el descuento | «El nivel sale de sus compras de los últimos 12 meses: Plata tiene 5 % sobre las entradas.» |
+| 1:00 | **Eventos disponibles.** Mostrá un filtro de categoría; después escribí `Brisa`, **Buscar**, **Ver entradas** en «Brisa Norte en Rosario» | «Solo aparecen los eventos publicados y futuros: 34, en ocho categorías.» |
+| 1:45 | **Ficha:** tocá la zona **Campo** del mapa; **Armar paquete** | «El mapa es orientativo: muestra cada sector y cuántas entradas quedan.» |
+| 2:15 | En la fila **Campo**, cantidad `2`, Enter. **Ver servicios**: Hospedaje y Traslado | «El total cambia a la vista. El descuento es solo sobre las entradas; el cargo por servicio, 15 % de las entradas.» |
+| 3:00 | **Continuar al pago**, **Seguir sin seguro**. Tarjeta de prueba, **Pagar** | «Las entradas quedan reservadas 10 minutos. No guardamos la tarjeta: solo los últimos 4 dígitos y un token.» |
+| 3:45 | **Compra confirmada:** el pedido `EA-…` y «•••• 1111» | «Cada entrada tiene su QR en un PDF.» |
+| 4:15 | **Eventos disponibles**, de nuevo **Brisa Norte**, **Armar paquete** y probá subir la cantidad hasta el tope | «Un cliente no puede tener más de 6 entradas por evento, contando las que ya compró: el selector dice cuántas le quedan y no deja pasar.» **Ensayalo en el paso 4 de la sección 1** y anotá cuántas dice que quedan |
+
+### Organizador (2 minutos): **Cerrar sesión** y `organizador@eventaura.com`
+
+| Min. | Qué hacés | Qué decís |
+|---|---|---|
+| 5:00 | **Control de ingreso:** elegí **Peña de los viernes**, escribí `EA-HOY-1-02`, Enter. Repetí el mismo código | «Ingreso válido» y después «ya ingresó»: «Un QR sirve una vez. Lo probamos con diez puertas a la vez: entra una sola.» |
+| 6:00 | Elegí **Cumbia en el andén** y escribí `EA-HOY-1-04`, que es de la Peña | «La entrada corresponde a otro evento.»: «Cada entrada vale solo para su evento, y cada organizador controla solo los de sus locales.» |
+
+### Administrador (3 minutos): **Cerrar sesión** y `admin@eventaura.com`
+
+| Min. | Qué hacés | Qué decís |
+|---|---|---|
+| 7:00 | **Panel de plataforma** | «Ana opera la plataforma: no vende y no es dueña de ningún local.» |
+| 7:30 | **Eventos en revisión:** **Ciclo de cantautoras del río**, **Aprobar y publicar** | «El primer evento de un organizador nuevo pasa por revisión; después publica directo.» |
+| 8:30 | **Registro de auditoría:** buscá la aprobación recién hecha | «Quedan registrados el inicio de sesión, las compras, el ingreso y la gestión de eventos, con quién, cuándo y el resultado.» |
+| 9:15 | **Reportes globales**, RPT-01, **Generar**, **Exportar PDF** | «Hay cinco reportes. El organizador ve solo los de sus locales.» |
+| 10:00 | Fin | — |
+
+**Recortable si te dan 15 minutos:** el tope (4:15) y el reporte (9:15).
+
+**Si sobra tiempo:**
+- la lista de espera de **Clásico Rosarino**, que está agotado (**Ver lista de espera**, **Anotarme**);
+- el pago rechazado con la tarjeta terminada en `0000`: el cupo se libera;
+- `oro@eventaura.com`: «Oro · 7,5 %», con el ahorro a la vista en el armador.
+
+## 4. Qué no tocar
+
+Son defectos conocidos de `muestra-4`. No los muestres sin querer; si el jurado los encuentra, decí que están
+anotados con su prioridad (`docs/NOTAS-MUESTRA-4.md`).
+
+| No hagas esto | Por qué |
+|---|---|
+| Buscar algo que no existe en el catálogo (0 resultados) | Aparece un botón «Comprar» de más (T-163) |
+| Guardar una preventa en un evento con 3 sectores | El aviso de confirmación queda fuera de la vista (T-162) |
+| Crear un evento con fecha pasada en Agregar evento | No muestra ningún mensaje (T-165) |
+| Pedir el perfil de Organizador con una cuenta que ya compró | Pierde de vista sus entradas sin aviso previo (T-164) |
+| Abrir **Mis entradas** esperando ver el QR | Muestra el código en texto, no la imagen (T-169) |
+| Maximizar o agrandar «Mi cuenta» | No cambia de tamaño (T-133) |
+| Abrir `Visual\bin\Debug\Visual.exe` con doble clic o desde Visual Studio | Esa copia apunta a la base de trabajo, no a la de demostración |
+| Equivocarte 5 veces con una contraseña | La cuenta se bloquea 15 minutos: seguí con otra cuenta |
+| Dejar la aplicación 15 minutos sin tocar | La sesión se cierra (avisa 60 segundos antes). Mové el mouse y sigue |
+| Usar el teclado durante la transición entre pantallas | El clic o la tecla se pierden |
+
+## 5. Si algo falla en vivo: plan B
+
+**Regla:** no depures delante del jurado. Si algo no responde en 10 segundos, pasá al plan B y seguí hablando.
+
+| Qué pasa | Qué hacés |
+|---|---|
+| La aplicación no abre o dice que no llega a la base | Plan B, el video (sección 6). Explicá lo que muestra el video con el mismo guion |
+| Se cerró sola | Volvé a correr `tools\IniciarDemostracion.ps1 -SinRearmar` (abre la misma base sin borrar lo hecho) y seguí desde la cuenta en la que estabas |
+| Una pantalla queda en blanco o con un rectángulo negro | Esperá 3 segundos. Si sigue, cerrala con **Volver** y abrila de nuevo |
+| El control de ingreso dice que el evento ya cerró | Armaste la base otro día. Mostrá la captura o el tramo del video |
+| Cualquier otra cosa | Las capturas de pantalla, en el orden de la demostración |
+
+**Capturas para el plan B**, todas desde la aplicación real:
+- `docs/capturas/instructivo/`: la compra del instructivo;
+- `docs/verificaciones/verificacion-7c51812/`: catálogo, ficha, armador, Agregar evento y Administrar evento;
+- `docs/verificaciones/auditoria-recorrido-2026-12-04/`: alta de cuenta, pago, solicitud de Organizador y auditoría.
+
+**El error queda anotado** en `%LOCALAPPDATA%\EventAura\errores.log`. Después de la defensa, mandáselo a JC.
+
+## 6. El video
+
+JC graba un video de unos 10 minutos antes de viajar, con `docs/GUION-GRABACION.md`. Cubre lo mismo que la
+demostración en vivo y un poco más: el mapa de sectores, el tope de entradas, un organizador creando un evento, el
+control de ingreso y la auditoría.
+
+- Tenelo **descargado en la notebook**, no en un enlace: el aula puede no tener internet.
+- Probá que se reproduce con sonido en el proyector antes de que llegue el jurado.
+- Si lo usás, decilo: «Esto es una grabación de la aplicación real, de esta misma versión.»
