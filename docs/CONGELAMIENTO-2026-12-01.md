@@ -34,6 +34,13 @@ tres condiciones:
 - **`muestra-5`:** la candidata a definitiva. Se etiqueta solo si se cumplen las condiciones 1 y 2. La 3 se
   cumple con Máximo probando `muestra-5`.
 
+**Estado al 06/12, 20:00:**
+- Condición 1: T-162 a T-165 cerrados y verificados en `60e8b35`. **Queda abierto T-175 (P2)**, que salió del ensayo
+  del guion: Agregar sector no avisa cuando se supera la capacidad del local. JC decide si queda en P2.
+- Condición 2: **cumplida** sobre `60e8b35`: 506/506 y 506/506, seguidas, en clon limpio (19:52 a 20:07).
+- Condición 3: pendiente; Máximo prueba desde `muestra-5`.
+- **`muestra-5` no está etiquetado.**
+
 **`main`:** se actualiza a la versión final **solo con el OK explícito de JC**, con fast-forward desde el tag
 final (`git merge --ff-only <tag>`). Nunca con un merge que mezcle commits fuera del tag ni con `push --force`.
 

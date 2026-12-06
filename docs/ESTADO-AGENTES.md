@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **04/12/2026, 16:40**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
+Última actualización: **06/12/2026, 20:00**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
 
@@ -22,11 +22,11 @@ documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
 | | |
 |---|---|
-| **Codex** | Tanda de estabilización cerrada en `7c51812` (04/12): T-153 a T-161 y relacionados de CP-450. **Siguiente, en este orden:** T-162, T-165 y T-163 (P2); T-164 cuando decida JC; después los P3 T-166 a T-173 (`docs/AUDITORIA-RECORRIDO-2026-12-04.md`) |
-| **Claude Code** | Fase 2 de `muestra-4` sobre `7c51812` (`docs/verificaciones/verificacion-7c51812/LEEME.md`). Verificados en pantalla T-153 a T-156, T-161 y los nombres. Dos baterías seguidas: **500/500 y 500/500**. Abrió T-162 (P2): T-159 está cerrado a medias. **Sin tag ni push, por decisión de JC.** Recorrido exploratorio hecho: T-163 a T-173. Agregó `tools/IniciarDemostracion.ps1` |
-| **JC** | Pasarle a Codex T-162, T-165 y T-163. Decidir T-164 (perfil único y entradas pagadas). Cuando Codex termine, pedir la verificación de esos tickets, las dos corridas, el tag y el push. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
-| **Congelamiento** | Último tag: **`muestra-3` = `b577803`**. `muestra-4` **bloqueado** por T-162 (P2) y los P2 del recorrido. Contenido listo: **06/12**. Duro: **07/12**, con `main` adelantado al tag final. Entrega: **10/12** |
-| **Ramas** | `JC`: lo posterior a `b577803` está **sin publicar**. Último tag publicado, `muestra-3` |
+| **Codex** | Tanda cerrada en `60e8b35` (06/12): T-162 a T-165 (P2) y los P3 T-167, T-168 y T-169, todos verificados en pantalla por Claude Code. **Siguiente:** T-175 (P2 si JC lo confirma); después los P3 T-166, T-170 a T-173 y T-176 a T-181 (`docs/AUDITORIA-RECORRIDO-2026-12-06.md`) |
+| **Claude Code** | Fase 2 de `muestra-5` sobre `60e8b35`: tickets verificados, guiones ensayados en pantalla con tiempos, recorrido exploratorio (T-175 a T-181), dos baterías seguidas en clon limpio: **506/506 y 506/506**. **Sin tag `muestra-5` ni push:** T-175 es P2 hasta que JC decida. Los documentos de la Fase 1 (`c151afb`, `c25bc81`) y los de hoy están commiteados en `JC`, sin publicar |
+| **JC** | Decidir T-175 (P2 o P3). Contestar las preguntas de `docs/PLAN-DOCUMENTO.md` (Word fuente, duración de la exposición, aportes por integrante). Grabar el video con `docs/GUION-GRABACION.md`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
+| **Congelamiento** | Último tag: **`muestra-4` = `ce714b0`** (provisional, publicado). `muestra-5` espera T-175. Criterio sin fecha: `docs/CONGELAMIENTO-2026-12-01.md`, «Criterio vigente» |
+| **Ramas** | `JC` publicada hasta `ce714b0` (`muestra-4`). Lo posterior (Codex `fbce7e9`…`60e8b35` y los documentos de Claude Code) está **sin publicar** |
 
 ---
 

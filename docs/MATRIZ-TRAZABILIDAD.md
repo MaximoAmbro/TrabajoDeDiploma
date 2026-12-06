@@ -2,7 +2,7 @@
 
 **Generada** con `python tools/GenerarMatrizTrazabilidad.py`; no se edita a mano. Fuentes: `docs/02-reglas-negocio.md` (reglas), `docs/04-casos-prueba.md` (columna «Reglas» de cada caso), los comentarios `// CP-xx … RN-yy` de `Pruebas/*.cs` y la fila de resumen de `docs/TICKETS.md`.
 
-**Evidencia de ejecución común a todos los casos:** la batería completa, **500 de 500 en dos corridas seguidas** sobre `7c51812` (04/12/2026, código de `muestra-4`), desde un clon limpio: `docs/verificaciones/verificacion-7c51812/LEEME.md`. Un caso listado acá pasó en esas dos corridas.
+**Evidencia de ejecución común a todos los casos:** la batería completa, **506 de 506 en dos corridas seguidas** sobre `60e8b35` (06/12/2026, código candidato a `muestra-5`), desde un clon limpio: `docs/AUDITORIA-RECORRIDO-2026-12-06.md`. Un caso listado acá pasó en esas dos corridas.
 
 **Límites de esta matriz:**
 
@@ -19,7 +19,7 @@
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
 | Casos en el catálogo | 304 |
-| Casos del código sin fila en el catálogo | 7 |
+| Casos del código sin fila en el catálogo | 11 |
 
 ## Matriz
 
@@ -42,7 +42,7 @@
 | RN-15 | Al iniciar el pago las entradas quedan reservadas 10 minutos; vencido el plazo el cupo se libera. | CP-34, CP-43, CP-406, CP-429 | PruebasCompra, PruebasInteraccionPantallas, PruebasT45Detalles | — | 4 casos |
 | RN-16 | El precio se congela al iniciar la compra | CP-07, CP-416 | PruebasCompra, PruebasFidelizacion | — | 2 casos |
 | RN-17 | Una compra se confirma solo si la pasarela devuelve estado aprobado. | CP-32, CP-33 | PruebasCompra | — | 2 casos |
-| RN-18 | Cada entrada vendida genera un QR único e irrepetible, válido para un único ingreso. | CP-32, CP-65, CP-99, CP-100, CP-101, CP-102, CP-103, CP-104, CP-110, CP-111, CP-123, CP-131, CP-132, CP-133 y 6 más | PruebasCompra, PruebasGuardasMutacion, PruebasIngresos, PruebasIntegridadEntradas, PruebasInteraccionPantallas, PruebasInterfaz, PruebasK7K8, PruebasReembolsoConIngreso | — | 20 casos |
+| RN-18 | Cada entrada vendida genera un QR único e irrepetible, válido para un único ingreso. | CP-32, CP-65, CP-99, CP-100, CP-101, CP-102, CP-103, CP-104, CP-110, CP-111, CP-123, CP-131, CP-132, CP-133 y 7 más | PruebasCompra, PruebasGuardasMutacion, PruebasIngresos, PruebasIntegridadEntradas, PruebasInteraccionPantallas, PruebasInterfaz, PruebasK7K8, PruebasReembolsoConIngreso | — | 21 casos |
 | RN-19 | El nivel se determina por compras confirmadas en ventana móvil de 12 meses: Bronce 0–2, Plata 3–6, Oro 7+. | CP-01, CP-02, CP-03, CP-04, CP-06 | PruebasFidelizacion | — | 5 casos |
 | RN-20 | Descuento por nivel: Bronce 0 %, Plata 5 %, Oro 7,5 %. | CP-01, CP-02, CP-03, CP-04, CP-11, CP-115 | PruebasFidelizacion, PruebasRevisionSeguridad | — | 6 casos |
 | RN-21 | El descuento se aplica solo sobre el valor de las entradas | CP-05, CP-11 | PruebasFidelizacion | — | 2 casos |
@@ -56,7 +56,7 @@
 | RN-29 | El seguro habilita devolución hasta 48 horas antes del evento | CP-59, CP-101, CP-111, CP-133, CP-365 | PruebasGuardasMutacion, PruebasIngresos, PruebasInteraccionPantallas, PruebasRechazosNegocio, PruebasReembolsoConIngreso | — | 5 casos |
 | RN-30 | No se almacena el número completo de tarjeta: solo los últimos 4 dígitos y el token. | CP-32, CP-369 | PruebasCompra, PruebasInteraccionPantallas | — | 2 casos |
 | RN-31 | Toda operación de pago se registra con su estado resultante. | CP-32, CP-33 | PruebasCompra | — | 2 casos |
-| RN-32 | Un pago rechazado libera de inmediato el cupo reservado por RN-15. | CP-33, CP-406 | PruebasCompra, PruebasT45Detalles | — | 2 casos |
+| RN-32 | Un pago rechazado libera de inmediato el cupo reservado por RN-15. | CP-33, CP-406, CP-464 | PruebasCompra, PruebasInteraccionPantallas, PruebasT45Detalles | — | 3 casos |
 | RN-33 | Todos los importes se expresan en pesos argentinos. | — | — | — | **SIN CASO** |
 | RN-34 | El administrador de plataforma accede a la administración global y a los reportes globales; los organizador… | CP-35, CP-126, CP-143, CP-144, CP-146, CP-162, CP-165, CP-182, CP-184, CP-187, CP-190, CP-193 | PruebasAutorizacionOrganizador, PruebasGuardasMutacion, PruebasRechazoIngreso, PruebasReportes, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 12 casos |
 | RN-35 | La lista de espera se ordena primero por los clientes que se inscribieron con suscripción activa y después… | CP-83, CP-84, CP-117, CP-125, CP-374, CP-443 | PruebasGrupoAListasYMenus, PruebasListaEsperaCliente, PruebasPrioridadTemporal | — | 6 casos |
