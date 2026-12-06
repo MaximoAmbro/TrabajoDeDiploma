@@ -4,8 +4,9 @@
 orden, qué decir, qué no tocar y qué hacer si algo falla. Las respuestas a las preguntas del jurado están en
 `docs/PREGUNTAS-DE-DEFENSA.md`; leelas antes.
 
-Escrito por Claude Code el 06/12/2026 sobre `muestra-4`. **Cuando exista `muestra-5`, usá esa**, con el mismo guion:
-la única diferencia es que los defectos de «Qué no tocar» que se hayan cerrado ya se pueden mostrar.
+Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** sobre `60e8b35`, el código candidato a
+`muestra-5`, con la base recién armada. Cada paso de la sección 3 se hizo y lo que dice la columna «Qué decís» coincide
+con lo que mostró la pantalla. **Cuando exista `muestra-5`, usá esa.**
 
 > **No sabemos cuánto dura la exposición.** El guion está armado para **20 minutos más preguntas**. Si te dan 15,
 > sacá lo marcado «recortable». Si te dan 30, sumá lo de «Si sobra tiempo».
@@ -48,7 +49,7 @@ de armar la base, y el ingreso cierra 12 horas después del inicio. Si armás la
 | 1. El problema y la propuesta | 2 | Comprar una entrada y, aparte, el hotel, el traslado y el VIP. EventAura lo arma en una sola operación | Pantalla de bienvenida de la aplicación |
 | 2. Cómo está construido | 3 | Cuatro capas; Windows Forms con vistas web; SQL Server; las reglas en una tabla de parámetros | Diagrama de capas del documento |
 | 3. Demostración en vivo | 10 | Cliente, Organizador, Administrador (sección 3) | La aplicación |
-| 4. Cómo se aseguró la calidad | 3 | 500 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
+| 4. Cómo se aseguró la calidad | 3 | 506 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
 | 5. Límites y trabajo futuro | 2 | Lo que no está y por qué; butacas numeradas | `docs/NOTAS-MUESTRA-4.md` |
 | Preguntas | — | | `docs/PREGUNTAS-DE-DEFENSA.md` |
 
@@ -69,7 +70,7 @@ administrador de la plataforma.»
   tabla de la base, no en el código.»
 
 **4. Calidad.**
-- «Hay 500 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
+- «Hay 506 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
   desde una copia limpia, y pasaron todas.»
 - «Cada regla de negocio está ligada a sus casos en una matriz. De 53 reglas, 51 tienen pruebas; las dos que no las
   tienen son de formato y de cálculo derivado, y lo decimos.»
@@ -96,52 +97,61 @@ cambiar**: las vistas web tardan menos de un segundo, pero si tocás durante la 
 | 0:30 | **Inicio:** señalá el nivel y el descuento | «El nivel sale de sus compras de los últimos 12 meses: Plata tiene 5 % sobre las entradas.» |
 | 1:00 | **Eventos disponibles.** Mostrá un filtro de categoría; después escribí `Brisa`, **Buscar**, **Ver entradas** en «Brisa Norte en Rosario» | «Solo aparecen los eventos publicados y futuros: 34, en ocho categorías.» |
 | 1:45 | **Ficha:** tocá la zona **Campo** del mapa; **Armar paquete** | «El mapa es orientativo: muestra cada sector y cuántas entradas quedan.» |
-| 2:15 | En la fila **Campo**, cantidad `2`, Enter. **Ver servicios**: Hospedaje y Traslado | «El total cambia a la vista. El descuento es solo sobre las entradas; el cargo por servicio, 15 % de las entradas.» |
+| 2:15 | Campo ya viene con **1**: tocá **+** para tener **2**. Bajá a **Servicios y seguro** y activá **Hospedaje** y **Traslado**. El total queda en **$ 111.625** | «El total cambia a la vista. El descuento es solo sobre las entradas; el cargo por servicio, 15 % de las entradas.» |
 | 3:00 | **Continuar al pago**, **Seguir sin seguro**. Tarjeta de prueba, **Pagar** | «Las entradas quedan reservadas 10 minutos. No guardamos la tarjeta: solo los últimos 4 dígitos y un token.» |
-| 3:45 | **Compra confirmada:** el pedido `EA-…` y «•••• 1111» | «Cada entrada tiene su QR en un PDF.» |
-| 4:15 | **Eventos disponibles**, de nuevo **Brisa Norte**, **Armar paquete** y probá subir la cantidad hasta el tope | «Un cliente no puede tener más de 6 entradas por evento, contando las que ya compró: el selector dice cuántas le quedan y no deja pasar.» **Ensayalo en el paso 4 de la sección 1** y anotá cuántas dice que quedan |
+| 3:45 | **Compra confirmada:** el pedido `EA-…` y «Tarjeta terminada en 1111». No toques «Abrir carpeta» (abre el Explorador encima) | «Cada entrada tiene su QR en un PDF, y también se ve en **Mis entradas**, con **Ver QR**.» |
+| 4:15 | **Volver a eventos**, de nuevo **Brisa Norte**, **Campo**, **Armar paquete** y tocá **+** hasta que se apague: frena en **4** | Señalá «Podés comprar hasta 6 entradas por evento; ya tenés 2» y «Llegaste al máximo de 4»: «Un cliente no puede tener más de 6 entradas por evento, contando las que ya compró.» |
 
 ### Organizador (2 minutos): **Cerrar sesión** y `organizador@eventaura.com`
 
 | Min. | Qué hacés | Qué decís |
 |---|---|---|
-| 5:00 | **Control de ingreso:** elegí **Peña de los viernes**, escribí `EA-HOY-1-02`, Enter. Repetí el mismo código | «Ingreso válido» y después «ya ingresó»: «Un QR sirve una vez. Lo probamos con diez puertas a la vez: entra una sola.» |
+| 5:00 | **Control de ingreso:** elegí **Peña de los viernes**, escribí `EA-HOY-1-02`, Enter. Repetí el mismo código | «Ingreso válido. Bienvenido.» y después «La entrada ya ingresó el…»: «Un QR sirve una vez. Lo probamos con diez puertas a la vez: entra una sola.» |
 | 6:00 | Elegí **Cumbia en el andén** y escribí `EA-HOY-1-04`, que es de la Peña | «La entrada corresponde a otro evento.»: «Cada entrada vale solo para su evento, y cada organizador controla solo los de sus locales.» |
 
 ### Administrador (3 minutos): **Cerrar sesión** y `admin@eventaura.com`
 
 | Min. | Qué hacés | Qué decís |
 |---|---|---|
-| 7:00 | **Panel de plataforma** | «Ana opera la plataforma: no vende y no es dueña de ningún local.» |
+| 7:00 | **Panel de plataforma**: el gráfico «Ventas por evento» | «Ana opera la plataforma: no vende y no es dueña de ningún local. Ve las ventas de todos los organizadores.» |
 | 7:30 | **Eventos en revisión:** **Ciclo de cantautoras del río**, **Aprobar y publicar** | «El primer evento de un organizador nuevo pasa por revisión; después publica directo.» |
 | 8:30 | **Registro de auditoría:** buscá la aprobación recién hecha | «Quedan registrados el inicio de sesión, las compras, el ingreso y la gestión de eventos, con quién, cuándo y el resultado.» |
-| 9:15 | **Reportes globales**, RPT-01, **Generar**, **Exportar PDF** | «Hay cinco reportes. El organizador ve solo los de sus locales.» |
+| 9:15 | **Reportes globales**, RPT-01, **Generar**, **Exportar PDF**. Sale «El reporte se guardó en tu carpeta de documentos.» | «Hay cinco reportes. El organizador ve solo los de sus locales.» |
 | 10:00 | Fin | — |
 
 **Recortable si te dan 15 minutos:** el tope (4:15) y el reporte (9:15).
 
-**Si sobra tiempo:**
-- la lista de espera de **Clásico Rosarino**, que está agotado (**Ver lista de espera**, **Anotarme**);
-- el pago rechazado con la tarjeta terminada en `0000`: el cupo se libera;
+**Si sobra tiempo** (todo ensayado el 06/12):
+- la lista de espera de **Clásico Rosarino**, que está agotado (**Ver entradas**, **Ver lista de espera**, **Anotarme
+  en la lista de espera**): «Te anotaste…» y, al volver, «Ya estás en la lista de espera»;
+- el pago rechazado con la tarjeta terminada en `0000`: «Pago rechazado… Cupo liberado. Podés reintentar si queda
+  cupo.», y con la `1111` el pago se aprueba;
+- **Mis entradas**, **Ver QR**: el QR de cada entrada;
+- el aviso antes de pedir el perfil de Organizador (**Solicitar ser Organizador**): sin marcar «Entiendo y quiero
+  continuar», no deja enviar;
 - `oro@eventaura.com`: «Oro · 7,5 %», con el ahorro a la vista en el armador.
+
+**RPT-05 (demanda insatisfecha):** con las fechas que trae, sale vacío, porque las listas de espera son de eventos
+futuros. Para mostrarlo, cambiá **Hasta** a 2027 y **Generar**: aparece Clásico Rosarino con 3 inscriptos.
 
 ## 4. Qué no tocar
 
-Son defectos conocidos de `muestra-4`. No los muestres sin querer; si el jurado los encuentra, decí que están
-anotados con su prioridad (`docs/NOTAS-MUESTRA-4.md`).
+Son defectos conocidos o trampas de la demostración. No los muestres sin querer; si el jurado los encuentra, decí que
+están anotados con su prioridad (`docs/TICKETS.md`).
 
 | No hagas esto | Por qué |
 |---|---|
-| Buscar algo que no existe en el catálogo (0 resultados) | Aparece un botón «Comprar» de más (T-163) |
-| Guardar una preventa en un evento con 3 sectores | El aviso de confirmación queda fuera de la vista (T-162) |
-| Crear un evento con fecha pasada en Agregar evento | No muestra ningún mensaje (T-165) |
-| Pedir el perfil de Organizador con una cuenta que ya compró | Pierde de vista sus entradas sin aviso previo (T-164) |
-| Abrir **Mis entradas** esperando ver el QR | Muestra el código en texto, no la imagen (T-169) |
+| En Agregar sector, poner una capacidad que supere la del local | No guarda, pero no muestra ningún mensaje (T-175) |
+| Tocar «Abrir carpeta» en Compra confirmada | Abre el Explorador de Windows encima de la aplicación |
 | Maximizar o agrandar «Mi cuenta» | No cambia de tamaño (T-133) |
+| Contar con el aviso «Hay lugares disponibles…» al iniciar sesión | Se borra a los 6 segundos (T-176) |
 | Abrir `Visual\bin\Debug\Visual.exe` con doble clic o desde Visual Studio | Esa copia apunta a la base de trabajo, no a la de demostración |
 | Equivocarte 5 veces con una contraseña | La cuenta se bloquea 15 minutos: seguí con otra cuenta |
-| Dejar la aplicación 15 minutos sin tocar | La sesión se cierra (avisa 60 segundos antes). Mové el mouse y sigue |
+| Dejar la aplicación 15 minutos sin tocar | La sesión se cierra (ver la sección 5) |
 | Usar el teclado durante la transición entre pantallas | El clic o la tecla se pierden |
+
+Desde `60e8b35` **sí se pueden mostrar**: el catálogo sin resultados, la preventa, la fecha pasada en Agregar evento,
+el aviso antes de pedir el perfil de Organizador y el QR en Mis entradas.
 
 ## 5. Si algo falla en vivo: plan B
 
@@ -157,8 +167,10 @@ anotados con su prioridad (`docs/NOTAS-MUESTRA-4.md`).
 
 **Capturas para el plan B**, todas desde la aplicación real:
 - `docs/capturas/instructivo/`: la compra del instructivo;
-- `docs/verificaciones/verificacion-7c51812/`: catálogo, ficha, armador, Agregar evento y Administrar evento;
-- `docs/verificaciones/auditoria-recorrido-2026-12-04/`: alta de cuenta, pago, solicitud de Organizador y auditoría.
+- `docs/verificaciones/verificacion-60e8b35/`, del ensayo del 06/12, en el orden de la demostración: armador
+  (`g2`, `g3`), compra confirmada (`g4`), tope (`g6`), evento nuevo y publicado (`g7`, `g11`), control de ingreso
+  (`g13-…`), panel, auditoría y reporte del Administrador (`g16`, `g17`, `g19`), y Mis entradas con el QR (`a5-qr-1`);
+- `docs/verificaciones/auditoria-recorrido-2026-12-04/`: alta de cuenta y solicitud de Organizador.
 
 **El error queda anotado** en `%LOCALAPPDATA%\EventAura\errores.log`. Después de la defensa, mandáselo a JC.
 

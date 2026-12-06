@@ -6,7 +6,7 @@ jurado pregunta algo que no está acá, la respuesta honesta es «no lo sé con 
 suposición.
 
 Escrito por Claude Code el 06/12/2026 sobre el código de `muestra-4` (`7c51812`). Las cifras de pruebas son las de la
-batería del 04/12: **500 de 500 en dos corridas seguidas**.
+batería del 06/12 sobre `60e8b35`, el código candidato a `muestra-5`: **506 de 506 en dos corridas seguidas**.
 
 **Cómo leer las rutas:** `Repo/GestorCompras.cs` es código; `docs/02-reglas-negocio.md` define las reglas RN-xx;
 `docs/04-casos-prueba.md` define los casos CP-xx; `docs/MATRIZ-TRAZABILIDAD.md` liga una cosa con la otra.
@@ -253,7 +253,7 @@ construido**: reemplazaría cada comprobación de perfil por una de permisos, y 
 ## G. Pruebas y trazabilidad
 
 **33. ¿Qué pruebas tienen? ¿Por qué de integración y no unitarias?**
-Son 500 ejecuciones en MSTest (`Pruebas/`), todas contra SQL Server, y muchas abren las pantallas reales. Son de
+Son 506 ejecuciones en MSTest (`Pruebas/`), todas contra SQL Server, y muchas abren las pantallas reales. Son de
 integración porque los gestores son singletons que leen la tabla `Parametros`: no hay dónde inyectar un doble. Cada
 corrida:
 - borra y recrea `BddEventAura_Pruebas`;

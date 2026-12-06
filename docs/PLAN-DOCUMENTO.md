@@ -13,6 +13,18 @@ Claude Code, 06/12/2026. **Esta lista manda sobre todo lo de abajo**, que queda 
 la entrega no tiene fecha fija y el congelamiento lo declara JC (`docs/CONGELAMIENTO-2026-12-01.md`, «Criterio
 vigente»). Está ordenada por prioridad: cada paso necesita los anteriores o pesa más en la nota.
 
+### Preguntas que JC tiene que contestar (al 06/12, noche)
+
+1. **El Word fuente:** ¿dónde está el fuente editable del documento, y cuánto de `docs/CORRECCIONES-DOCUMENTO.md` ya
+   aplicó Máximo? Es lo que más frena: sin él, todo lo de abajo se prepara pero no se pega.
+2. **La duración de la exposición:** ¿cuántos minutos, con o sin preguntas, y si el aula tiene proyector e internet?
+   `docs/GUION-PRESENTACION.md` está armado para 20 minutos.
+3. **Los aportes por integrante:** ¿qué parte hizo cada uno (JC y Máximo), cómo se declara el trabajo con los dos
+   agentes de IA, y si el documento lleva una sección de aportes? Máximo lo va a tener que decir en la defensa
+   (`docs/PREGUNTAS-DE-DEFENSA.md` no lo cubre).
+4. **T-175** (Agregar sector no avisa cuando se supera la capacidad del local): ¿P2, que bloquea `muestra-5` hasta que
+   Codex lo arregle, o P3? Todo lo demás para etiquetar está hecho.
+
 ### (a) Datos que tiene que aportar JC
 
 | Orden | Dato | Para qué | Dónde se usa |
@@ -20,11 +32,12 @@ vigente»). Está ordenada por prioridad: cada paso necesita los anteriores o pe
 | 1 | **El fuente editable del documento (Word) y cuánto de `docs/CORRECCIONES-DOCUMENTO.md` ya aplicó Máximo** (T-17) | Sin el fuente no se puede pegar nada de esta lista. Si no aparece, vale el plan B de `docs/DOCUMENTO-ENTREGABLE.md` | Todo el documento |
 | 2 | **Resultado de las pruebas de Máximo con la guía**, desde el tag | Es la condición 3 del congelamiento, y el capítulo de pruebas lo cita | `docs/borradores-documento/02-pruebas.md`; `docs/TICKETS.md` |
 | 3 | **Resultado al 150 %** con `docs/PROCEDIMIENTO-150.md`, o la decisión de declararlo «no verificado» | Limitaciones y pruebas | `03-mejoras-futuras.md` y `02-pruebas.md`, marcador `[[DATO]]` |
-| 4 | **Las capturas con «· Demostración» en la barra de título** (ver (b)): ¿se aceptan, se recortan o se le pide a Codex una forma de ocultarlo (T-174)? | Todas las capturas de ventana llevan la barra | `docs/LISTA-CAPTURAS.md` |
+| 4 | ~~Las capturas con «· Demostración» en la barra de título~~ **Decidido por JC el 06/12: se aceptan** (T-174 cerrado) | Todas las capturas de ventana llevan la barra | `docs/LISTA-CAPTURAS.md` |
 | 5 | **Las alternativas descartadas a WebView2**: confirmarlas o quitarlas. Son el razonamiento de Claude Code, no una decisión escrita en su momento | Arquitectura (p. 57) | `01-vistas-web-locales.md`, `[[DATO: JC confirma]]` |
 | 6 | **Si se declara el límite del respaldo** (sin WebView2 el aspecto es el de Windows Forms, y a 144 DPI no se verificó) | Arquitectura | `01-vistas-web-locales.md`, «Límite conocido» |
 | 7 | **La redacción sobre lo simulado:** pago, correo y SMS | Arquitectura y mejoras futuras | `01-vistas-web-locales.md`, `03-mejoras-futuras.md` |
 | 8 | **Duración de la exposición** y si el aula tiene proyector e internet | El guion de Máximo está armado para 20 minutos | `docs/GUION-PRESENTACION.md` |
+| 8 bis | **Aportes por integrante** (pregunta 3 de arriba) | La defensa y, si la cátedra la pide, una sección del documento | `docs/GUION-PRESENTACION.md`, `docs/PREGUNTAS-DE-DEFENSA.md` |
 | 9 | **El video**, grabado con `docs/GUION-GRABACION.md`, y con qué tag se grabó | Plan B de la defensa | `docs/GUION-PRESENTACION.md`, sección 6 |
 | 10 | Fechas del historial de versiones y del cronograma | Carátula y planificación | Documento, pp. 6 y 15 a 17 |
 | 11 | Fecha de consulta de cada enlace de la bibliografía, **solo si la cátedra la pide** | Bibliografía | `01-vistas-web-locales.md` y `04-diseno-y-accesibilidad.md` |
@@ -35,8 +48,10 @@ vigente»). Está ordenada por prioridad: cada paso necesita los anteriores o pe
 día y Windows al 100 %. Las 50 que hay en `docs/capturas/final/` son de `muestra-2` (`7cc5c99`, 01/12): **sirven
 de referencia, no de figura.** Las de `docs/verificaciones/` tampoco son figuras.
 
-**Antes de tomarlas, el dato 4 de (a).** Desde `muestra-4`, la barra de título dice la base: con cualquier base de
-demostración, «Mi cuenta · Demostración». `tools/Pantallas/Tomar.ps1` guarda la ventana entera, con la barra.
+**El dato 4 de (a) ya está decidido:** las capturas llevan «· Demostración» en la barra de título, como las guarda
+`tools/Pantallas/Tomar.ps1`. **Lo que esperaba cada grupo ya está cerrado en `60e8b35`** (T-162 a T-165, el QR de
+T-169 y T-163; verificado el 06/12, `docs/AUDITORIA-RECORRIDO-2026-12-06.md`). En el grupo 5, Agregar sector se
+captura vacío o con un sector válido: con una capacidad que supera la del local no muestra nada (T-175).
 
 | Grupo | Capturas | Pantallas | Estado | Por qué hay que rehacerlas |
 |---|---|---|---|---|
@@ -70,8 +85,10 @@ Los borradores están en `docs/borradores-documento/`. Se pega lo que está deba
 ### Orden de trabajo
 
 1. **JC:** el dato 1 (el fuente). Sin él, el resto se prepara pero no se pega.
-2. **Codex:** cierra los P2 (T-162 a T-165). **Claude Code:** verifica, corre las dos baterías y etiqueta `muestra-5`.
-3. **Máximo:** prueba `muestra-5` con la guía (dato 2). **JC:** decide el dato 4, el de la barra de título.
+2. ~~**Codex:** cierra los P2 (T-162 a T-165).~~ Hecho y verificado el 06/12. **Queda T-175:** si JC lo deja en P2,
+   Codex lo arregla y Claude Code lo verifica; con eso (o si JC lo baja a P3), Claude Code etiqueta `muestra-5` y lo
+   publica. Las dos baterías y los guiones ensayados ya están.
+3. **Máximo:** prueba `muestra-5` con la guía (dato 2). ~~**JC:** decide el dato 4.~~ Decidido: se acepta.
 4. **Claude Code:** toma las capturas de (b), grupos 1 a 7, desde `muestra-5`. **JC:** las del grupo 8, al 150 %.
 5. **Claude Code:** completa los marcadores de `02-pruebas.md`, `04-diseno-y-accesibilidad.md` y `01-vistas-web-locales.md`, y regenera la matriz.
 6. **Máximo, en el Word:** primero lo que no depende de la interfaz (reglas con RN-55, matriz, seguridad, mejoras
