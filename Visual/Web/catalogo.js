@@ -184,7 +184,7 @@ window.eventAuraDibujar = modelo => {
     if (modelo.reiniciarFiltros) restaurarFiltros();
     limite = porPagina;
     porId = new Map(eventos.map(evento => [evento.id, tarjetaEvento(evento)]));
-    if (!modelo.preservarOpciones) {
+    if (eventos.length || !modelo.preservarOpciones || !$("categorias").childElementCount) {
         const categoriasVisibles = new Set(eventos.map(evento => evento.categoria));
         dibujarFiltros((modelo.categorias || []).filter(tipo => categoriasVisibles.has(tipo)));
     }
