@@ -271,6 +271,7 @@ namespace Visual
 
         private void CargarEventos(string texto, string categoria, DateTime? desde, bool reiniciarFiltros = false)
         {
+            bool preservarOpciones = !string.IsNullOrWhiteSpace(texto);
             List<Evento> eventos = GestorEventos.Instance.Buscar(texto, categoria, desde);
             var disponibilidad = GestorEventos.Instance.DisponibilidadCatalogo(eventos.Select(ev => ev.Id));
             var sectoresPorEvento = disponibilidad.ToLookup(item => item.Sector.IdEvento);
@@ -292,7 +293,7 @@ namespace Visual
             tarjetas.Controls.Clear();
             if (eventos.Count == 0)
             {
-                catalogoWeb.Actualizar(new { revision = revisionCatalogo, eventos = Array.Empty<object>(), categorias = GestorEventos.Categorias, reiniciarFiltros });
+                catalogoWeb.Actualizar(new { revision = revisionCatalogo, eventos = Array.Empty<object>(), categorias = GestorEventos.Categorias, reiniciarFiltros, preservarOpciones });
                 var estado=new Componentes.EstadoVacio { Name = "estadoSinResultados" };
                 estado.Cargar("No encontramos eventos con esos filtros. Probá con otro nombre o limpiá los filtros.", "Limpiar filtros");
                 estado.Accion += () => btnLimpiar_Click(this, EventArgs.Empty);
@@ -321,6 +322,7 @@ namespace Visual
                 revision = revisionCatalogo,
                 categorias = GestorEventos.Categorias,
                 reiniciarFiltros,
+                preservarOpciones,
                 eventos = tarjetas.Controls.OfType<Componentes.TarjetaEvento>().Select(tarjeta => tarjeta.ModeloWeb()).ToArray()
             });
             MostrarVista(vistaTabla);

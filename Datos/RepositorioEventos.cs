@@ -219,8 +219,8 @@ IF COL_LENGTH('dbo.Eventos', 'Descripcion') IS NOT NULL
                 "SELECT e.ID, e.Nombre, e.Fecha, e.LocalID, e.Categoria, e.Estado, e.FinPreventa, e.ImagenPortada, e.MotivoRechazo " +
                 "FROM Eventos e JOIN Locales l ON l.ID = e.LocalID " +
                 "WHERE e.Estado = @Estado AND e.Fecha > @Valor " +
-                "  AND (@Texto IS NULL OR e.Nombre LIKE '%' + @Texto + '%' " +
-                "       OR l.Nombre LIKE '%' + @Texto + '%' OR l.Direccion LIKE '%' + @Texto + '%') " +
+                "  AND (@Texto IS NULL OR e.Nombre COLLATE Modern_Spanish_100_CI_AI LIKE '%' + @Texto + '%' " +
+                "       OR l.Nombre COLLATE Modern_Spanish_100_CI_AI LIKE '%' + @Texto + '%' OR l.Direccion COLLATE Modern_Spanish_100_CI_AI LIKE '%' + @Texto + '%') " +
                 "  AND (@Categoria IS NULL OR e.Categoria = @Categoria) " +
                 "  AND (@Desde IS NULL OR e.Fecha >= @Desde) " +
                 "ORDER BY e.Fecha";

@@ -184,8 +184,10 @@ window.eventAuraDibujar = modelo => {
     if (modelo.reiniciarFiltros) restaurarFiltros();
     limite = porPagina;
     porId = new Map(eventos.map(evento => [evento.id, tarjetaEvento(evento)]));
-    const categoriasVisibles = new Set(eventos.map(evento => evento.categoria));
-    dibujarFiltros((modelo.categorias || []).filter(tipo => categoriasVisibles.has(tipo)));
+    if (!modelo.preservarOpciones) {
+        const categoriasVisibles = new Set(eventos.map(evento => evento.categoria));
+        dibujarFiltros((modelo.categorias || []).filter(tipo => categoriasVisibles.has(tipo)));
+    }
     actualizarResultados(Boolean(categoria || $("ciudad").value || $("periodo").value || $("precio-maximo").value ||
         $("disponibles").checked || $("orden").value !== "proximos"));
 };

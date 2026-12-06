@@ -950,6 +950,55 @@ namespace Pruebas
             });
         }
 
+        // CP-463: el filtro de texto no distingue tildes ni mayúsculas.
+        [TestMethod("CP-463: El catálogo encuentra nombres y direcciones sin escribir las tildes")]
+        public void CP463_BuscarCatalogoSinTildes()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(2500m, 20);
+                string sufijo = Guid.NewGuid().ToString("N").Substring(0, 8);
+                string nombre = "Raíces " + sufijo;
+                string direccion = "Av. Córdoba " + sufijo;
+                Fake.Ejecutar("UPDATE Eventos SET Nombre=@Nombre, Categoria='Teatro' WHERE ID=@Id", "@Nombre", nombre, "@Id", evento.Id);
+                Fake.Ejecutar("UPDATE Locales SET Nombre=@Nombre, Direccion=@Direccion WHERE ID=@Id",
+                    "@Nombre", "Canción " + sufijo, "@Direccion", direccion, "@Id", evento.IdLocal);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(ventana);
+                    menu.Size = menu.MinimumSize;
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => web.Preparado && web.Visible &&
+                        Ejecutar(web, "!!document.querySelector('button[data-categoria=Teatro]')") == "true",
+                        "El catálogo tiene que mostrar Teatro antes de buscar.");
+                    ActivarVentana(menu);
+                    var buscar = InterfazGrupoA.ControlDe<TextBox>(ventana, "txtBuscar");
+                    var boton = InterfazGrupoA.ControlDe<Button>(ventana, "btnBuscar");
+                    foreach (string consulta in new[] { "RAICES ", "cordoba ", "CANCION " })
+                    {
+                        EscribirReal(buscar, consulta + sufijo);
+                        PulsarBotonReal(boton);
+                        Esperar(() => VerificarTextoRenderizado(web).Contains(nombre) &&
+                            Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") == "\"1\"",
+                            "La búsqueda sin tilde debe devolver el nombre original: " + consulta);
+                    }
+                    Assert.AreEqual(direccion, Fake.Escalar<string>("SELECT Direccion FROM Locales WHERE ID=@Id", "@Id", evento.IdLocal));
+                    CapturarSiSeSolicito(menu, "t167-minimo");
+                    EscribirReal(buscar, "zzzz" + sufijo);
+                    PulsarBotonReal(boton);
+                    Esperar(() => VerificarTextoRenderizado(web).Contains("otro nombre"),
+                        "La ayuda del catálogo vacío debe mencionar la búsqueda por nombre.");
+                    Assert.AreEqual("true", Ejecutar(web, "!!document.querySelector('button[data-categoria=Teatro]')"));
+                    menu.WindowState = FormWindowState.Maximized;
+                    CapturarSiSeSolicito(menu, "t167-maximizado");
+                }
+            });
+        }
+
         // CP-461 - T-163: vacío de texto y de filtros, resultado único y limpieza con clics reales.
         [TestMethod("CP-461: El catálogo web nunca ofrece Comprar sobre una lista vacía")]
         public void CP461_CatalogoVacioSinCompraNativa()
