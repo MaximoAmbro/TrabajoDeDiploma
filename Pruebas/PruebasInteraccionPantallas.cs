@@ -2321,7 +2321,19 @@ namespace Pruebas
                     Esperar(() => listado.Visible && listado.Preparado, "Debe volver al listado web.");
                     Esperar(() => Ejecutar(listado, "document.querySelector('#aviso-borrador')?.textContent.includes('Evento guardado como borrador')") == "true",
                         "El listado debe mostrar la confirmación del borrador.");
-                    CapturarSiSeSolicito(origen, "t165-borrador");
+                    void RevisarAvisoBorrador(string captura)
+                    {
+                        Assert.AreEqual("true", Ejecutar(listado,
+                            "(()=>{const a=document.querySelector('#aviso-borrador').getBoundingClientRect();" +
+                            "const t=document.querySelector('.eventos-local .tarjeta').getBoundingClientRect();" +
+                            "return a.height>0&&a.top>=0&&a.bottom<=innerHeight&&a.bottom<=t.top})()"),
+                            "La confirmación de borrador va en su propia fila visible, sin tapar la primera tarjeta.");
+                        CapturarSiSeSolicito(origen, captura);
+                    }
+                    origen.Size = origen.MinimumSize;
+                    RevisarAvisoBorrador("t165-borrador-minimo");
+                    origen.WindowState = FormWindowState.Maximized;
+                    RevisarAvisoBorrador("t165-borrador-maximizado");
                     VerificarTextoRenderizado(listado);
                 }
             });
