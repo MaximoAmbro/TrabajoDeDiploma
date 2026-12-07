@@ -18,5 +18,16 @@ body { min-height: 100%; padding: var(--e6); }
 .lista-tickets li { padding: var(--e3); background: var(--fondo); overflow-wrap: anywhere; }
 .acciones { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--e3); margin-top: auto; }
 @keyframes exito { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
-@media (max-width: 760px) { body { padding: var(--e4); } .confirmacion { grid-template-columns: 1fr; align-content: start; gap: var(--e4); } .resumen-compra, .tickets { padding: var(--e4); } }
+@media (max-width: 680px) {
+  body { padding: var(--e4); }
+  .confirmacion { grid-template-columns: 1fr; align-content: start; gap: var(--e4); }
+  .resumen-compra, .tickets { padding: var(--e4); }
+}
+@media (max-height: 520px) {
+  body { padding: var(--e3); }
+  .confirmacion { gap: var(--e3); }
+  .resumen-compra, .tickets { padding: var(--e4); }
+  .resumen-compra { gap: var(--e4); }
+  .detalle { gap: var(--e2); }
+}
 @media (prefers-reduced-motion: reduce) { .marca-exito { animation: none; } }

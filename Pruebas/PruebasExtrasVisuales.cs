@@ -50,7 +50,7 @@ namespace Pruebas {
      var visibles=new[]{ControlDe<Label>(confirmacion,"lblDesglose").Text,ControlDe<TextBox>(confirmacion,"txtCarpeta").Text}
       .Concat(ControlDe<ListBox>(confirmacion,"lstArchivos").Items.Cast<object>().Select(x=>Convert.ToString(x))).ToArray();
      Assert.IsFalse(visibles.Any(t=>t.Contains("tok_sim_")||t.Contains("Token de pago:")||t.Contains(@"C:\privado")||t.Contains("Ticket_1.pdf")));
-     Assert.AreEqual("Entrada 1",ControlDe<ListBox>(confirmacion,"lstArchivos").Items[0]);
+     Assert.AreEqual("Entrada 1 · " + evento.Sectores.Single().Nombre,ControlDe<ListBox>(confirmacion,"lstArchivos").Items[0]);
      Assert.AreEqual("Guardadas en Documentos.",ControlDe<TextBox>(confirmacion,"txtCarpeta").Text);
     }
     using(var listado=new Visual.frmEventosCliente{IDUsuario=cliente.Id}) {Mostrar(listado);Assert.AreEqual(1,ControlDe<IndicadorPasos>(listado,"indicadorPasos").PasoActual);}

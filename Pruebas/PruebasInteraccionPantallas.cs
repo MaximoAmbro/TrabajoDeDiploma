@@ -259,6 +259,55 @@ namespace Pruebas
             });
         }
 
+        // CP-466 - T-177: identificar el sector de cada entrada en la confirmación.
+        [TestMethod("CP-466: Compra confirmada muestra cada sector")]
+        public void CP466_ConfirmacionIdentificaElSectorDeCadaEntrada()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(organizador, 25000m, 10);
+                Fake.ComoOrganizador(organizador);
+                var pullman = new Entidades.Sector { Nombre = "Pullmán", Capacidad = 10, Precio = 30000m };
+                GestorEventos.Instance.AgregarSector(evento.Id, pullman);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var paquete = GestorPaquetes.Instance.Nuevo(evento.Id, cliente.Id);
+                GestorPaquetes.Instance.AgregarEntradas(paquete, evento.Sectores.Single().Id, 1);
+                GestorPaquetes.Instance.AgregarEntradas(paquete, pullman.Id, 1);
+                var compra = GestorCompras.Instance.Iniciar(paquete, cliente);
+                Assert.IsTrue(GestorCompras.Instance.Confirmar(compra, Fake.Tarjeta()));
+                using (var form = new Visual.frmConfirmacion { Compra = GestorCompras.Instance.ObtenerPorId(compra.Id) })
+                {
+                    form.Rutas.AddRange(new[] { "uno.pdf", "dos.pdf" });
+                    InterfazGrupoA.Mostrar(form);
+                    form.Size = form.MinimumSize;
+                    ActivarVentana(form);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "confirmacionWeb");
+                    Esperar(() => web.Preparado && web.Visible &&
+                        Ejecutar(web, "document.querySelectorAll('#tickets li').length") == "2", "Debe renderizar ambas entradas.");
+                    string SectorSql(int entrada) => Fake.Escalar<string>(
+                        "SELECT s.Nombre FROM Entradas e JOIN Sectores s ON s.ID=e.ID_Sector WHERE e.ID=@Id",
+                        "@Id", entrada);
+                    var esperados = GestorCompras.Instance.EntradasDe(compra).Select((e, i) =>
+                        "Entrada " + (i + 1) + " · " + SectorSql(e.Id)).ToArray();
+                    Assert.AreEqual(2, esperados.Length, "La compra de dos sectores debe tener dos entradas en SQL.");
+                    string lista = Ejecutar(web, "[...document.querySelectorAll('#tickets li')].map(e=>e.textContent)");
+                    CollectionAssert.AreEqual(esperados, Newtonsoft.Json.JsonConvert.DeserializeObject<string[]>(lista), lista);
+                    VerificarTextoRenderizado(web);
+                    Assert.AreEqual("true", Ejecutar(web,
+                        "[document.querySelector('#tickets li:last-child'),document.querySelector('.total')]" +
+                        ".every(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})"),
+                        "Los dos sectores y el total deben verse completos en la ventana mínima.");
+                    CapturarSiSeSolicito(form, "t177-minimo");
+                    form.WindowState = FormWindowState.Maximized;
+                    CapturarSiSeSolicito(form, "t177-maximizado");
+                    ClicWebReal(web, "#aceptar");
+                    Esperar(() => form.DialogResult == DialogResult.OK, "Volver a eventos debe conservar su acción.");
+                }
+            });
+        }
+
         // CP-398 — T-66: la ficha del evento usa la vista web y conserva la selección de sector.
         [TestMethod("CP-398: La ficha web conserva el sector elegido al armar el paquete")]
         public void CP398_FichaEventoWebYSectorSeleccionado()

@@ -85,14 +85,19 @@ namespace Visual
                 : $"{Rutas.Count} entradas en PDF con QR:");
             txtCarpeta.Text = AvisoTicket == null ? "Guardadas en Documentos." : "Recuperación: Mis entradas · Pedido " + NumeroPedido(Compra);
             lstArchivos.Items.Clear();
-            for (int i = 0; i < Rutas.Count; i++)
+            var entradas = GestorCompras.Instance.EntradasDe(Compra).Where(item => item.Estado == EstadoEntrada.Confirmada).ToList();
+            var sectores = entradas.Select(item => item.IdEvento).Distinct().SelectMany(GestorEventos.Instance.Sectores)
+                .ToDictionary(sector => sector.Id, sector => sector.Nombre);
+            int cantidad = AvisoTicket == null ? Rutas.Count : entradas.Count;
+            for (int i = 0; i < cantidad; i++)
             {
-                lstArchivos.Items.Add("Entrada " + (i + 1));
-            }
-            if (AvisoTicket != null)
-            {
-                foreach (var entrada in GestorCompras.Instance.EntradasDe(Compra).Where(item => item.Estado == EstadoEntrada.Confirmada))
-                    lstArchivos.Items.Add("Código recuperable: " + entrada.CodigoQR);
+                var entrada = i < entradas.Count ? entradas[i] : null;
+                string etiqueta = "Entrada " + (i + 1);
+                if (entrada?.IdSector is int idSector && sectores.TryGetValue(idSector, out string nombreSector))
+                    etiqueta += " · " + nombreSector;
+                if (AvisoTicket != null)
+                    etiqueta += " · Código recuperable: " + entrada.CodigoQR;
+                lstArchivos.Items.Add(etiqueta);
             }
             ActiveControl = btnAceptar;
             ActualizarModeloWeb();
