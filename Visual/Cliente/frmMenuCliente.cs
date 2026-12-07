@@ -28,9 +28,9 @@ namespace Visual
         private readonly Panel avisoDisponibilidad = new Panel
             { Name = "avisoDisponibilidadCliente", Visible = false, Padding = new Padding(Tema.Espacio.M) };
         private readonly Componentes.EtiquetaAyuda textoDisponibilidad = new Componentes.EtiquetaAyuda
-            { Dock = DockStyle.Fill, AutoSize = false, TextAlign = ContentAlignment.MiddleLeft, AccessibleRole = AccessibleRole.Alert };
+            { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft, AccessibleRole = AccessibleRole.Alert };
         private readonly Componentes.BotonSecundario cerrarDisponibilidad = new Componentes.BotonSecundario
-            { Name = "btnCerrarDisponibilidad", Text = "Cerrar aviso", Dock = DockStyle.Right, Width = 112 };
+            { Name = "btnCerrarDisponibilidad", Text = "Cerrar aviso", Size = new Size(160, Tema.AltoBoton) };
 
         public frmMenuCliente()
         {
@@ -46,6 +46,7 @@ namespace Visual
             avisoDisponibilidad.Controls.Add(textoDisponibilidad);
             avisoDisponibilidad.Controls.Add(cerrarDisponibilidad);
             Controls.Add(avisoDisponibilidad);
+            avisoDisponibilidad.ClientSizeChanged += (s, e) => DistribuirAvisoDisponibilidad();
             cerrarDisponibilidad.Click += (s, e) => OcultarDisponibilidad();
             botonVerificarCorreo.Click += (s, e) => IniciarVerificacionCorreo();
             seccionExplorar = Seccion("seccionExplorar", "EXPLORAR", 164);
@@ -127,12 +128,22 @@ namespace Visual
             if (avisoDisponibilidad.Visible)
             {
                 int ancho = ClientSize.Width - lateral.Width - Disposicion.Pixeles(this, 2 * Tema.Espacio.XXL)
-                    - cerrarDisponibilidad.Width - avisoDisponibilidad.Padding.Horizontal;
+                    - cerrarDisponibilidad.Width - avisoDisponibilidad.Padding.Horizontal - Tema.Espacio.M;
                 avisoDisponibilidad.Height = Math.Max(64,
                     textoDisponibilidad.GetPreferredSize(new Size(Math.Max(1, ancho), 0)).Height + avisoDisponibilidad.Padding.Vertical);
             }
             Disposicion.DistribuirMenu(this, lateral, contenido, label1);
             MarcarEstadoAtras();
+        }
+
+        private void DistribuirAvisoDisponibilidad()
+        {
+            var padding = avisoDisponibilidad.Padding;
+            cerrarDisponibilidad.Location = new Point(avisoDisponibilidad.ClientSize.Width - padding.Right - cerrarDisponibilidad.Width,
+                Math.Max(padding.Top, (avisoDisponibilidad.ClientSize.Height - cerrarDisponibilidad.Height) / 2));
+            textoDisponibilidad.SetBounds(padding.Left, padding.Top,
+                Math.Max(1, cerrarDisponibilidad.Left - padding.Left - Tema.Espacio.M),
+                Math.Max(1, avisoDisponibilidad.ClientSize.Height - padding.Vertical));
         }
 
         internal void MostrarDisponibilidadEspera(string texto)

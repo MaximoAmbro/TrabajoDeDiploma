@@ -89,8 +89,13 @@ namespace Pruebas {
     GestorSesion.Instance.Cerrar();
     using(var form=new Visual.frmInicio()) {
      Mostrar(form);ControlDe<TextBox>(form,"txtMailLogin").Text=esperando.Mail;ControlDe<TextBox>(form,"txtContraseñaLogin").Text="Cliente123";
-     DialogosPrueba.Comprobar(()=>ControlDe<Button>(form,"btninicio").PerformClick(),new DialogoEsperado{Titulo="Lista de espera",Texto=evento.Nombre});
-     Assert.IsTrue(GestorSesion.Instance.HaySesion);Assert.IsTrue(Application.OpenForms.OfType<Visual.frmMenuCliente>().Any(f=>f.Visible));
+     DialogosPrueba.Comprobar(() => ControlDe<Button>(form, "btninicio").PerformClick());
+     Assert.IsTrue(GestorSesion.Instance.HaySesion);
+     var menu = Application.OpenForms.OfType<Visual.frmMenuCliente>().Single(f => f.Visible);
+     var panel = ControlDe<Panel>(menu, "avisoDisponibilidadCliente");
+     var aviso = panel.Controls.OfType<Label>().Single();
+     Assert.IsTrue(aviso.Visible, "El aviso de cupo debe verse en Inicio.");
+     StringAssert.Contains(aviso.Text, evento.Nombre);
     }
    });
   }
