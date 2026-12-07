@@ -2261,6 +2261,66 @@ namespace Pruebas
             });
         }
 
+        // CP-465 - T-175, RN-38: el exceso de capacidad se explica junto al campo.
+        [TestMethod("CP-465: Agregar sector informa capacidad asignada y disponible")]
+        public void CP465_AgregarSectorInformaCapacidadDisponible()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                Fake.Ejecutar("UPDATE Locales SET Capacidad=3000 WHERE ID=@Id", "@Id", evento.IdLocal);
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Capacidad = 100, Precio = 2500m });
+                using (var alta = new Visual.Vendedor.frmAgregarSector
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(alta);
+                    alta.Size = alta.MinimumSize;
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarSectorWeb");
+                    Esperar(() => web.Visible && web.Preparado && GetForegroundWindow() == alta.Handle, "Debe cargar Agregar sector.");
+                    void Escribir(string selector, string texto)
+                    {
+                        ClicWebReal(web, selector);
+                        EnviarTeclaReal(0x41, control: true);
+                        foreach (char c in texto) EnviarTeclaReal((short)c, unicode: true);
+                        Esperar(() => Ejecutar(web, "document.querySelector('" + selector + "').value") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject(texto), "El campo debe recibir todo el texto tecleado.");
+                    }
+                    Escribir("#nombre", "Pullman");
+                    Escribir("#precio", "2500");
+                    int Sectores() => Fake.Escalar<int>("SELECT COUNT(*) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id);
+                    foreach (string exceso in new[] { "2950", "5000" })
+                    {
+                        Escribir("#capacidad", exceso);
+                        ClicWebReal(web, "#guardar");
+                        Assert.AreEqual(1, Sectores(), "El rechazo debe conservar solo Campo.");
+                        Esperar(() => Ejecutar(web, "document.activeElement.id==='capacidad' && " +
+                            "document.querySelector('#estado-capacidad').innerText.includes('ya asignaste 100; quedan 2900')") == "true",
+                            "Debe verse el cupo total, asignado y libre junto a Capacidad.");
+                        CapturarSiSeSolicito(alta, exceso == "2950" ? "t175-minimo" : "t175-maximizado");
+                        Esperar(() => Ejecutar(web,
+                            "(()=>{const a=document.querySelector('#estado-capacidad').getBoundingClientRect();" +
+                            "const p=document.querySelector('label[for=precio]').getBoundingClientRect();" +
+                            "return a.height>0&&a.bottom<=p.top&&document.querySelector('#guardar').getBoundingClientRect().bottom<=innerHeight})()") == "true",
+                            "El aviso y las acciones deben entrar enteros después del ajuste de la ventana.");
+                        Assert.AreEqual(1, Sectores());
+                        VerificarTextoRenderizado(web);
+                        alta.WindowState = FormWindowState.Maximized;
+                    }
+                    var error = Assert.ThrowsException<ReglaNegocioException>(() => GestorEventos.Instance.AgregarSector(evento.Id,
+                        new Entidades.Sector { Nombre = "Pullman", Capacidad = 2950, Precio = 2500m }));
+                    Assert.AreEqual("RN-38", error.Regla);
+                    StringAssert.Contains(error.Message, "La capacidad del local es 3000; ya asignaste 100; quedan 2900.");
+                    Assert.AreEqual(1, Sectores());
+                    Escribir("#capacidad", "2900");
+                    ClicWebReal(web, "#guardar");
+                    Esperar(() => Sectores() == 2, "El cupo restante exacto debe poder guardarse.");
+                    Assert.AreEqual(3000, Fake.Escalar<int>("SELECT SUM(Capacidad) FROM Sectores WHERE EventoID=@Id", "@Id", evento.Id));
+                }
+            });
+        }
+
         // CP-460 - T-165, RN-09: fecha pasada rechazada en su campo y borrador confirmado al regresar.
         [TestMethod("CP-460: La fecha pasada muestra validación y el alta futura confirma el borrador")]
         public void CP460_AltaInformaFechaYBorrador()

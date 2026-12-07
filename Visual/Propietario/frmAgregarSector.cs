@@ -29,7 +29,7 @@ namespace Visual.Vendedor
                 txtNombre.Left = txtCapacidad.Left = txtPrecio.Left = Disposicion.Pixeles(this, Tema.Espacio.XXL);
                 ColocarCampo(label6, txtNombre);
                 ColocarCampo(lblmail, txtCapacidad);
-                int espacioAviso = Disposicion.Pixeles(this, Tema.Espacio.L);
+                int espacioAviso = Disposicion.Pixeles(this, Tema.Espacio.XL);
                 txtPrecio.Top += espacioAviso;
                 btnregistrarse.Top += espacioAviso;
                 lblVolver.Top += espacioAviso;
@@ -79,12 +79,12 @@ namespace Visual.Vendedor
             }
         }
 
-        private void InformarCampo(Control nativo, string campo, string error)
+        private void InformarCampo(Control nativo, string campo, string error, int? ancho = null)
         {
             if (altaWeb.Preparado) altaWeb.Actualizar(new { campo, error });
             else
             {
-                ValidacionCampo.Mostrar(nativo, error);
+                ValidacionCampo.Mostrar(nativo, error, ancho);
                 nativo.Focus();
             }
         }
@@ -105,6 +105,10 @@ namespace Visual.Vendedor
                     Avisos.Informativo(this, "Sector agregado correctamente. Ya podés asignarle entradas.");
                     txtCapacidad.Clear(); txtNombre.Clear(); txtPrecio.Clear();
                     if (altaWeb.Preparado) altaWeb.Actualizar(new { limpiar = true });
+                }
+                catch (ReglaNegocioException ex) when (ex.Regla == "RN-38")
+                {
+                    InformarCampo(txtCapacidad, "capacidad", ex.Message, ClientSize.Width - 2 * txtCapacidad.Left);
                 }
                 catch (ReglaNegocioException ex)
                 {

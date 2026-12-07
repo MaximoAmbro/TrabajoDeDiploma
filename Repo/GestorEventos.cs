@@ -356,8 +356,7 @@ namespace Negocio
             {
                 long disponible = Math.Max(0L, local.Capacidad - capacidadOcupada);
                 throw new ReglaNegocioException("RN-38",
-                    $"La capacidad de los sectores superaría la del local ({local.Capacidad}). " +
-                    $"Capacidad disponible para este evento: {disponible}.");
+                    $"La capacidad del local es {local.Capacidad}; ya asignaste {capacidadOcupada}; quedan {disponible}.");
             }
         }
 

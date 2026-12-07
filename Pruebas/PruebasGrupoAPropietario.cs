@@ -576,9 +576,16 @@ namespace Pruebas
                     {
                         MostrarRespaldo(form, "agregarSectorWeb");
                         CompletarSector(form, "Excesivo", "1001", "1000");
-                        DialogosPrueba.Comprobar(() => ControlDe<Button>(form, "btnregistrarse").PerformClick(),
-                            new DialogoEsperado { Titulo = "Agregar sector", Texto = "Capacidad disponible para este evento: 1000." });
+                        DialogosPrueba.Comprobar(ControlDe<Button>(form, "btnregistrarse").PerformClick);
+                        var capacidad = ControlDe<TextBox>(form, "txtCapacidad");
+                        var aviso = ControlDe<Label>(form, "errorInline_txtCapacidad");
+                        Assert.IsTrue(aviso.Visible && capacidad.Focused);
+                        StringAssert.Contains(aviso.Text, "La capacidad del local es 1000; ya asignaste 0; quedan 1000.");
+                        Assert.IsTrue(aviso.Top >= capacidad.Bottom && aviso.Bottom <= ControlDe<Label>(form, "label5").Top);
                         Assert.AreEqual(0, GestorEventos.Instance.Sectores(evento.Id).Count);
+                        PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "t175-respaldo-minimo");
+                        form.WindowState = FormWindowState.Maximized;
+                        PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "t175-respaldo-maximizado");
                     }
                     return;
                 }
