@@ -58,8 +58,11 @@ namespace Pruebas
                     Assert.AreEqual(primero.Mail, Convert.ToString(grilla.Rows[0].Cells["Mail"].Value));
                     Assert.AreEqual("Sí", Convert.ToString(grilla.Rows[0].Cells["Suscriptor"].Value));
                     Assert.AreEqual(1, Convert.ToInt32(grilla.Rows[0].Cells["Posicion"].Value));
-                    Assert.AreEqual("2 inscripto(s), 1 con suscripción. Los suscriptores van primero; dentro de cada grupo, por orden de inscripción.", cantidad.Text);
+                    Assert.AreEqual("2 inscriptos, 1 con suscripción. Los suscriptores van primero; dentro de cada grupo, por orden de inscripción.", cantidad.Text);
                     Assert.IsTrue(grilla.Columns.Cast<DataGridViewColumn>().All(c => c.SortMode == DataGridViewColumnSortMode.NotSortable));
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "t179-listas-minimo");
+                    form.WindowState = FormWindowState.Maximized;
+                    PruebasInteraccionPantallas.CapturarSiSeSolicito(form, "t179-listas-maximizado");
                 }
             });
         }

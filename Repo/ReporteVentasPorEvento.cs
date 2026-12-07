@@ -84,10 +84,10 @@ namespace Negocio
                          "es candidato a revisión de precio o de estrategia de difusión antes de repetirlo.";
             }
             int sinVentas = filas.Count(f => Numero(f[2]) == 0m);
-            if (sinVentas > 0)
-            {
-                texto += $" {sinVentas} evento(s) del período no registran ventas.";
-            }
+            if (sinVentas == 1)
+                texto += " 1 evento del período no registra ventas.";
+            else if (sinVentas > 1)
+                texto += $" {sinVentas} eventos del período no registran ventas.";
             return texto;
         }
     }

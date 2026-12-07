@@ -320,7 +320,7 @@ namespace Pruebas
                     Assert.IsFalse(boton.Enabled);
                     grilla.Rows[0].Cells["Devolver"].Value = true;
                     Assert.IsTrue(boton.Enabled);
-                    Assert.AreEqual("Devolver 1 entrada(s)", boton.Text);
+                    Assert.AreEqual("Devolver 1 entrada", boton.Text);
                     Assert.AreEqual(Color.FromArgb(116, 86, 174), boton.BackColor);
                     grilla.Rows[0].Cells["Devolver"].Value = false;
                     Assert.IsFalse(boton.Enabled);

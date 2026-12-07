@@ -150,7 +150,7 @@ namespace Visual
             int suscriptores = lista.Count(x => x.ConSuscripcion);
             lblCantidad.Text = lista.Count == 0
                 ? "Nadie se anotó todavía en la lista de este evento."
-                : $"{lista.Count} inscripto(s), {suscriptores} con suscripción. " +
+                : $"{lista.Count} {(lista.Count == 1 ? "inscripto" : "inscriptos")}, {suscriptores} con suscripción. " +
                   "Los suscriptores van primero; dentro de cada grupo, por orden de inscripción.";
         }
 

@@ -145,8 +145,8 @@ namespace Pruebas
             yield return boton.Text;
             if(boton.Name=="btnDevolver")
             {
-                yield return "Devolver 1 entrada(s)";
-                yield return "Devolver "+Negocio.GestorParametros.Instance.ObtenerEntero("COMPRA_ENTRADAS_MAX")+" entrada(s)";
+                yield return "Devolver 1 entrada";
+                yield return "Devolver "+Negocio.GestorParametros.Instance.ObtenerEntero("COMPRA_ENTRADAS_MAX")+" entradas";
             }
             if(boton.Name=="btnListaEspera") yield return "Ya estás en la lista de espera";
         }

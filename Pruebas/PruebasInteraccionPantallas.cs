@@ -190,7 +190,7 @@ namespace Pruebas
                 var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
                 Fake.ComoCliente(cliente);
                 var evento = Fake.EventoPublicado(25000m, 100);
-                Fake.CompraConfirmada(cliente, evento, 2, true);
+                var pedido = Fake.CompraConfirmada(cliente, evento, 2, true);
                 using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
                 {
                     historial.ClientSize = new Size(1100, 720);
@@ -204,9 +204,31 @@ namespace Pruebas
                     Assert.AreEqual("true", Ejecutar(panel,
                         "(()=>{const a=document.querySelector('#devolver-entradas');return cantidadEntradas('1')==='1 entrada'&&document.body.innerText.includes('2 entradas ·')&&!!a&&a.textContent==='Devolver'&&a.disabled})()"),
                         "El contador debe concordar en singular y plural; la acción web de devolución queda deshabilitada hasta seleccionar una entrada.");
-                    Ejecutar(panel, "document.querySelector('.entrada-ticket input:not(:disabled)').click();true");
-                    Esperar(() => Ejecutar(panel, "!document.querySelector('#devolver-entradas').disabled") == "true",
-                        "Al marcar una entrada con seguro, la acción de devolución web debe habilitarse.");
+                    foreach (string seleccion in new[] { "1 entrada", "2 entradas" })
+                    {
+                        ActivarVentana(historial);
+                        Esperar(() => GetForegroundWindow() == historial.Handle, "Mis entradas debe estar en primer plano para seleccionar.");
+                        ClicWebReal(panel, ".entrada-ticket input:not(:checked):not(:disabled)");
+                        Esperar(() => Ejecutar(panel, "!document.querySelector('#devolver-entradas').disabled") == "true",
+                            "Al marcar una entrada con seguro, la acción de devolución web debe habilitarse.");
+                        Esperar(() => Ejecutar(panel, "document.querySelector('#devolver-entradas').textContent") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject("Devolver " + seleccion),
+                            "El botón debe decir Devolver " + seleccion + ".");
+                        CapturarSiSeSolicito(historial, "t179-historial-" + seleccion[0]);
+                        var dialogo = new DialogoEsperado
+                        {
+                            Titulo = "Devolver entradas", Texto = "¿Devolver " + seleccion + "?",
+                            Predeterminado = DialogResult.No, Respuesta = DialogResult.No
+                        };
+                        DialogosPrueba.Comprobar(() =>
+                        {
+                            ClicWebReal(panel, "#devolver-entradas");
+                            Esperar(() => dialogo.TextoObservado != null, "Debe abrir la confirmación de devolución.");
+                        }, dialogo);
+                        Assert.AreEqual(2, Fake.Escalar<int>("SELECT COUNT(*) FROM Entradas WHERE ID_Compra=@Id AND Estado='Confirmada'",
+                            "@Id", pedido.Id));
+                        historial.WindowState = FormWindowState.Maximized;
+                    }
                 }
             });
         }

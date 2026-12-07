@@ -307,12 +307,14 @@ namespace Visual
                 .ToList();
         }
 
+        private static string CantidadEntradas(int cantidad) => cantidad == 1 ? "1 entrada" : $"{cantidad} entradas";
+
         private void ActualizarBotonDevolver()
         {
             int cantidad = EntradasElegidas().Count;
             btnDevolver.DefinirRolVisual(true);
             btnDevolver.Enabled = cantidad > 0;
-            btnDevolver.Text = cantidad > 0 ? $"Devolver {cantidad} entrada(s)" : "Devolver";
+            btnDevolver.Text = cantidad > 0 ? $"Devolver {CantidadEntradas(cantidad)}" : "Devolver";
         }
 
         // RN-29: se devuelven entradas y servicios; no el cargo por servicio ni el seguro.
@@ -326,7 +328,7 @@ namespace Visual
                 return;
             }
             DialogResult respuesta = DialogoEventAura.Confirmar(this,
-                "Devolver entradas", $"¿Devolver {elegidas.Count} entrada(s)?\n\n" +
+                "Devolver entradas", $"¿Devolver {CantidadEntradas(elegidas.Count)}?\n\n" +
                 "Se reintegra el precio de cada entrada con su descuento. Si devolvés todas las que " +
                 "quedan, también los servicios. El cargo por servicio y el seguro no se reintegran.\n\n" +
                 "La devolución no se puede deshacer.", "Confirmar devolución", "Volver", true);
