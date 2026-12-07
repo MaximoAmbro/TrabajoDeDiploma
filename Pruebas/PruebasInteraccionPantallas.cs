@@ -3932,7 +3932,12 @@ namespace Pruebas
                                 ? (Form)new Visual.frmCambiarContraseña(Environment.GetEnvironmentVariable("EVENTAURA_CP357_CAPTURAR_CAMBIO") != "1")
                                 : (Form)Activator.CreateInstance(tipo);
                             PrepararContextoSeleccionado(formulario);
+                            bool mostrado = false;
+                            formulario.Shown += (s, e) => mostrado = true;
                             formulario.Show();
+                            // Las altas agregan su PanelWeb en Shown. Leer los descendientes antes
+                            // deja al arn?s midiendo el respaldo durante el cambio a WebView2.
+                            Esperar(() => mostrado, tipo.Name + " debe completar Shown antes de localizar sus vistas.");
                             if (tipo == typeof(Visual.frmReportes))
                                 Assert.IsTrue(formulario.ClientSize.Height <= 790,
                                     "frmReportes debe respetar el máximo de 790 px de ClientSize fijado en CLAUDE.md.");
