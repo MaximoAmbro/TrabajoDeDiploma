@@ -22,6 +22,8 @@ namespace Visual
 
         private Reporte reporte;
         private bool cargando;
+        private bool periodoElegido;
+        private (DateTime Desde, DateTime Hasta)? periodoAntesDeDemanda;
         private bool mostrarResultado;
         private string carpetaExportacion;
         private Componentes.EstadoVacio estadoSinReporte;
@@ -121,7 +123,7 @@ namespace Visual
         }
 
         // Cada reporte muestra solo los filtros que acepta.
-        private void PrepararFiltros()
+        private void PrepararFiltros(bool historialCompleto = false)
         {
             if (cargando)
             {
@@ -153,7 +155,12 @@ namespace Visual
                 cmbFiltro.Items.Add(new Item { Texto = Todos, Valor = null });
                 try
                 {
-                    foreach (Evento evento in GestorReportes.Instance.EventosEntre(dtpDesde.Value, dtpHasta.Value))
+                    var eventos = GestorReportes.Instance.EventosEntre(
+                        historialCompleto ? dtpDesde.MinDate : dtpDesde.Value,
+                        historialCompleto ? dtpHasta.MaxDate : dtpHasta.Value);
+                    if (historialCompleto && eventos.Count > 0)
+                        AplicarPeriodo(eventos.First().Fecha.Date, eventos.Last().Fecha.Date);
+                    foreach (Evento evento in eventos)
                     {
                         cmbFiltro.Items.Add(new Item { Texto = $"{evento.Nombre} · {evento.Fecha:dd/MM/yyyy}", Valor = evento });
                     }
@@ -173,11 +180,38 @@ namespace Visual
 
         private void cmbReporte_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (cargando) return;
+            if (Codigo == ReporteDemandaInsatisfecha.CodigoReporte && !periodoElegido)
+            {
+                if (!periodoAntesDeDemanda.HasValue)
+                    periodoAntesDeDemanda = (dtpDesde.Value, dtpHasta.Value);
+                PrepararFiltros(historialCompleto: true);
+                return;
+            }
+            if (periodoAntesDeDemanda.HasValue)
+            {
+                var previo = periodoAntesDeDemanda.Value;
+                periodoAntesDeDemanda = null;
+                AplicarPeriodo(previo.Desde, previo.Hasta);
+            }
             PrepararFiltros();
+        }
+
+        private void AplicarPeriodo(DateTime desde, DateTime hasta)
+        {
+            cargando = true;
+            try
+            {
+                dtpDesde.Value = desde;
+                dtpHasta.Value = hasta;
+            }
+            finally { cargando = false; }
         }
 
         private void dtpPeriodo_ValueChanged(object sender, EventArgs e)
         {
+            if (cargando) return;
+            if (!periodoAntesDeDemanda.HasValue) periodoElegido = true;
             PrepararFiltros();
         }
 

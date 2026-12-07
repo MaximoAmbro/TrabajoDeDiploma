@@ -2332,6 +2332,61 @@ namespace Pruebas
             });
         }
 
+        // CP-470 - T-181: el rango inicial de Demanda abarca todo el historial del Organizador.
+        [TestMethod("CP-470: RPT-05 incluye eventos pasados y futuros y permite acotar fechas")]
+        public void CP470_DemandaArrancaConTodoElHistorial()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var pasado = Fake.EventoPublicadoPara(organizador, 2500m, 1);
+                var futuro = Fake.EventoPublicadoPara(organizador, 2500m, 1);
+                foreach (var evento in new[] { pasado, futuro })
+                {
+                    var comprador = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    Fake.CompraConfirmada(comprador, evento, 1, false);
+                    var interesado = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    Fake.ComoCliente(interesado);
+                    GestorListaEspera.Instance.Inscribir(evento.Id, interesado.Id);
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM ListaEspera WHERE ID_Evento=@Id", "@Id", evento.Id));
+                }
+                DateTime fechaPasada = DateTime.Today.AddMonths(-8).AddHours(21);
+                DateTime fechaFutura = DateTime.Today.AddMonths(4).AddHours(21);
+                Fake.CambiarFechaEvento(pasado.Id, fechaPasada);
+                Fake.CambiarFechaEvento(futuro.Id, fechaFutura);
+                Fake.ComoOrganizador(organizador);
+                using (var form = new Visual.frmReportes())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    form.Size = form.MinimumSize;
+                    ActivarVentana(form);
+                    var combo = InterfazGrupoA.ControlDe<ComboBox>(form, "cmbReporte");
+                    ClicReal(combo.PointToScreen(new Point(combo.Width / 2, combo.Height / 2)));
+                    EnviarTeclaReal(0x23);
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => combo.SelectedIndex == 4, "Debe seleccionarse RPT-05.");
+                    var desde = InterfazGrupoA.ControlDe<DateTimePicker>(form, "dtpDesde");
+                    var hasta = InterfazGrupoA.ControlDe<DateTimePicker>(form, "dtpHasta");
+                    Assert.AreEqual(fechaPasada.Date, desde.Value.Date, "Desde debe incluir el evento histórico.");
+                    Assert.AreEqual(fechaFutura.Date, hasta.Value.Date, "Hasta debe incluir el evento futuro.");
+                    var generar = InterfazGrupoA.ControlDe<Button>(form, "btnGenerar");
+                    var tabla = InterfazGrupoA.ControlDe<DataGridView>(form, "dgvReporte");
+                    bool Tiene(string nombre) => tabla.Rows.Cast<DataGridViewRow>().Any(r => Convert.ToString(r.Cells[0].Value) == nombre);
+                    PulsarBotonReal(generar);
+                    Esperar(() => Tiene(pasado.Nombre) && Tiene(futuro.Nombre), "El período completo debe mostrar ambas listas.");
+                    CapturarSiSeSolicito(form, "t181-minimo");
+                    form.WindowState = FormWindowState.Maximized;
+                    CapturarSiSeSolicito(form, "t181-maximizado");
+                    ClicReal(hasta.PointToScreen(new Point(12, hasta.Height / 2)));
+                    EnviarTeclaReal(0x28);
+                    Esperar(() => hasta.Value.Date < fechaFutura.Date && hasta.Value.Date >= fechaPasada.Date,
+                        "Editar Hasta con el teclado debe acotar el período.");
+                    PulsarBotonReal(generar);
+                    Esperar(() => Tiene(pasado.Nombre) && !Tiene(futuro.Nombre), "Acotar el período debe excluir el evento futuro.");
+                }
+            });
+        }
+
         // CP-469 - T-176: el aviso real del ingreso permanece hasta cerrar o navegar.
         [DataTestMethod]
         [DataRow(false)]
