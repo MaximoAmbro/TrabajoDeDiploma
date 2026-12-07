@@ -3,7 +3,7 @@
 **Para Máximo y para JC.** `muestra-5` es la versión definitiva para probar, presentar y tomar las capturas del
 documento. Reemplaza a `muestra-4`, que era provisional.
 
-> **Estado al 06/12, 20:00: el tag todavía no existe.** Falta que JC decida T-175 (ver abajo). Estas notas describen
+> **Estado al 06/12, 20:00: el tag todavía no existe.** JC mantuvo T-175 en P2 (07/12): falta que Codex lo arregle y verificarlo. Estas notas describen
 > el código candidato, `60e8b35`, ya verificado.
 
 ## Qué es
@@ -33,7 +33,7 @@ documento. Reemplaza a `muestra-4`, que era provisional.
 
 | Ticket | Dónde | Qué vas a ver |
 |---|---|---|
-| T-175 | Organizador · Agregar sector | Si la suma de los sectores supera la capacidad del local, **Agregar sector** no guarda, pero tampoco muestra ningún mensaje. **JC decide si queda en P2 o baja a P3** |
+| T-175 | Organizador · Agregar sector | Si la suma de los sectores supera la capacidad del local, **Agregar sector** no guarda, pero tampoco muestra ningún mensaje. Lo arregla Codex antes del tag |
 
 ### P3: detalles; no frenan
 
@@ -49,9 +49,8 @@ documento. Reemplaza a `muestra-4`, que era provisional.
 | T-178 | Inicio del Organizador no muestra el evento recién creado hasta volver a iniciar sesión |
 | T-179 | «Devolver 1 entrada(s)», «4 inscripto(s)» |
 | T-180 | Preventa habilitada sin fecha: la validación del navegador, «Rellena este campo.» |
-| T-181 | RPT-05 sale vacío con las fechas que trae: hay que llevar «Hasta» al año próximo |
+| T-181 | RPT-05 sale vacío con las fechas que trae: hay que llevar «Hasta» al año próximo. JC decidió que arranque con todo el historial; lo hace Codex |
 | T-182 | La sesión inactiva tarda más de 15 minutos en cerrarse si la aplicación cambió de pantalla sola (por ejemplo, al vencer una reserva) |
-| T-183 | La descripción de Clásico Rosarino dice «Entradas numeradas»: se vende por sector |
 | T-133 | «Mi cuenta» y el panel del Organizador no se agrandan ni se maximizan |
 | T-135, T-136, T-137 | Alineación en Solicitar ser Organizador, foco inicial en el título, enlaces chicos |
 | T-116 | Ficha: barra horizontal al elegir un sector |
