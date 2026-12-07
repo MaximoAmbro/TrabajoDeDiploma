@@ -2310,6 +2310,62 @@ namespace Pruebas
             });
         }
 
+        // CP-467 - T-178: al regresar del alta se actualiza el mismo inicio del Organizador.
+        [TestMethod("CP-467: Inicio del Organizador actualiza locales y próximos eventos")]
+        public void CP467_OrganizadorActualizaInicioAlVolver()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var referencia = Fake.EventoBorradorSinSectores(organizador);
+                string nombre = "Noche de prueba " + Guid.NewGuid().ToString("N").Substring(0, 8);
+                using (var menu = new Visual.frmMenuPropietario { IDUsuario = organizador.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.Size = menu.MinimumSize;
+                    ActivarVentana(menu);
+                    var tarjetasLocal = InterfazGrupoA.ControlDe<FlowLayoutPanel>(menu, "tarjetasLocales");
+                    var tarjetasEvento = InterfazGrupoA.ControlDe<FlowLayoutPanel>(menu, "tarjetasEventosOrganizador");
+                    StringAssert.Contains(tarjetasLocal.Controls.Cast<Control>().Single().AccessibleName, "1 evento");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, "btnMisLocales"));
+                    var locales = EsperarFormulario<Visual.frmMisLocales>("El menú debe abrir Mis locales.");
+                    var localesWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(locales, "localesWeb");
+                    Esperar(() => localesWeb.Preparado && localesWeb.Visible &&
+                        Ejecutar(localesWeb, "!!document.querySelector('.tarjeta.seleccionable')") == "true", "Debe verse el local.");
+                    ClicWebReal(localesWeb, ".tarjeta.seleccionable");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(locales, "btnEventosLocal"));
+                    var eventos = EsperarFormulario<Visual.Vendedor.frmEventosLocal>("Debe abrir Eventos del local.");
+                    var eventosWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(eventos, "eventosLocalWeb");
+                    Esperar(() => eventosWeb.Preparado && eventosWeb.Visible &&
+                        Ejecutar(eventosWeb, "!!document.querySelector('.acciones-gestion button:last-child')") == "true", "Debe verse Agregar evento.");
+                    ClicWebReal(eventosWeb, ".acciones-gestion button:last-child");
+                    var alta = EsperarFormulario<Visual.Propietario.frmAgregarEvento>("Debe abrir Agregar evento.");
+                    var altaWeb = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(alta, "agregarEventoWeb");
+                    Esperar(() => altaWeb.Preparado && altaWeb.Visible, "Debe cargar el alta.");
+                    ElegirCategoriaReal(altaWeb, "categoria", "Teatro");
+                    ClicWebReal(altaWeb, "#nombre");
+                    foreach (char c in nombre) EnviarTeclaReal((short)c, unicode: true);
+                    Esperar(() => Ejecutar(altaWeb, "document.querySelector('#nombre').value") ==
+                        Newtonsoft.Json.JsonConvert.SerializeObject(nombre), "Debe completarse el nombre del evento.");
+                    ClicWebReal(altaWeb, "#guardar");
+                    Esperar(() => alta.IsDisposed && eventos.Visible, "Guardar debe devolver al listado.");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE LocalID=@Local AND Nombre=@Nombre AND Estado='Borrador'",
+                        "@Local", referencia.IdLocal, "@Nombre", nombre));
+                    ClicWebReal(eventosWeb, ".acciones-gestion button:first-child");
+                    Esperar(() => eventos.IsDisposed && locales.Visible, "Volver debe devolver a Mis locales.");
+                    PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(locales, "btnVolver"));
+                    Esperar(() => locales.IsDisposed && menu.Visible, "Debe recuperarse la misma ventana de inicio.");
+                    StringAssert.Contains(tarjetasLocal.Controls.Cast<Control>().Single().AccessibleName, "2 eventos");
+                    Assert.AreEqual(1, tarjetasEvento.Controls.Cast<Control>().Count(c => c.Visible &&
+                        (c.AccessibleName ?? "").StartsWith(nombre + ":", StringComparison.Ordinal)));
+                    CapturarSiSeSolicito(menu, "t178-minimo");
+                    menu.WindowState = FormWindowState.Maximized;
+                    CapturarSiSeSolicito(menu, "t178-maximizado");
+                }
+            });
+        }
+
         // CP-465 - T-175, RN-38: el exceso de capacidad se explica junto al campo.
         [TestMethod("CP-465: Agregar sector informa capacidad asignada y disponible")]
         public void CP465_AgregarSectorInformaCapacidadDisponible()

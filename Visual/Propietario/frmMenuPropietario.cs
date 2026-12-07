@@ -71,9 +71,23 @@ namespace Visual
         private void frmMenuVendedor_Load(object sender, EventArgs e)
         {
             GestorSesion.Instance.RequerirOrganizador();
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+            if (!Visible || zonaOrganizador == null || GestorSesion.Instance.UsuarioActual?.TipoUsuario != "Organizador")
+                return;
+
+            zonaOrganizador.AutoScrollPosition = Point.Empty;
+            foreach (var grilla in new[] { tarjetasLocales, tarjetasEventos })
+                foreach (Control tarjeta in grilla.Controls.Cast<Control>().ToArray())
+                    tarjeta.Dispose();
+
             CargarTarjetas();
             DistribuirPanel();
         }
+
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
