@@ -356,7 +356,7 @@ UPDATE Eventos SET Nombre = 'Brisa Norte en Rosario', Categoria = 'Concierto',
        Descripcion = N'La banda presenta su tercer disco con un show de dos horas, pantallas y un sector VIP frente al escenario.'
 WHERE Nombre = 'Duki en Rosario';
 UPDATE e SET LocalID = l.ID,
-       Descripcion = N'El partido más esperado del año. Entradas numeradas en tres sectores; se agotaron en la preventa.'
+       Descripcion = N'El partido más esperado del año. Entradas por sector: los tres se agotaron en la preventa.'
 FROM Eventos e JOIN Locales l ON l.Nombre = 'Estadio Cubierto del Parque'
 WHERE e.Nombre = 'Clásico Rosarino';
 UPDATE Eventos SET Descripcion = N'Tres obras breves de grupos independientes de la ciudad, en una sola función.'
