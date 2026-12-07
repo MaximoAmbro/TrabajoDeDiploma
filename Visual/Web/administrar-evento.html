@@ -30,11 +30,12 @@
     </div>
     <button type="submit" class="boton boton-secundario">Guardar categoría</button>
   </form>
-  <form id="preventa" class="recuadro">
+  <form id="preventa" class="recuadro" novalidate>
     <div class="pila pila-1">
       <label class="rotulo" for="fin">Fin de preventa para suscriptores</label>
       <div class="fila"><label class="habilitar"><input type="checkbox" id="habilitada"> Habilitada</label>
-        <input type="datetime-local" id="fin" class="entrada-texto" step="1"></div>
+        <input type="datetime-local" id="fin" class="entrada-texto" step="1" aria-describedby="error-fin"></div>
+      <p id="error-fin" class="n5" role="status"></p>
     </div>
     <button type="submit" class="boton boton-secundario">Guardar preventa</button>
   </form>

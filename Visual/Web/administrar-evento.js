@@ -28,16 +28,30 @@ function mostrarAviso(texto, error) {
 
 document.querySelectorAll("[data-accion]").forEach(boton =>
   boton.addEventListener("click", () => enviar(boton.dataset.accion)));
+function limpiarErrorFecha() {
+  $("#error-fin").textContent = "";
+  fin.removeAttribute("aria-invalid");
+}
+
 habilitada.addEventListener("change", () => {
   fin.disabled = !habilitada.checked;
   fin.required = habilitada.checked;
+  limpiarErrorFecha();
 });
+fin.addEventListener("input", limpiarErrorFecha);
 $("#editar-categoria").addEventListener("submit", evento => {
   evento.preventDefault();
   enviar("categoria", { categoria: $("#categoria-evento").value });
 });
 $("#preventa").addEventListener("submit", evento => {
   evento.preventDefault();
+  if (habilitada.checked && !fin.value) {
+    $("#error-fin").textContent = "Ingresá la fecha y hora de fin de la preventa.";
+    fin.setAttribute("aria-invalid", "true");
+    fin.focus({ preventScroll: true });
+    $("#preventa button").scrollIntoView({ block: "nearest" });
+    return;
+  }
   enviar("guardar", { preventa: habilitada.checked ? fin.value : "" });
 });
 $("#eliminar").addEventListener("click", () => enviar("eliminar", { id: sectorElegido }));

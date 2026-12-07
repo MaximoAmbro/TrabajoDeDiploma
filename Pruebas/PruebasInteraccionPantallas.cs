@@ -2332,6 +2332,50 @@ namespace Pruebas
             });
         }
 
+        // CP-468 - T-180: habilitar preventa sin fecha enfoca el campo y explica el error.
+        [TestMethod("CP-468: Preventa sin fecha muestra la ayuda propia")]
+        public void CP468_PreventaWebRequiereFechaConAvisoPropio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                using (var form = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    form.Size = form.MinimumSize;
+                    ActivarVentana(form);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "administrarEventoWeb");
+                    Esperar(() => web.Preparado && web.Visible, "Administrar evento debe estar en WebView2.");
+                    foreach (FormWindowState estado in new[] { FormWindowState.Normal, FormWindowState.Maximized })
+                    {
+                        form.WindowState = estado;
+                        ClicWebReal(web, "#habilitada");
+                        Esperar(() => Ejecutar(web, "document.querySelector('#habilitada').checked") == "true",
+                            "Debe quedar habilitada la preventa.");
+                        ClicWebReal(web, "#preventa button[type=submit]");
+                        Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID=@Id AND FinPreventa IS NULL",
+                            "@Id", evento.Id));
+                        Esperar(() => Ejecutar(web, "document.activeElement.id==='fin' && " +
+                            "document.querySelector('#error-fin')?.textContent.includes('Ingresá la fecha y hora')") == "true",
+                            "La aplicación debe explicar qué falta, junto a la fecha.");
+                        VerificarTextoRenderizado(web);
+                        CapturarSiSeSolicito(form, estado == FormWindowState.Normal ? "t180-minimo" : "t180-maximizado");
+                        Esperar(() => Ejecutar(web,
+                            "(()=>{const caja=document.querySelector('.contenido-edicion').getBoundingClientRect();" +
+                            "return document.querySelector('#fin').getBoundingClientRect().top>=caja.top&&" +
+                            "document.querySelector('#preventa button').getBoundingClientRect().bottom<=caja.bottom+1})()") == "true",
+                            "El campo, su error y Guardar quedan visibles juntos.");
+                        ClicWebReal(web, "#habilitada");
+                        Esperar(() => Ejecutar(web, "document.querySelector('#fin').disabled && !document.querySelector('#error-fin').textContent") == "true",
+                            "Al deshabilitar no corresponde mantener el error de fecha.");
+                    }
+                }
+            });
+        }
+
         // CP-467 - T-178: al regresar del alta se actualiza el mismo inicio del Organizador.
         [TestMethod("CP-467: Inicio del Organizador actualiza locales y próximos eventos")]
         public void CP467_OrganizadorActualizaInicioAlVolver()
