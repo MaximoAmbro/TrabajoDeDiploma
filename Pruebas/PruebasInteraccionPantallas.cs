@@ -2332,6 +2332,78 @@ namespace Pruebas
             });
         }
 
+        // CP-469 - T-176: el aviso real del ingreso permanece hasta cerrar o navegar.
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void CP469_AvisoListaEsperaPermaneceEnInicio(bool navegar)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(organizador, 25000m, 1);
+                var comprador = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.CompraConfirmada(comprador, evento, 1, false);
+                var interesado = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(interesado);
+                GestorListaEspera.Instance.Inscribir(evento.Id, interesado.Id);
+                Fake.ComoOrganizador(organizador);
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector
+                    { Nombre = "Gradas", Capacidad = 10, Precio = 2500m });
+                GestorSesion.Instance.Cerrar();
+                using (var acceso = new Visual.frmInicio())
+                {
+                    InterfazGrupoA.Mostrar(acceso);
+                    ActivarVentana(acceso);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
+                    Esperar(() => web.Preparado && web.Visible, "Debe cargar Acceso.");
+                    void Escribir(string selector, string texto)
+                    {
+                        ClicWebReal(web, selector);
+                        foreach (char c in texto) EnviarTeclaReal((short)c, unicode: true);
+                        Esperar(() => Ejecutar(web, "document.querySelector('" + selector + "').value") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject(texto), "Acceso debe recibir el texto ingresado.");
+                    }
+                    Escribir("#mail", interesado.Mail);
+                    Escribir("#contrasena", "Cliente123");
+                    ClicWebReal(web, "#entrar");
+                    using (var menu = EsperarFormulario<Visual.frmMenuCliente>("Acceso debe abrir Mi cuenta."))
+                    {
+                        bool AvisoVisible() => Descendientes(menu).OfType<Label>().Any(e =>
+                            e.Visible && e.Text.Contains("Hay lugares disponibles en " + evento.Nombre));
+                        Esperar(AvisoVisible, "El inicio de sesión debe avisar sobre el nuevo lugar.");
+                        var reloj = Stopwatch.StartNew();
+                        Esperar(() => reloj.ElapsedMilliseconds >= 7100, "Dejá pasar la duración anterior del aviso.");
+                        Assert.IsTrue(AvisoVisible(), "El aviso no debe vencer después de seis segundos.");
+
+                        // Enviar un mensaje por el canal temporal comprueba que sus relojes son independientes.
+                        Assert.IsTrue(menu.MostrarAvisoEnLinea("La reserva venció o cambió.", false, 300));
+                        Assert.IsTrue(AvisoVisible(), "Un aviso temporal no reemplaza el de disponibilidad.");
+                        var temporal = InterfazGrupoA.ControlDe<Panel>(menu, "avisoClienteEnLinea");
+                        Esperar(() => !temporal.Visible, "Debe vencer el aviso temporal.");
+                        Assert.IsTrue(AvisoVisible(), "El reloj del aviso temporal no oculta la disponibilidad.");
+
+                        menu.Size = menu.MinimumSize;
+                        CapturarSiSeSolicito(menu, "t176-minimo");
+                        menu.WindowState = FormWindowState.Maximized;
+                        CapturarSiSeSolicito(menu, "t176-maximizado");
+                        ActivarVentana(menu);
+                        PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu,
+                            navegar ? "btnEventos" : "btnCerrarDisponibilidad"));
+                        Esperar(() => !AvisoVisible(), "Cerrar el aviso o salir de Inicio debe descartarlo.");
+                        if (navegar)
+                        {
+                            PulsarBotonReal(InterfazGrupoA.ControlDe<Button>(menu, "btnInicio"));
+                            Esperar(() => menu.Text.Contains("Mi cuenta"), "Debe regresar a Inicio.");
+                            Assert.IsFalse(AvisoVisible(), "El aviso descartado no reaparece al volver.");
+                        }
+                        Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM ListaEspera WHERE ID_Evento=@Evento AND ID_Usuario=@Usuario",
+                            "@Evento", evento.Id, "@Usuario", interesado.Id));
+                    }
+                }
+            });
+        }
+
         // CP-468 - T-180: habilitar preventa sin fecha enfoca el campo y explica el error.
         [TestMethod("CP-468: Preventa sin fecha muestra la ayuda propia")]
         public void CP468_PreventaWebRequiereFechaConAvisoPropio()

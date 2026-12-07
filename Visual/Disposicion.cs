@@ -110,9 +110,10 @@ namespace Visual
             titulo.SetBounds(izquierda, arriba + margen, ancho, Math.Max(Px(Tema.Espacio.XXL), titulo.PreferredHeight));
             int inicio = Math.Max(titulo.Bottom + Px(Tema.Espacio.M),
                 titulo.Top + Px(Tema.Espacio.XXL + Tema.Espacio.XL));
-            Control aviso = ventana.Controls["avisoClienteEnLinea"];
-            if (aviso != null && aviso.Visible)
+            foreach (string nombre in new[] { "avisoDisponibilidadCliente", "avisoClienteEnLinea" })
             {
+                Control aviso = ventana.Controls[nombre];
+                if (aviso == null || !aviso.Visible) continue;
                 aviso.SetBounds(izquierda, inicio, ancho, aviso.Height);
                 inicio = aviso.Bottom + Px(Tema.Espacio.L);
             }

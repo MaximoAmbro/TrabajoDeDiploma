@@ -353,7 +353,7 @@ namespace Visual
                 var menu = new frmMenuCliente { IDUsuario = usuario.Id, NombreUsuario = GestorUsuarios.NormalizarNombre(usuario.Nombre) };
                 menu.Show();
                 if (avisos.Count > 0)
-                    Avisos.Informativo(menu, "Hay lugares disponibles en " + string.Join(", ", avisos) +
+                    menu.MostrarDisponibilidadEspera("Hay lugares disponibles en " + string.Join(", ", avisos) +
                         ". Podés consultarlos en eventos; el aviso no reserva un lugar.");
                 Hide();
             }
