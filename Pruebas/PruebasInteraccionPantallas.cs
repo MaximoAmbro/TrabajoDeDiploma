@@ -3142,18 +3142,34 @@ namespace Pruebas
                     barra.Refresh();
                     menu.ClientSize = new Size(1200, 720);
                     Application.DoEvents();
-                    using (var crecida = CapturarFranjaIdentidad(menu, barra, izquierda))
+                    using (var inmediata = CapturarFranjaIdentidad(menu, barra, izquierda))
                     {
-                        barra.Refresh();
-                        using (var repintada = CapturarFranjaIdentidad(menu, barra, izquierda))
+                        // Copiar el escritorio antes del próximo cuadro de DWM puede leer la ventana
+                        // anterior. Esperar al compositor no vuelve a invalidar la barra.
+                        Assert.AreEqual(0, DwmFlush(), "DWM debe presentar el cambio de tamaño.");
+                        using (var crecida = CapturarFranjaIdentidad(menu, barra, izquierda))
                         {
-                            bool igual = Enumerable.Range(0, crecida.Height).All(y =>
-                                Enumerable.Range(0, crecida.Width).All(x => crecida.GetPixel(x, y) == repintada.GetPixel(x, y)));
-                            Assert.IsTrue(igual, "La barra conserva píxeles que desaparecen recién al repintarla completa.");
+                            barra.Refresh();
+                            Assert.AreEqual(0, DwmFlush(), "DWM debe presentar el repintado de referencia.");
+                            using (var repintada = CapturarFranjaIdentidad(menu, barra, izquierda))
+                            {
+                                if (!PixelesIguales(inmediata, crecida))
+                                    Console.WriteLine("El cuadro inmediato difería del presentado por DWM antes de invalidar.");
+                                Assert.IsTrue(PixelesIguales(crecida, repintada),
+                                    "La barra conserva píxeles que desaparecen recién al repintarla completa.");
+                            }
                         }
                     }
                 }
             });
+        }
+
+        [DllImport("dwmapi.dll")] private static extern int DwmFlush();
+
+        private static bool PixelesIguales(Bitmap izquierda, Bitmap derecha)
+        {
+            return Enumerable.Range(0, izquierda.Height).All(y =>
+                Enumerable.Range(0, izquierda.Width).All(x => izquierda.GetPixel(x, y) == derecha.GetPixel(x, y)));
         }
 
         private static Bitmap CapturarFranjaIdentidad(Form menu, Control barra, int izquierda)
