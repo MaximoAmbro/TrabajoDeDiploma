@@ -44,6 +44,9 @@ vigente»). Está ordenada por prioridad: cada paso necesita los anteriores o pe
 
 ### (b) Capturas pendientes
 
+**08/12: tomadas desde `muestra-5`** las 50 del 100 % y las N1 a N8, en `docs/capturas/final/` (detalle y qué mirar al
+pegarlas: `docs/LISTA-CAPTURAS.md`). Falta solo el grupo 8, al 150 %, que hace JC.
+
 **Todas se toman desde el tag final (`muestra-5`)**, en una sola pasada, con la base de demostración rearmada el mismo
 día y Windows al 100 %. Las 50 que hay en `docs/capturas/final/` son de `muestra-2` (`7cc5c99`, 01/12): **sirven
 de referencia, no de figura.** Las de `docs/verificaciones/` tampoco son figuras.
@@ -55,13 +58,13 @@ captura vacío o con un sector válido: con una capacidad que supera la del loca
 
 | Grupo | Capturas | Pantallas | Estado | Por qué hay que rehacerlas |
 |---|---|---|---|---|
-| 1 | 01 a 07, 30 y 31 | Bienvenida, acceso, alta (datos y código), recuperación, inicio del cliente, cambio de contraseña, cuenta sin verificar | De `muestra-2`: **rehacer** | Pulido del 02/12 y la barra de título |
-| 2 | 08 a 20 | Catálogo, filtrado, agotado, ficha, armador, pago, confirmación y ticket PDF | De `muestra-2`: **rehacer** | Catálogo nuevo con fotos y filtros, ficha con mapa y armador con la foto (`muestra-4`). La 20, el PDF, no lleva barra |
-| 3 | 21 a 27 | Mis entradas, devolución, suscripción, lista de espera del cliente | De `muestra-2`: **rehacer** | Pulido del 02/12. La 21, Mis entradas, espera T-169 (el QR) |
-| 4 | 28, 29 y 47 | Solicitar ser Organizador y solicitudes del Administrador | De `muestra-2`: **rehacer** | Pasó a vista web (T-73). La 28 espera T-164 (el aviso previo) |
-| 5 | 32 a 43 | Inicio del Organizador, locales, eventos, Agregar evento, Administrar evento, Agregar sector, control de ingreso, listas de espera, reportes | De `muestra-2`: **rehacer** | Pasaron a vista web (T-68, T-69). La 36 espera T-165 y la 37, T-162 |
-| 6 | 44 a 46 y 48 a 50 | Panel, reportes globales, crear administrador, revisión con motivo, auditoría | De `muestra-2`: **rehacer** | La barra de título. La 50, la auditoría, espera T-172 si se quiere sin nombres internos |
-| 7 | N1 a N8 | Catálogo con portadas, filtros, filtros combinados, sin resultados, mapa de sectores, mapa agotado, tope de 6, reporte por categoría | **Nuevas, sin tomar** | Funciones de `muestra-4`. N4, sin resultados, espera T-163 |
+| 1 | 01 a 07, 30 y 31 | Bienvenida, acceso, alta (datos y código), recuperación, inicio del cliente, cambio de contraseña, cuenta sin verificar | **Tomadas desde `muestra-5` (08/12)** | Pulido del 02/12 y la barra de título |
+| 2 | 08 a 20 | Catálogo, filtrado, agotado, ficha, armador, pago, confirmación y ticket PDF | **Tomadas desde `muestra-5` (08/12)** | Catálogo nuevo con fotos y filtros, ficha con mapa y armador con la foto (`muestra-4`). La 20, el PDF, no lleva barra |
+| 3 | 21 a 27 | Mis entradas, devolución, suscripción, lista de espera del cliente | **Tomadas desde `muestra-5` (08/12)** | Pulido del 02/12. La 21, Mis entradas, espera T-169 (el QR) |
+| 4 | 28, 29 y 47 | Solicitar ser Organizador y solicitudes del Administrador | **Tomadas desde `muestra-5` (08/12)** | Pasó a vista web (T-73). La 28 espera T-164 (el aviso previo) |
+| 5 | 32 a 43 | Inicio del Organizador, locales, eventos, Agregar evento, Administrar evento, Agregar sector, control de ingreso, listas de espera, reportes | **Tomadas desde `muestra-5` (08/12)** | Pasaron a vista web (T-68, T-69). La 36 espera T-165 y la 37, T-162 |
+| 6 | 44 a 46 y 48 a 50 | Panel, reportes globales, crear administrador, revisión con motivo, auditoría | **Tomadas desde `muestra-5` (08/12)** | La barra de título. La 50, la auditoría, espera T-172 si se quiere sin nombres internos |
+| 7 | N1 a N8 | Catálogo con portadas, filtros, filtros combinados, sin resultados, mapa de sectores, mapa agotado, tope de 6, reporte por categoría | **Tomadas desde `muestra-5` (08/12)** | Funciones de `muestra-4`. N4, sin resultados, espera T-163 |
 | 8 | 51 y 52, al 150 % | Las que diga `docs/PROCEDIMIENTO-150.md` | **Sin tomar** | Las toma JC: Claude Code no cambia la escala de Windows |
 
 La correspondencia de cada captura con su figura del documento está en `docs/LISTA-CAPTURAS.md`, columna «Figura del

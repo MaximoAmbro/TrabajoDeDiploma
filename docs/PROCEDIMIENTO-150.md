@@ -3,6 +3,10 @@
 Lo hace JC, con la escala real. Los agentes no cambian la escala de Windows. Son unos 40 minutos, contando los dos
 cierres de sesión. Hasta que se haga, los 144 DPI figuran como **no verificado** (T-02 y renglón 12 del congelamiento).
 
+**Revisado el 08/12/2026 contra `muestra-5`.** A 100 %, en un clon del tag: `CapturarReforma.ps1` termina en 0; la
+línea con `-Respaldo` falla (T-188, Codex) y `VerificarEscala.ps1` quedó viejo (T-189): **esas dos no se corren**
+hasta que se arreglen. Las capturas 51 y 52 (paso 4) y el paso a mano cubren lo que medían.
+
 **Revisado el 02/12/2026** contra los scripts de `abb785d`. Este procedimiento corrige un error de la versión anterior:
 `tools\Pantallas\Tomar.ps1` abre el ejecutable de `%TEMP%\eaclon`, que es un clon del 27/11. Sin el paso 0.4, las dos capturas
 del documento salen de un código viejo.
@@ -16,12 +20,12 @@ del documento salen de un código viejo.
    Get-Process Visual, testhost, vstest.console -ErrorAction SilentlyContinue   # no tiene que mostrar nada
    ```
 
-2. **Elegí el commit.** Es `muestra-3` si ya existe. Si no, es el último candidato de `docs/CONGELAMIENTO-2026-12-01.md`.
+2. **Elegí el commit:** `muestra-5`.
    Guardá lo que tengas abierto.
 3. **Clon limpio, en una ruta corta.** Con una ruta larga, la compilación falla.
 
    ```powershell
-   $commit = 'muestra-3'      # o el hash del candidato
+   $commit = 'muestra-5'
    git clone https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EA\p150
    cd C:\EA\p150
    git checkout $commit
@@ -61,14 +65,12 @@ Desde `C:\EA\p150`. Con `$env:EA_CLON` puesto, y **sin tocar el teclado ni el mo
 ```powershell
 cd C:\EA\p150; $env:EA_CLON = 'C:\EA\p150'
 powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150;            "1: $LASTEXITCODE"
-powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150 -Respaldo;  "2: $LASTEXITCODE"
-powershell -ExecutionPolicy Bypass -File tools\CapturasInstructivo\VerificarEscala.ps1 -Nombre 150; "3: $LASTEXITCODE"
 ```
 
-- Las tres líneas tienen que terminar en **0**. Anotá los tres códigos. El primer script se niega a seguir si Windows no
-  informa 144 DPI.
-- Las imágenes quedan en `C:\EA\p150\TestResults\Capturas-Reforma\150` y `…\150-Respaldo`, y en
-  `C:\EA\p150\docs\capturas\escalado`.
+- Tiene que terminar en **0**. Anotá el código. El script se niega a seguir si Windows no informa 144 DPI.
+- **No corras** `CapturarReforma.ps1 -Escala 150 -Respaldo` (T-188) ni `tools\CapturasInstructivo\VerificarEscala.ps1`
+  (T-189): hoy fallan también a 100 %, por causas que no son de escala.
+- Las imágenes quedan en `C:\EA\p150\TestResults\Capturas-Reforma\150`.
 - **Mirá cada imagen.** El código de salida no ve si algo está cortado. Revisá que no falte nada abajo ni a la derecha, que
   los botones de abajo estén a la vista y que no haya textos encimados ni barras de desplazamiento de más. Anotá el nombre
   de la imagen que esté mal.
@@ -84,7 +86,7 @@ quedó armada en el paso 0.3.
 | Cliente: catálogo, ficha, armador con el paquete máximo y Pago | El total y «Continuar al pago» se ven sin desplazar la ventana maximizada |
 | Organizador: Control de ingreso | El título y el campo, enteros |
 | Administrador: inicio y Reportes globales | Gráfico, tabla y botones enteros |
-| **JC-R12** (`docs/PRUEBAS-PENDIENTES.md`): lo mismo sin WebView2 | Se hace con las capturas `150-Respaldo` del paso 2; no hace falta repetirlo a mano |
+| **JC-R12** (`docs/PRUEBAS-PENDIENTES.md`): lo mismo sin WebView2 | Queda pendiente hasta que se arregle T-188 |
 
 ## 4. Las dos capturas del documento (51 y 52)
 
@@ -119,14 +121,14 @@ Agregalo al final de `docs/DECISIONES-PARA-JC-2026-11-30.md`, o pasáselo a Clau
 ```text
 150 %: commit ______  fecha ______
 DPI informado en 1.3: ____   en 5.2: ____
-Códigos de salida del paso 2:  1 = __   2 = __   3 = __
+Código de salida del paso 2:  1 = __
 Imágenes con problemas (nombre y qué se ve):
 A mano (paso 3): bien / mal, y qué:
 Capturas 51 y 52 copiadas: sí / no
 ```
 
 Con eso, Claude Code pasa a «sí» el renglón 12 o abre un ticket por cada problema. **Si algo falla a 150 %, no es
-bloqueante para `muestra-3`:** se declara en el documento como limitación, salvo que deje una pantalla sin poder usarse.
+bloqueante para `muestra-5`:** se declara en el documento como limitación, salvo que deje una pantalla sin poder usarse.
 
 ## Si algo sale mal
 

@@ -1,8 +1,19 @@
 # Lista de capturas del documento
 
-> **06/12: el estado vigente de cada captura** (las 50 son de `muestra-2` y se rehacen desde `muestra-5`, más las N1 a N8
-> nuevas) **está en `docs/PLAN-DOCUMENTO.md`, «(b) Capturas pendientes».** Antes de tomarlas, JC decide T-174 (la
-> barra de título dice «· Demostración»).
+> **08/12: las 50 del 100 % y las N1 a N8 están rehechas desde `muestra-5`** (`4179419`), en `docs/capturas/final/`,
+> con la base de capturas rearmada ese día. `registro.txt` tiene el hash de cada una. Faltan solo las 2 del 150 %, que
+> toma JC (`docs/PROCEDIMIENTO-150.md`, paso 4). La barra de título dice «· Demostración» (T-174, decidido).
+>
+> `tools/Pantallas/Pasos.ps1` se puso al día con la interfaz web en el commit que sigue al tag: el del tag es el de
+> `muestra-2`. `Tomar.ps1 -Desde N` retoma dentro de un perfil.
+>
+> **Para mirar al pegarlas (08/12):**
+> - La 10 busca «Rosarino» para que se vea el agotado.
+> - La 22 es solo el diálogo de devolución.
+> - **La 42 sale vacía:** las listas de espera son de Clásico Rosarino, que es de Hernán Vidal y no del Organizador de
+>   la demostración. Si la figura P22 la necesita con datos, tomala con `hernan.vidal@demo.eventaura.example`.
+> - La 49 muestra el aviso en verde tapando el título (T-187).
+> - La 46 tiene los ojos vacíos (T-84).
 
 Claude Code, 29/11/2026. Son las 52 capturas que necesita el documento, en el orden en que se toman:
 **50 al 100 % y 2 al 150 %.** Salen de las figuras P1 a P28 y 1 a 4 de `docs/LISTA-PARA-MAXIMO.md`.
