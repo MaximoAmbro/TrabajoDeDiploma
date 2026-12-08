@@ -6,7 +6,8 @@ orden, qué decir, qué no tocar y qué hacer si algo falla. Las respuestas a la
 
 Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** sobre `60e8b35`, el código candidato a
 `muestra-5`, con la base recién armada. Cada paso de la sección 3 se hizo y lo que dice la columna «Qué decís» coincide
-con lo que mostró la pantalla. **Cuando exista `muestra-5`, usá esa.**
+con lo que mostró la pantalla. El 08/12 se volvieron a ensayar sobre `67145db` los pasos que cambiaron con T-175 a
+T-181. **Cuando exista `muestra-5`, usá esa.**
 
 > **No sabemos cuánto dura la exposición.** El guion está armado para **20 minutos más preguntas**. Si te dan 15,
 > sacá lo marcado «recortable». Si te dan 30, sumá lo de «Si sobra tiempo».
@@ -49,7 +50,7 @@ de armar la base, y el ingreso cierra 12 horas después del inicio. Si armás la
 | 1. El problema y la propuesta | 2 | Comprar una entrada y, aparte, el hotel, el traslado y el VIP. EventAura lo arma en una sola operación | Pantalla de bienvenida de la aplicación |
 | 2. Cómo está construido | 3 | Cuatro capas; Windows Forms con vistas web; SQL Server; las reglas en una tabla de parámetros | Diagrama de capas del documento |
 | 3. Demostración en vivo | 10 | Cliente, Organizador, Administrador (sección 3) | La aplicación |
-| 4. Cómo se aseguró la calidad | 3 | 506 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
+| 4. Cómo se aseguró la calidad | 3 | 513 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
 | 5. Límites y trabajo futuro | 2 | Lo que no está y por qué; butacas numeradas | `docs/NOTAS-MUESTRA-4.md` |
 | Preguntas | — | | `docs/PREGUNTAS-DE-DEFENSA.md` |
 
@@ -70,7 +71,7 @@ administrador de la plataforma.»
   tabla de la base, no en el código.»
 
 **4. Calidad.**
-- «Hay 506 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
+- «Hay 513 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
   desde una copia limpia, y pasaron todas.»
 - «Cada regla de negocio está ligada a sus casos en una matriz. De 53 reglas, 51 tienen pruebas; las dos que no las
   tienen son de formato y de cálculo derivado, y lo decimos.»
@@ -131,8 +132,12 @@ cambiar**: las vistas web tardan menos de un segundo, pero si tocás durante la 
   continuar», no deja enviar;
 - `oro@eventaura.com`: «Oro · 7,5 %», con el ahorro a la vista en el armador.
 
-**RPT-05 (demanda insatisfecha):** con las fechas que trae, sale vacío, porque las listas de espera son de eventos
-futuros. Para mostrarlo, cambiá **Hasta** a 2027 y **Generar**: aparece Clásico Rosarino con 3 inscriptos.
+**RPT-05 (demanda insatisfecha):** arranca con todo el historial (T-181): elegilo y **Generar**, sin tocar las fechas.
+Aparece Clásico Rosarino, agotado, con sus inscriptos en lista de espera.
+
+**Lista de espera con aviso** (T-176): con el Organizador de Clásico Rosarino (`hernan.vidal@demo.eventaura.example`)
+agregá un sector; al entrar un cliente anotado, Inicio muestra «Hay lugares disponibles en Clásico Rosarino…» hasta
+que toca **Cerrar aviso**. Hacelo **después** de mostrar RPT-05: con cupo nuevo, Clásico deja de figurar como agotado.
 
 ## 4. Qué no tocar
 
@@ -141,17 +146,18 @@ están anotados con su prioridad (`docs/TICKETS.md`).
 
 | No hagas esto | Por qué |
 |---|---|
-| En Agregar sector, poner una capacidad que supere la del local | No guarda, pero no muestra ningún mensaje (T-175) |
 | Tocar «Abrir carpeta» en Compra confirmada | Abre el Explorador de Windows encima de la aplicación |
 | Maximizar o agrandar «Mi cuenta» | No cambia de tamaño (T-133) |
-| Contar con el aviso «Hay lugares disponibles…» al iniciar sesión | Se borra a los 6 segundos (T-176) |
+| Achicar Reportes globales al mínimo | Se cortan el selector «Hasta» y la casilla de RN-10 (T-186) |
 | Abrir `Visual\bin\Debug\Visual.exe` con doble clic o desde Visual Studio | Esa copia apunta a la base de trabajo, no a la de demostración |
 | Equivocarte 5 veces con una contraseña | La cuenta se bloquea 15 minutos: seguí con otra cuenta |
 | Dejar la aplicación 15 minutos sin tocar | La sesión se cierra (ver la sección 5) |
 | Usar el teclado durante la transición entre pantallas | El clic o la tecla se pierden |
 
 Desde `60e8b35` **sí se pueden mostrar**: el catálogo sin resultados, la preventa, la fecha pasada en Agregar evento,
-el aviso antes de pedir el perfil de Organizador y el QR en Mis entradas.
+el aviso antes de pedir el perfil de Organizador y el QR en Mis entradas. Desde `67145db`, además: el tope de
+capacidad con «quedan N» en Agregar sector, el sector de cada entrada en Compra confirmada, la preventa sin fecha con
+su mensaje y el aviso de lugares disponibles.
 
 ## 5. Si algo falla en vivo: plan B
 

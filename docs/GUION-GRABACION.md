@@ -7,6 +7,8 @@ decir.
 Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** sobre `60e8b35` (el código candidato a
 `muestra-5`), con la base recién armada por `tools/IniciarDemostracion.ps1`. Cada clic de las tablas se hizo y cada
 número que se dice coincide con lo que mostró la pantalla y con SQL. Los tiempos del ensayo están en la sección 5.
+El 08/12 se volvieron a ensayar, sobre `67145db`, los pasos que cambiaron con T-175 a T-181: el tope de capacidad
+de Agregar sector, Publicar y la vuelta al inicio del Organizador.
 **Grabalo desde `muestra-5` cuando exista**, evitando lo de la sección 4.
 
 **Cubre lo que pidió JC:**
@@ -86,7 +88,7 @@ Si te equivocás, no cortes: hacé una pausa de 3 segundos y repetí el paso. Se
 |---|---|---|
 | 5:30 | **Iniciar sesión** con `organizador@eventaura.com` | «El organizador publica los eventos de sus locales y controla el ingreso.» |
 | 5:45 | **Mis locales**, **Galpón 17**, **Ver eventos**, **Agregar evento**. Nombre `Noche de prueba`, una fecha **dentro de un mes**, 21:00, categoría **Concierto**. **Registrar** | Arriba de la lista aparece «Evento guardado como borrador. Agregale un sector para publicarlo.»: «El evento nace como borrador. Una fecha pasada se rechaza: no se crean eventos en el pasado.» |
-| 6:30 | Tocá la tarjeta **Noche de prueba**, **Administrar evento**, **Agregar sector**: `Campo`, capacidad `100`, precio `15000`, botón **Agregar sector**. Sale «Sector agregado correctamente.» **Volver** y **Publicar**: «El evento ya está publicado y aparece en el catálogo.» | «Cada evento tiene sectores, con su capacidad y su precio. La suma de los sectores no puede superar la capacidad del local. Este organizador ya tiene eventos aprobados, así que publica directo.» |
+| 6:30 | Tocá la tarjeta **Noche de prueba**, **Administrar evento**, **Agregar sector**: `Campo`, capacidad `100`, precio `15000`, botón **Agregar sector**. Sale «Sector agregado correctamente.» **Volver** y **Publicar**: «El evento ya está publicado y aparece en el catálogo.» | «Cada evento tiene sectores, con su capacidad y su precio. La suma de los sectores no puede superar la capacidad del local. Este organizador ya tiene eventos aprobados, así que publica directo.» Al volver al inicio, Galpón 17 ya cuenta el evento nuevo y «Próximos eventos» lo muestra. |
 | 7:00 | Cerrá con **Volver** hasta el inicio del Organizador. **Control de ingreso**: **Peña de los viernes**, `EA-HOY-1-02`, Enter | «Ingreso válido. Bienvenido.» |
 | 7:30 | El mismo código otra vez | «La entrada ya ingresó el…»: «Un QR sirve una sola vez. Lo probamos con diez puertas que escanean el mismo código a la vez: entra una sola.» |
 | 7:45 | Elegí **Cumbia en el andén** y escribí `EA-HOY-1-04` | «La entrada corresponde a otro evento.»: «Una entrada de otro evento no pasa.» |
@@ -95,8 +97,9 @@ Si te equivocás, no cortes: hacé una pausa de 3 segundos y repetí el paso. Se
 > **Si querés mostrar la fecha pasada** (T-165 cerrado): en Agregar evento poné una fecha de 2025 y **Registrar**: bajo
 > el campo sale «La fecha del evento debe ser futura.» y no se guarda. Suma unos 20 segundos.
 >
-> **No muestres una capacidad que se pasa del local** (T-175): «Agregar sector» no guarda, pero tampoco dice nada. Por
-> eso la frase del 6:30 no dice «el sistema me avisa».
+> **Si querés mostrar el tope de capacidad** (T-175 cerrado): en Agregar sector poné primero capacidad `5000` y
+> **Agregar sector**: bajo el campo sale «La capacidad del local es 3000; ya asignaste 0; quedan 3000.» y no se guarda.
+> Corregí a `100` y seguí. Decí: «el sistema me dice cuánto queda». Suma unos 15 segundos.
 
 ### Administrador y auditoría (8:00 a 10:00)
 
@@ -123,12 +126,15 @@ Si te equivocás, no cortes: hacé una pausa de 3 segundos y repetí el paso. Se
 
 Desde `60e8b35` ya se pueden mostrar el catálogo sin resultados (T-163), la preventa (T-162), la fecha pasada en
 Agregar evento (T-165), el aviso antes de pedir el perfil de Organizador (T-164) y el QR en **Mis entradas** (T-169).
+Desde `67145db`, además: el tope de capacidad en Agregar sector (T-175), el sector de cada entrada en Compra
+confirmada (T-177), el inicio del Organizador al día (T-178), la preventa sin fecha con su mensaje (T-180), el aviso
+de lugares disponibles, que queda en Inicio hasta cerrarlo (T-176), y RPT-05 con todo el historial (T-181).
 Quedan afuera:
 
-- **Una capacidad que supera la del local** en Agregar sector: no guarda y no dice nada (T-175).
 - **«Abrir carpeta»** en Compra confirmada: abre el Explorador, fuera de la ventana que se graba.
 - **Agrandar «Mi cuenta»**: no cambia de tamaño (T-133).
-- **El aviso de lugares disponibles** de la lista de espera: se borra a los 6 segundos (T-176).
+- **Reportes globales achicado al mínimo**: se cortan «Hasta» y la casilla de RN-10 (T-186). Grabá con la ventana
+  como abre.
 
 ## 5. Tiempos del ensayo (06/12, sobre `60e8b35`)
 

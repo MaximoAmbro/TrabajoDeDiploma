@@ -1,24 +1,24 @@
-# Guía para probar EventAura (`muestra-4`, provisional)
+# Guía para probar EventAura (`muestra-5`)
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-4`:** una versión **provisional**, para empezar a probar. El código es el de `7c51812` (04/12):
-**500 de 500** pruebas en dos corridas seguidas, desde un clon limpio. Trae la cartelera de demostración con 40 eventos y fotos,
-filtros y orden en el catálogo, el mapa de sectores, el tope de 6 entradas por evento y la base en la barra de título.
-**Tiene 4 defectos P2 conocidos** (T-162 a T-165); la versión definitiva será `muestra-5`. Todo lo que ya se sabe está en
-`docs/NOTAS-MUESTRA-4.md` y en el punto 5: **no hace falta reportarlo**.
+**Qué es `muestra-5`:** la versión **definitiva** para probar, presentar y tomar las capturas. El código es el de
+`67145db` (07/12): **513 de 513** pruebas en dos corridas seguidas, desde un clon limpio (08/12). Trae la cartelera de
+demostración con fotos, filtros y búsqueda sin tildes, el mapa de sectores, el QR en Mis entradas, el tope de capacidad
+con «quedan N» al agregar un sector y RPT-05 con todo el historial. **No tiene defectos P1 ni P2 conocidos.** Lo que ya
+se sabe está en `docs/NOTAS-MUESTRA-5.md` y en el punto 5: **no hace falta reportarlo**.
 
 ## 1. Clonar en una carpeta corta
 
 ```powershell
-git clone -b muestra-4 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-5 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git describe --tags             # tiene que decir muestra-4
+git describe --tags             # tiene que decir muestra-5
 ```
 
-- Git avisa «refs/tags/muestra-4 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
+- Git avisa «refs/tags/muestra-5 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 
@@ -80,7 +80,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 | 2:15 | Armador | Sumá una entrada y, si hay, un servicio. **Continuar al pago** | El total cambia al tocar; descuento 5 %, cargo 15 %. El aviso del seguro no empuja el botón |
 | 3:00 | Pago | **Seguir sin seguro**, datos de prueba, **Pagar** | La barra del vencimiento se pone sola; el reloj baja desde 10:00 |
 | 3:45 | Compra confirmada | Leé, **Abrir carpeta** y **Volver a eventos** | Pedido `EA-…`, total, «•••• 1111». Se abre la carpeta con un PDF por entrada |
-| 4:15 | Mis entradas | Mirá el pedido recién hecho | Está arriba, con sus entradas. Sin seguro, no deja devolver |
+| 4:15 | Mis entradas | Mirá el pedido recién hecho | Está arriba, con sus entradas. **Ver QR** muestra el QR de cada una. Sin seguro, no deja devolver |
 | 4:40 | Mi suscripción | **Mensual**, **Contratar**, y Esc en el cuadro; después, de nuevo y confirmá | Esc cierra solo el cuadro. Al confirmar: «Plan Mensual activo» |
 | 5:00 | Clásico Rosarino | Buscalo, **Ver entradas**, **Ver lista de espera**, **Anotarme** | Dice agotado y deja anotarse. Después, «Ya estás en la lista de espera» |
 
@@ -105,18 +105,14 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 ## 5. Ya anotado: no hace falta reportarlo
 
-La lista completa, con prioridad, está en `docs/NOTAS-MUESTRA-4.md`. Las más visibles:
+La lista completa, con prioridad, está en `docs/NOTAS-MUESTRA-5.md`. Todas son P3. Las más visibles:
 
 | Qué vas a ver | Ticket |
 |---|---|
-| Administrar evento: tras **Guardar preventa**, el aviso queda arriba, fuera de la vista (se guarda igual) | T-162 (P2) |
-| Catálogo sin resultados: aparece un botón **Comprar** de más y un aviso verde al tocarlo | T-163 (P2) |
-| Un Cliente aprobado como Organizador deja de ver sus entradas y su suscripción, sin aviso previo | T-164 (P2) |
-| Agregar evento: con fecha pasada no dice nada; con fecha futura guarda sin decir «guardado como borrador» | T-165 (P2) |
 | Los formularios marcan un error por vez | T-166 |
-| La búsqueda distingue tildes (`raices` no encuentra «Raíces») | T-167 |
-| Pago rechazado: «Se liberaron las entradas» con el reloj de la reserva corriendo | T-168 |
-| Mis entradas muestra el código en texto, sin el QR | T-169 |
+| La sesión inactiva tarda más de 15 minutos en cerrarse si la pantalla cambió sola (por ejemplo, al vencer una reserva) | T-182 |
+| Reportes: con un solo evento con cupo, la lectura de RPT-05 dice «1 de los 1 eventos no están agotados» | T-185 |
+| Reportes globales achicado al mínimo: se cortan «Hasta» y la casilla de RN-10 | T-186 |
 | Auditoría con nombres internos («TelefonoOrg») | T-172 |
 | «Mi cuenta» y el panel del Organizador no se agrandan ni se maximizan | T-133 |
 | Solicitar ser Organizador: rótulos y campos un poco desalineados | T-135 |

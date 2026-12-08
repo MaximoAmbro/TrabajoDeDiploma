@@ -2,7 +2,7 @@
 
 **Generada** con `python tools/GenerarMatrizTrazabilidad.py`; no se edita a mano. Fuentes: `docs/02-reglas-negocio.md` (reglas), `docs/04-casos-prueba.md` (columna «Reglas» de cada caso), los comentarios `// CP-xx … RN-yy` de `Pruebas/*.cs` y la fila de resumen de `docs/TICKETS.md`.
 
-**Evidencia de ejecución común a todos los casos:** la batería completa, **506 de 506 en dos corridas seguidas** sobre `60e8b35` (06/12/2026, código candidato a `muestra-5`), desde un clon limpio: `docs/AUDITORIA-RECORRIDO-2026-12-06.md`. Un caso listado acá pasó en esas dos corridas.
+**Evidencia de ejecución común a todos los casos:** la batería completa, **513 de 513 en dos corridas seguidas** sobre `67145db` (08/12/2026, código de `muestra-5`), desde un clon limpio: `docs/VERIFICACION-MUESTRA-5-2026-12-08.md`. Un caso listado acá pasó en esas dos corridas.
 
 **Límites de esta matriz:**
 
@@ -19,7 +19,7 @@
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
 | Casos en el catálogo | 304 |
-| Casos del código sin fila en el catálogo | 11 |
+| Casos del código sin fila en el catálogo | 17 |
 
 ## Matriz
 
@@ -34,7 +34,7 @@
 | RN-07 | La capacidad total de un evento es la suma de las capacidades de sus sectores. | — | — | — | **SIN CASO** |
 | RN-08 | Las entradas vendidas de un sector nunca superan su capacidad. | CP-31, CP-151, CP-181, CP-446 | PruebasCompra, PruebasIntegridadEntradas, PruebasInteraccionPantallas, PruebasMapaSectores | T-152 | 4 casos |
 | RN-09 | Un evento con fecha pasada no se crea, no se publica y no admite ventas ni inscripciones en lista de espera. | CP-30, CP-199, CP-204, CP-383, CP-384, CP-427, CP-431, CP-438, CP-460 | PruebasCompra, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasPublicacionEventos | T-139 | 9 casos |
-| RN-10 | Un evento está agotado cuando todos sus sectores alcanzaron su capacidad; ahí se habilita la lista de espera. | CP-13, CP-24, CP-37, CP-407 | PruebasInterfaz, PruebasReportes, PruebasT45Detalles | — | 4 casos |
+| RN-10 | Un evento está agotado cuando todos sus sectores alcanzaron su capacidad; ahí se habilita la lista de espera. | CP-13, CP-24, CP-37, CP-407 | PruebasInterfaz, PruebasReportes, PruebasT45Detalles | T-185, T-186 | 4 casos |
 | RN-11 | Un evento con entradas vendidas no se elimina: se suspende o se reprograma. | CP-21 | PruebasInterfaz | — | un caso |
 | RN-12 | Máximo 6 entradas por operación y por evento, sumando todos los sectores elegidos. | CP-31, CP-417, CP-447 | PruebasCompra, PruebasInteraccionPantallas | T-152 | 3 casos |
 | RN-13 | Un paquete debe contener al menos una entrada; los servicios no se venden sueltos. | CP-31 | PruebasCompra | — | un caso |
@@ -62,7 +62,7 @@
 | RN-35 | La lista de espera se ordena primero por los clientes que se inscribieron con suscripción activa y después… | CP-83, CP-84, CP-117, CP-125, CP-374, CP-443 | PruebasGrupoAListasYMenus, PruebasListaEsperaCliente, PruebasPrioridadTemporal | — | 6 casos |
 | RN-36 | Un cliente se inscribe una sola vez en la lista de espera de un mismo evento. | CP-37, CP-407 | PruebasReportes, PruebasT45Detalles | — | 2 casos |
 | RN-37 | La suscripción no otorga descuento porcentual y no se acumula con el descuento por nivel | CP-10, CP-79, CP-80 | PruebasFidelizacion, PruebasGrupoASuscripcion | — | 3 casos |
-| RN-38 | La suma de las capacidades de los sectores de un evento no puede superar la capacidad del local donde se re… | CP-60, CP-75, CP-414, CP-415, CP-432, CP-439 | PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasRechazosNegocio | — | 6 casos |
+| RN-38 | La suma de las capacidades de los sectores de un evento no puede superar la capacidad del local donde se re… | CP-60, CP-75, CP-414, CP-415, CP-432, CP-439, CP-465 | PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasRechazosNegocio | — | 7 casos |
 | RN-39 | Preventa | CP-61, CP-69, CP-81, CP-82, CP-437 | PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasRechazosNegocio | — | 5 casos |
 | RN-40 | Para cambiar una contraseña se debe comprobar la contraseña actual | CP-95, CP-97, CP-98, CP-124 | PruebasK7K8, PruebasSeguridad | — | 4 casos |
 | RN-41 | Las operaciones sobre datos privados de una cuenta solo pueden devolverlos o modificarlos para el usuario a… | CP-91, CP-92, CP-94, CP-113, CP-117, CP-118, CP-127, CP-128, CP-129, CP-137, CP-138, CP-139, CP-140, CP-161 | PruebasGuardasMutacion, PruebasListaEsperaCliente, PruebasRevisionSeguridad, PruebasSeguridad, PruebasVistasVisibles | — | 14 casos |
