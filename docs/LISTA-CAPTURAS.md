@@ -11,7 +11,8 @@
 > - La 10 busca «Rosarino» para que se vea el agotado.
 > - La 22 es solo el diálogo de devolución.
 > - **La 42 sale vacía:** las listas de espera son de Clásico Rosarino, que es de Hernán Vidal y no del Organizador de
->   la demostración. Si la figura P22 la necesita con datos, tomala con `hernan.vidal@demo.eventaura.example`.
+>   la demostración. **Decidido por JC el 08/12:** se rehace con `hernan.vidal@demo.eventaura.example`, sin tocar la
+>   semilla. Queda pendiente para la pasada de `muestra-6`.
 > - La 49 muestra el aviso en verde tapando el título (T-187).
 > - La 46 tiene los ojos vacíos (T-84).
 

@@ -7,9 +7,67 @@ página está en `docs/LISTA-PARA-MAXIMO.md` y el de cada cifra en `docs/CIERRE-
 describe lo que se ve en una pantalla (un botón, un título, una captura), espera la interfaz final.
 Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
-## Lista cerrada y ordenada (vigente desde el 06/12)
+## Estado al 08/12 (vigente; manda sobre todo lo de abajo)
 
-Claude Code, 06/12/2026. **Esta lista manda sobre todo lo de abajo**, que queda como antecedente. **No tiene fechas:**
+Claude Code, 08/12/2026. **La versión final es `muestra-6`**: sale de una última tanda corta de Codex (T-182, T-184 a
+T-187, T-166, T-170 a T-173) y se congela después de la prueba de Máximo. `muestra-5` (`4179419`, publicada el 08/12)
+es la base de las capturas y de los guiones. `main` se toca solo con el OK explícito de JC, después de `muestra-6`.
+
+### Preguntas abiertas para JC
+
+1. **El Word fuente:** ¿dónde está el fuente editable del documento, y cuánto de `docs/CORRECCIONES-DOCUMENTO.md` ya
+   aplicó Máximo? Es lo que más frena: sin él, todo se prepara pero no se pega. Si no aparece, vale el plan B de
+   `docs/DOCUMENTO-ENTREGABLE.md`.
+2. **La duración de la exposición:** ¿cuántos minutos, con o sin preguntas, y si el aula tiene proyector e internet?
+   `docs/GUION-PRESENTACION.md` está armado para 20 minutos, con lo que se saca si son 15 y lo que se suma si son 30.
+3. **Los aportes por integrante:** ¿qué hizo cada uno (JC y Máximo), cómo se declara el trabajo con los dos agentes
+   de IA y si el documento lleva una sección de aportes? Máximo lo va a tener que decir en la defensa
+   (`docs/PREGUNTAS-DE-DEFENSA.md` no lo cubre).
+4. **Las alternativas descartadas a WebView2** (dato 5): ¿se confirman o se quitan? Son el razonamiento de Claude
+   Code, no una decisión escrita en su momento.
+5. **El límite del respaldo y lo simulado** (datos 6 y 7): ¿se declara que sin WebView2 el aspecto es el de Windows
+   Forms, y cómo se redacta que el pago, el correo y el SMS son simulados?
+
+~~T-175: P2 o P3~~ (decidido el 07/12: P2, arreglado y verificado). ~~Captura 42~~ (decidido el 08/12: con la cuenta
+de Hernán Vidal, sin tocar la semilla).
+
+### Capturas
+
+| Qué | Estado |
+|---|---|
+| 01 a 50 al 100 %, menos la 42 | **Hechas desde `muestra-5`** (08/12), en `docs/capturas/final/`, con `registro.txt`. Revisadas una por una |
+| N1 a N8 | **Hechas desde `muestra-5`** (08/12) |
+| 42, Listas de espera | **Pendiente:** se rehace con `hernan.vidal@demo.eventaura.example`, dueño de Clásico Rosarino. La actual sale vacía |
+| 51 y 52, al 150 % | **Pendientes, las toma JC** con `docs/PROCEDIMIENTO-150.md`, paso 4 |
+| Las que cambien en `muestra-6` | **Pendientes:** Claude Code rehace solo las pantallas que toque la última tanda (Reportes y Reportes globales por T-184 a T-186, Revisión de eventos por T-187 y las de T-166 y T-170 a T-173 que entren) |
+
+### Capítulos del borrador (`docs/borradores-documento/`)
+
+| Capítulo | Estado | Qué falta |
+|---|---|---|
+| `05-seguridad.md` | **Listo** | Nada |
+| `03-mejoras-futuras.md` | **Falta un dato** | El resultado del 150 % (JC). Poner las limitaciones al día con `docs/NOTAS-MUESTRA-5.md` y después con la nota de `muestra-6` |
+| `01-vistas-web-locales.md` | **Faltan dos datos de JC** | Confirmar las alternativas a WebView2 (pregunta 4) y, solo si la cátedra la pide, la fecha de consulta de los enlaces |
+| `02-pruebas.md` | **Espera `muestra-6`** | Cifras de la batería, commit y cantidad de casos (hoy: 513 ejecuciones, 321 casos en el catálogo) y las pruebas de Máximo |
+| `04-diseno-y-accesibilidad.md` | **Espera `muestra-6`** | Repetir la medición de contraste sobre el código congelado y la fecha de consulta |
+| Matriz y cobertura | **Al día con `muestra-5`** | `docs/MATRIZ-TRAZABILIDAD.md`: 51 de 53 reglas con caso (RN-07 y RN-33 sin caso), **0 casos sin fila**. Se regenera sobre `muestra-6` |
+| Reglas, requerimientos, DER, diagramas y A02 | **Listos** | Pegarlos; las reglas son 53 vigentes (RN-01 a RN-55, sin RN-27 ni RN-42) |
+| Instructivo, especificaciones CU, anexo de pantallas | **Listos para escribir con las capturas de `muestra-5`** | Revisar nombres de botones y títulos contra `muestra-6` |
+
+### Orden de trabajo
+
+1. **JC:** la pregunta 1 (el fuente). Sin él, el resto se prepara pero no se pega.
+2. **Codex:** la última tanda. **Claude Code:** la verifica, corre las dos baterías, etiqueta `muestra-6` y rehace
+   las capturas que cambiaron y la 42.
+3. **Máximo:** prueba `muestra-6` con `docs/GUIA-PRUEBA-MAXIMO.md` (condición 3 del congelamiento). **JC:** el 150 %.
+4. **Claude Code:** completa los marcadores de `02-pruebas.md` y `04-diseno-y-accesibilidad.md` y regenera la matriz.
+5. **Máximo, en el Word:** primero lo que no depende de la interfaz (reglas, matriz, seguridad, mejoras futuras);
+   después las capturas, el instructivo y las especificaciones.
+6. **JC:** preguntas 2 a 5 y los datos 9 a 11 de abajo, antes de cerrar el Word.
+
+## Lista cerrada y ordenada del 06/12 (antecedente)
+
+Claude Code, 06/12/2026. Fue la lista vigente hasta el 08/12; la reemplaza «Estado al 08/12», arriba. **No tiene fechas:**
 la entrega no tiene fecha fija y el congelamiento lo declara JC (`docs/CONGELAMIENTO-2026-12-01.md`, «Criterio
 vigente»). Está ordenada por prioridad: cada paso necesita los anteriores o pesa más en la nota.
 
