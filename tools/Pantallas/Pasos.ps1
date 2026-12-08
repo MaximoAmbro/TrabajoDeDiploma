@@ -28,7 +28,8 @@ function Texto($t) { Tecla ($t -replace '([+^%~(){}\[\]])', '{$1}') }
 function Tocar($n, $seg = 3, $i = 0) { Traer; Clic @(Buscar (Raiz) $n)[$i]; Start-Sleep $seg }
 function Visible($n) { @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::NameProperty, $n))) | Where-Object { -not $_.Current.IsOffscreen }) }
 function Boton($n, $seg = 3, $i = 0) { Traer; Clic @(Buscar (Raiz) $n | Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -or $_.Current.ClassName -match 'BUTTON' })[$i]; Start-Sleep $seg }
-function BotonQue($patron, $seg = 3, $i = 0) { Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button))) | Where-Object { $_.Current.Name -match $patron -and -not $_.Current.IsOffscreen })[$i]; Start-Sleep $seg }
+# Los botones del diálogo propio (DialogoEventAura) son paneles con clase BUTTON para UI Automation.
+function BotonQue($patron, $seg = 3, $i = 0) { Traer; Clic @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { ($_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -or $_.Current.ClassName -match 'BUTTON') -and $_.Current.Name -match $patron -and -not $_.Current.IsOffscreen })[$i]; Start-Sleep $seg }
 function ElementoQue($patron, $seg = 2) { Traer; Clic @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.Name -match $patron -and -not $_.Current.IsOffscreen })[0]; Start-Sleep $seg }
 function Llenar($n, $t) { Traer; Clic @(Visible $n | Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Edit })[0]; Start-Sleep -Milliseconds 200; Tecla '^a'; Texto $t }
 # Campos nativos, de arriba abajo y de izquierda a derecha.
@@ -51,7 +52,17 @@ function Guardar($ruta, [bool]$principal) {
   $h = if ($principal) { [Vent]::De($p.Id)[-1] } else { Arriba }
   [Guarda]::Capturar($h, $ruta)   # recorta a la ventana de EventAura
 }
-function Cerrar-Secundaria { while (@([Vent]::De($p.Id)).Count -gt 0 -and [Vent]::Titulo((Arriba)) -notin 'Organizador', 'Administración de plataforma', 'Mi cuenta') { (Raiz).GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 2 } }
+# Cierra las ventanas abiertas encima del shell. En el Cliente y el Administrador el shell queda visible y cambia de
+# título con la página: se cierra mientras haya más de una. En el Organizador la ventana secundaria oculta al shell: se
+# cierra hasta volver a «Organizador». Los títulos llevan «· Demostración».
+function Titulo-Shell { ([Vent]::Titulo((Arriba))) -replace ' · .*$', '' }
+function Cerrar-Secundaria {
+  for ($k = 0; $k -lt 6; $k++) {
+    $n = @([Vent]::De($p.Id)).Count
+    if ($n -eq 0 -or ($n -eq 1 -and ($rolActual -ne 'Organizador' -or (Titulo-Shell) -eq 'Organizador'))) { break }
+    (Raiz).GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 2
+  }
+}
 $mailNuevo = 'lucia.prueba@eventaura.example'
 $Pasos = @{
   3  = { Tecla '{ESC}'; Start-Sleep 2; Tocar 'Crear cuenta Para comprar entradas, o para organizar eventos en tu local.'; Tocar 'Continuar'
@@ -59,34 +70,34 @@ $Pasos = @{
   4  = { Boton 'Crear cuenta' 5 }
   5  = { & "$carga\Abrir.ps1" -Base $Base | Out-Host; $script:p = Get-Process -Id (Get-Content "$carga\pid.txt"); Start-Sleep 2; Tocar 'Recuperarla' }
   6  = { Llenar 'Mail' 'plata@eventaura.com'; Tocar 'Enviar código' 4 }
-  9  = { Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'T'; Tecla '{ENTER}'; Boton 'Buscar' 3 }
-  10 = { Boton 'Limpiar' 3; Al-Final }
-  11 = { Buscar-Evento 'Brisa Norte'; Boton 'Ver entradas' 3 }
-  12 = { BotonQue '^VIP .*disponibles' }
-  13 = { Boton 'Armar paquete' 4 }
+  9  = { Lateral 179; BotonQue '^Teatro$' 3 }
+  10 = { Lateral 179; BotonQue '^Todas$' 2; Buscar-Evento 'Rosarino' }
+  11 = { BotonQue '^Todas$' 2; Buscar-Evento 'Brisa'; Boton 'Ver entradas' 4 }
+  12 = { Sector '^VIP \d+ disponibles' }
+  13 = { Boton 'Armar paquete' 5 }
   14 = { Activar 'Quitar una entrada' 0; 1..2 | ForEach-Object { Activar 'Agregar una entrada' 2 }; Activar-Servicio '45\.000'; Al-Final; Start-Sleep 1 }
   15 = { Al-Principio }
   16 = { BotonQue '^Continuar al pago$' 3 }
   17 = { ElementoQue '^Agregar seguro$' 2; BotonQue '^Continuar al pago$' 4 }
-  18 = { Tecla 'Paula Plata{TAB}4242424242424242{TAB}1228{TAB}123' }
-  19 = { Tecla '{ENTER}'; Start-Sleep 6 }
+  18 = { Llenar 'Titular (como figura en la tarjeta)' 'Paula Plata'; Llenar 'Número de tarjeta' '4242424242424242'; Llenar 'Vencimiento (MM/AA)' '1228'; Llenar 'Código de seguridad' '123'; Start-Sleep 1 }
+  19 = { Boton 'Pagar' 7 }
   20 = { Start-Sleep 1 }
-  22 = { Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::CheckBox))) | Where-Object { -not $_.Current.IsOffscreen })[0]; Start-Sleep 1; BotonQue '^Devolver' 3 }
-  23 = { $h = @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.Name -match "^(Devolver|Sí|Aceptar|Confirmar)" -and -not $_.Current.IsOffscreen }); Traer; Clic $h[-1]; Start-Sleep 4 }
+  22 = { Lateral 249; BotonQue '^Brisa Norte en Rosario' 3; Marcar-Primera; BotonQue '^Devolver \d' 3 }
+  23 = { BotonQue '^Confirmar devolución$' 4 }
   25 = { Boton 'Contratar' 3 }
   26 = { BotonQue '^(Confirmar|Contratar|Sí)' 4 -1 }
-  27 = { Lateral 179; Buscar-Evento 'sico Rosa'; Boton 'Ver entradas' 3; Boton 'Ver lista de espera' 4; BotonQue '^Anotarme' 3 }
-  29 = { Nativo 0 'Lucía Prueba'; Nativo 1 '27000000046'; Nativo 2 '3415551234'; Nativo 4 'Sala de prueba'; Nativo 5 'Mitre 100, Rosario' }
-  30 = { Cerrar-Secundaria; Lateral 403; $c3 = Campos (Raiz); Clic $c3[1]; Texto 'Cliente123'; Clic $c3[2]; Texto 'Rosario-2026!'; Start-Sleep 1 }
-  31 = { Arrancar $Base $mailNuevo 'Rosario-2026!' 1200 760; Lateral 179; Buscar-Evento 'Brisa Norte'; Boton 'Ver entradas' 3; Boton 'Armar paquete' 1 }
+  27 = { Lateral 179; BotonQue '^Todas$' 2; Buscar-Evento 'sico Rosa'; Boton 'Ver entradas' 3; Boton 'Ver lista de espera' 4; BotonQue '^Anotarme' 3 }
+  29 = { Llenar 'Responsable · nombre completo' 'Lucía Prueba'; Llenar 'CUIT (11 dígitos)' '27000000046'; Llenar 'Teléfono argentino' '3415551234'; Llenar 'Nombre del local' 'Sala de prueba'; Llenar 'Dirección' 'Mitre 100, Rosario'; Al-Final }
+  30 = { Cerrar-Secundaria; Lateral 401; Llenar 'Contraseña actual' 'Cliente123'; Llenar 'Contraseña nueva' 'Rosario-2026!'; Start-Sleep 1 }
+  31 = { Arrancar $Base $mailNuevo 'Rosario-2026!' 1200 760; Lateral 179; Buscar-Evento 'Brisa'; Boton 'Ver entradas' 3; Boton 'Armar paquete' 3 }
   34 = { Cerrar-Secundaria; Lateral 227 }
-  35 = { Cerrar-Secundaria; Lateral 187; Boton 'Ver eventos' 3 }
-  36 = { Boton 'Agregar evento' 3; Nativo 0 'Noche de prueba'; Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'T'; Tecla '{ENTER}' }
-  37 = { Cerrar-Secundaria; Lateral 187; Boton 'Ver eventos' 3; BotonQue '^Jazz en el galpón' 1; Boton 'Administrar evento' 3 }
-  38 = { Boton 'Agregar sector' 3; Nativo 0 'Palco'; Nativo 1 '40'; Nativo 2 '18000' }
-  39 = { Cerrar-Secundaria; Lateral 299; Tecla '+{TAB}'; Tecla 'P'; Tecla '{TAB}'; Tecla 'EA-HOY-1-02{ENTER}'; Start-Sleep 2 }
-  40 = { Tecla 'EA-HOY-1-02{ENTER}'; Start-Sleep 2 }
-  41 = { Tecla 'EA-HOY-2-02{ENTER}'; Start-Sleep 2 }
+  35 = { Cerrar-Secundaria; Lateral 187; BotonQue '^Galpón 17' 1; Boton 'Ver eventos' 4 }
+  36 = { Boton 'Agregar evento' 4; Llenar 'Nombre evento' 'Noche de prueba'; $f = (Get-Date).AddMonths(1); Fecha-Campo 'Fecha' $f.ToString('ddMM') $f.ToString('yyyy') '2100'; Elegir-Combo 'Conc' }
+  37 = { Boton 'Registrar' 4; BotonQue '^Brisa Norte en Rosario' 1; Boton 'Administrar evento' 5 }
+  38 = { Boton 'Agregar sector' 4; Llenar 'Nombre' 'Palco'; Llenar 'Capacidad' '40'; Llenar 'Precio' '18000'; Start-Sleep 1 }
+  39 = { Cerrar-Secundaria; Lateral 299; Elegir-Combo 'P'; Codigo-Ingreso 'EA-HOY-1-02' }
+  40 = { Codigo-Ingreso 'EA-HOY-1-02' }
+  41 = { Codigo-Ingreso 'EA-HOY-2-02' }
   42 = { Cerrar-Secundaria; Lateral 339 }
   43 = { Cerrar-Secundaria; Lateral 411; Boton 'Generar' 4 }
   46 = { Lateral 139; Lateral 227 }
@@ -95,7 +106,26 @@ $Pasos = @{
   49 = { Boton 'Rechazar y devolver' 2 }
   50 = { Cerrar-Secundaria; Lateral 267; Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'I'; Tecla '{ENTER}'; Boton 'Buscar' 3 }
 }
-function Buscar-Evento($t) { Nativo 0 $t; Boton 'Buscar' 3 }
+# El buscador del catálogo web no expone un nombre accesible: se toca por su lugar en la ventana (1200 × 760).
+function En-Ventana($x, $y, $seg = 1) { Traer; $r = (Raiz).Current.BoundingRectangle; [Guarda]::Clic([int]$r.X + $x, [int]$r.Y + $y); Start-Sleep $seg }
+function Buscar-Evento($t) { En-Ventana 450 231; Tecla '^a'; Texto $t; En-Ventana 662 231 3 }
+function Sector($patron) {
+  $c = @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.Name -match $patron })[0]
+  try { $c.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView() } catch {}; Start-Sleep 1
+  $c = @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.Name -match $patron })[0]
+  Traer; Clic $c; Start-Sleep 2
+}
+# Fecha y hora de un campo datetime-local de la vista web: día y mes, año, y la hora después de pasar al segmento.
+function Fecha-Campo($nombre, $ddmm, $aaaa, $hhmm) { Traer; Clic @(Visible $nombre | Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Edit })[0]; Start-Sleep -Milliseconds 400; Tecla '{HOME}'; Tecla $ddmm; Tecla $aaaa; Tecla '{RIGHT}'; Tecla $hhmm; Start-Sleep 1 }
+function Elegir-Combo($inicial, $i = 0) { Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))) | Where-Object { -not $_.Current.IsOffscreen })[$i]; Start-Sleep 1; Tecla $inicial; Tecla '{ENTER}'; Start-Sleep 1 }
+function Codigo-Ingreso($t) { Traer; Clic @(Campos (Raiz) | Where-Object { $_.Current.Name -eq 'CÓDIGO DEL TICKET' })[0]; Tecla '^a'; Texto $t; Tecla '{ENTER}'; Start-Sleep 2 }
+# La casilla de Mis entradas responde al clic sobre el cuadro, no al centro de la fila.
+function Marcar-Primera {
+  $c = @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::CheckBox))) | Where-Object { $_.Current.IsEnabled -and -not $_.Current.IsOffscreen })[0]
+  $r = $c.Current.BoundingRectangle; Traer; [Guarda]::Clic([int]($r.X + 8), [int]($r.Y + $r.Height / 2)); Start-Sleep 1
+  $b = @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button))) | Where-Object { $_.Current.Name -match '^Devolver \d' })[0]
+  try { $b.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView() } catch {}; Start-Sleep 1
+}
 function Activar($n, $i = 0) { @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::NameProperty, $n))))[$i].GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 1 }
 # Un servicio es una casilla: se prende sin importar si quedó debajo del borde.
 function Activar-Servicio($patron) {
