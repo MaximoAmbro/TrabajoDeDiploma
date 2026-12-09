@@ -2,6 +2,30 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## Al 09/12/2026, 15:10: cerró la Sesión B (verificación independiente) **sin etiquetar `muestra-6`**
+
+**Por qué no hay tag:** T-182 figura cerrado en el candidato, pero en la aplicación real la vista que vuelve sola tras
+vencer la reserva **sigue renovando la sesión** (cierra 15 min después del regreso y no de la última actividad).
+Reabierto. Todo lo demás verifica. Detalle y evidencia: `docs/AUDITORIA-RECORRIDO-2026-12-09.md` y
+`docs/verificaciones/sesion-b-2026-12-09/`.
+
+| Qué | Resultado |
+|---|---|
+| Candidato | `a67463e` (código `96213c1`); entre los dos, solo documentos |
+| Baterías | **522/522** (13:34 a 13:42) y **522/522** (13:42 a 13:50), clon limpio `C:\EA\vb` |
+| Arnés | Legítimo: con otra ventana reteniendo el frente, CP-357, CP-420 y CP-471 fallan sin enviar entrada. Nada se aflojó desde `muestra-5`. Salvedad: la carrera de T-194 (P3) |
+| Rojo | CP-471 a CP-474 fallan sin sus arreglos (clon descartable `C:\EA\vr`) |
+| En pantalla | T-184 a T-187 cierran. **T-182 no.** Nuevos T-191 a T-198, todos P3; T-191 ya estaba en `muestra-5` |
+| Guiones | Pasos y números válidos (ensayo por script). Textos viejos: «513 pruebas», `muestra-5`, la advertencia de T-186 |
+
+**Lo que sigue (Sesión A nueva, implementación):**
+1. T-182: prueba en rojo que **reutilice** la vista (Pago → vence la reserva → vuelve la Ficha ya usada, con el puntero
+   quieto en otra posición). Después, el arreglo y el commit `fix(...): T-182 …`. JC decide si sube a P2.
+2. Si JC quiere, T-191 a T-198 (P3).
+3. Batería ×2 y pase a una Sesión B nueva, que etiqueta `muestra-6` y recién entonces actualiza README,
+   `GUIA-PRUEBA-MAXIMO.md`, `CONGELAMIENTO`, la matriz y los dos guiones (522 o más pruebas; T-186 → T-191), y toma
+   las capturas 42 (cuenta de Hernán Vidal), 43, 45 y 49 desde el tag.
+
 ## Al 09/12/2026, 12:45: cerró la Sesión A (implementación)
 
 **Ahora corresponde la Sesión B: verificación independiente, en una sesión nueva.** La Sesión B no confía en este
