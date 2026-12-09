@@ -3678,7 +3678,7 @@ namespace Pruebas
                         "t=document.querySelector('.detalleRevision h3'),b=document.querySelector('.accionesRevision');" +
                         "const r=x=>x.getBoundingClientRect(),se=(a,c)=>a.left<c.right&&c.left<a.right&&a.top<c.bottom&&c.top<a.bottom;" +
                         "const re=r(e);return m.getAttribute('aria-invalid')==='true'&&document.activeElement===m&&" +
-                        "getComputedStyle(e).color===getComputedStyle(document.documentElement).getPropertyValue('--error-texto').trim().replace(/^#(..)(..)(..)$/,(_,a,b2,c)=>'rgb('+[a,b2,c].map(h=>parseInt(h,16)).join(', ')+')')&&" +
+                        "(()=>{const x=document.createElement('span');x.style.color='var(--error-texto)';document.body.append(x);const c=getComputedStyle(x).color;x.remove();return c!=='rgb(0, 0, 0)'&&getComputedStyle(e).color===c})()&&" +
                         "re.top>=r(m).bottom-1&&!se(re,r(t))&&!se(re,r(b))&&re.bottom<=innerHeight})()"),
                         "El error debe verse con el color de error, debajo del campo, con el foco en el motivo y sin tapar título ni acciones.");
                     CapturarSiSeSolicito(form, "t187-error-motivo");
