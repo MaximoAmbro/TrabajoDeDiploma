@@ -1,3 +1,4 @@
+﻿using System.Collections.Generic;
 using System;
 using System.Data;
 using System.Linq;
@@ -115,6 +116,52 @@ namespace Pruebas
             reporte.SoloAgotados = true;
             Assert.IsFalse(GestorReportes.Instance.Ejecutar(reporte).Rows.Cast<DataRow>()
                 .Any(f => Convert.ToString(f["Evento"]) == evento.Nombre));
+        }
+
+        // CP-472 — T-185, RF-11, RN-10: la lectura de RPT-05 concuerda en número con 0, 1 y N eventos e inscriptos.
+        [DataTestMethod]
+        [DataRow(0, 0, "Ningún evento del período tiene inscriptos en lista de espera.", DisplayName = "CP-472: RPT-05 sin inscriptos")]
+        [DataRow(0, 1, "El único inscripto en listas de espera representa una venta potencial no capturada.", DisplayName = "CP-472: RPT-05 con un inscripto")]
+        [DataRow(1, 0, "El único evento con inscriptos no está agotado según RN-10: tiene inscriptos aunque todavía le queda cupo.", DisplayName = "CP-472: RPT-05 con el único evento con cupo")]
+        [DataRow(1, 1, "1 de los 2 eventos no está agotado según RN-10: tiene inscriptos aunque todavía le queda cupo.", DisplayName = "CP-472: RPT-05 con uno de dos eventos con cupo")]
+        [DataRow(2, 0, "Los 2 eventos no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo.", DisplayName = "CP-472: RPT-05 con los dos eventos con cupo")]
+        [DataRow(2, 1, "2 de los 3 eventos no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo.", DisplayName = "CP-472: RPT-05 con dos de tres eventos con cupo")]
+        public void CP472_LecturaDemandaConcuerdaEnNumero(int conCupo, int agotados, string esperado)
+        {
+            var nombres = new List<string>();
+            int inscriptos = 0;
+            for (int i = 0; i < conCupo + agotados; i++)
+            {
+                Evento evento = Fake.EventoPublicado(1000m, 1);
+                nombres.Add(evento.Nombre);
+                Cliente comprador = Fake.Cliente(NivelFidelidad.Bronce);
+                Cliente enEspera = Fake.Cliente(NivelFidelidad.Bronce);
+                Fake.ComoCliente(comprador);
+                Compra compra = Fake.CompraConfirmada(comprador, evento, 1, true);
+                Fake.ComoCliente(enEspera);
+                GestorListaEspera.Instance.Inscribir(evento.Id, enEspera.Id);
+                inscriptos++;
+                if (i < conCupo)
+                {
+                    Fake.ComoCliente(comprador);
+                    GestorCompras.Instance.Reembolsar(GestorCompras.Instance.EntradasDe(compra));
+                }
+            }
+            Fake.ComoAdministrador();
+            var reporte = (ReporteDemandaInsatisfecha)GestorReportes.Instance.Crear(ReporteDemandaInsatisfecha.CodigoReporte, Desde, Hasta);
+            DataTable tabla = GestorReportes.Instance.Ejecutar(reporte);
+            DataTable propias = tabla.Clone();
+            propias.ExtendedProperties.Clear();
+            foreach (DataRow fila in tabla.Rows)
+                if (nombres.Contains(Convert.ToString(fila["Evento"]))) propias.ImportRow(fila);
+            Assert.AreEqual(conCupo + agotados, propias.Rows.Count, "RPT-05 debe listar los eventos del caso.");
+            Assert.AreEqual(inscriptos, propias.Rows.Cast<DataRow>().Sum(f => Convert.ToInt32(f["En lista de espera"])),
+                "Los inscriptos del reporte deben coincidir con los de SQL.");
+            string lectura = reporte.Lectura(propias);
+            StringAssert.Contains(lectura, esperado);
+            if (inscriptos > 1) StringAssert.Contains(lectura, $"Los {inscriptos} inscriptos en listas de espera representan");
+            foreach (string mal in new[] { "Los 1 ", "de los 1 ", " 1 inscriptos", "1 eventos", "1 de los 1" })
+                Assert.IsFalse(lectura.Contains(mal), "Concordancia: «" + mal + "» en «" + lectura + "».");
         }
 
         // CP-38 — RF-11: exportador recibe los datos del reporte y se rechazan período/código inválidos.
