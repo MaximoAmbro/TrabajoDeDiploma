@@ -23,6 +23,10 @@ namespace Pruebas
 
         [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr h);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool BringWindowToTop(IntPtr h);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr h, out uint proceso);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool AttachThreadInput(uint desde, uint hacia, bool unir);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern uint GetCurrentThreadId();
 
         // Si otra aplicación retiene el primer plano (por ejemplo, la que lanzó la batería), Windows no se lo da a la
         // ventana recién mostrada. Minimizar y restaurar sí lo consigue. Las pruebas que exigen el primer plano lo siguen
@@ -33,6 +37,15 @@ namespace Pruebas
             SetForegroundWindow(formulario.Handle);
             Application.DoEvents();
             if (GetForegroundWindow() == formulario.Handle) return;
+            // Unir un instante la entrada con la del hilo que tiene el frente: Windows acepta entonces el pedido.
+            uint propio = GetCurrentThreadId(), ajeno = GetWindowThreadProcessId(GetForegroundWindow(), out _);
+            if (ajeno != 0 && ajeno != propio && AttachThreadInput(propio, ajeno, true))
+            {
+                try { BringWindowToTop(formulario.Handle); SetForegroundWindow(formulario.Handle); }
+                finally { AttachThreadInput(propio, ajeno, false); }
+                Application.DoEvents();
+                if (GetForegroundWindow() == formulario.Handle) return;
+            }
             var estado = formulario.WindowState;
             formulario.WindowState = FormWindowState.Minimized; Application.DoEvents();
             formulario.WindowState = estado == FormWindowState.Minimized ? FormWindowState.Normal : estado;
