@@ -3223,10 +3223,6 @@ namespace Pruebas
                     var filtro = InterfazGrupoA.ControlDe<ComboBox>(reportes, "cmbFiltro");
                     var etiquetaFiltro = InterfazGrupoA.ControlDe<Label>(reportes, "lblFiltro");
                     var casilla = InterfazGrupoA.ControlDe<CheckBox>(reportes, "chkSoloAgotados");
-                    Assert.AreEqual("Reporte", combo.AccessibilityObject.Name, "El selector de reporte se anuncia con su rótulo.");
-                    Assert.AreEqual("Desde", InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpDesde").AccessibilityObject.Name);
-                    Assert.AreEqual("Hasta", InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpHasta").AccessibilityObject.Name);
-                    Assert.AreEqual(etiquetaFiltro.Text, filtro.AccessibilityObject.Name, "El filtro se anuncia con su rótulo visible.");
                     foreach (var estado in new[] { "minimo", "maximizado" })
                     {
                         if (estado == "minimo") { menu.WindowState = FormWindowState.Normal; menu.Size = menu.MinimumSize; }
@@ -3245,6 +3241,10 @@ namespace Pruebas
                             $"{estado}: «{casilla.Text}» no entra en {casilla.Width} px.");
                         CapturarSiSeSolicito(menu, "t186-" + estado);
                     }
+                    Assert.AreEqual("Reporte", combo.AccessibilityObject.Name, "El selector de reporte se anuncia con su rótulo.");
+                    Assert.AreEqual("Desde", InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpDesde").AccessibilityObject.Name);
+                    Assert.AreEqual("Hasta", InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpHasta").AccessibilityObject.Name);
+                    Assert.AreEqual(etiquetaFiltro.Text, filtro.AccessibilityObject.Name, "El filtro se anuncia con su rótulo visible.");
                 }
             });
         }
