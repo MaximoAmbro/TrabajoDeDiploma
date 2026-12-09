@@ -13,6 +13,10 @@ Claude Code, 08/12/2026. **La versión final es `muestra-6`**: sale de una últi
 T-187, T-166, T-170 a T-173) y se congela después de la prueba de Máximo. `muestra-5` (`4179419`, publicada el 08/12)
 es la base de las capturas y de los guiones. `main` se toca solo con el OK explícito de JC, después de `muestra-6`.
 
+**09/12:** candidato a `muestra-6` en la rama `JC` (`docs/REANUDAR.md`), 522 pruebas. Lo pendiente de la última tanda
+(T-166, T-170 a T-173, T-188) quedó como limitación conocida en `03-mejoras-futuras.md`. Las capturas que cambian con
+`muestra-6`: Reportes y Reportes globales (T-184, T-186) y Revisión de eventos con el motivo vacío (49, T-187).
+
 ### Preguntas abiertas para JC
 
 1. **El Word fuente:** ¿dónde está el fuente editable del documento, y cuánto de `docs/CORRECCIONES-DOCUMENTO.md` ya

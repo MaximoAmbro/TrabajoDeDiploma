@@ -23,7 +23,7 @@ documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 | | |
 |---|---|
 | **Codex** | **Fuera de servicio desde el 09/12** (terminó la suscripción). Su última tanda (T-182, T-184 a T-188, T-166, T-170 a T-173) no llegó a empezar: no dejó commits ni cambios. Lo toma Claude Code |
-| **Claude Code** | Único agente. Sesión A del 09/12: T-190, T-189 y los P3 T-187, T-185, T-184, T-186, T-182, T-166, T-170 a T-173 y T-188, con prueba en rojo antes de cada arreglo. Estado al día en `docs/REANUDAR.md`. Después, la Sesión B (verificación independiente) etiqueta `muestra-6` |
+| **Claude Code** | Único agente. **Sesión A cerrada el 09/12:** T-182, T-184 a T-187, T-189 y T-190 con prueba en rojo; 522/522 ×2 sobre `96213c1`. **Sigue la Sesión B** (verificación independiente, sesión nueva): etiqueta `muestra-6` si todo cierra. Detalle en `docs/REANUDAR.md` |
 | **JC** | Pasarle a Máximo `muestra-5` y `docs/GUIA-PRUEBA-MAXIMO.md` (condición 3). Correr `docs/PROCEDIMIENTO-150.md`. Contestar las preguntas de `docs/PLAN-DOCUMENTO.md` (Word fuente, duración de la exposición, aportes por integrante). Grabar el video con `docs/GUION-GRABACION.md`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
 | **Congelamiento** | Último tag: **`muestra-5`** (08/12, publicado), sobre el código de `67145db`. Condiciones 1 y 2 cumplidas; falta la 3 (Máximo). `main` solo con OK explícito de JC. Criterio sin fecha: `docs/CONGELAMIENTO-2026-12-01.md`, «Criterio vigente» |
 | **Ramas** | `JC` publicada hasta el tag `muestra-5`. `main` sin tocar |

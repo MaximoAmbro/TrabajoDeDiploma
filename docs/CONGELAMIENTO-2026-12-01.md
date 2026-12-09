@@ -34,7 +34,14 @@ tres condiciones:
 - **`muestra-5`:** la candidata a definitiva. Se etiqueta solo si se cumplen las condiciones 1 y 2. La 3 se
   cumple con Máximo probando `muestra-5`.
 
-**Estado al 08/12, 01:00:**
+**Estado al 09/12, 12:45 (candidato a `muestra-6`):**
+- Condición 1: **cumplida.** Sin P1 ni P2. En la Sesión A se cerraron T-182, T-184 a T-187, T-189 y T-190, cada uno con
+  su prueba en rojo antes del arreglo (`docs/verificaciones/sesion-a-2026-12-09/`).
+- Condición 2: **cumplida** sobre `96213c1`: 522/522 y 522/522, seguidas, en clon limpio (09/12, 12:26 a 12:43).
+- Condición 3: pendiente; Máximo prueba desde `muestra-6`.
+- **`muestra-6` no está etiquetado:** lo etiqueta la Sesión B después de verificar en una sesión nueva.
+
+**Estado al 08/12, 01:00 (antecedente):**
 - Condición 1: **cumplida.** T-175 (P2) cerrado y verificado en pantalla sobre `67145db`, con T-176 a T-181 (P3) y
   T-183. Quedan abiertos solo P3, listados en `docs/NOTAS-MUESTRA-5.md`, entre ellos T-184 a T-186, nuevos.
 - Condición 2: **cumplida** sobre `67145db`: 513/513 y 513/513, seguidas, en clon limpio (08/12, 00:26 a 00:42).

@@ -2,37 +2,56 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
-## Al 09/12/2026, Sesión A (implementación), en curso
+## Al 09/12/2026, 12:45: cerró la Sesión A (implementación)
 
-- **Rama:** `JC`. Publicada hasta `33adbbe`; lo posterior es local.
-- **Último tag:** `muestra-5` = `4179419` (código de `67145db`), 513/513 ×2. `main` sin tocar.
-- **Agente único:** Claude Code (Codex fuera de servicio). Reglas en `CLAUDE.md`, «Agente único».
-- **No hay P1 ni P2 abiertos.**
+**Ahora corresponde la Sesión B: verificación independiente, en una sesión nueva.** La Sesión B no confía en este
+resumen: clona el candidato, corre las pruebas, reproduce en pantalla con `tools\IniciarDemostracion.ps1` y, si todo
+cierra, etiqueta `muestra-6` y publica el tag. `main` sigue sin tocar (solo con el OK de JC).
 
-### Plan de la Sesión A
+- **Commit candidato:** el último de la rama `JC` que trae este archivo. El código y las pruebas son los de `96213c1`;
+  después solo hay documentos.
+- **Baterías:** 522/522 y 522/522 seguidas sobre `96213c1`, en clon limpio (09/12, 12:26 a 12:43). Logs en
+  `docs/verificaciones/sesion-a-2026-12-09/bat-96213c1-*.log`.
+- **Último tag:** `muestra-5` = `4179419`. No hay P1 ni P2 abiertos.
 
-| Bloque | Qué | Estado |
-|---|---|---|
-| 0 | Higiene, `CLAUDE.md`, este archivo | hecho |
-| 1 | T-190 (CP-428 en rojo sin el arreglo de T-89) y T-189 (`VerificarEscala.ps1` a 100 %) | **hecho** (`f79e6e8`, `95fc31a`, `ec2ead1`) |
-| 2 | T-187, T-185, T-184 y T-186, T-182, T-166, T-170 a T-173, T-188 | **en curso:** hechos T-187 (CP-471), T-185 (CP-472), T-186 y T-184 (CP-473). Sigue T-182 |
-| 3 | Matriz, TICKETS, CONGELAMIENTO, PLAN-DOCUMENTO, dos baterías, push de `JC` (sin tag) | pendiente |
+### Qué se cerró, con qué prueba
 
-### Notas de la sesión
+| Ticket | Arreglo | Prueba (rojo antes del arreglo) | Evidencia |
+|---|---|---|---|
+| T-190 | — (solo evidencia) | CP-428 sin `ResizeRedraw`: falla 3/3; con el arreglo, pasa 3/3 | `docs/verificaciones/t190/` |
+| T-189 | `95fc31a` | `VerificarEscala.ps1` a 100 %: termina en 0 con el paquete máximo y captura solo la ventana | `docs/verificaciones/t189/` |
+| T-187 | `8190755` | CP-471: el error del motivo junto al campo, en rojo, sin aviso flotante | `t187-rojo.log`, `t187-verde.log` |
+| T-185 | `c5918b8` | CP-472: lectura de RPT-05 con 0, 1 y N (rojo 4 de 6) | `t185-*.log` |
+| T-186 | `8028cbf` | CP-473: la casilla de RN-10 entra entera al mínimo (213 px contra 148) | `t186-rojo.log` |
+| T-184 | `cb03a81` | CP-473: cada selector se anuncia con su rótulo («Hasta» antes) | `t184-rojo.log`, `t184-186-verde.log` |
+| T-182 | `3321ee1` | CP-474: una vista que aparece sola bajo el puntero quieto ya no renueva la sesión | `t182-*.log` |
 
-- **Primer plano:** con la sesión corriendo en la app de escritorio de Claude, Windows no le daba el frente a las
-  ventanas de las pruebas («Primer plano ajeno a EventAura»). Se arregló el arnés (`58c00a8`, `12af922`): `Mostrar` y
-  `ActivarVentana` minimizan y restauran si no reciben el frente. Las pruebas siguen exigiéndolo antes de enviar entrada.
-- Evidencia de rojo y verde de cada ticket: `docs/verificaciones/sesion-a-2026-12-09/`.
-- Para correr una o varias pruebas en un clon se usó `C:\EA\m8\Una.ps1 -Clon C:\EA\s1 -Tests <Metodo1,Metodo2> -Log <archivo> -Compilar`
-  (fuera del repositorio): compila, apunta la configuración del clon a `.\SQLEXPRESS` y corre vstest.
+Los logs están en `docs/verificaciones/sesion-a-2026-12-09/`.
+
+**Arnés de pruebas (no cambia lo que se exige):** la sesión corre dentro de la app de escritorio de Claude, que retiene
+el primer plano, y Windows no se lo daba a las ventanas de las pruebas. `InterfazGrupoA.TraerAlFrente` lo pide: une un
+instante la entrada con el hilo que tiene el frente y, si no alcanza, minimiza y restaura. Lo usan `Mostrar`,
+`ActivarVentana` y `ExigirVentanaEventAura`. Esta última solo lo pide si el frente no es de ninguna ventana de
+EventAura. Commits `58c00a8`, `12af922`, `6e4ef0e`, `11cf288` y `96213c1`.
+
+**Qué tiene que mirar la Sesión B:** que esos cambios del arnés no oculten fallas reales. Por ejemplo, correr
+CP-357, CP-408 y CP-420 y revisar que sigan exigiendo el frente antes de enviar entrada.
+
+### Qué quedó sin hacer
+
+- **T-166** (todos los errores a la vez en Pago, Solicitar ser Organizador y Agregar evento), **T-170 a T-173** y
+  **T-188** (`CapturarReforma.ps1 -Respaldo`). Quedaron anotados como limitaciones conocidas en
+  `docs/borradores-documento/03-mejoras-futuras.md`, salvo T-188, que es de herramientas.
+- Capturas que cambian con `muestra-6`: Reportes (43), Reportes globales (45) y la 49 (Revisión con el motivo vacío),
+  más la 42 con la cuenta de Hernán Vidal. Se toman desde el tag.
+- El 150 % lo corre JC con `docs/PROCEDIMIENTO-150.md`.
 
 ### Comandos para retomar
 
 ```powershell
-cd D:\proyectos\TrabajoDeDiploma; git status; git log --oneline -10
-# Clon limpio para pruebas:      git clone D:\proyectos\TrabajoDeDiploma C:\EA\<nombre>
-# Compilar y probar en el clon:  powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Probar
-# Una prueba sola:               vstest.console.exe Pruebas\bin\Debug\net48\Pruebas.dll /Tests:<NombreDelMetodo>
-# Demostración:                  powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1
+cd D:\proyectos\TrabajoDeDiploma; git status; git log --oneline -15
+# Clon limpio:            git clone D:\proyectos\TrabajoDeDiploma C:\EA\<nombre>
+# Compilar en el clon:    powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Compilar
+# Batería en el clon:     powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Probar
+# Demostración:           powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1
 ```

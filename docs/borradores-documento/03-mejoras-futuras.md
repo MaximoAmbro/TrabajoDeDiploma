@@ -85,6 +85,12 @@ Son defectos menores, registrados y sin efecto sobre las reglas de negocio. Ning
 - **Un parámetro fijo en el código.** El tope de 5 códigos por hora está escrito en el código y no se lee de la tabla
   `Parametros` (T-141).
 - **Listas de espera** quedó fuera de la migración a la vista web (decisión de JC del 02/12). Funciona en Windows Forms.
+- **Formularios que marcan un error por vez.** Pago, Solicitar ser Organizador y Agregar evento muestran el primer
+  error y, al corregirlo, el siguiente, en lugar de todos juntos (T-166).
+- **Detalles de textos y estados vacíos.** En Solicitar ser Organizador el responsable se guarda tal como se escribe
+  (T-170). Algunas confirmaciones del Administrador van en letra chica y algunos títulos de ventana no coinciden con
+  el de la pantalla (T-171). La auditoría muestra nombres internos, como «TelefonoOrg» o «YaUsado» (T-172). Algunos
+  estados vacíos repiten botones y Mis entradas y Mi suscripción muestran un doble marco de foco (T-173).
 
 *(Notas para quien edita, no se pegan: la fuente es `docs/TICKETS.md`, al congelar `muestra-3`. Si un ticket se cierra
 antes, se quita su renglón. Las decisiones vigentes: T-71 fuera de la entrega; T-84, T-87, T-88 y T-92 fuera del
