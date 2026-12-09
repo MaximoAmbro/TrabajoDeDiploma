@@ -1,0 +1,26 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-428: Cambiar el ancho de Organizador no deja dos identidades pintadas [1 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. La barra conserva píxeles que desaparecen recién al repintarla completa.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP428_IdentidadNoQuedaPintadaAlAgrandar>b__91_0() en C:\EA\t190\Pruebas\PruebasInteraccionPantallas.cs:línea 3158
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass6_0.<EnSta>b__0() en C:\EA\t190\Pruebas\InterfazGrupoA.cs:línea 76
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\t190\Pruebas\InterfazGrupoA.cs:línea 93
+   en Pruebas.PruebasInteraccionPantallas.CP428_IdentidadNoQuedaPintadaAlAgrandar() en C:\EA\t190\Pruebas\PruebasInteraccionPantallas.cs:línea 3129
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\EA\m8\Una.ps1: 12 Carácter: 3
++   & "$vs\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.con ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 1,8966 Segundos
