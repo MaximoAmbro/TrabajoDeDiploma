@@ -8,6 +8,31 @@ Proyecto académico — Trabajo de Campo I, Universidad Abierta Interamericana.
 La documentación completa está en `Documentacion/EventAura_v2.pdf` (112 páginas).
 **No hace falta leer el PDF**: todo lo necesario para programar está en `docs/`.
 
+**Al empezar cada sesión, leé `docs/REANUDAR.md`:** dice dónde quedó el trabajo y qué sigue.
+
+## Agente único desde el 09/12/2026 (manda sobre «Reglas de convivencia», más abajo)
+
+Codex quedó fuera de servicio. **Claude Code es el único agente** y trabaja en todas las carpetas (`Visual/`, `Repo/`,
+`Datos/`, `Pruebas/`, `docs/`, `tools/`). El reparto por zonas de más abajo queda como antecedente.
+
+**Reglas fijas:**
+- **Rojo → verde:** la prueba se escribe primero y tiene que **fallar** sin el arreglo, con entrada real (SendInput o
+  clic real) y comparación con SQL. Después se arregla y pasa. **Nunca se debilita una prueba para que pase.**
+- Un commit chico por ticket, con su número (`fix(...): T-xxx …`). La batería completa al cierre de cada bloque.
+- Clones de prueba en rutas cortas: `C:\EA\...`. La demostración se abre con `tools\IniciarDemostracion.ps1`;
+  **nunca** contra la instancia de Máximo.
+- Procesos: se cierran **solo por PID**, y solo los del proyecto o de sus clones. Nunca navegadores ni apps de JC.
+- Protocolo del escritorio: `.escritorio.lock` en la raíz mientras se usa el escritorio; se borra al terminar.
+- Git: nunca `push --force`. `main` solo con el OK explícito de JC. Las etiquetas `muestra-N` las crea la sesión de
+  verificación independiente, no la que implementa.
+- Lo publicado no lleva secretos, correos, rutas ni claves reales. Los `App.config` siguen en skip-worktree.
+- Sin funcionalidad nueva ni cambios de reglas de negocio sin que JC lo pida.
+
+**Documentos clave:** `docs/REANUDAR.md` (dónde quedó todo), `docs/TICKETS.md` (defectos y prioridades),
+`docs/CONGELAMIENTO-2026-12-01.md` (criterio para congelar), `docs/PLAN-DOCUMENTO.md` (el documento entregable),
+`docs/04-casos-prueba.md` y `docs/MATRIZ-TRAZABILIDAD.md` (`python tools/GenerarMatrizTrazabilidad.py`),
+`docs/GUIA-PRUEBA-MAXIMO.md`, `docs/GUION-PRESENTACION.md`, `docs/GUION-GRABACION.md`, `docs/LISTA-CAPTURAS.md`.
+
 ---
 
 ## Stack
@@ -115,7 +140,7 @@ Visual  (WinForms)     →  Negocio  (Gestores)  →  Datos  (Repositorios)  →
 ---
 
 <!-- compartido:convivencia -->
-## Reglas de convivencia entre agentes
+## Reglas de convivencia entre agentes (antecedente: hasta el 08/12/2026)
 
 En este repositorio trabajan dos agentes, **Claude Code** y **Codex**, siempre a pedido de
 JC (Juan Cruz Riggio). El repositorio es compartido con Máximo Ambrosino: lo que se publica

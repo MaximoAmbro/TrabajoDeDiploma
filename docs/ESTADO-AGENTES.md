@@ -14,7 +14,7 @@ nada y avisa a JC.
 **Documento operativo:** `Pruebas/GUION-DEMOSTRACION.md` queda a cargo de Claude Code. Es
 documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
-Última actualización: **08/12/2026, 01:00**, por Claude Code. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
+Última actualización: **09/12/2026**, por Claude Code. **Desde el 09/12 hay un solo agente:** Codex quedó fuera de servicio y Claude Code trabaja en todas las carpetas; el reparto por zonas ya no aplica (`CLAUDE.md`, «Agente único»). Dónde quedó el trabajo: `docs/REANUDAR.md`. Lo que sigue de «Turno» está al día. **El resto del archivo es del 26/11 y vale como antecedente:** lo vigente está en `docs/TICKETS.md` y `docs/CONGELAMIENTO-2026-12-01.md`.
 
 ---
 
@@ -22,8 +22,8 @@ documentación y Claude Code está ejecutando el guion; Codex no lo modifica.
 
 | | |
 |---|---|
-| **Codex** | Tanda cerrada en `67145db` (07/12), sin cuota: T-175 (P2) y T-176 a T-181 (P3), verificados en pantalla por Claude Code el 08/12. No dejó `.codex-listo`; Claude Code cerró por PID dos WebView2 huérfanos de su batería. **Si hay otra tanda:** P3 T-182, T-184 a T-188, T-166 y T-170 a T-173 |
-| **Claude Code** | Fase 2 de `muestra-5` sobre `67145db` (08/12): T-175 a T-181 y T-183 verificados en pantalla, guiones actualizados en los pasos afectados, dos baterías seguidas en clon limpio: **513/513 y 513/513**. Tag `muestra-5` creado y publicado con la rama `JC` (`docs/VERIFICACION-MUESTRA-5-2026-12-08.md`). Después del tag: las 50 capturas del 100 % y las N1 a N8 tomadas desde `muestra-5` (`docs/capturas/final/`), `tools/Pantallas` al día con la interfaz web y `docs/PROCEDIMIENTO-150.md` revisado contra el tag (T-188 y T-189 sacan dos líneas). **Pendiente propio:** T-189 y las filas de CP-465 a CP-470 en `docs/04-casos-prueba.md` |
+| **Codex** | **Fuera de servicio desde el 09/12** (terminó la suscripción). Su última tanda (T-182, T-184 a T-188, T-166, T-170 a T-173) no llegó a empezar: no dejó commits ni cambios. Lo toma Claude Code |
+| **Claude Code** | Único agente. Sesión A del 09/12: T-190, T-189 y los P3 T-187, T-185, T-184, T-186, T-182, T-166, T-170 a T-173 y T-188, con prueba en rojo antes de cada arreglo. Estado al día en `docs/REANUDAR.md`. Después, la Sesión B (verificación independiente) etiqueta `muestra-6` |
 | **JC** | Pasarle a Máximo `muestra-5` y `docs/GUIA-PRUEBA-MAXIMO.md` (condición 3). Correr `docs/PROCEDIMIENTO-150.md`. Contestar las preguntas de `docs/PLAN-DOCUMENTO.md` (Word fuente, duración de la exposición, aportes por integrante). Grabar el video con `docs/GUION-GRABACION.md`. **Para usar la PC mientras un agente usa el escritorio, escribir «JC» en `.escritorio.lock`** |
 | **Congelamiento** | Último tag: **`muestra-5`** (08/12, publicado), sobre el código de `67145db`. Condiciones 1 y 2 cumplidas; falta la 3 (Máximo). `main` solo con OK explícito de JC. Criterio sin fecha: `docs/CONGELAMIENTO-2026-12-01.md`, «Criterio vigente» |
 | **Ramas** | `JC` publicada hasta el tag `muestra-5`. `main` sin tocar |

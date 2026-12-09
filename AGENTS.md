@@ -15,7 +15,7 @@ en `docs/` (`01-requerimientos.md`, `02-reglas-negocio.md`). No la deduzcas.
 ---
 
 <!-- compartido:convivencia -->
-## Reglas de convivencia entre agentes
+## Reglas de convivencia entre agentes (antecedente: hasta el 08/12/2026)
 
 En este repositorio trabajan dos agentes, **Claude Code** y **Codex**, siempre a pedido de
 JC (Juan Cruz Riggio). El repositorio es compartido con Máximo Ambrosino: lo que se publica
