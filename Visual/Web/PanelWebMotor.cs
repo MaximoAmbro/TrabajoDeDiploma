@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -163,8 +163,17 @@ namespace Visual.Web
                     await core.AddScriptToExecuteOnDocumentCreatedAsync(@"(() => {
                         if (window !== window.top) return;
                         let ultimoMovimiento = -Infinity;
+                        // T-182: Windows le manda un movimiento a la vista que aparece bajo el puntero quieto, y Chromium lo
+                        // entrega como confiable. Un pointermove cuenta solo si el puntero cambió de lugar; el primero solo anota.
+                        let ultimaPosicion = null;
                         const registrar = evento => {
                             if (!evento.isTrusted) return;
+                            if (evento.type === 'pointermove') {
+                                const posicion = evento.screenX + ',' + evento.screenY;
+                                const anterior = ultimaPosicion;
+                                ultimaPosicion = posicion;
+                                if (anterior === null || anterior === posicion) return;
+                            }
                             if (evento.type === 'pointermove' || evento.type === 'wheel') {
                                 const ahora = performance.now();
                                 if (ahora - ultimoMovimiento < 500) return;
