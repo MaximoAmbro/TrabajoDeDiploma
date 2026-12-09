@@ -1,0 +1,26 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-474: La sesión inactiva no se renueva cuando la vista cambia sola bajo el puntero [7 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <9/12/2026 11:47:35>, pero es <9/12/2026 11:57:38>. Una vista que aparece sola debajo del puntero quieto no es actividad del usuario: no puede renovar la sesión.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP474_CambioDeVistaNoRenuevaLaSesion>b__110_0() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3729
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass9_0.<EnSta>b__0() en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 95
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 112
+   en Pruebas.PruebasInteraccionPantallas.CP474_CambioDeVistaNoRenuevaLaSesion() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3699
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\EA\m8\Una.ps1: 12 Carácter: 3
++   & "$vs\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.con ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 7,9270 Segundos

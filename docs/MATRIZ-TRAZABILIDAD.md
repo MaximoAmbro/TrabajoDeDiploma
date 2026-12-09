@@ -18,7 +18,7 @@
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 321 |
+| Casos en el catálogo | 325 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz
@@ -34,7 +34,7 @@
 | RN-07 | La capacidad total de un evento es la suma de las capacidades de sus sectores. | — | — | — | **SIN CASO** |
 | RN-08 | Las entradas vendidas de un sector nunca superan su capacidad. | CP-31, CP-151, CP-181, CP-446 | PruebasCompra, PruebasIntegridadEntradas, PruebasInteraccionPantallas, PruebasMapaSectores | T-152 | 4 casos |
 | RN-09 | Un evento con fecha pasada no se crea, no se publica y no admite ventas ni inscripciones en lista de espera. | CP-30, CP-199, CP-204, CP-383, CP-384, CP-427, CP-431, CP-438, CP-460 | PruebasCompra, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasPublicacionEventos | T-139 | 9 casos |
-| RN-10 | Un evento está agotado cuando todos sus sectores alcanzaron su capacidad; ahí se habilita la lista de espera. | CP-13, CP-24, CP-37, CP-407 | PruebasInterfaz, PruebasReportes, PruebasT45Detalles | T-185, T-186 | 4 casos |
+| RN-10 | Un evento está agotado cuando todos sus sectores alcanzaron su capacidad; ahí se habilita la lista de espera. | CP-13, CP-24, CP-37, CP-407, CP-472, CP-473 | PruebasInteraccionPantallas, PruebasInterfaz, PruebasReportes, PruebasT45Detalles | T-185, T-186 | 6 casos |
 | RN-11 | Un evento con entradas vendidas no se elimina: se suspende o se reprograma. | CP-21 | PruebasInterfaz | — | un caso |
 | RN-12 | Máximo 6 entradas por operación y por evento, sumando todos los sectores elegidos. | CP-31, CP-417, CP-447 | PruebasCompra, PruebasInteraccionPantallas | T-152 | 3 casos |
 | RN-13 | Un paquete debe contener al menos una entrada; los servicios no se venden sueltos. | CP-31 | PruebasCompra | — | un caso |
@@ -70,7 +70,7 @@
 | RN-43 | Una cuenta de Cliente debe verificar el correo antes de iniciar una compra | CP-167, CP-168, CP-203, CP-207, CP-208, CP-356, CP-364, CP-367, CP-368, CP-376 | PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasT45Detalles, PruebasVistasVisibles | — | 10 casos |
 | RN-44 | Los códigos de verificación de correo, recuperación de contraseña y confirmación telefónica son de un solo… | CP-169, CP-170, CP-171, CP-173, CP-176, CP-200, CP-201, CP-202, CP-207, CP-208, CP-356, CP-367, CP-423, CP-426 | PruebasInteraccionPantallas, PruebasSeguridad, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 14 casos |
 | RN-45 | Las operaciones de inicio de sesión, cambio de contraseña, compras, devoluciones, control de ingreso y gest… | CP-174, CP-175, CP-189, CP-196, CP-206, CP-424, CP-425 | PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 7 casos |
-| RN-46 | Una sesión sin actividad se cierra al cumplirse `SESION_INACTIVIDAD_MIN` | CP-174, CP-413 | PruebasInteraccionPantallas, PruebasSeguridadCuenta | T-126 | 2 casos |
+| RN-46 | Una sesión sin actividad se cierra al cumplirse `SESION_INACTIVIDAD_MIN` | CP-174, CP-413, CP-474 | PruebasInteraccionPantallas, PruebasSeguridadCuenta | T-126 | 3 casos |
 | RN-47 | Una contraseña nueva debe cumplir la longitud y composición mínima de RN-02 y alcanzar el puntaje configura… | CP-172 | PruebasSeguridadCuenta | — | un caso |
 | RN-48 | La gestión de locales, eventos y control de ingreso requiere perfil Organizador. | CP-93, CP-94, CP-99, CP-123, CP-141, CP-142, CP-184, CP-198 | PruebasGuardasMutacion, PruebasIngresos, PruebasK7K8, PruebasPublicacionEventos, PruebasSeguridad, PruebasSolicitudesOrganizador | — | 8 casos |
 | RN-49 | Un Organizador solo puede consultar o modificar locales, eventos, sectores, ingresos y listas de espera per… | CP-123, CP-179, CP-182 | PruebasAutorizacionOrganizador, PruebasGrupoAReportes, PruebasK7K8 | — | 3 casos |
@@ -78,7 +78,7 @@
 | RN-51 | Antes de presentar la solicitud, el responsable debe ingresar un teléfono argentino válido y confirmarlo me… | CP-191, CP-195, CP-202, CP-355, CP-440 | PruebasInteraccionPantallas, PruebasSolicitudesOrganizador | — | 5 casos |
 | RN-52 | La solicitud valida el dígito verificador del CUIT y del CBU; también admite un alias bancario con el forma… | CP-177, CP-178, CP-179, CP-180, CP-185, CP-186, CP-192, CP-194, CP-430, CP-433, CP-440 | PruebasGrupoAReportes, PruebasInteraccionPantallas, PruebasSolicitudesOrganizador | — | 11 casos |
 | RN-53 | Solo el Administrador de plataforma puede aprobar o rechazar solicitudes de Organizador | CP-188, CP-189, CP-196, CP-433 | PruebasInteraccionPantallas, PruebasSolicitudesOrganizador | — | 4 casos |
-| RN-54 | La primera publicación de un Organizador se envía a revisión del Administrador y no aparece en el catálogo… | CP-74, CP-82, CP-198, CP-199, CP-204 | PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasPublicacionEventos | — | 5 casos |
+| RN-54 | La primera publicación de un Organizador se envía a revisión del Administrador y no aparece en el catálogo… | CP-74, CP-82, CP-198, CP-199, CP-204, CP-471 | PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasPublicacionEventos | — | 6 casos |
 | RN-55 | Un cliente no puede tener más de 6 entradas para un mismo evento, sumando las de compras confirmadas que no… | CP-447, CP-448, CP-449 | PruebasCompra, PruebasInteraccionPantallas | T-152, T-157 | 3 casos |
 
 ## Reglas sin caso automático: qué las respalda

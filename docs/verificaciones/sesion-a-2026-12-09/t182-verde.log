@@ -1,0 +1,15 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-474: La sesión inactiva no se renueva cuando la vista cambia sola bajo el puntero [7 s]
+  Correctas CP-420: Tab entra al gráfico en Reportes [1 s]
+  Correctas CP-420: Tab entra a la tabla de Auditoría [1 s]
+  Correctas CP-420: Tab entra al estado vacío de Auditoría [996 ms]
+  Correctas CP-413: Mouse y teclado en WebView2 mantienen la sesión [3 s]
+  Correctas CP-413: La inactividad vuelve al acceso y conserva el bucle principal [4 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 6
+     Correcto: 6
+ Tiempo total: 19,3763 Segundos
