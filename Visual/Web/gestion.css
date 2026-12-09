@@ -73,3 +73,6 @@ body { margin: 0; padding: var(--e3); background: var(--superficie); color: var(
 
 
 .aviso-borrador { background: var(--exito); color: var(--exito-texto); border-inline-start: var(--e1) solid currentColor; }
+/* T-187: error de un campo, debajo del campo y con el color de error. */
+.error-campo { color: var(--error-texto); margin: 4px 0 0; }
+#motivo-revision[aria-invalid="true"] { border-color: var(--error-texto); }

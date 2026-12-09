@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -44,11 +44,15 @@ namespace Visual
             pendientes.SelectedIndexChanged += (s, e) => MostrarSeleccion();
             aprobar.Click += (s, e) => Aprobar();
             rechazar.Click += (s, e) => Rechazar();
+            motivo.TextChanged += (s, e) => { if (errorMotivo != null && motivo.Text.Trim().Length > 0) { errorMotivo = null; ValidacionCampo.Limpiar(motivo); } };
             cerrar.Click += (s, e) => Close();
             Load += (s, e) => Cargar();
             Shown += (s, e) => { AjustarWebRevision(); revisionWeb.Cargar("gestion.html"); };
             SizeChanged += (s, e) => AjustarWebRevision();
         }
+
+        // T-187: el motivo vacío (RN-54) se marca junto al campo, como error, sin aviso flotante que tape el título.
+        private string errorMotivo;
 
         private void Cargar()
         {
@@ -69,6 +73,8 @@ namespace Visual
             aprobar.Enabled = evento != null;
             rechazar.Enabled = evento != null;
             motivo.Clear();
+            errorMotivo = null;
+            ValidacionCampo.Limpiar(motivo);
             if (revisionWeb != null) ActualizarModeloRevision();
         }
 
@@ -100,7 +106,7 @@ namespace Visual
                 { id = e.Id, nombre = e.Nombre, fecha = e.Fecha.ToString("dd/MM/yyyy HH:mm") }).ToArray();
             Evento seleccionado = pendientes.SelectedItem as Evento;
             revisionWeb.Actualizar(new { vista = "revisionEventos", eventos, seleccionado = seleccionado?.Id,
-                nombre = seleccionado?.Nombre, detalle = detalle.Text, motivo = motivo.Text });
+                nombre = seleccionado?.Nombre, detalle = detalle.Text, motivo = motivo.Text, errorMotivo });
         }
 
         private void RecibirMensajeRevision(string texto)
@@ -125,6 +131,7 @@ namespace Visual
             {
                 var valor = System.Text.RegularExpressions.Regex.Match(texto, "\\\"texto\\\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\"");
                 if (valor.Success) motivo.Text = Newtonsoft.Json.JsonConvert.DeserializeObject<string>("\"" + valor.Groups[1].Value + "\"");
+                errorMotivo = null;   // la vista borra el error al escribir; no se redibuja para no perder el cursor
                 return;
             }
             var id = System.Text.RegularExpressions.Regex.Match(texto, "\\\"id\\\"\\s*:\\s*(\\d+)");
@@ -144,9 +151,17 @@ namespace Visual
             }
             catch (Exception ex) when (ex is ReglaNegocioException || ex is InvalidOperationException)
             {
-                Avisos.Informativo(this, ex.Message);
+                Avisos.Error(this, ex.Message);
                 Cargar();
             }
+        }
+
+        private void MarcarMotivo(string mensaje)
+        {
+            errorMotivo = mensaje;
+            if (revisionWeb != null && revisionWeb.Preparado) { ActualizarModeloRevision(); return; }
+            ValidacionCampo.Mostrar(motivo, mensaje);
+            motivo.Focus();
         }
 
         private void Rechazar()
@@ -158,9 +173,13 @@ namespace Visual
                 GestorEventos.Instance.RechazarPrimerEvento(evento.Id, motivo.Text);
                 Cargar();
             }
+            catch (ReglaNegocioException ex) when (ex.Regla == "RN-54")
+            {
+                MarcarMotivo(ex.Message);
+            }
             catch (Exception ex) when (ex is ReglaNegocioException || ex is InvalidOperationException)
             {
-                Avisos.Informativo(this, ex.Message);
+                Avisos.Error(this, ex.Message);
                 Cargar();
             }
         }

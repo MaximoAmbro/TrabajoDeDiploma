@@ -165,7 +165,18 @@ function dibujarRevision(m) {
   motivo.id = etiqueta.htmlFor;
   motivo.value = m.motivo || "";
   detalle.append(etiqueta);
-  motivo.addEventListener("input", () => enviar({ tipo: "motivoRevision", texto: motivo.value })); detalle.append(motivo);
+  motivo.addEventListener("input", () => {
+    const e = document.querySelector("#error-motivo-revision");
+    if (e) { e.remove(); motivo.removeAttribute("aria-invalid"); motivo.removeAttribute("aria-describedby"); }
+    enviar({ tipo: "motivoRevision", texto: motivo.value });
+  });
+  detalle.append(motivo);
+  if (m.errorMotivo) {   // T-187: error del motivo junto al campo, con el color de error
+    const error = nodo("p", "error-campo", m.errorMotivo); error.id = "error-motivo-revision"; error.setAttribute("role", "alert");
+    motivo.setAttribute("aria-invalid", "true"); motivo.setAttribute("aria-describedby", error.id);
+    detalle.append(error);
+    setTimeout(() => motivo.focus(), 0);
+  }
   const acciones = nodo("div", "accionesRevision");
   [["Aprobar y publicar", "aprobar", "accion"], ["Rechazar y devolver", "rechazar", "accion accion-neutra"], ["Cerrar", "cerrar", "accion accion-neutra"]].forEach(([texto, accion, clase]) => {
     const b = nodo("button", clase, texto); b.id = "accion-revision-" + accion; b.type = "button"; b.disabled = accion !== "cerrar" && !m.seleccionado;
