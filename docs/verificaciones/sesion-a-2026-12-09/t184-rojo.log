@@ -1,0 +1,26 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-473: Reportes globales con nombres accesibles propios y sin cortes al mínimo y maximizado [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Reporte>, pero es <Hasta>. El selector de reporte se anuncia con su rótulo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP473_ReportesGlobalesNombresYAncho>b__96_0() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3244
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass6_0.<EnSta>b__0() en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 76
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 93
+   en Pruebas.PruebasInteraccionPantallas.CP473_ReportesGlobalesNombresYAncho() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3209
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\EA\m8\Una.ps1: 12 Carácter: 3
++   & "$vs\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.con ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 2,0814 Segundos

@@ -1,0 +1,27 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-471: Rechazar sin motivo marca el campo con un error que no tapa el título [21 s]
+  Mensaje de error:
+   Error de Assert.Fail. El error del motivo debe aparecer junto al campo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 847
+   en Pruebas.PruebasInteraccionPantallas.<>c.<CP471_RechazoSinMotivoMarcaElCampo>b__109_0() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3671
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass6_0.<EnSta>b__0() en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 76
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 93
+   en Pruebas.PruebasInteraccionPantallas.CP471_RechazoSinMotivoMarcaElCampo() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3652
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\EA\m8\Una.ps1: 12 Carácter: 3
++   & "$vs\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.con ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 22,5789 Segundos

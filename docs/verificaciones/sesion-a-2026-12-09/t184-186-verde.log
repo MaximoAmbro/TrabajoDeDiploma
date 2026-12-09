@@ -1,0 +1,46 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-87: Filtros y limpieza de RPT-01 [852 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-02 [319 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-03 [223 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-04 [317 ms]
+  Correctas CP-87: Filtros y limpieza de RPT-05 [279 ms]
+  Correctas CP-88: RPT-01 reproduce entradas, ingreso, ticket y ocupación [257 ms]
+  Correctas CP-88: RPT-01 filtra Concierto [290 ms]
+  Correctas CP-88: RPT-02 reproduce cinco combinaciones y porcentajes [358 ms]
+  Correctas CP-88: RPT-02 filtra las 1500 unidades de Duki [420 ms]
+  Correctas CP-88: RPT-03 reproduce niveles y corte sin actividad [275 ms]
+  Correctas CP-88: RPT-04 reproduce adopción de seguros y planes [262 ms]
+  Correctas CP-88: RPT-05 reproduce demanda y filtro Solo agotados [274 ms]
+  Correctas CP-88: RPT-01 alinea números, resalta TOTAL y muestra la lectura [269 ms]
+  Con error CP-421: El título Reportes globales cabe entero en el shell [271 ms]
+  Mensaje de error:
+   Error de Assert.IsTrue. Primer plano ajeno a EventAura. No se envio ninguna entrada.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.ExigirVentanaEventAura(Form objetivo) en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 529
+   en Pruebas.PruebasInteraccionPantallas.<ClicReal>g__ExigirPrimerPlano|25_0(<>c__DisplayClass25_0& ) en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 671
+   en Pruebas.PruebasInteraccionPantallas.ClicReal(Point punto, IntPtr dialogoArchivo) en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 675
+   en Pruebas.PruebasInteraccionPantallas.<>c.<CP421_TituloShellSinRecorte>b__95_0() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3195
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass6_0.<EnSta>b__0() en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 76
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\s1\Pruebas\InterfazGrupoA.cs:línea 93
+   en Pruebas.PruebasInteraccionPantallas.CP421_TituloShellSinRecorte() en C:\EA\s1\Pruebas\PruebasInteraccionPantallas.cs:línea 3188
+
+  Correctas CP-473: Reportes globales con nombres accesibles propios y sin cortes al mínimo y maximizado [741 ms]
+  Correctas CP-392: Reportes da espacio al gráfico y mantiene la tabla visible en el documento [898 ms]
+  Correctas CP-470: RPT-05 incluye eventos pasados y futuros y permite acotar fechas [1 s]
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\EA\m8\Una.ps1: 12 Carácter: 3
++   & "$vs\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.con ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 17
+     Correcto: 16
+     Incorrecto: 1
+ Tiempo total: 8,6770 Segundos

@@ -1,0 +1,42 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-472: RPT-05 sin inscriptos [77 ms]
+  Con error CP-472: RPT-05 con un inscripto [621 ms]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Los 1 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del período ($ 31.571), la demanda insatisfecha equivale a $ 31.571. Es el insumo para decidir una segunda función o la habilitación de sectores adicionales.' no contiene la cadena 'El único inscripto en listas de espera representa una venta potencial no capturada.'. .
+  Seguimiento de la pila:
+     en Pruebas.PruebasReportes.CP472_LecturaDemandaConcuerdaEnNumero(Int32 conCupo, Int32 agotados, String esperado) en C:\EA\s1\Pruebas\PruebasReportes.cs:línea 161
+
+  Con error CP-472: RPT-05 con el único evento con cupo [31 ms]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Los 1 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del período ($ 36.667), la demanda insatisfecha equivale a $ 36.667. 1 de los 1 eventos no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo. Es el insumo para decidir una segunda función o la habilitación de sectores adicionales.' no contiene la cadena 'El único evento con inscriptos no está agotado según RN-10: tiene inscriptos aunque todavía le queda cupo.'. .
+  Seguimiento de la pila:
+     en Pruebas.PruebasReportes.CP472_LecturaDemandaConcuerdaEnNumero(Int32 conCupo, Int32 agotados, String esperado) en C:\EA\s1\Pruebas\PruebasReportes.cs:línea 161
+
+  Con error CP-472: RPT-05 con uno de dos eventos con cupo [31 ms]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Los 2 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del período ($ 31.571), la demanda insatisfecha equivale a $ 63.142. 1 de los 2 eventos no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo. Es el insumo para decidir una segunda función o la habilitación de sectores adicionales.' no contiene la cadena '1 de los 2 eventos no está agotado según RN-10: tiene inscriptos aunque todavía le queda cupo.'. .
+  Seguimiento de la pila:
+     en Pruebas.PruebasReportes.CP472_LecturaDemandaConcuerdaEnNumero(Int32 conCupo, Int32 agotados, String esperado) en C:\EA\s1\Pruebas\PruebasReportes.cs:línea 161
+
+  Con error CP-472: RPT-05 con los dos eventos con cupo [26 ms]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Los 2 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del período ($ 36.667), la demanda insatisfecha equivale a $ 73.334. 2 de los 2 eventos no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo. Es el insumo para decidir una segunda función o la habilitación de sectores adicionales.' no contiene la cadena 'Los 2 eventos no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo.'. .
+  Seguimiento de la pila:
+     en Pruebas.PruebasReportes.CP472_LecturaDemandaConcuerdaEnNumero(Int32 conCupo, Int32 agotados, String esperado) en C:\EA\s1\Pruebas\PruebasReportes.cs:línea 161
+
+  Correctas CP-472: RPT-05 con dos de tres eventos con cupo [35 ms]
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\EA\m8\Una.ps1: 12 Carácter: 3
++   & "$vs\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.con ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 6
+     Correcto: 2
+     Incorrecto: 4
+ Tiempo total: 1,5554 Segundos

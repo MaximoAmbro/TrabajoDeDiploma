@@ -1,0 +1,16 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-37: RPT-05 refleja agotado, espera y devolución [692 ms]
+  Correctas CP-472: RPT-05 sin inscriptos [18 ms]
+  Correctas CP-472: RPT-05 con un inscripto [17 ms]
+  Correctas CP-472: RPT-05 con el único evento con cupo [15 ms]
+  Correctas CP-472: RPT-05 con uno de dos eventos con cupo [31 ms]
+  Correctas CP-472: RPT-05 con los dos eventos con cupo [26 ms]
+  Correctas CP-472: RPT-05 con dos de tres eventos con cupo [35 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 7
+     Correcto: 7
+ Tiempo total: 1,5869 Segundos

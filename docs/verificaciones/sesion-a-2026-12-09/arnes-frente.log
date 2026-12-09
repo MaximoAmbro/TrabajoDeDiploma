@@ -1,0 +1,11 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-421: El título Reportes globales cabe entero en el shell [1 s]
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [16 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 2
+     Correcto: 2
+ Tiempo total: 18,5500 Segundos
