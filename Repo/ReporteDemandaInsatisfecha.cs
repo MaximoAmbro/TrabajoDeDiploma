@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Linq;
 using Datos;
@@ -71,7 +71,10 @@ namespace Negocio
             {
                 return "Ningún evento del período tiene inscriptos en lista de espera.";
             }
-            string texto = $"Los {Entero(inscriptos)} inscriptos en listas de espera representan una venta potencial no capturada.";
+            // T-185: concordancia en número con 1 y con N.
+            string texto = inscriptos == 1m
+                ? "El único inscripto en listas de espera representa una venta potencial no capturada."
+                : $"Los {Entero(inscriptos)} inscriptos en listas de espera representan una venta potencial no capturada.";
             if (ticketPromedio.HasValue)
             {
                 // Con el ticket redondeado que se muestra, así la cuenta se puede rehacer a mano.
@@ -82,8 +85,12 @@ namespace Negocio
             int conCupo = filas.Count(f => Convert.ToString(f[1]) == EstadoConCupo);
             if (conCupo > 0)
             {
-                texto += $" {conCupo} de los {filas.Count} eventos no están agotados según RN-10: tienen inscriptos " +
-                         "aunque todavía les queda cupo.";
+                string cuales = filas.Count == 1 ? "El único evento con inscriptos"
+                    : conCupo == filas.Count ? $"Los {conCupo} eventos"
+                    : $"{conCupo} de los {filas.Count} eventos";
+                texto += conCupo == 1
+                    ? $" {cuales} no está agotado según RN-10: tiene inscriptos aunque todavía le queda cupo."
+                    : $" {cuales} no están agotados según RN-10: tienen inscriptos aunque todavía les queda cupo.";
             }
             return texto + " Es el insumo para decidir una segunda función o la habilitación de sectores adicionales.";
         }
