@@ -3717,7 +3717,25 @@ namespace Pruebas
                     for (int i = 0; i < 40; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
                     Assert.AreEqual(antes, GestorSesion.Instance.UltimaActividadEl,
                         "Un cambio de la página bajo el puntero quieto no es actividad del usuario: no puede renovar la sesión.");
-                    Assert.IsTrue(SetCursorPos(centro.X + 40, centro.Y + 20));
+                    // Como cuando vence la reserva y la vista vuelve sola: otra vista web aparece debajo del puntero quieto.
+                    using (var otra = new Visual.frmHistorialCliente { IDUsuario = cliente.Id, StartPosition = FormStartPosition.Manual })
+                    {
+                        otra.Location = historial.Location;
+                        otra.Size = historial.Size;
+                        InterfazGrupoA.Mostrar(otra);
+                        var otroPanel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(otra, "historialWeb");
+                        Esperar(() => otroPanel.Preparado && otroPanel.Visible, "La vista nueva debe cargar.");
+                        for (int i = 0; i < 40; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                        Assert.AreEqual(antes, GestorSesion.Instance.UltimaActividadEl,
+                            "Una vista que aparece sola debajo del puntero quieto no es actividad del usuario: no puede renovar la sesión.");
+                        Point otroCentro = otroPanel.PointToScreen(new Point(otroPanel.Width / 2, otroPanel.Height / 2));
+                        Assert.AreEqual(centro, otroCentro, "La vista nueva tiene que quedar debajo del puntero.");
+                        Assert.IsTrue(SetCursorPos(centro.X + 40, centro.Y + 20));
+                        Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
+                            "Mover el puntero de verdad sobre la vista nueva sí es actividad.");
+                    }
+                    GestorSesion.Instance.RegistrarActividad(antes);
+                    Assert.IsTrue(SetCursorPos(centro.X - 30, centro.Y - 10));
                     Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
                         "Mover el puntero de verdad sí es actividad.");
                 }
