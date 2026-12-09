@@ -4,8 +4,8 @@ Lo hace JC, con la escala real. Los agentes no cambian la escala de Windows. Son
 cierres de sesión. Hasta que se haga, los 144 DPI figuran como **no verificado** (T-02 y renglón 12 del congelamiento).
 
 **Revisado el 08/12/2026 contra `muestra-5`.** A 100 %, en un clon del tag: `CapturarReforma.ps1` termina en 0; la
-línea con `-Respaldo` falla (T-188, Codex) y `VerificarEscala.ps1` quedó viejo (T-189): **esas dos no se corren**
-hasta que se arreglen. Las capturas 51 y 52 (paso 4) y el paso a mano cubren lo que medían.
+línea con `-Respaldo` falla (T-188): **esa no se corre** hasta que se arregle. `VerificarEscala.ps1` se rehízo el 09/12
+(T-189) y a 100 % termina en 0. Las capturas 51 y 52 (paso 4) y el paso a mano cubren lo que medían.
 
 **Revisado el 02/12/2026** contra los scripts de `abb785d`. Este procedimiento corrige un error de la versión anterior:
 `tools\Pantallas\Tomar.ps1` abre el ejecutable de `%TEMP%\eaclon`, que es un clon del 27/11. Sin el paso 0.4, las dos capturas
@@ -65,12 +65,16 @@ Desde `C:\EA\p150`. Con `$env:EA_CLON` puesto, y **sin tocar el teclado ni el mo
 ```powershell
 cd C:\EA\p150; $env:EA_CLON = 'C:\EA\p150'
 powershell -ExecutionPolicy Bypass -File Pruebas\CapturarReforma.ps1 -Escala 150;            "1: $LASTEXITCODE"
+powershell -ExecutionPolicy Bypass -File tools\CapturasInstructivo\VerificarEscala.ps1 -Nombre 150; "3: $LASTEXITCODE"
 ```
 
-- Tiene que terminar en **0**. Anotá el código. El script se niega a seguir si Windows no informa 144 DPI.
-- **No corras** `CapturarReforma.ps1 -Escala 150 -Respaldo` (T-188) ni `tools\CapturasInstructivo\VerificarEscala.ps1`
-  (T-189): hoy fallan también a 100 %, por causas que no son de escala.
-- Las imágenes quedan en `C:\EA\p150\TestResults\Capturas-Reforma\150`.
+- Las dos tienen que terminar en **0**. Anotá los códigos. `CapturarReforma.ps1` se niega a seguir si Windows no informa
+  144 DPI. `VerificarEscala.ps1` abre la aplicación como Paula y arma el paquete máximo sola: **no toques nada** mientras
+  corre (un minuto).
+- **No corras** `CapturarReforma.ps1 -Escala 150 -Respaldo` (T-188): hoy falla también a 100 %, por causas que no son de
+  escala.
+- Las imágenes quedan en `C:\EA\p150\TestResults\Capturas-Reforma\150` y en `C:\EA\p150\docs\capturas\escalado`
+  (`escala-150.txt` dice qué se comprobó).
 - **Mirá cada imagen.** El código de salida no ve si algo está cortado. Revisá que no falte nada abajo ni a la derecha, que
   los botones de abajo estén a la vista y que no haya textos encimados ni barras de desplazamiento de más. Anotá el nombre
   de la imagen que esté mal.
@@ -121,7 +125,7 @@ Agregalo al final de `docs/DECISIONES-PARA-JC-2026-11-30.md`, o pasáselo a Clau
 ```text
 150 %: commit ______  fecha ______
 DPI informado en 1.3: ____   en 5.2: ____
-Código de salida del paso 2:  1 = __
+Códigos de salida del paso 2:  1 = __   3 = __
 Imágenes con problemas (nombre y qué se ve):
 A mano (paso 3): bien / mal, y qué:
 Capturas 51 y 52 copiadas: sí / no

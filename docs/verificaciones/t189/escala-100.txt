@@ -1,0 +1,10 @@
+﻿Escala 100: DPI del sistema 96, de la ventana 96; área útil 1920 x 1032
+OK     servicios y seguro prendidos: HOSPEDAJE=On, MERCHANDISING=On, TRASLADO=On, VIP=On, Seguro=On
+Paquete: $ 45.000,00 $ 18.000,00 $ 12.000,00 $ 80.000,00 $ 30.000,00 Total $ 458.125,00 $ 458.125
+-- como-abre: ventana 1216 x 799 en 352,116
+OK     ventana dentro del área útil
+OK     «Continuar al pago» a la vista en 1178,594 (286 x 41)
+OK     «Volver a eventos» a la vista en 1178,646 (97 x 40)
+OK     «Total $ 458.125,00» a la vista en 1178,517 (286 x 48)
+captura: escala-100-como-abre.png
+-- maximizada: la ventana no se puede maximizar (T-133); se comprueba solo como abre
