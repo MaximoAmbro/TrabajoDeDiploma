@@ -42,6 +42,10 @@ namespace Visual
         public frmReportes()
         {
             InitializeComponent();
+            // T-184: cada selector se anuncia con su rótulo; sin esto, UI Automation toma el rótulo vecino («Hasta»).
+            cmbReporte.AccessibleName = "Reporte";
+            dtpDesde.AccessibleName = "Desde";
+            dtpHasta.AccessibleName = "Hasta";
             Controls.Add(vistaWeb);
             Controls.Add(avisoWeb);
             vistaWeb.VistaLista += ActualizarVistaWeb;
@@ -140,6 +144,7 @@ namespace Visual
             AjustarRepartoVertical();   // T-186: el ancho del filtro depende de si se ve la casilla
             lblFiltro.Visible = porCategoria || porEvento || porCorte;
             lblFiltro.Text = porCategoria ? "Categoría" : porEvento ? "Evento" : "Corte";
+            cmbFiltro.AccessibleName = dtpCorte.AccessibleName = lblFiltro.Text;   // T-184
 
             cmbFiltro.Items.Clear();
             if (porCategoria)
