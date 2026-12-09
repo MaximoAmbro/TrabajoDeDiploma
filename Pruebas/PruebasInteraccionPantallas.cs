@@ -3223,7 +3223,7 @@ namespace Pruebas
                     var filtro = InterfazGrupoA.ControlDe<ComboBox>(reportes, "cmbFiltro");
                     var etiquetaFiltro = InterfazGrupoA.ControlDe<Label>(reportes, "lblFiltro");
                     var casilla = InterfazGrupoA.ControlDe<CheckBox>(reportes, "chkSoloAgotados");
-                    foreach (var estado in new[] { "minimo", "maximizado" })
+                    foreach (var estado in new[] { "maximizado", "minimo" })   // achicar desde maximizado es lo que dejaba Reportes más ancho que el panel
                     {
                         if (estado == "minimo") { menu.WindowState = FormWindowState.Normal; menu.Size = menu.MinimumSize; }
                         else menu.WindowState = FormWindowState.Maximized;
