@@ -3202,6 +3202,53 @@ namespace Pruebas
             });
         }
 
+        // CP-473 — T-184, T-186, RNF-02, RNF-03: Reportes globales nombra cada selector y entra entero al mínimo y maximizado.
+        [TestMethod("CP-473: Reportes globales con nombres accesibles propios y sin cortes al mínimo y maximizado")]
+        public void CP473_ReportesGlobalesNombresYAncho()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var menu = new Visual.frmMenuAdministrador())
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    Esperar(() => { ActivarVentana(menu); return GetForegroundWindow() == menu.Handle; }, "El panel debe estar en primer plano.");
+                    var item = InterfazGrupoA.ControlDe<Button>(menu, "btnReportesGlobales");
+                    ClicReal(item.PointToScreen(new Point(item.Width / 2, item.Height / 2)));
+                    Esperar(() => menu.Controls.OfType<Visual.frmReportes>().Any(f => f.Visible), "Debe abrir Reportes globales.");
+                    var reportes = menu.Controls.OfType<Visual.frmReportes>().Single();
+                    var combo = InterfazGrupoA.ControlDe<ComboBox>(reportes, "cmbReporte");
+                    combo.SelectedIndex = Enumerable.Range(0, combo.Items.Count).First(i => combo.GetItemText(combo.Items[i]).StartsWith("RPT-05"));
+                    Application.DoEvents();
+                    var filtro = InterfazGrupoA.ControlDe<ComboBox>(reportes, "cmbFiltro");
+                    var etiquetaFiltro = InterfazGrupoA.ControlDe<Label>(reportes, "lblFiltro");
+                    var casilla = InterfazGrupoA.ControlDe<CheckBox>(reportes, "chkSoloAgotados");
+                    Assert.AreEqual("Reporte", combo.AccessibilityObject.Name, "El selector de reporte se anuncia con su rótulo.");
+                    Assert.AreEqual("Desde", InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpDesde").AccessibilityObject.Name);
+                    Assert.AreEqual("Hasta", InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpHasta").AccessibilityObject.Name);
+                    Assert.AreEqual(etiquetaFiltro.Text, filtro.AccessibilityObject.Name, "El filtro se anuncia con su rótulo visible.");
+                    foreach (var estado in new[] { "minimo", "maximizado" })
+                    {
+                        if (estado == "minimo") { menu.WindowState = FormWindowState.Normal; menu.Size = menu.MinimumSize; }
+                        else menu.WindowState = FormWindowState.Maximized;
+                        Application.DoEvents();
+                        Assert.IsTrue(reportes.Right <= menu.ClientSize.Width && reportes.Bottom <= menu.ClientSize.Height,
+                            $"{estado}: Reportes ({reportes.Bounds}) debe entrar en el panel ({menu.ClientSize}).");
+                        foreach (string nombre in new[] { "cmbReporte", "dtpDesde", "dtpHasta", "cmbFiltro", "chkSoloAgotados", "btnGenerar" })
+                        {
+                            var c = InterfazGrupoA.ControlDe<Control>(reportes, nombre);
+                            Assert.IsTrue(c.Visible && c.Left >= 0 && c.Right <= reportes.ClientSize.Width,
+                                $"{estado}: {nombre} ({c.Bounds}) debe verse entero en Reportes ({reportes.ClientSize}).");
+                        }
+                        int caja = SystemInformation.MenuCheckSize.Width + 8;
+                        Assert.IsTrue(TextRenderer.MeasureText(casilla.Text, casilla.Font).Width + caja <= casilla.Width,
+                            $"{estado}: «{casilla.Text}» no entra en {casilla.Width} px.");
+                        CapturarSiSeSolicito(menu, "t186-" + estado);
+                    }
+                }
+            });
+        }
+
         // CP-424: el actor y el administrador creado quedan identificados en la auditoría.
         [TestMethod("CP-424: Crear administrador desde la pantalla deja una auditoría")]
         public void CP424_AuditoriaDeAltaPrivilegiada()
