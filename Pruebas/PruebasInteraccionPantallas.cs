@@ -3236,9 +3236,9 @@ namespace Pruebas
                             Assert.IsTrue(c.Visible && c.Left >= 0 && c.Right <= reportes.ClientSize.Width,
                                 $"{estado}: {nombre} ({c.Bounds}) debe verse entero en Reportes ({reportes.ClientSize}).");
                         }
-                        int caja = SystemInformation.MenuCheckSize.Width + 8;
-                        Assert.IsTrue(TextRenderer.MeasureText(casilla.Text, casilla.Font).Width + caja <= casilla.Width,
-                            $"{estado}: «{casilla.Text}» no entra en {casilla.Width} px.");
+                        int necesario = casilla.GetPreferredSize(Size.Empty).Width;   // cuadro, separación y texto, medidos por la propia casilla
+                        Assert.IsTrue(necesario <= casilla.Width,
+                            $"{estado}: «{casilla.Text}» necesita {necesario} px y tiene {casilla.Width}.");
                         CapturarSiSeSolicito(menu, "t186-" + estado);
                     }
                     Assert.AreEqual("Reporte", combo.AccessibilityObject.Name, "El selector de reporte se anuncia con su rótulo.");
