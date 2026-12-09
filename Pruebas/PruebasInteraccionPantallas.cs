@@ -4408,6 +4408,13 @@ namespace Pruebas
             formulario.BringToFront();
             SetForegroundWindow(formulario.Handle);
             Application.DoEvents();
+            if (GetForegroundWindow() != formulario.Handle)
+            {
+                var estado = formulario.WindowState;
+                formulario.WindowState = FormWindowState.Minimized; Application.DoEvents();
+                formulario.WindowState = estado == FormWindowState.Minimized ? FormWindowState.Normal : estado;
+                SetForegroundWindow(formulario.Handle); Application.DoEvents();
+            }
         }
 
         private static void PrepararContextoSeleccionado(Form formulario)
