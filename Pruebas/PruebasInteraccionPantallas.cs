@@ -3645,6 +3645,50 @@ namespace Pruebas
             return typeof(Visual.Web.PanelWeb).GetField("motor", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(panel);
         }
 
+        // CP-471 — T-187, RN-54: rechazar sin motivo muestra el error como error, junto al campo, sin tapar nada.
+        [TestMethod("CP-471: Rechazar sin motivo marca el campo con un error que no tapa el título")]
+        public void CP471_RechazoSinMotivoMarcaElCampo()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                Fake.CambiarEstadoDeEvento(evento.Id, GestorEventos.EstadoEnRevision);
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmRevisarEventos())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "revisionEventosWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La revisión debe cargar la vista web.");
+                    ActivarVentana(form);
+                    Esperar(() => GetForegroundWindow() == form.Handle, "La revisión debe estar en primer plano.");
+                    Esperar(() => Ejecutar(panel, "!!document.querySelector('.grilla .tarjeta')") == "true", "Debe listar el evento en revisión.");
+                    ClicWebReal(panel, ".grilla .tarjeta");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#accion-revision-rechazar').disabled") == "true",
+                        "Al elegir el evento, Rechazar debe habilitarse.");
+                    ClicWebReal(panel, "#accion-revision-rechazar");
+                    Esperar(() => Ejecutar(panel, "(document.querySelector('#error-motivo-revision')||{}).textContent||''") ==
+                        "\"Escribí el motivo del rechazo.\"", "El error del motivo debe aparecer junto al campo.");
+                    Application.DoEvents();
+                    Assert.IsFalse(form.Controls.Cast<Control>().Any(c => c.Name == "avisoSistema" && c.Visible),
+                        "El error no debe salir como aviso flotante, que tapa el título del evento.");
+                    Assert.AreEqual("true", Ejecutar(panel,
+                        "(()=>{const e=document.querySelector('#error-motivo-revision'),m=document.querySelector('#motivo-revision')," +
+                        "t=document.querySelector('.detalleRevision h3'),b=document.querySelector('.accionesRevision');" +
+                        "const r=x=>x.getBoundingClientRect(),se=(a,c)=>a.left<c.right&&c.left<a.right&&a.top<c.bottom&&c.top<a.bottom;" +
+                        "const re=r(e);return m.getAttribute('aria-invalid')==='true'&&document.activeElement===m&&" +
+                        "getComputedStyle(e).color===getComputedStyle(document.documentElement).getPropertyValue('--error-texto').trim().replace(/^#(..)(..)(..)$/,(_,a,b2,c)=>'rgb('+[a,b2,c].map(h=>parseInt(h,16)).join(', ')+')')&&" +
+                        "re.top>=r(m).bottom-1&&!se(re,r(t))&&!se(re,r(b))&&re.bottom<=innerHeight})()"),
+                        "El error debe verse con el color de error, debajo del campo, con el foco en el motivo y sin tapar título ni acciones.");
+                    CapturarSiSeSolicito(form, "t187-error-motivo");
+                    Assert.AreEqual(GestorEventos.EstadoEnRevision, Fake.Escalar<string>("SELECT Estado FROM Eventos WHERE ID=@Id", "@Id", evento.Id),
+                        "Sin motivo, el evento sigue en revisión.");
+                }
+            });
+        }
+
         // CP-391 — T-58: revisión web ocupa el área del diálogo y contiene todas sus acciones.
         [TestMethod("CP-391: Revisión de eventos muestra título, motivo y acciones dentro de la vista web")]
         public void CP391_RevisionCompletaEnWeb()
