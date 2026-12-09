@@ -520,6 +520,12 @@ namespace Pruebas
 
         internal static void ExigirVentanaEventAura(Form objetivo = null)
         {
+            // Si otra aplicación retiene el primer plano, se pide para la ventana de EventAura; la exigencia no cambia.
+            var candidata = objetivo ?? Application.OpenForms.Cast<Form>().LastOrDefault(f =>
+                (f is Visual.FormularioEventAura || f is Visual.DialogoEventAura) && f.TopLevel && f.Visible && f.IsHandleCreated);
+            if (candidata != null && candidata.IsHandleCreated && GetForegroundWindow() != candidata.Handle &&
+                !Application.OpenForms.Cast<Form>().Any(f => f.IsHandleCreated && f.Handle == GetForegroundWindow()))
+                InterfazGrupoA.TraerAlFrente(candidata);
             IntPtr activa = GetForegroundWindow();
             bool propia = objetivo != null
                 ? objetivo.IsHandleCreated && objetivo.Handle == activa
