@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
@@ -18,6 +18,25 @@ namespace Pruebas
         {
             formulario.Show();
             Application.DoEvents();
+            TraerAlFrente(formulario);
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr h);
+
+        // Si otra aplicación retiene el primer plano (por ejemplo, la que lanzó la batería), Windows no se lo da a la
+        // ventana recién mostrada. Minimizar y restaurar sí lo consigue. Las pruebas que exigen el primer plano lo siguen
+        // exigiendo: esto solo cambia cómo se pide.
+        internal static void TraerAlFrente(Form formulario)
+        {
+            if (!formulario.TopLevel || !formulario.Visible || GetForegroundWindow() == formulario.Handle) return;
+            SetForegroundWindow(formulario.Handle);
+            Application.DoEvents();
+            if (GetForegroundWindow() == formulario.Handle) return;
+            var estado = formulario.WindowState;
+            formulario.WindowState = FormWindowState.Minimized; Application.DoEvents();
+            formulario.WindowState = estado == FormWindowState.Minimized ? FormWindowState.Normal : estado;
+            SetForegroundWindow(formulario.Handle); Application.DoEvents();
         }
 
         public static void MostrarRespaldo(Form formulario, string nombreVista)
