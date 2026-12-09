@@ -3662,8 +3662,7 @@ namespace Pruebas
                     InterfazGrupoA.Mostrar(form);
                     var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "revisionEventosWeb");
                     Esperar(() => panel.Preparado && panel.Visible, "La revisión debe cargar la vista web.");
-                    ActivarVentana(form);
-                    Esperar(() => GetForegroundWindow() == form.Handle, "La revisión debe estar en primer plano.");
+                    Esperar(() => { ActivarVentana(form); return GetForegroundWindow() == form.Handle; }, "La revisión debe estar en primer plano.");
                     Esperar(() => Ejecutar(panel, "!!document.querySelector('.grilla .tarjeta')") == "true", "Debe listar el evento en revisión.");
                     ClicWebReal(panel, ".grilla .tarjeta");
                     Esperar(() => Ejecutar(panel, "!document.querySelector('#accion-revision-rechazar').disabled") == "true",
