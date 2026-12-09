@@ -14,9 +14,18 @@
 | Bloque | Qué | Estado |
 |---|---|---|
 | 0 | Higiene, `CLAUDE.md`, este archivo | hecho |
-| 1 | T-190 (CP-428 en rojo sin el arreglo de T-89) y T-189 (`VerificarEscala.ps1` a 100 %) | pendiente |
-| 2 | T-187, T-185, T-184 y T-186, T-182, T-166, T-170 a T-173, T-188 | pendiente |
+| 1 | T-190 (CP-428 en rojo sin el arreglo de T-89) y T-189 (`VerificarEscala.ps1` a 100 %) | **hecho** (`f79e6e8`, `95fc31a`, `ec2ead1`) |
+| 2 | T-187, T-185, T-184 y T-186, T-182, T-166, T-170 a T-173, T-188 | **en curso:** hechos T-187 (CP-471), T-185 (CP-472), T-186 y T-184 (CP-473). Sigue T-182 |
 | 3 | Matriz, TICKETS, CONGELAMIENTO, PLAN-DOCUMENTO, dos baterías, push de `JC` (sin tag) | pendiente |
+
+### Notas de la sesión
+
+- **Primer plano:** con la sesión corriendo en la app de escritorio de Claude, Windows no le daba el frente a las
+  ventanas de las pruebas («Primer plano ajeno a EventAura»). Se arregló el arnés (`58c00a8`, `12af922`): `Mostrar` y
+  `ActivarVentana` minimizan y restauran si no reciben el frente. Las pruebas siguen exigiéndolo antes de enviar entrada.
+- Evidencia de rojo y verde de cada ticket: `docs/verificaciones/sesion-a-2026-12-09/`.
+- Para correr una o varias pruebas en un clon se usó `C:\EA\m8\Una.ps1 -Clon C:\EA\s1 -Tests <Metodo1,Metodo2> -Log <archivo> -Compilar`
+  (fuera del repositorio): compila, apunta la configuración del clon a `.\SQLEXPRESS` y corre vstest.
 
 ### Comandos para retomar
 
