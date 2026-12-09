@@ -3692,6 +3692,38 @@ namespace Pruebas
             return typeof(Visual.Web.PanelWeb).GetField("motor", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(panel);
         }
 
+        // CP-474 — T-182, RN-46: un cambio de la página bajo el puntero quieto no cuenta como actividad; mover el puntero sí.
+        [TestMethod("CP-474: La sesión inactiva no se renueva cuando la vista cambia sola bajo el puntero")]
+        public void CP474_CambioDeVistaNoRenuevaLaSesion()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe estar en primer plano.");
+                    Point centro = panel.PointToScreen(new Point(panel.Width / 2, panel.Height / 2));
+                    Assert.IsTrue(SetCursorPos(centro.X, centro.Y));
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    DateTime antes = DateTime.Now.AddMinutes(-10);
+                    GestorSesion.Instance.RegistrarActividad(antes);
+                    Ejecutar(panel, "document.body.insertAdjacentHTML('afterbegin','<div id=\"tapa-t182\" style=\"position:fixed;inset:0;background:#fff;z-index:9\"></div>');" +
+                        "setTimeout(()=>document.getElementById('tapa-t182').style.background='#eee',300);true");
+                    for (int i = 0; i < 40; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.AreEqual(antes, GestorSesion.Instance.UltimaActividadEl,
+                        "Un cambio de la página bajo el puntero quieto no es actividad del usuario: no puede renovar la sesión.");
+                    Assert.IsTrue(SetCursorPos(centro.X + 40, centro.Y + 20));
+                    Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
+                        "Mover el puntero de verdad sí es actividad.");
+                }
+            });
+        }
+
         // CP-471 — T-187, RN-54: rechazar sin motivo muestra el error como error, junto al campo, sin tapar nada.
         [TestMethod("CP-471: Rechazar sin motivo marca el campo con un error que no tapa el título")]
         public void CP471_RechazoSinMotivoMarcaElCampo()
