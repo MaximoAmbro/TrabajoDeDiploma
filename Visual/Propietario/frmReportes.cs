@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -137,6 +137,7 @@ namespace Visual
             cmbFiltro.Visible = porCategoria || porEvento;
             dtpCorte.Visible = porCorte;
             chkSoloAgotados.Visible = codigo == ReporteDemandaInsatisfecha.CodigoReporte;
+            AjustarRepartoVertical();   // T-186: el ancho del filtro depende de si se ve la casilla
             lblFiltro.Visible = porCategoria || porEvento || porCorte;
             lblFiltro.Text = porCategoria ? "Categoría" : porEvento ? "Evento" : "Corte";
 
@@ -275,9 +276,14 @@ namespace Visual
             dtpDesde.SetBounds(cmbReporte.Right + separacion, y, periodo, dtpDesde.Height);
             dtpHasta.SetBounds(dtpDesde.Right + separacion, y, periodo, dtpHasta.Height);
             int fila = cmbReporte.Bottom + lblFiltro.Height + 2 * separacion;
-            cmbFiltro.SetBounds(margen, fila, selector, cmbFiltro.Height);
-            dtpCorte.Bounds = cmbFiltro.Bounds;
             btnGenerar.Location = new Point(ClientSize.Width - margen - btnGenerar.Width, fila);
+            // T-186: con la casilla de RN-10 a la vista, su texto entra entero; el filtro cede el ancho que haga falta.
+            int casilla = chkSoloAgotados.Visible ? chkSoloAgotados.GetPreferredSize(Size.Empty).Width + separacion : 0;
+            int anchoFiltro = chkSoloAgotados.Visible
+                ? Math.Max(1, Math.Min(selector, btnGenerar.Left - margen - 2 * separacion - casilla))
+                : selector;
+            cmbFiltro.SetBounds(margen, fila, anchoFiltro, cmbFiltro.Height);
+            dtpCorte.SetBounds(margen, fila, selector, cmbFiltro.Height);
             chkSoloAgotados.SetBounds(cmbFiltro.Right + separacion, fila, Math.Max(1, btnGenerar.Left - cmbFiltro.Right - 2 * separacion), btnGenerar.Height);
             ColocarRotulo(lblReporte, cmbReporte);
             ColocarRotulo(lblDesde, dtpDesde);
