@@ -124,6 +124,26 @@ namespace Pruebas
                 "El código anterior sigue valiendo después de un envío fallido.");
         }
 
+        // CP-488 — T-200, RF-15, RN-44: con correo real, pedir la recuperación para un correo sin cuenta manda a esa dirección
+        // un aviso real (sin código); la pantalla responde igual que con una cuenta y SQL no guarda código.
+        [TestMethod("CP-488: Recuperar un correo sin cuenta envía un aviso real sin código")]
+        public void CP488_RecuperacionSinCuentaAvisaPorCorreo()
+        {
+            string correo = "sincuenta" + Guid.NewGuid().ToString("N").Substring(0, 8) + "@pruebas.eventaura.com";
+            int codigosAntes = Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo");
+            using (var servidor = new ServidorSmtpFalso())
+            {
+                ConfigurarSmtp(servidor.Puerto);
+                GestorCodigosCorreo.Instance.SolicitarRecuperacion(correo);
+                string dialogo = servidor.Esperar();
+                StringAssert.Contains(dialogo, "RCPT TO:<" + correo + ">", "El aviso llega a la dirección escrita.");
+                string datos = servidor.Datos.Replace("=\r\n", string.Empty);
+                StringAssert.Contains(datos, "ninguna cuenta", "El correo explica que no hay cuenta con esa dirección.");
+                Assert.IsFalse(Regex.IsMatch(datos, @"digo: [0-9]{6}"), "El aviso no trae código.");
+            }
+            Assert.AreEqual(codigosAntes, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo"), "No se guarda código para un correo sin cuenta.");
+        }
+
         // Servidor SMTP mínimo para una sola conexión: anuncia AUTH, acepta todo y guarda el diálogo y el mensaje.
         internal sealed class ServidorSmtpFalso : IDisposable
         {

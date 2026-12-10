@@ -95,6 +95,10 @@ namespace Visual
             }
             string vence = venceEl.ToLocalTime().ToString("dd/MM/yyyy 'a las' HH:mm", Argentina);
             string aviso = "Si no fuiste vos, ignorá este correo: nadie puede usar el código sin tu contraseña.";
+            if (proposito == GestorCodigosCorreo.PropositoRecuperacionSinCuenta)
+                return Aviso(remitente, correo, "Pediste restablecer la contraseña de EventAura", "No encontramos una cuenta",
+                    "Recibimos un pedido para restablecer la contraseña de este correo, pero no hay ninguna cuenta de EventAura " +
+                    "registrada con él. Si querés usar EventAura, creá una cuenta desde «Crear cuenta». Si no fuiste vos, ignorá este correo.");
 
             var mensaje = new MailMessage
             {
@@ -110,6 +114,29 @@ namespace Visual
             };
             mensaje.To.Add(new MailAddress(correo));
             var html = AlternateView.CreateAlternateViewFromString(Html(titulo, motivo, codigo, vence, aviso), Encoding.UTF8, MediaTypeNames.Text.Html);
+            html.TransferEncoding = TransferEncoding.QuotedPrintable;
+            mensaje.AlternateViews.Add(html);
+            return mensaje;
+        }
+
+        private static MailMessage Aviso(string remitente, string correo, string asunto, string titulo, string texto)
+        {
+            var mensaje = new MailMessage
+            {
+                From = new MailAddress(remitente, "EventAura", Encoding.UTF8),
+                Subject = asunto, SubjectEncoding = Encoding.UTF8, BodyEncoding = Encoding.UTF8, HeadersEncoding = Encoding.UTF8,
+                Body = titulo + "\r\n\r\n" + texto + "\r\n\r\nEventAura · Entradas y paquetes para espectáculos de Rosario",
+                BodyTransferEncoding = TransferEncoding.QuotedPrintable
+            };
+            mensaje.To.Add(new MailAddress(correo));
+            string c(string t) => WebUtility.HtmlEncode(t);
+            var html = AlternateView.CreateAlternateViewFromString("<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\">" +
+                "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body style=\"margin:0;padding:24px 12px;" +
+                "background:#f4f2f8;font-family:Segoe UI,Arial,sans-serif;color:#1f1b2d\"><div style=\"max-width:520px;margin:0 auto;background:#fff;" +
+                "border-radius:12px\"><div style=\"padding:20px 28px;background:#4b2a8c;border-radius:12px 12px 0 0;color:#fff;font-size:20px;" +
+                "font-weight:700\">EventAura</div><div style=\"padding:28px\"><h1 style=\"margin:0 0 12px;font-size:22px\">" + c(titulo) +
+                "</h1><p style=\"margin:0;font-size:16px;line-height:1.5\">" + c(texto) + "</p></div></div></body></html>",
+                Encoding.UTF8, MediaTypeNames.Text.Html);
             html.TransferEncoding = TransferEncoding.QuotedPrintable;
             mensaje.AlternateViews.Add(html);
             return mensaje;

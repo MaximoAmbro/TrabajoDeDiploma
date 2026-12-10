@@ -1,0 +1,14 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-488: Recuperar un correo sin cuenta env├¡a un aviso real sin c├│digo [21 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. El servidor SMTP falso no recibi├│ el mensaje.
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.ServidorSmtpFalso.Esperar() en <repo>\Pruebas\PruebasCorreoSmtp.cs:l├¡nea 167
+   en Pruebas.PruebasCorreoSmtp.CP488_RecuperacionSinCuentaAvisaPorCorreo() en <repo>\Pruebas\PruebasCorreoSmtp.cs:l├¡nea 138
+
+
+Pruebas totales: 1
+     Incorrecto: 1

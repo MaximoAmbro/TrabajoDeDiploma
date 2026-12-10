@@ -3904,6 +3904,59 @@ namespace Pruebas
             });
         }
 
+        // CP-484 — T-200, RF-15, RN-44: con correo real, la recuperación de punta a punta por la pantalla: el código sale por
+        // SMTP a la dirección de la cuenta, se escribe con el teclado y cambia la contraseña en SQL.
+        [TestMethod("CP-484: La recuperación envía el código por SMTP y con él cambia la contraseña")]
+        public void CP484_RecuperacionPorSmtpDePuntaAPunta()
+        {
+            var emisorAnterior = SeleccionEnviadorCodigos.Actual;
+            try
+            {
+                InterfazGrupoA.EnSta(() =>
+                {
+                    Fake.Limpiar();
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    string hashAntes = Fake.Escalar<string>("SELECT Contraseña FROM Usuario WHERE ID=@Id", "@Id", cliente.Id);
+                    using (var servidor = new PruebasCorreoSmtp.ServidorSmtpFalso())
+                    using (var recuperacion = new Visual.frmCambiarContraseña(true))
+                    {
+                        PruebasCorreoSmtp.ConfigurarSmtp(servidor.Puerto);
+                        InterfazGrupoA.Mostrar(recuperacion);
+                        var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(recuperacion, "recuperacionWeb");
+                        Esperar(() => panel.Preparado && panel.Visible, "La recuperación debe mostrar su vista web.");
+                        Esperar(() => { ActivarVentana(recuperacion); return GetForegroundWindow() == recuperacion.Handle; }, "La recuperación debe estar al frente.");
+                        ClicWebReal(panel, "#mail");
+                        foreach (char letra in cliente.Mail.ToUpperInvariant()) EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#enviar");
+                        Esperar(() => Ejecutar(panel, "!document.querySelector('[data-paso=codigo]').classList.contains('oculto')") == "true",
+                            "Después de pedir el código, la pantalla pasa al paso del código.");
+                        string dialogo = servidor.Esperar();
+                        StringAssert.Contains(dialogo, "RCPT TO:<" + cliente.Mail + ">", "El código va a la dirección de la cuenta.");
+                        var codigo = System.Text.RegularExpressions.Regex.Match(servidor.Datos.Replace("=\r\n", ""), @"C=C3=B3digo: ([0-9]{6})=0D=0A");
+                        Assert.IsTrue(codigo.Success, "El correo de recuperación trae el código.");
+                        Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID=@Id AND Proposito='Recuperacion'", "@Id", cliente.Id));
+                        ClicWebReal(panel, "#codigo");
+                        foreach (char letra in codigo.Groups[1].Value) EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#contrasena");
+                        foreach (char letra in "Nueva2026Segura") EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#confirmar");
+                        foreach (char letra in "Nueva2026Segura") EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#restablecer");
+                        Esperar(() => Fake.Escalar<string>("SELECT Contraseña FROM Usuario WHERE ID=@Id", "@Id", cliente.Id) != hashAntes,
+                            "Con el código recibido por correo, la contraseña cambia en SQL.");
+                        GestorSesion.Instance.Cerrar();
+                        Assert.IsNotNull(GestorUsuarios.Instance.Autenticar(cliente.Mail, "Nueva2026Segura"));
+                    }
+                });
+            }
+            finally
+            {
+                foreach (string variable in new[] { "EVENTAURA_SMTP_HOST", "EVENTAURA_SMTP_PORT", "EVENTAURA_SMTP_USER", "EVENTAURA_SMTP_PASSWORD", "EVENTAURA_SMTP_FROM", "EVENTAURA_SMTP_SSL" })
+                    Environment.SetEnvironmentVariable(variable, null);
+                SeleccionEnviadorCodigos.Actual = emisorAnterior;
+            }
+        }
+
         // CP-478 — RF-01, RN-44: sin servidor de correo, la recuperación avisa junto al correo, sigue abierta y deja reintentar.
         [TestMethod("CP-478: Sin servidor SMTP la recuperación avisa junto al correo y la pantalla sigue viva")]
         public void CP478_RecuperacionSinServidorAvisaYSigueViva()

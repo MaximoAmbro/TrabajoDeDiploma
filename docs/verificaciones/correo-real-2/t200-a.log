@@ -1,0 +1,10 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-484: La recuperaci├│n env├¡a el c├│digo por SMTP y con ├®l cambia la contrase├▒a [6 s]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 1
+     Correcto: 1
+ Tiempo total: 7,4260 Segundos
