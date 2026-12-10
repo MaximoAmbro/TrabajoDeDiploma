@@ -75,6 +75,10 @@ powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor
   conexión y reintentá.», la aplicación sigue abierta y el código no se gasta. Para seguir sin internet, cerrá y abrí
   con `-Simulado`.
 - **El SMS** del teléfono del Organizador es simulado en los dos modos: queda en un archivo de la misma carpeta.
+- **Entre ejecuciones:** la orden **borra y vuelve a crear** la base de demostración, así que las cuentas, compras y
+  eventos que creaste antes **se pierden** (por eso recuperar la contraseña de una cuenta creada ayer no manda código:
+  esa cuenta ya no existe; con correo real llega un aviso «No encontramos una cuenta»). Para conservarlos, abrí con
+  `-SinRearmar`. Las cuentas de la tabla de abajo siempre están.
 - Mirá también **correo no deseado**: un remitente nuevo de Gmail puede caer ahí la primera vez.
 
 ## 3. Cuentas
