@@ -377,49 +377,39 @@ namespace Pruebas
             Assert.AreEqual("El código no es válido o venció. Solicitá uno nuevo.", errorReutilizado.Message);
         }
 
-        // CP-203 — RF-14, RN-01/RN-43: repetir el alta no enumera ni modifica la cuenta existente.
-        [TestMethod("CP-203: El alta existente y nueva entrega la misma respuesta de verificación")]
-        public void CP203_RegistroNoEnumeraCorreoExistente()
+        // CP-203 — RF-14, RN-01 (cambiado por JC el 10/12, T-201): repetir el alta avisa que el correo ya tiene cuenta, no
+        // pasa a la verificación, no emite otro código y no modifica la cuenta existente. Antes exigía la misma respuesta
+        // que un alta nueva (anti-enumeración); esa decisión se reemplazó y la limitación queda declarada en RNF-04.
+        [TestMethod("CP-203: El alta repetida avisa que el correo ya tiene cuenta y no la modifica")]
+        public void CP203_RegistroRepetidoAvisaYNoModifica()
         {
             EnSta(() =>
             {
                 string correo = Fake.MailNuevo();
-                long tiempoNuevo;
                 using (var nuevo = new Visual.frmCrearUsuario())
                 {
                     Mostrar(nuevo);
                     CompletarAlta(nuevo, correo, "PrimeraClave123", "Primero");
-                    var reloj = Stopwatch.StartNew();
                     ControlDe<Button>(nuevo, "btnregistrarse").PerformClick();
-                    reloj.Stop();
-                    tiempoNuevo = reloj.ElapsedMilliseconds;
                     Assert.IsNotNull(nuevo.Controls.Find("verificacionCorreo", true).Single());
-                    var mensajeNuevo = EnviadorSimulado.Ultimo(correo, "Verificacion");
-                    Assert.IsNotNull(mensajeNuevo);
-                    Assert.IsFalse(TextosVisibles(nuevo).Any(t => t.Contains(mensajeNuevo.Codigo)));
+                    Assert.IsNotNull(EnviadorSimulado.Ultimo(correo, "Verificacion"));
                 }
-
                 string hashAnterior = RepositorioUsuarios.Instance.ObtenerPorMail(correo).Contraseña;
-                long tiempoExistente;
+                int codigosAntes = Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo c JOIN Usuario u ON u.ID=c.UsuarioID WHERE u.Mail=@Mail", "@Mail", correo);
                 using (var existente = new Visual.frmCrearUsuario())
                 {
                     Mostrar(existente);
-                    CompletarAlta(existente, correo, "OtraClave456", "Segundo");
-                    var reloj = Stopwatch.StartNew();
+                    CompletarAlta(existente, "  " + correo.ToUpperInvariant() + " ", "OtraClave456", "Segundo");
                     ControlDe<Button>(existente, "btnregistrarse").PerformClick();
-                    reloj.Stop();
-                    tiempoExistente = reloj.ElapsedMilliseconds;
-                    Assert.IsNotNull(existente.Controls.Find("verificacionCorreo", true).Single());
-                    var mensaje = EnviadorSimulado.Ultimo(correo, "Verificacion");
-                    Assert.IsNotNull(mensaje);
-                    Assert.IsFalse(TextosVisibles(existente).Any(t => t.Contains(mensaje.Codigo)));
+                    Assert.AreEqual(0, existente.Controls.Find("verificacionCorreo", true).Length, "No pasa a verificar como si fuera una cuenta nueva.");
+                    Assert.IsTrue(TextosVisibles(existente).Any(t => t.Contains("Ya existe una cuenta con ese correo.")),
+                        "Avisa que el correo ya tiene cuenta.");
                 }
-
                 Assert.AreEqual(hashAnterior, RepositorioUsuarios.Instance.ObtenerPorMail(correo).Contraseña,
                     "El intento de alta repetido no cambia la contraseña de la cuenta existente.");
-                Assert.IsTrue(tiempoNuevo >= 950 && tiempoExistente >= 950);
-                Assert.IsTrue(Math.Abs(tiempoNuevo - tiempoExistente) < 400,
-                    "El alta nueva y el correo ya registrado tardan lo mismo hasta mostrar la bandeja.");
+                Assert.AreEqual(codigosAntes, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo c JOIN Usuario u ON u.ID=c.UsuarioID WHERE u.Mail=@Mail", "@Mail", correo),
+                    "No se emite otro código.");
+                Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Usuario WHERE Mail=@Mail", "@Mail", correo));
             });
         }
 
