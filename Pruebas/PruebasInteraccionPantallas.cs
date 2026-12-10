@@ -1224,8 +1224,10 @@ namespace Pruebas
                     Assert.AreEqual("\"Todas|Danza\"", Ejecutar(web, "[...document.querySelectorAll('#categorias button')].map(b=>b.textContent).join('|')"));
                     Buscar("zzzz" + nombre, "0");
                     Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre LIKE '%zzzz%' AND Estado='Publicado'"));
-                    Assert.AreEqual("\"Todas\"", Ejecutar(web, "[...document.querySelectorAll('#categorias button')].map(b=>b.textContent).join('|')"),
-                        "Sin resultados no queda el chip «Danza» de la búsqueda anterior.");
+                    // Con T-167: sin resultados se ven todas las categorías, no el subconjunto («Todas|Danza») de la búsqueda anterior.
+                    Assert.AreEqual(Newtonsoft.Json.JsonConvert.SerializeObject("Todas|" + string.Join("|", GestorEventos.Categorias)),
+                        Ejecutar(web, "[...document.querySelectorAll('#categorias button')].map(b=>b.textContent).join('|')"),
+                        "Sin resultados no queda solo el chip «Danza» de la búsqueda anterior.");
                 }
             });
         }
