@@ -3494,9 +3494,10 @@ namespace Pruebas
             });
         }
 
-        // CP-426: el reenvío público tiene la misma respuesta y no intenta iniciar sesión.
+        // CP-426: el reenvío público no intenta iniciar sesión. Con un correo ya registrado (cambiado por JC el 10/12, T-201)
+        // el alta se detiene con «Ya existe una cuenta con ese correo.», sin registrar un fallo ni pasar al paso del correo.
         [DataTestMethod]
-        [DataRow(true, DisplayName = "CP-426: Reenviar en el alta no revela una cuenta existente ni registra un fallo")]
+        [DataRow(true, DisplayName = "CP-426: El alta con un correo registrado avisa sin registrar un fallo")]
         [DataRow(false, DisplayName = "CP-426: Reenviar en un alta nueva muestra la misma respuesta")]
         public void CP426_ReenvioPublicoUniforme(bool cuentaExistente)
         {
@@ -3525,6 +3526,15 @@ namespace Pruebas
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtPassword"), "OtraClave123");
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtConfirmpassword"), "OtraClave123");
                     ClicReal(registrar.PointToScreen(new Point(registrar.Width / 2, registrar.Height / 2)));
+                    if (cuentaExistente)
+                    {
+                        Esperar(() => Descendientes(alta).Any(c => c.Visible && c.Text.Contains("Ya existe una cuenta con ese correo.")),
+                            "El alta con un correo registrado debe avisarlo.");
+                        Assert.IsFalse(Descendientes(alta).Any(c => c.Name == "btnReenviarCorreo" && c.Visible), "No pasa al paso del correo.");
+                        Assert.AreEqual(0, Fake.Escalar<int>("SELECT IntentosFallidos FROM Usuario WHERE Mail=@Mail", "@Mail", mail));
+                        Assert.IsFalse(GestorSesion.Instance.HaySesion, "El alta repetida no inicia sesión.");
+                        return;
+                    }
                     Esperar(() => Descendientes(alta).Any(c => c.Name == "btnReenviarCorreo" && c.Visible),
                         "El alta no llegó al paso de correo.");
                     var reenviar = InterfazGrupoA.ControlDe<Button>(alta, "btnReenviarCorreo");

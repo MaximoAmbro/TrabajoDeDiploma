@@ -418,7 +418,7 @@ sección 0).
 | CP-423 | PruebasSeguridad | Seis pedidos de recuperación en una hora (base) | El sexto no emite | RF-15 | RN-44 | T-123 |
 | CP-424 | PruebasInteraccionPantallas | Crear administrador desde la pantalla (interfaz y base) | La auditoría guarda actor y cuenta creada | RF-16 | RN-45 | T-124 |
 | CP-425 | PruebasInteraccionPantallas | QR inexistente en Control de ingreso (interfaz y base) | Guarda el motivo y no el código | RF-07, RF-16 | RN-18, RN-45 | T-124 |
-| CP-426 | PruebasInteraccionPantallas | Reenviar código en el alta, cuenta existente y nueva, en el respaldo WinForms (2 filas) | Misma respuesta y ningún intento sumado | RF-14 | RN-44 | T-127 |
+| CP-426 | PruebasInteraccionPantallas | Reenviar código en el alta, cuenta existente y nueva, en el respaldo WinForms (2 filas) | Alta nueva: el reenvío responde sin sumar intentos. Cuenta existente (cambiado por JC el 10/12, T-201): «Ya existe una cuenta con ese correo.», sin pasar al paso del correo ni sumar intentos | RF-14 | RN-44 | T-127, T-201 |
 | CP-427 | PruebasInteraccionPantallas | Pago de un evento suspendido (interfaz y base) | Cero pagos y cero reservadas | RF-06 | RN-09 | T-128 |
 | CP-428 | PruebasInteraccionPantallas | Cambiar el ancho de Organizador (interfaz) | Los píxeles del encabezado son los del repintado completo | RNF-03 | — | T-89 |
 | CP-429 | PruebasInteraccionPantallas | Tab y Shift+Tab en las once vistas web con lateral, y Escape (interfaz y base) | Llegan al lateral y vuelven al documento; Escape cierra, y en Pago libera la reserva | RNF-03 | RN-15 | T-138 |
