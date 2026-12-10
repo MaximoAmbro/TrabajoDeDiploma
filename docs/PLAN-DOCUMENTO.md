@@ -7,6 +7,33 @@ página está en `docs/LISTA-PARA-MAXIMO.md` y el de cada cifra en `docs/CIERRE-
 describe lo que se ve en una pantalla (un botón, un título, una captura), espera la interfaz final.
 Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
+## Estado al 10/12: documento nuevo en `docs/documento/` (manda sobre todo lo de abajo)
+
+Claude Code, terminal de documentación, rama `JC-docs`. **Cambio de rumbo (JC, 10/12):** no se parchea la versión 2.4.
+Se arman **dos PDF** desde una fuente Markdown versionada (`docs/documento/`, ver su `README.md`). El primero es
+**Ingeniería de Software**, obligatorio, para el 15/12. El segundo, **Trabajo de Diploma**, es extra y va solo cuando el
+primero esté cerrado. Lo anterior de este plan y `LISTA-PARA-MAXIMO.md` quedan como **fuente de texto ya verificado**,
+no como instrucciones para el Word.
+
+| Lote | Qué | Estado |
+|---|---|---|
+| 1 (Opus) | Esqueleto, `armar.py`, tabla «consigna → sección», resumen, puntos 1 a 11 (objetivos, aceptación, interesados, cronograma, costos, métricas, riesgos, supuestos, restricciones, minutas, requerimientos) | **Hecho 10/12** |
+| 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código. Corregir `secuencia-compra-1-reserva.puml` (RN-55: `PrepararParaCompra` y `ValidarTopeEntradasParaEvento`) y `er-1` (`Eventos.Descripcion`); numerar los mensajes; tabla de relaciones del DER | Sigue |
+| 3 (Sonnet) | Anexos A a H y J; consideraciones (A-1 a A-7), conclusiones, glosario, bibliografía y hoja de seguimiento con fechas de git (incluye la corrección del Parcial 2) | Pendiente |
+| 4 (Sonnet + Opus) | Armado, lectura del PDF página por página, checklist de calidad, Anexo I (16 errores y 10 comprobaciones) | Pendiente |
+| 5 (extra) | PDF de Trabajo de Diploma (`docs/DIPLOMA-PENDIENTE.md`) | Pendiente |
+
+**Para retomar:** `py -3 -X utf8 docs/documento/armar.py is` (corre Edge: en la terminal de Claude Code, fuera del
+sandbox). Datos y decisiones de JC: `docs/PREGUNTAS-PARA-JC.md`. Identificadores fijos ya usados en el texto, que los
+lotes siguientes respetan:
+- **Anexos:** A Arquitectura, B Seguridad, C Métricas, D Riesgos, E Prueba del software (incluye la usabilidad),
+  F Patrones, G Reporte, H Instructivo, I Verificación, J Trazabilidad.
+- **Aclaraciones:** A-1 caso de negocio, minutas y perfiles simulados; A-2 correo solo para códigos (real o
+  simulado); A-3 mensajes de texto simulados; A-4 auditoría sin cierre de sesión ni valores anteriores; A-5 pago
+  simulado; A-6 limitaciones y defectos abiertos; A-7 uso de IA.
+- **Otros identificadores:** OE-1 a OE-6, CG-01 a CG-08, CA-01 a CA-11, S-01 a S-10, RS-01 a RS-08, R-01 a R-12,
+  I-01 a I-13, M-01 a M-04, H-01 a H-11.
+
 ## Estado al 08/12 (vigente; manda sobre todo lo de abajo)
 
 Claude Code, 08/12/2026. **La versión final es `muestra-6`**: sale de una última tanda corta de Codex (T-182, T-184 a
