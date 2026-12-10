@@ -40,6 +40,15 @@ namespace Visual
             reloj.Start();
         }
 
+        // T-182: una vista web que aparece sola bajo el puntero quieto recibe un movimiento que Windows genera y Chromium
+        // entrega como confiable. Ese movimiento no es entrada: GetLastInputInfo solo cambia con mouse o teclado reales.
+        internal static bool HuboEntradaRealReciente(int milisegundos = 1500)
+        {
+            var entrada = new UltimoInput { Tamano = (uint)Marshal.SizeOf(typeof(UltimoInput)) };
+            if (!GetLastInputInfo(ref entrada)) return true;
+            return unchecked((uint)Environment.TickCount - entrada.Instante) <= (uint)milisegundos;
+        }
+
         public static void Instalar()
         {
             if (instancia == null) instancia = new ControlSesionInactiva();

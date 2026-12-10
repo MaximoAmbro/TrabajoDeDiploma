@@ -315,7 +315,7 @@ namespace Visual.Web
             }
             if (mensaje["tipo"]?.ToString() == "actividadUsuario")
             {
-                if (mostrada && Visible) GestorSesion.Instance.RegistrarActividad();
+                if (mostrada && Visible && ControlSesionInactiva.HuboEntradaRealReciente()) GestorSesion.Instance.RegistrarActividad();
                 return;
             }
             if (mensaje["tipo"]?.ToString() == "escape") Escape?.Invoke(null);

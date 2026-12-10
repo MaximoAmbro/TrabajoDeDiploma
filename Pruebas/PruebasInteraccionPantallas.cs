@@ -3736,16 +3736,78 @@ namespace Pruebas
                             "Una vista que aparece sola debajo del puntero quieto no es actividad del usuario: no puede renovar la sesión.");
                         Point otroCentro = otroPanel.PointToScreen(new Point(otroPanel.Width / 2, otroPanel.Height / 2));
                         Assert.AreEqual(centro, otroCentro, "La vista nueva tiene que quedar debajo del puntero.");
-                        Assert.IsTrue(SetCursorPos(centro.X + 40, centro.Y + 20));
+                        MoverReal(40, 20);
                         Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
                             "Mover el puntero de verdad sobre la vista nueva sí es actividad.");
                     }
                     GestorSesion.Instance.RegistrarActividad(antes);
-                    Assert.IsTrue(SetCursorPos(centro.X - 30, centro.Y - 10));
+                    MoverReal(-30, -10);
                     Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
                         "Mover el puntero de verdad sí es actividad.");
                 }
             });
+        }
+
+        // CP-475 — T-182, RN-46: la vista ya usada que reaparece sola bajo el puntero quieto (en otro lugar que la última
+        // vez) no renueva la sesión; mover el mouse de verdad (SendInput) sí.
+        [TestMethod("CP-475: La vista ya usada que reaparece sola no renueva la sesión; el mouse real sí")]
+        public void CP475_VistaUsadaQueReapareceNoRenuevaLaSesion()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe estar en primer plano.");
+                    Point centro = panel.PointToScreen(new Point(panel.Width / 2, panel.Height / 2));
+                    Assert.IsTrue(SetCursorPos(centro.X, centro.Y));
+                    // La persona usa la vista: el documento anota dónde estaba el puntero.
+                    MoverReal(30, 15);
+                    Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddSeconds(-5),
+                        "Mover el mouse de verdad sobre la vista es actividad.");
+                    // Se va a otra pantalla (como el Pago) y mueve el puntero a otro lugar; después deja de tocar todo.
+                    historial.Hide();
+                    for (int i = 0; i < 10; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.IsTrue(SetCursorPos(centro.X - 60, centro.Y - 40));
+                    for (int i = 0; i < 60; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    DateTime antes = DateTime.Now.AddMinutes(-10);
+                    GestorSesion.Instance.RegistrarActividad(antes);
+                    // Vence la reserva y la misma vista vuelve sola debajo del puntero quieto.
+                    historial.Show();
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe volver al frente.");
+                    for (int i = 0; i < 60; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.AreEqual(antes, GestorSesion.Instance.UltimaActividadEl,
+                        "La vista ya usada que reaparece sola bajo el puntero quieto no es actividad: no puede renovar la sesión.");
+                    MoverReal(-25, 10);
+                    Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
+                        "Mover el mouse de verdad sobre la vista que volvió sí es actividad.");
+                }
+            });
+        }
+
+        // Movimiento relativo del mouse con SendInput (MOUSEEVENTF_MOVE), sobre la ventana de EventAura al frente.
+        private static void MoverReal(int dx, int dy)
+        {
+            ExigirVentanaEventAura();
+            int size = IntPtr.Size == 8 ? 40 : 28;
+            int union = IntPtr.Size == 8 ? 8 : 4;
+            IntPtr entrada = Marshal.AllocHGlobal(size);
+            try
+            {
+                Marshal.Copy(new byte[size], 0, entrada, size);
+                Marshal.WriteInt32(entrada, 0, 0); // INPUT_MOUSE
+                Marshal.WriteInt32(entrada, union, dx);
+                Marshal.WriteInt32(entrada, union + 4, dy);
+                Marshal.WriteInt32(entrada, union + 12, 1); // MOUSEEVENTF_MOVE
+                ExigirVentanaEventAura();
+                Assert.AreEqual(1u, SendInput(1, entrada, size));
+            }
+            finally { Marshal.FreeHGlobal(entrada); }
         }
 
         // CP-471 — T-187, RN-54: rechazar sin motivo muestra el error como error, junto al campo, sin tapar nada.
