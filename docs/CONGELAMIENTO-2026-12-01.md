@@ -34,6 +34,13 @@ tres condiciones:
 - **`muestra-5`:** la candidata a definitiva. Se etiqueta solo si se cumplen las condiciones 1 y 2. La 3 se
   cumple con Máximo probando `muestra-5`.
 
+**Estado al 10/12 (candidato a `muestra-6`; código congelado el 11/12 a la noche):**
+- Condición 1: **cumplida en código.** T-182 (P2) cerrado con CP-475 y comprobado en la aplicación real; T-199 (P2,
+  correo real) cerrado en código con CP-476 a CP-478 (falta la evidencia manual de JC). Sin otros P1 ni P2.
+- Condición 2: **no cumplida todavía.** Sobre `2caf11b`: 528/530 y 528/530; fallan solo CP-148 y CP-408 porque la
+  terminal de documentación retuvo el primer plano (no cuentan). Repetir con la PC libre.
+- Condición 3: pendiente; Máximo prueba desde `muestra-6`, que crea la Sesión B.
+
 **Estado al 09/12, 12:45 (candidato a `muestra-6`):**
 - Condición 1: **cumplida.** Sin P1 ni P2. En la Sesión A se cerraron T-182, T-184 a T-187, T-189 y T-190, cada uno con
   su prueba en rojo antes del arreglo (`docs/verificaciones/sesion-a-2026-12-09/`).
