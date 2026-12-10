@@ -131,10 +131,6 @@ function dibujarFiltros(categorias) {
     const ciudades = [...new Set(eventos.map(ev => ev.ciudad).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
     $("ciudad").replaceChildren(new Option("Todas las ciudades", ""), ...ciudades.map(x => new Option(x, x)));
     $("ciudad").value = ciudades.includes(ciudad) ? ciudad : "";
-    dibujarCategorias(categorias);
-}
-
-function dibujarCategorias(categorias) {
     if (!categorias.includes(categoria)) categoria = "";
     $("categorias").replaceChildren(...["", ...categorias].map(tipo => {
         const boton = elemento("button", "boton boton-secundario", tipo || "Todas");
@@ -191,10 +187,6 @@ window.eventAuraDibujar = modelo => {
     if (eventos.length || !modelo.preservarOpciones || !$("categorias").childElementCount) {
         const categoriasVisibles = new Set(eventos.map(evento => evento.categoria));
         dibujarFiltros((modelo.categorias || []).filter(tipo => categoriasVisibles.has(tipo)));
-    } else if (!eventos.length) {
-        // T-197 con T-167: sin resultados se conservan la ciudad y los demás filtros, y los chips muestran todas las
-        // categorías, no el subconjunto de la búsqueda anterior.
-        dibujarCategorias(modelo.categorias || []);
     }
     actualizarResultados(Boolean(categoria || $("ciudad").value || $("periodo").value || $("precio-maximo").value ||
         $("disponibles").checked || $("orden").value !== "proximos"));
