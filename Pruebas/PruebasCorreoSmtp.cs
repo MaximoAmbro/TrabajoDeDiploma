@@ -1,0 +1,201 @@
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Negocio;
+
+namespace Pruebas
+{
+    // Correo real de verificación (EnviadorSmtp) contra un servidor SMTP falso que abre la propia prueba en 127.0.0.1.
+    [TestClass]
+    public class PruebasCorreoSmtp
+    {
+        private const string ClaveDePrueba = "clave-de-prueba-no-real-7Q2";
+        private static readonly string[] Variables = { "EVENTAURA_SMTP_HOST", "EVENTAURA_SMTP_PORT", "EVENTAURA_SMTP_USER", "EVENTAURA_SMTP_PASSWORD", "EVENTAURA_SMTP_FROM", "EVENTAURA_SMTP_SSL" };
+        private IEnviadorCodigos anterior;
+
+        [TestInitialize]
+        public void Preparar() { anterior = SeleccionEnviadorCodigos.Actual; Fake.Limpiar(); }
+
+        [TestCleanup]
+        public void Restaurar()
+        {
+            foreach (string variable in Variables) Environment.SetEnvironmentVariable(variable, null);
+            SeleccionEnviadorCodigos.Actual = anterior;
+            Fake.Limpiar();
+        }
+
+        internal static void ConfigurarSmtp(int puerto)
+        {
+            Environment.SetEnvironmentVariable("EVENTAURA_SMTP_HOST", "127.0.0.1");
+            Environment.SetEnvironmentVariable("EVENTAURA_SMTP_PORT", puerto.ToString());
+            Environment.SetEnvironmentVariable("EVENTAURA_SMTP_USER", "remitente@prueba.invalid");
+            Environment.SetEnvironmentVariable("EVENTAURA_SMTP_PASSWORD", ClaveDePrueba);
+            Environment.SetEnvironmentVariable("EVENTAURA_SMTP_FROM", "remitente@prueba.invalid");
+            Environment.SetEnvironmentVariable("EVENTAURA_SMTP_SSL", "false");
+            Assert.IsTrue(Visual.EnviadorSmtp.EstaConfigurado());
+            SeleccionEnviadorCodigos.Actual = Visual.EnviadorSmtp.Seleccionar();
+            Assert.IsInstanceOfType(SeleccionEnviadorCodigos.Actual, typeof(Visual.EnviadorSmtp));
+        }
+
+        internal static int PuertoSinServidor()
+        {
+            var libre = new TcpListener(IPAddress.Loopback, 0);
+            libre.Start();
+            int puerto = ((IPEndPoint)libre.LocalEndpoint).Port;
+            libre.Stop();
+            return puerto;
+        }
+
+        private static Entidades.Cliente ClienteSinVerificar()
+        {
+            var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+            Fake.Ejecutar("UPDATE Usuario SET CorreoVerificado = 0 WHERE ID = @ID", "@ID", cliente.Id);
+            return cliente;
+        }
+
+        // CP-476 — RF-01, RN-44: el código sale por SMTP (texto y HTML, remitente EventAura) y ese código verifica la cuenta en SQL.
+        [TestMethod("CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL")]
+        public void CP476_CodigoSalePorSmtpYConfirmaLaCuenta()
+        {
+            var cliente = ClienteSinVerificar();
+            using (var servidor = new ServidorSmtpFalso())
+            {
+                ConfigurarSmtp(servidor.Puerto);
+                GestorCodigosCorreo.Instance.EnviarVerificacion(cliente.Id, cliente.Mail);
+                string dialogo = servidor.Esperar();
+                StringAssert.Contains(dialogo, "EHLO ");
+                StringAssert.Contains(dialogo, "AUTH ");
+                StringAssert.Contains(dialogo, "MAIL FROM:<remitente@prueba.invalid>");
+                StringAssert.Contains(dialogo, "RCPT TO:<" + cliente.Mail + ">");
+                Assert.IsFalse(dialogo.Contains(ClaveDePrueba), "La contraseña no viaja en claro en el diálogo (va en base64 dentro de AUTH).");
+                string datos = servidor.Datos.Replace("=\r\n", string.Empty);
+                StringAssert.Contains(datos, "multipart/alternative");
+                StringAssert.Contains(datos, "text/plain");
+                StringAssert.Contains(datos, "text/html");
+                StringAssert.Matches(datos, new Regex("From: .*EventAura", RegexOptions.IgnoreCase));
+                var enTexto = Regex.Match(datos, @"C=C3=B3digo: ([0-9]{6})=0D=0A");
+                Assert.IsTrue(enTexto.Success, "La versión de texto trae «Código: » y las seis cifras.\n" + datos);
+                string codigo = enTexto.Groups[1].Value;
+                Assert.IsTrue(Regex.Matches(datos, ">" + codigo + "<").Count == 1, "La versión HTML muestra el mismo código, destacado.");
+                Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID = @ID AND Proposito = 'Verificacion'", "@ID", cliente.Id));
+                GestorCodigosCorreo.Instance.ConfirmarVerificacion(cliente.Mail, codigo);
+                Assert.IsTrue(Fake.Escalar<bool>("SELECT CorreoVerificado FROM Usuario WHERE ID = @ID", "@ID", cliente.Id),
+                    "El código que llegó por correo tiene que verificar la cuenta.");
+            }
+        }
+
+        // CP-477 — RN-44, T-123: si el servidor no existe, el aviso es claro, no se guarda un código nuevo, el anterior sigue
+        // valiendo, el intento no descuenta del límite y errores.log no guarda la contraseña.
+        [TestMethod("CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite")]
+        public void CP477_SinServidorAvisaSinConsumirCodigo()
+        {
+            var cliente = ClienteSinVerificar();
+            SeleccionEnviadorCodigos.Actual = new EnviadorSimulado();
+            GestorCodigosCorreo.Instance.EnviarVerificacion(cliente.Id, cliente.Mail);
+            string codigoAnterior = EnviadorSimulado.Ultimo(cliente.Mail, "Verificacion").Codigo;
+            string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "errores.log");
+            long largoLog = File.Exists(log) ? new FileInfo(log).Length : 0;
+
+            ConfigurarSmtp(PuertoSinServidor());
+            var error = Assert.ThrowsException<EnvioCorreoException>(() => GestorCodigosCorreo.Instance.EnviarVerificacion(cliente.Id, cliente.Mail));
+            Assert.AreEqual("No pudimos enviar el correo. Revisá tu conexión y reintentá.", error.Message);
+            var reenvio = Assert.ThrowsException<EnvioCorreoException>(() => GestorCodigosCorreo.Instance.ReenviarVerificacion(cliente.Mail));
+            Assert.AreEqual(error.Message, reenvio.Message, "El reenvío público también avisa que el correo no salió.");
+            Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID = @ID AND Proposito = 'Verificacion'", "@ID", cliente.Id),
+                "Un envío fallido no guarda un código ni descuenta del límite por hora (T-123).");
+
+            Assert.IsTrue(File.Exists(log), "El fallo del proveedor queda registrado en errores.log.");
+            string agregado;
+            using (var lector = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                lector.Seek(largoLog, SeekOrigin.Begin);
+                agregado = new StreamReader(lector, Encoding.UTF8).ReadToEnd();
+            }
+            StringAssert.Contains(agregado, "System.Net.Mail.SmtpException");
+            Assert.IsFalse(agregado.Contains(ClaveDePrueba), "errores.log no guarda la contraseña.");
+
+            GestorCodigosCorreo.Instance.ConfirmarVerificacion(cliente.Mail, codigoAnterior);
+            Assert.IsTrue(Fake.Escalar<bool>("SELECT CorreoVerificado FROM Usuario WHERE ID = @ID", "@ID", cliente.Id),
+                "El código anterior sigue valiendo después de un envío fallido.");
+        }
+
+        // Servidor SMTP mínimo para una sola conexión: anuncia AUTH, acepta todo y guarda el diálogo y el mensaje.
+        internal sealed class ServidorSmtpFalso : IDisposable
+        {
+            private readonly TcpListener escucha = new TcpListener(IPAddress.Loopback, 0);
+            private readonly Thread hilo;
+            private readonly StringBuilder dialogo = new StringBuilder();
+            private readonly ManualResetEventSlim listo = new ManualResetEventSlim();
+            public int Puerto { get; }
+            public string Datos { get; private set; } = string.Empty;
+
+            public ServidorSmtpFalso()
+            {
+                escucha.Start();
+                Puerto = ((IPEndPoint)escucha.LocalEndpoint).Port;
+                hilo = new Thread(Atender) { IsBackground = true };
+                hilo.Start();
+            }
+
+            public string Esperar()
+            {
+                Assert.IsTrue(listo.Wait(20000), "El servidor SMTP falso no recibió el mensaje.");
+                lock (dialogo) return dialogo.ToString();
+            }
+
+            private void Atender()
+            {
+                try
+                {
+                    using (var cliente = escucha.AcceptTcpClient())
+                    using (var flujo = cliente.GetStream())
+                    using (var lector = new StreamReader(flujo, new UTF8Encoding(false)))
+                    using (var escritor = new StreamWriter(flujo, new UTF8Encoding(false)) { NewLine = "\r\n", AutoFlush = true })
+                    {
+                        escritor.WriteLine("220 prueba ESMTP");
+                        string linea;
+                        while ((linea = lector.ReadLine()) != null)
+                        {
+                            lock (dialogo) dialogo.AppendLine(linea);
+                            string orden = linea.ToUpperInvariant();
+                            if (orden.StartsWith("EHLO")) escritor.Write("250-prueba\r\n250-AUTH LOGIN PLAIN\r\n250 OK\r\n");
+                            else if (orden.StartsWith("AUTH LOGIN"))
+                            {
+                                if (orden.Trim().Length == "AUTH LOGIN".Length) { escritor.WriteLine("334 VXNlcm5hbWU6"); lector.ReadLine(); }
+                                escritor.WriteLine("334 UGFzc3dvcmQ6"); lector.ReadLine();
+                                escritor.WriteLine("235 OK");
+                            }
+                            else if (orden.StartsWith("AUTH")) escritor.WriteLine("235 OK");
+                            else if (orden.StartsWith("DATA"))
+                            {
+                                escritor.WriteLine("354 Fin con <CRLF>.<CRLF>");
+                                var cuerpo = new StringBuilder();
+                                while ((linea = lector.ReadLine()) != null && linea != ".") cuerpo.Append(linea).Append("\r\n");
+                                Datos = cuerpo.ToString();
+                                escritor.WriteLine("250 OK");
+                            }
+                            else if (orden.StartsWith("QUIT")) { escritor.WriteLine("221 Chau"); break; }
+                            else escritor.WriteLine("250 OK");
+                        }
+                    }
+                }
+                catch (IOException) { }
+                catch (SocketException) { }
+                catch (ObjectDisposedException) { }
+                finally { listo.Set(); }
+            }
+
+            public void Dispose()
+            {
+                escucha.Stop();
+                hilo.Join(5000);
+                listo.Dispose();
+            }
+        }
+    }
+}

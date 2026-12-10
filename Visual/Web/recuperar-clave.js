@@ -11,7 +11,9 @@
     function mostrarPaso(paso) {
         document.querySelectorAll("[data-paso]").forEach(p => p.classList.toggle("oculto", p.dataset.paso !== paso));
         $("#bajada").textContent = paso === "mail" ? "Escribí el correo de tu cuenta y te enviamos un código."
-            : paso === "codigo" ? "Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección."
+            : paso === "codigo" ? (window.eventAuraCorreoReal
+                ? "Si la cuenta existe, te enviamos un código por correo. Revisá tu bandeja de entrada (y la de correo no deseado)."
+                : "Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.")
             : "Listo.";
         $("#bajada").setAttribute("role", paso === "codigo" ? "status" : "");
         const foco = document.querySelector('[data-paso="' + paso + '"] input, [data-paso="' + paso + '"] .boton');

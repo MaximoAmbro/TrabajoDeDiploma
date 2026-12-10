@@ -29,6 +29,11 @@
     }
 
     window.eventAuraActualizar = ({ tema, datos }) => {
+        // Con correo real (SMTP), los textos que hablan del canal simulado se cambian por su versión real.
+        document.querySelectorAll("[data-correo-real]").forEach(e => {
+            if (!e.dataset.correoSimulado) e.dataset.correoSimulado = e.textContent;
+            e.textContent = window.eventAuraCorreoReal ? e.dataset.correoReal : e.dataset.correoSimulado;
+        });
         aplicarTema(tema);
         dibujar(datos || {});
         return true;

@@ -250,8 +250,10 @@ namespace Visual.Web
             {
                 string json = JsonConvert.SerializeObject(new { tema = Tema.VariablesWeb(), datos });
                 string tieneLateral = (FindForm() as FormularioEventAura)?.LateralDeNavegacion() != null ? "true" : "false";
+                // Correo real (SMTP) o simulado: las páginas de acceso ajustan sus textos (entrada-puente.js).
+                string correoReal = SeleccionEnviadorCodigos.Actual is EnviadorSimulado ? "false" : "true";
                 string respuesta = await navegador.ExecuteScriptAsync("(()=>{try{window.eventAuraTieneLateral=" +
-                    tieneLateral + ";return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
+                    tieneLateral + ";window.eventAuraCorreoReal=" + correoReal + ";return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
                 if (IsDisposed || fallida || ciclo != generacion || actual != version) return;
                 if (respuesta != "true")
                 {

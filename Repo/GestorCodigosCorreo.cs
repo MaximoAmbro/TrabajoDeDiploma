@@ -31,9 +31,11 @@ namespace Negocio
                 if (usuario != null && !RepositorioUsuarios.Instance.CorreoVerificado(usuario.Id))
                     Emitir(usuario.Id, usuario.Mail, "Verificacion");
             }
+            catch (EnvioCorreoException) { throw; }
             catch (Exception error)
             {
-                // La respuesta pública tampoco distingue fallos del proveedor de correo.
+                // La respuesta pública tampoco distingue otros fallos. Si el correo no salió, la persona tiene que saberlo para
+                // reintentar: el código no se guardó y el intento no descuenta del límite (T-123).
                 Trace.TraceError("Error al reenviar verificación: " + error.GetType().FullName);
             }
             finally { CompletarEsperaPublica(reloj); }

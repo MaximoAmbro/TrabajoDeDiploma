@@ -3790,6 +3790,52 @@ namespace Pruebas
             });
         }
 
+        // CP-478 — RF-01, RN-44: sin servidor de correo, la recuperación avisa junto al correo, sigue abierta y deja reintentar.
+        [TestMethod("CP-478: Sin servidor SMTP la recuperación avisa junto al correo y la pantalla sigue viva")]
+        public void CP478_RecuperacionSinServidorAvisaYSigueViva()
+        {
+            var emisorAnterior = SeleccionEnviadorCodigos.Actual;
+            try
+            {
+                InterfazGrupoA.EnSta(() =>
+                {
+                    Fake.Limpiar();
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    PruebasCorreoSmtp.ConfigurarSmtp(PruebasCorreoSmtp.PuertoSinServidor());
+                    using (var recuperacion = new Visual.frmCambiarContraseña(true))
+                    {
+                        InterfazGrupoA.Mostrar(recuperacion);
+                        var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(recuperacion, "recuperacionWeb");
+                        Esperar(() => panel.Preparado && panel.Visible, "La recuperación debe mostrar su vista web.");
+                        Esperar(() => { ActivarVentana(recuperacion); return GetForegroundWindow() == recuperacion.Handle; }, "La recuperación debe estar al frente.");
+                        StringAssert.Contains(Ejecutar(panel, "document.body.innerText"), "los códigos llegan a tu correo",
+                            "Con correo real, la pantalla no habla de un canal simulado.");
+                        ClicWebReal(panel, "#mail");
+                        foreach (char letra in cliente.Mail) EnviarTeclaReal((short)letra, unicode: true);
+                        Esperar(() => Ejecutar(panel, "document.getElementById('mail').value") == Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail),
+                            "El correo se escribe con el teclado.");
+                        ClicWebReal(panel, "#enviar");
+                        Esperar(() => Ejecutar(panel, "document.getElementById('estado-mail').textContent") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject("No pudimos enviar el correo. Revisá tu conexión y reintentá."),
+                            "El aviso de envío fallido aparece junto al correo.");
+                        Assert.AreEqual("false", Ejecutar(panel, "document.querySelector('[data-paso=mail]').classList.contains('oculto')"),
+                            "Sigue en el paso del correo para reintentar.");
+                        Assert.AreEqual("false", Ejecutar(panel, "document.getElementById('enviar').disabled"), "Se puede reintentar.");
+                        Assert.IsFalse(recuperacion.IsDisposed, "La pantalla sigue abierta.");
+                        Assert.IsTrue(recuperacion.Visible && panel.Visible, "La aplicación sigue viva y la vista web no cae al respaldo.");
+                        Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID = @ID", "@ID", cliente.Id),
+                            "Un envío fallido no guarda código.");
+                    }
+                });
+            }
+            finally
+            {
+                foreach (string variable in new[] { "EVENTAURA_SMTP_HOST", "EVENTAURA_SMTP_PORT", "EVENTAURA_SMTP_USER", "EVENTAURA_SMTP_PASSWORD", "EVENTAURA_SMTP_FROM", "EVENTAURA_SMTP_SSL" })
+                    Environment.SetEnvironmentVariable(variable, null);
+                SeleccionEnviadorCodigos.Actual = emisorAnterior;
+            }
+        }
+
         // Movimiento relativo del mouse con SendInput (MOUSEEVENTF_MOVE), sobre la ventana de EventAura al frente.
         private static void MoverReal(int dx, int dy)
         {
