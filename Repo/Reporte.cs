@@ -138,7 +138,8 @@ namespace Negocio
         // Para los párrafos de lectura.
         protected static string Pesos(decimal importe)
         {
-            return Math.Round(importe, 0, MidpointRounding.AwayFromZero).ToString(FormatoPesos, Cultura);
+            // T-193: espacio duro entre el signo y el número, para que la lectura no los separe al cortar el renglón.
+            return Math.Round(importe, 0, MidpointRounding.AwayFromZero).ToString(FormatoPesos, Cultura).Replace("$ ", "$\u00A0");
         }
 
         protected static string Pct(decimal porcentaje)
