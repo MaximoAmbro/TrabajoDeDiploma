@@ -1,0 +1,11 @@
+# Cambios del código que afectan al documento
+
+Lo escribe la terminal de código; lo toma la terminal de documentación (rama `JC-docs`). Una línea por cambio.
+
+| Fecha | Qué cambió | Ticket | Commit | Qué sección del documento afecta |
+|---|---|---|---|---|
+| 10/12 | La actividad en una vista web renueva la sesión solo si Windows registró mouse o teclado reales en los últimos 1,5 s; una pantalla que reaparece sola (por ejemplo, la Ficha al vencer la reserva) ya no la renueva | T-182 | `323c1dd` | RN-46 (inactividad), descripción de SEG-07 y del control de sesión; casos de prueba (CP-475 nuevo) |
+| 10/12 | El código de verificación y el de recuperación pueden llegar por **correo real** (SMTP, Gmail, 587, STARTTLS) en texto y HTML, remitente «EventAura»; si el envío falla: «No pudimos enviar el correo. Revisá tu conexión y reintentá.», el código no se gasta y no descuenta del límite | T-199 | `647da99` | RF-01 (alta y verificación), RN-44, manejo de excepciones, arquitectura (Strategy `IEnviadorCodigos`: simulado o SMTP); casos CP-476 a CP-478 |
+| 10/12 | Con correo real, las pantallas de acceso, alta y recuperación dejan de decir «correo simulado» | T-199 | `647da99` | Instructivo de usuario y capturas de alta y recuperación (el texto cambia solo en modo real) |
+| 10/12 | El lanzador acepta `-CorreoReal -Remitente <cuenta>` (pide la contraseña de aplicación, que vive solo en memoria) y `-Simulado` | T-199 | `e16c68e` | Instructivo de instalación y de la demostración; seguridad (manejo de secretos) |
+| 10/12 | **Limitación:** el SMS del teléfono del Organizador sigue simulado (archivo en `BandejaSimulada`) en los dos modos de correo | T-199 | `647da99` | Limitaciones y trabajo futuro; RN-51 |

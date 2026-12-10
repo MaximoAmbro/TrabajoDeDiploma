@@ -53,6 +53,30 @@ powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor
 > **Mirá la barra de título:** tiene que terminar en «· Demostración». Si dice «· Trabajo», o si ves 2 eventos y no
 > 34, abriste tu base de trabajo y no la de demostración: cerrá esa ventana y usá la orden de arriba.
 
+### Correo de verificación: real o simulado
+
+- **Simulado** (lo que hace la orden de arriba, o con `-Simulado`): el código de una cuenta nueva queda en un archivo
+  de `%LOCALAPPDATA%\EventAura\BandejaSimulada`. No hace falta internet.
+- **Real** (`-CorreoReal`): el código llega al correo de la persona que crea la cuenta, enviado desde la cuenta de
+  Gmail de EventAura (smtp.gmail.com, puerto 587, STARTTLS). La orden pide la **contraseña de aplicación** de esa
+  cuenta, que JC te pasa en persona:
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor '<tu instancia>' -CorreoReal -Remitente '<cuenta de Gmail de EventAura>'
+  ```
+
+  Antes de abrir, prueba la cuenta con Gmail **sin mandar ningún correo** e imprime el modo activo: «Modo de
+  correo: REAL» con el remitente enmascarado. Si Gmail no responde o rechaza la contraseña, avisa y pregunta si seguís
+  en simulado.
+- **Seguridad:** la contraseña se escribe con los caracteres ocultos y vive solo en la memoria de la orden y de la
+  aplicación que abre. No se guarda en disco, ni en `errores.log`, ni en la consola. Al cerrar la aplicación,
+  desaparece: la próxima vez se vuelve a pedir.
+- **Si el correo no sale** (sin internet, Gmail caído): la pantalla dice «No pudimos enviar el correo. Revisá tu
+  conexión y reintentá.», la aplicación sigue abierta y el código no se gasta. Para seguir sin internet, cerrá y abrí
+  con `-Simulado`.
+- **El SMS** del teléfono del Organizador es simulado en los dos modos: queda en un archivo de la misma carpeta.
+- Mirá también **correo no deseado**: un remitente nuevo de Gmail puede caer ahí la primera vez.
+
 ## 3. Cuentas
 
 | Perfil | Mail | Contraseña |
