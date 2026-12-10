@@ -1076,6 +1076,46 @@ namespace Pruebas
             });
         }
 
+        // CP-479 — T-197, RF-03: una búsqueda sin resultados no deja los chips de categoría de la búsqueda anterior.
+        [TestMethod("CP-479: Sin resultados, el catálogo no conserva el chip de la búsqueda anterior")]
+        public void CP479_SinResultadosNoQuedaChipAnterior()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var evento = Fake.EventoPublicado(2500m, 20);
+                string nombre = "test danza " + Guid.NewGuid().ToString("N");
+                Fake.Ejecutar("UPDATE Eventos SET Nombre=@Nombre, Categoria='Danza' WHERE ID=@Id", "@Nombre", nombre, "@Id", evento.Id);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                using (var ventana = new Visual.frmEventosCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "catalogoWeb");
+                    Esperar(() => web.Preparado && web.Visible, "Debe abrir el catálogo web.");
+                    ActivarVentana(menu);
+                    var buscar = InterfazGrupoA.ControlDe<TextBox>(ventana, "txtBuscar");
+                    var buscarBoton = InterfazGrupoA.ControlDe<Button>(ventana, "btnBuscar");
+                    void Buscar(string texto, string total)
+                    {
+                        EscribirReal(buscar, texto);
+                        PulsarBotonReal(buscarBoton);
+                        Esperar(() => Ejecutar(web, "document.querySelector('#cuenta-resultados').dataset.total") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject(total), "Debe verse el nuevo total.");
+                    }
+                    Buscar(nombre, "1");
+                    Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre=@Nombre AND Categoria='Danza' AND Estado='Publicado'", "@Nombre", nombre));
+                    Assert.AreEqual("\"Todas|Danza\"", Ejecutar(web, "[...document.querySelectorAll('#categorias button')].map(b=>b.textContent).join('|')"));
+                    Buscar("zzzz" + nombre, "0");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE Nombre LIKE '%zzzz%' AND Estado='Publicado'"));
+                    Assert.AreEqual("\"Todas\"", Ejecutar(web, "[...document.querySelectorAll('#categorias button')].map(b=>b.textContent).join('|')"),
+                        "Sin resultados no queda el chip «Danza» de la búsqueda anterior.");
+                }
+            });
+        }
+
         // CP-461 - T-163: vacío de texto y de filtros, resultado único y limpieza con clics reales.
         [TestMethod("CP-461: El catálogo web nunca ofrece Comprar sobre una lista vacía")]
         public void CP461_CatalogoVacioSinCompraNativa()

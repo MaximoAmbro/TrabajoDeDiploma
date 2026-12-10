@@ -187,6 +187,11 @@ window.eventAuraDibujar = modelo => {
     if (eventos.length || !modelo.preservarOpciones || !$("categorias").childElementCount) {
         const categoriasVisibles = new Set(eventos.map(evento => evento.categoria));
         dibujarFiltros((modelo.categorias || []).filter(tipo => categoriasVisibles.has(tipo)));
+    } else if (!eventos.length) {
+        // T-197: sin resultados se conservan la ciudad y los demás filtros, pero no los chips de la búsqueda anterior;
+        // queda «Todas» y, si había, la categoría elegida, para poder soltarla.
+        for (const chip of [...$("categorias").children])
+            if (chip.dataset.categoria && chip.dataset.categoria !== categoria) chip.remove();
     }
     actualizarResultados(Boolean(categoria || $("ciudad").value || $("periodo").value || $("precio-maximo").value ||
         $("disponibles").checked || $("orden").value !== "proximos"));
