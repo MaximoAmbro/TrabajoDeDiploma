@@ -3,7 +3,10 @@
     [string]$Base = 'BddEventAura_Demostracion',
     [switch]$SinRearmar,
     [switch]$Compilar,
-    [switch]$SinAbrir
+    [switch]$SinAbrir,
+    [switch]$CorreoReal,
+    [string]$Remitente = '',
+    [switch]$Simulado
 )
 # La demostración de EventAura con una sola orden, desde la raíz del repositorio:
 #
@@ -24,7 +27,19 @@
 #           -SinRearmar               abre sin rearmar: conserva lo que se hizo en la base;
 #           -Compilar                 compila aunque el ejecutable parezca al día;
 #           -SinAbrir                 prepara todo pero no abre la aplicación.
+#
+# Correo de verificación:
+#           -Simulado (o nada)        los códigos quedan en archivos de %LOCALAPPDATA%\EventAura\BandejaSimulada; no
+#                                     hace falta internet.
+#           -CorreoReal -Remitente <cuenta de Gmail de EventAura>
+#                                     los códigos llegan al correo real de cada persona (smtp.gmail.com, 587,
+#                                     STARTTLS). La contraseña de aplicación de Gmail se escribe al arrancar
+#                                     (Read-Host -AsSecureString): vive solo en la memoria de este proceso y del
+#                                     de la aplicación; no se guarda en disco, ni en logs, ni se muestra.
+#                                     Si el SMTP no responde, avisa y ofrece seguir en simulado.
+#           El SMS del teléfono del Organizador sigue simulado en los dos modos.
 $ErrorActionPreference = 'Stop'
+if ($CorreoReal -and $Simulado) { throw 'Elegí un solo modo de correo: -CorreoReal o -Simulado.' }
 $raiz = Split-Path $PSScriptRoot -Parent
 $reloj = [Diagnostics.Stopwatch]::StartNew()
 if ($Base -notmatch '^[A-Za-z0-9_]+_Demostracion$') { throw "La demostración usa una base terminada en _Demostracion; no «$Base»." }
@@ -39,6 +54,59 @@ $abiertas = @(Get-Process -Name Visual -ErrorAction SilentlyContinue | Where-Obj
 if ($abiertas.Count) {
     throw ("La demostración ya está abierta (PID " + (($abiertas | ForEach-Object Id) -join ', ') +
            "). Cerrala con «Salir» o con la X y volvé a ejecutar esta orden.")
+}
+
+# Correo real: la contraseña se pide ahora y se prueba el SMTP sin enviar ningún correo.
+function Ocultar-Correo([string]$c) { if ($c -match '^(.)[^@]*(@.+)$') { $Matches[1] + '***' + $Matches[2] } else { '***' } }
+function Probar-Smtp([string]$usuario, [Security.SecureString]$segura) {
+    # EHLO, STARTTLS y AUTH PLAIN contra smtp.gmail.com:587. Devuelve $null si Gmail acepta, o el motivo.
+    $tcp = New-Object Net.Sockets.TcpClient
+    $bstr = [IntPtr]::Zero
+    try {
+        $intento = $tcp.BeginConnect('smtp.gmail.com', 587, $null, $null)
+        if (-not $intento.AsyncWaitHandle.WaitOne(10000)) { return 'smtp.gmail.com no responde: revisá la conexión a internet.' }
+        $tcp.EndConnect($intento)
+        $flujo = $tcp.GetStream(); $flujo.ReadTimeout = 10000; $flujo.WriteTimeout = 10000
+        $leer = { param($r) do { $l = $r.ReadLine() } while ($l -match '^\d{3}-'); [string]$l }
+        $r = New-Object IO.StreamReader($flujo); $w = New-Object IO.StreamWriter($flujo); $w.NewLine = "`r`n"; $w.AutoFlush = $true
+        if ((& $leer $r) -notmatch '^220') { return 'smtp.gmail.com no saludó como un servidor de correo.' }
+        $w.WriteLine('EHLO eventaura'); [void](& $leer $r)
+        $w.WriteLine('STARTTLS'); if ((& $leer $r) -notmatch '^220') { return 'smtp.gmail.com no aceptó STARTTLS.' }
+        $ssl = New-Object Net.Security.SslStream($flujo, $false)
+        $ssl.AuthenticateAsClient('smtp.gmail.com')
+        $r = New-Object IO.StreamReader($ssl); $w = New-Object IO.StreamWriter($ssl); $w.NewLine = "`r`n"; $w.AutoFlush = $true
+        $w.WriteLine('EHLO eventaura'); [void](& $leer $r)
+        $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($segura)
+        $plano = ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)) -replace '\s', ''
+        $w.WriteLine('AUTH PLAIN ' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("`0$usuario`0$plano")))
+        $plano = $null
+        $respuesta = & $leer $r
+        $w.WriteLine('QUIT')
+        if ($respuesta -match '^235') { return $null }
+        if ($respuesta -match '^535') { return 'Gmail rechazó la cuenta o la contraseña de aplicación (no es la contraseña común de Gmail).' }
+        return 'Gmail no aceptó el inicio de sesión (código ' + ($respuesta -replace '^(\d{3}).*$', '$1') + ').'
+    } catch {
+        return 'No se pudo hablar con smtp.gmail.com (' + $_.Exception.GetType().Name + '): revisá la conexión a internet.'
+    } finally {
+        if ($bstr -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+        $tcp.Close()
+    }
+}
+$claveSmtp = $null
+if ($CorreoReal) {
+    Paso 'Correo real'
+    if (-not $Remitente) { $Remitente = Read-Host 'Cuenta de Gmail de EventAura (remitente)' }
+    if ($Remitente -notmatch '^[^@\s]+@[^@\s]+\.[^@\s]+$') { throw 'El remitente tiene que ser una dirección de correo.' }
+    $claveSmtp = Read-Host "Contraseña de aplicación de $(Ocultar-Correo $Remitente) (no se muestra ni se guarda)" -AsSecureString
+    if ($claveSmtp.Length -eq 0) { throw 'No se escribió la contraseña de aplicación.' }
+    'Probando smtp.gmail.com:587 (STARTTLS, sin enviar correo)…'
+    $motivo = Probar-Smtp $Remitente $claveSmtp
+    if ($motivo) {
+        Write-Warning $motivo
+        $respuesta = Read-Host '¿Seguir con el correo simulado (archivos, sin internet)? S/N'
+        if ($respuesta -notmatch '^[sS]') { throw 'Se canceló: el correo real no está disponible.' }
+        $CorreoReal = $false; $claveSmtp.Dispose(); $claveSmtp = $null
+    } else { 'Gmail aceptó la cuenta.' }
 }
 
 # 1. SQL Server.
@@ -169,9 +237,36 @@ Write-Host 'Las cuentas que creaste en otra base NO existen en la demostración:
 'Control de ingreso (Organizador), códigos para tipear; los pares no ingresaron todavía:'
 $ingreso | ForEach-Object { "  $_" }
 'Tarjeta de prueba: Paula Plata, 4111 1111 1111 1111, 12/29, 123. La terminada en 0000 se rechaza. Nunca una real.'
-'Cuenta nueva: «Crear cuenta» en la bienvenida; el código llega a %LOCALAPPDATA%\EventAura\BandejaSimulada.'
+if ($CorreoReal) { 'Cuenta nueva: «Crear cuenta» en la bienvenida; el código llega al correo que escribas (mirá también correo no deseado).' }
+else { 'Cuenta nueva: «Crear cuenta» en la bienvenida; el código llega a %LOCALAPPDATA%\EventAura\BandejaSimulada.' }
 'Cinco contraseñas mal bloquean la cuenta 15 minutos; quince minutos sin uso cierran la sesión.'
 
+''
+if ($CorreoReal) { Write-Host "Modo de correo: REAL. Los códigos salen desde $(Ocultar-Correo $Remitente) por smtp.gmail.com:587 (STARTTLS)." -ForegroundColor Green }
+else { Write-Host 'Modo de correo: SIMULADO. Los códigos quedan en %LOCALAPPDATA%\EventAura\BandejaSimulada (no hace falta internet).' -ForegroundColor Yellow }
+'El SMS del teléfono del Organizador es simulado en los dos modos.'
+
 if ($SinAbrir) { ''; "Lista en {0:N0} s. No se abre la aplicación (-SinAbrir): {1}" -f $reloj.Elapsed.TotalSeconds, $exeDemo; exit 0 }
-$p = Start-Process $exeDemo -WorkingDirectory $destino -PassThru
+# Las variables del correo van SOLO al entorno de la aplicación que se abre, nunca al de esta consola ni al disco.
+$inicio = New-Object Diagnostics.ProcessStartInfo $exeDemo
+$inicio.WorkingDirectory = $destino
+$inicio.UseShellExecute = $false
+foreach ($v in 'EVENTAURA_SMTP_HOST', 'EVENTAURA_SMTP_PORT', 'EVENTAURA_SMTP_USER', 'EVENTAURA_SMTP_PASSWORD', 'EVENTAURA_SMTP_FROM', 'EVENTAURA_SMTP_SSL') {
+    if ($inicio.EnvironmentVariables.ContainsKey($v)) { $inicio.EnvironmentVariables.Remove($v) }
+}
+if ($CorreoReal) {
+    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($claveSmtp)
+    try {
+        $inicio.EnvironmentVariables['EVENTAURA_SMTP_HOST'] = 'smtp.gmail.com'
+        $inicio.EnvironmentVariables['EVENTAURA_SMTP_PORT'] = '587'
+        $inicio.EnvironmentVariables['EVENTAURA_SMTP_USER'] = $Remitente
+        $inicio.EnvironmentVariables['EVENTAURA_SMTP_FROM'] = $Remitente
+        $inicio.EnvironmentVariables['EVENTAURA_SMTP_PASSWORD'] = ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)) -replace '\s', ''
+        $p = [Diagnostics.Process]::Start($inicio)
+    } finally {
+        $inicio.EnvironmentVariables.Remove('EVENTAURA_SMTP_PASSWORD')
+        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+        $claveSmtp.Dispose()
+    }
+} else { $p = [Diagnostics.Process]::Start($inicio) }
 ''; "Abierta (PID $($p.Id)) en {0:N0} s. Para volver a empezar de cero, cerrala y repetí esta orden." -f $reloj.Elapsed.TotalSeconds
