@@ -260,10 +260,11 @@ namespace Visual.Web
                     Desactivar(new InvalidOperationException("WebView2 did not render data: " + (respuesta ?? "<null>")));
                     return;
                 }
-                ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "dom", (int)relojEtapa.ElapsedMilliseconds);
-                relojEtapa.Restart();
                 if (!mostrada)
                 {
+                    // T-195: la etapa «dom» se anota solo en el primer dibujo de la carga, no en cada actualización.
+                    ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "dom", (int)relojEtapa.ElapsedMilliseconds);
+                    relojEtapa.Restart();
                     string aviso = JsonConvert.SerializeObject(new { tipo = "vistaPintada", ciclo, actual });
                     await navegador.ExecuteScriptAsync("requestAnimationFrame(()=>requestAnimationFrame(()=>chrome.webview.postMessage(" + aviso + ")))");
                 }

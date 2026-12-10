@@ -475,6 +475,7 @@ sección 0).
 | CP-480 | PruebasInteraccionPantallas | Armador dentro del menú, ventana mínima, cliente con una entrada previa del evento (interfaz) | El contador «0 de N» queda en un solo renglón (T-198; antes, 54 px en tres renglones) | RF-04 | RN-10 | 10/12 |
 | CP-481 | PruebasReportes | Lectura de RPT-05 con dos eventos, inscriptos y ticket promedio | Cada «$» va unido al importe con un espacio duro; ninguno queda al final de un renglón (T-193) | RF-11 | — | 10/12 |
 | CP-482 | PruebasInteraccionPantallas | Publicar con clic real un evento de un Organizador sin primer evento aprobado; Mis entradas con una compra con seguro y otra sin seguro (clic real) | El estado se lee «En revisión» (no «EnRevision») y cada entrada dice «con seguro» o «sin seguro» (no «seguro Sí/No») (T-196) | RF-07, RF-05 | — | 10/12 |
+| CP-483 | PruebasInteraccionPantallas | Pago abierto 5 s con una compra pendiente (se redibuja cada segundo) | `errores.log` anota la etapa «dom» de la carga una sola vez (antes, 8 líneas en 5 s) (T-195) | RNF-02 | — | 10/12 |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

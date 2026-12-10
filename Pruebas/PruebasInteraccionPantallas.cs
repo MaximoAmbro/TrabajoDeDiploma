@@ -1076,6 +1076,37 @@ namespace Pruebas
             });
         }
 
+        // CP-483 — T-195: con el Pago abierto (se redibuja cada segundo por la cuenta regresiva), errores.log anota la
+        // etapa «dom» de la carga una sola vez y no una línea por segundo.
+        [TestMethod("CP-483: El Pago abierto no llena errores.log con una línea por segundo")]
+        public void CP483_PagoAbiertoNoLlenaElRegistro()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "errores.log");
+                long largo = File.Exists(log) ? new FileInfo(log).Length : 0;
+                using (var pago = new Visual.frmPago())
+                {
+                    pago.Compra = CrearCompraPendiente();
+                    Assert.AreEqual("Pendiente", Fake.Escalar<string>("SELECT Estado FROM Compras WHERE ID=@Id", "@Id", pago.Compra.Id));
+                    InterfazGrupoA.Mostrar(pago);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "El Pago debe abrir su vista web.");
+                    for (int i = 0; i < 100; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                }
+                string agregado = string.Empty;
+                if (File.Exists(log))
+                    using (var lector = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    {
+                        lector.Seek(largo, SeekOrigin.Begin);
+                        agregado = new StreamReader(lector).ReadToEnd();
+                    }
+                int lineas = agregado.Split('\n').Count(l => l.Contains("pantalla=pago etapa=dom"));
+                Assert.IsTrue(lineas <= 1, "En 5 s de Pago abierto, errores.log anotó " + lineas + " líneas «pantalla=pago etapa=dom».");
+            });
+        }
+
         // CP-482 — T-196: los estados se leen en castellano: «con seguro»/«sin seguro» en Mis entradas y «En revisión» al publicar.
         [TestMethod("CP-482: Mis entradas y Administrar evento muestran el seguro y el estado en castellano")]
         public void CP482_TextosDeEstadoEnCastellano()

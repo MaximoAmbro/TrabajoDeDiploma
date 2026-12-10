@@ -1,0 +1,18 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-483: El Pago abierto no llena errores.log con una l├¡nea por segundo [7 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. En 5 s de Pago abierto, errores.log anot├│ 8 l├¡neas ┬½pantalla=pago etapa=dom┬╗.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP483_PagoAbiertoNoLlenaElRegistro>b__41_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1106
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP483_PagoAbiertoNoLlenaElRegistro() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1084
+
+
+Pruebas totales: 1
+     Incorrecto: 1
