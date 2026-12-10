@@ -2,6 +2,32 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 10/12 noche — T-200 y T-201 (errores que JC encontró con el correo real). **Ahora corresponde la Sesión B.**
+
+**Commit candidato: `4b8c092`** (rama `JC`, publicada; sin tag, `main` intacto).
+
+- **T-200 (P1):** con correo real, «Recuperar contraseña» no mandaba nada. Para una cuenta existente el código ya salía
+  por SMTP; CP-484 lo prueba de punta a punta por la pantalla (pedir, recibir, usar, contraseña cambiada en SQL). El
+  caso de JC era un correo **sin cuenta en esa base**, porque el lanzador rearma la base y borra las altas anteriores.
+  Ahora esa dirección recibe un aviso real sin código (CP-488: falla sin el arreglo y pasa con él), `4f93136`. Todos
+  los flujos con código pasan por `IEnviadorCodigos`; el SMS sigue simulado (inventario en
+  `docs/verificaciones/correo-real-2/LEEME.md`).
+- **T-201 (P1):** el alta repetida se «aceptaba» porque reenviaba la verificación en silencio. La base nunca admitió
+  el duplicado (`UQ_Usuario_Mail`, CP-487). Ahora el alta avisa «Ya existe una cuenta con ese correo.»: CP-485 cubre
+  mayúsculas y espacios y CP-486 altas simultáneas, las dos fallan sin el arreglo y pasan con él. Lo comprobé en la
+  aplicación. Commits `a0f26a2` y `4b8c092`. CP-203 y la fila de cuenta existente de CP-426 cambian por decisión de JC
+  (antes, anti-enumeración).
+- **Baterías en `C:\EA\vc`:**
+  - `9a32979`: 536/537. La fila de CP-426 todavía exigía la regla vieja; se corrigió en `4b8c092`.
+  - `4b8c092`: 535/537. CP-357 y CP-420 fallaron con otra terminal en el frente; aisladas pasan 4/4.
+  - `4b8c092`: **537/537**.
+  - Logs en `docs/verificaciones/correo-real-2/`.
+- **Sin hacer:**
+  - el barrido de la ruta del guion en modo real: solo crucé el alta duplicada en la aplicación;
+  - la prueba manual de JC con dos direcciones reales;
+  - la segunda batería al 100 %, que queda para la Sesión B;
+  - `muestra-6`, que crea la Sesión B.
+
 ## Al 10/12/2026: cerró la Sesión A (implementación). **Ahora corresponde la Sesión B**
 
 - **Commit candidato:** el último de la rama `JC` que trae este archivo. El último commit de código es `9379dde`; después
