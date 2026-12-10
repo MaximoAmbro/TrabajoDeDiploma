@@ -103,7 +103,7 @@ namespace Visual.Vendedor
                 nombre = evento.Nombre,
                 categoria = evento.Categoria,
                 categorias = GestorEventos.Categorias,
-                estado = evento.Estado,
+                estado = evento.Estado == GestorEventos.EstadoEnRevision ? "En revisión" : evento.Estado, // T-196
                 color = ColorTranslator.ToHtml(Tema.PaletaPortadas[color]),
                 imagen = evento.ImagenPortada == null ? null : Convert.ToBase64String(evento.ImagenPortada),
                 preventa = evento.FinPreventa?.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture),

@@ -1,0 +1,19 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-482: Mis entradas y Administrar evento muestran el seguro y el estado en castellano [22 s]
+  Mensaje de error:
+   Error de Assert.Fail. El estado se lee ┬½En revisi├│n┬╗ y no ┬½"Concierto ┬À EnRevision"┬╗.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 853
+   en Pruebas.PruebasInteraccionPantallas.<>c.<CP482_TextosDeEstadoEnCastellano>b__41_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1102
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP482_TextosDeEstadoEnCastellano() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1083
+
+
+Pruebas totales: 1
+     Incorrecto: 1

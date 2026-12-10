@@ -28,7 +28,7 @@ function dibujarHistorial(m) {
   (m.entradas || []).forEach(e => {
     const f = nodo("label", "entrada-ticket"); const check = document.createElement("input"); check.type = "checkbox"; check.checked = e.devolver; check.disabled = !e.puedeDevolver;
     check.addEventListener("change", () => enviar({ tipo: "entrada", id: e.id, devolver: check.checked }));
-    f.append(check, nodo("span", "", e.sector + " · " + e.precio + " · " + e.estado + " · seguro " + e.seguro));
+    f.append(check, nodo("span", "", e.sector + " · " + e.precio + " · " + e.estado + (e.seguro === "Sí" ? " · con seguro" : " · sin seguro")));
     const tarjeta = nodo("article", "entrada-historial");
     tarjeta.append(f);
     if (e.qr) {

@@ -1076,6 +1076,58 @@ namespace Pruebas
             });
         }
 
+        // CP-482 — T-196: los estados se leen en castellano: «con seguro»/«sin seguro» en Mis entradas y «En revisión» al publicar.
+        [TestMethod("CP-482: Mis entradas y Administrar evento muestran el seguro y el estado en castellano")]
+        public void CP482_TextosDeEstadoEnCastellano()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                Fake.Ejecutar("UPDATE Propietario SET PrimerEventoAprobado=0 WHERE ID=@Id", "@Id", organizador.Id);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Capacidad = 10, Precio = 1000 });
+                using (var ventana = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "administrarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir la pantalla web.");
+                    ActivarVentana(ventana);
+                    Esperar(() => GetForegroundWindow() == ventana.Handle, "Publicar requiere la ventana de EventAura en primer plano.");
+                    ClicWebReal(web, "#publicar");
+                    Esperar(() => Fake.Escalar<string>("SELECT Estado FROM Eventos WHERE ID=@Id", "@Id", evento.Id) == GestorEventos.EstadoEnRevision,
+                        "Sin un primer evento aprobado, publicar lo manda a revisión.");
+                    Esperar(() => Ejecutar(web, "document.getElementById('estado').textContent.includes('En revisión')") == "true",
+                        "El estado se lee «En revisión» y no «" + Ejecutar(web, "document.getElementById('estado').textContent") + "».");
+                }
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var publicado = Fake.EventoPublicado(1000m, 10);
+                Fake.CompraConfirmada(cliente, publicado, 1, true);
+                Fake.CompraConfirmada(cliente, publicado, 1, false);
+                Assert.AreEqual(2, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@U", "@U", cliente.Id));
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    ActivarVentana(historial);
+                    var compras = Ejecutar(panel, "[...document.querySelectorAll('#app .grilla .tarjeta')].length");
+                    Assert.AreNotEqual("0", compras, "Mis entradas muestra las compras.");
+                    foreach (string selector in new[] { "#app .grilla .tarjeta:nth-of-type(1)", "#app .grilla .tarjeta:nth-of-type(2)" })
+                    {
+                        ClicWebReal(panel, selector);
+                        Esperar(() => Ejecutar(panel, "document.querySelectorAll('.entrada-ticket').length>0") == "true", "Se ven las entradas del pedido.");
+                        string texto = Ejecutar(panel, "[...document.querySelectorAll('.entrada-ticket')].map(e=>e.textContent).join('|')");
+                        Assert.IsFalse(texto.Contains("seguro Sí") || texto.Contains("seguro No"), "«seguro Sí/No» no se entiende: " + texto);
+                        Assert.IsTrue(texto.Contains("con seguro") || texto.Contains("sin seguro"), "Dice «con seguro» o «sin seguro»: " + texto);
+                    }
+                }
+            });
+        }
+
         // CP-480 — T-198, RN-10: con entradas previas, el contador del armador entra en un renglón aun en la ventana mínima.
         [TestMethod("CP-480: El contador de entradas del armador no se parte en renglones")]
         public void CP480_ContadorDelArmadorEnUnRenglon()
