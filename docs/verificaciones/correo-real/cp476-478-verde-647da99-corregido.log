@@ -1,0 +1,54 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-148: Cerrar la confirmación vuelve al listado sin mostrar un armado vacío [4 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. Primer plano ajeno a EventAura. No se envio ninguna entrada.
+  Seguimiento de la pila:
+     en Pruebas.CapturasUltimasUI.<>c__DisplayClass1_0.<RetornoCompra>b__0() en <repo>\Pruebas\CapturasUltimasUI.cs:línea 60
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.CapturasUltimasUI.RetornoCompra(String salida) en <repo>\Pruebas\CapturasUltimasUI.cs:línea 14
+   en Pruebas.PruebasFinCompra.CP148_Retorno() en <repo>\Pruebas\CapturasUltimasUI.cs:línea 107
+
+  Correctas CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL [71 ms]
+  Correctas CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite [4 s]
+  Correctas CP-478: Sin servidor SMTP la recuperación avisa junto al correo y la pantalla sigue viva [4 s]
+  Con error CP-408: Cerrar Mi cuenta desde cualquier seccion termina el proceso [4 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. btnEventos
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la ejecución de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-408: Cerrar Mi cuenta desde cualquier seccion termina el proceso [1 s]
+  Mensaje de error:
+   Error de Assert.IsNull. Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Primer plano ajeno a EventAura. No se envio ninguna entrada.
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:línea 60
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:línea 56
+   en Pruebas.PruebasInteraccionPantallas.ExigirVentanaEventAura(Form objetivo) en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 535
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass27_3.<CP408_CerrarMiCuentaTerminaProceso>b__1(Object s, EventArgs e) en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 737
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass27_0.<CP408_CerrarMiCuentaTerminaProceso>b__0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 749
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP408_CerrarMiCuentaTerminaProceso() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 710
+
+
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 2,0505 Segundos
+No se pudo ejecutar la serie de pruebas.
+
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.CP408_CerrarMiCuentaTerminaProceso() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 772
+
+  Correctas CP-207: El archivo de correo simulado es MIME y contiene el código en el cuerpo [17 ms]
+
+Pruebas totales: 6
+     Correcto: 4
