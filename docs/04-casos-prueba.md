@@ -472,6 +472,7 @@ sección 0).
 | CP-477 | PruebasCorreoSmtp | Verificación y reenvío con un servidor SMTP inexistente | «No pudimos enviar el correo. Revisá tu conexión y reintentá.»; no se guarda código, no descuenta del límite (T-123), el código anterior sigue valiendo, `errores.log` registra el fallo sin la contraseña | RF-01 | RN-44 | 10/12 |
 | CP-478 | PruebasInteraccionPantallas | Recuperación de contraseña sin servidor SMTP: correo escrito con el teclado y clic real en Enviar (interfaz) | El aviso aparece junto al correo, sigue en ese paso con Enviar habilitado, la pantalla y la vista web siguen vivas y SQL no guarda código; el pie dice que los códigos llegan al correo | RF-01 | RN-44 | 10/12 |
 | CP-479 | PruebasInteraccionPantallas | Catálogo: búsqueda real con un resultado de Danza y después otra sin resultados (teclado y clic reales) | Con 0 resultados queda solo «Todas»; no el chip «Danza» de la búsqueda anterior (T-197) | RF-03 | — | 10/12 |
+| CP-480 | PruebasInteraccionPantallas | Armador dentro del menú, ventana mínima, cliente con una entrada previa del evento (interfaz) | El contador «0 de N» queda en un solo renglón (T-198; antes, 54 px en tres renglones) | RF-04 | RN-10 | 10/12 |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

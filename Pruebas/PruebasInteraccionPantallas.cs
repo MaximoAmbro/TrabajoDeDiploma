@@ -1076,6 +1076,37 @@ namespace Pruebas
             });
         }
 
+        // CP-480 — T-198, RN-10: con entradas previas, el contador del armador entra en un renglón aun en la ventana mínima.
+        [TestMethod("CP-480: El contador de entradas del armador no se parte en renglones")]
+        public void CP480_ContadorDelArmadorEnUnRenglon()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var evento = Fake.EventoPublicado(2500m, 50);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                Fake.CompraConfirmada(cliente, evento, 1, false);
+                Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@U AND Estado='Confirmada'", "@U", cliente.Id));
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.Size = menu.MinimumSize;
+                    menu.AbrirDesdeMenu(new Visual.frmEventosCliente { IDUsuario = cliente.Id });
+                    menu.NavegarDesdePantalla(new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id });
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(menu, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir el armador dentro del menú, con la barra lateral.");
+                    Esperar(() => Ejecutar(web, "document.getElementById('entradas-previas').textContent.includes('ya tenés 1')") == "true",
+                        "El armador avisa las entradas que ya tiene.");
+                    for (int i = 0; i < 10; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.AreEqual("true", Ejecutar(web,
+                        "(()=>{const c=document.getElementById('cupo');const r=document.createRange();r.selectNodeContents(c);" +
+                        "const tops=new Set([...r.getClientRects()].map(x=>Math.round(x.top)));return tops.size===1})()"),
+                        "«0 de N» va en un solo renglón: " + Ejecutar(web, "document.getElementById('cupo').getBoundingClientRect().height"));
+                }
+            });
+        }
+
         // CP-479 — T-197, RF-03: una búsqueda sin resultados no deja los chips de categoría de la búsqueda anterior.
         [TestMethod("CP-479: Sin resultados, el catálogo no conserva el chip de la búsqueda anterior")]
         public void CP479_SinResultadosNoQuedaChipAnterior()
