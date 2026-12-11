@@ -8,6 +8,8 @@ La segunda iteración es distinta de la primera: no vende nada, sino que control
 
 ![Diagrama de actividad: publicación de un evento](../../diagramas/actividad-0-publicacion.png)
 
+Tabla: Pasos del proceso de publicación
+
 | Paso | Carril | Actividad | Regla |
 |---|---|---|---|
 | 1 | Organizador | Registra el local y crea el evento: queda en Borrador | RN-06 |
@@ -17,13 +19,14 @@ La segunda iteración es distinta de la primera: no vende nada, sino que control
 | 5 | Administrador | Revisa el evento y lo aprueba o lo rechaza con un motivo de hasta 500 caracteres | RN-53, RN-54 |
 | 6 | Organizador | Si fue rechazado, ve el motivo, corrige y vuelve a publicar; vuelve a revisión mientras no tenga un evento aprobado | RN-54 |
 
-Tabla: Pasos del proceso de publicación
 
 ### Diagrama de transición de estados (punto b de la guía)
 
 Los cuatro estados del evento son los de las constantes de `GestorEventos` y los del CHECK `CK_Eventos_Estado`: **Borrador, EnRevision, Publicado, Suspendido**.
 
 ![Estados del evento](../../diagramas/estados-evento.png)
+
+Tabla: Transiciones del evento con su regla
 
 | Transición | Evento que la dispara | Regla | Dónde se aplica |
 |---|---|---|---|
@@ -34,7 +37,6 @@ Los cuatro estados del evento son los de las constantes de `GestorEventos` y los
 | EnRevision → Borrador | El Administrador rechaza con motivo; el motivo queda en `MotivoRechazo` | RN-54 | `RechazarPrimerEvento` |
 | Borrador, EnRevision o Publicado → Suspendido | El Organizador suspende | RN-11 | `Suspender` (no exige estado de origen) |
 
-Tabla: Transiciones del evento con su regla
 
 Solo un evento Publicado y con fecha futura se muestra y se vende (RN-09). El código no tiene una operación que saque a un evento de Suspendido; se declara como limitación.
 
@@ -52,6 +54,8 @@ Solo un evento Publicado y con fecha futura se muestra y se vende (RN-09). El c�
 
 Tabla: Especificación de RF-21
 
+Tabla: Criterios de aceptación de RF-21
+
 | ID | Criterio verificable | Reglas | Casos |
 |---|---|---|---|
 | CA-12 | Un evento sin sectores con capacidad mayor que cero no se publica y sigue en Borrador | RN-06 | CP-205 |
@@ -61,11 +65,12 @@ Tabla: Especificación de RF-21
 | CA-16 | El rechazado vuelve a Borrador, conserva y muestra el motivo, no aparece ni vende, y al volver a publicar entra otra vez en revisión | RN-54 | CP-199 |
 | CA-17 | Aprobado el primer evento, la segunda publicación del organizador es directa | RN-54 | CP-204 |
 
-Tabla: Criterios de aceptación de RF-21
 
 ## Guion de la interfaz de usuario
 
 ![Administrar evento: publicar](../../capturas/final/administrar-evento.png)
+
+Tabla: Guion de la publicación y la revisión
 
 | N.º | Pantalla y elemento | Qué hace | Regla |
 |---|---|---|---|
@@ -77,7 +82,6 @@ Tabla: Criterios de aceptación de RF-21
 | 6 | Revisión de eventos: Aprobar y publicar | Publica el evento | RN-54 |
 | 7 | Revisión de eventos: motivo y Rechazar y devolver | Devuelve a Borrador con el motivo | RN-54 |
 
-Tabla: Guion de la publicación y la revisión
 
 ![Revisión de eventos pendientes](../../capturas/final/revision.png)
 
@@ -108,6 +112,8 @@ Tabla: Justificación de las relaciones
 
 Tabla: Especificación del CU Publicar evento
 
+Tabla: Especificación del CU Revisar el primer evento
+
 | Campo | CU «Revisar el primer evento» |
 |---|---|
 | Actor | Administrador |
@@ -116,7 +122,6 @@ Tabla: Especificación del CU Publicar evento
 | Alternativos | 2a. Rechaza con un motivo: el evento vuelve a Borrador con el motivo. 2b. Rechaza sin motivo o con más de 500 caracteres: se rechaza la acción (RN-54) |
 | Postcondición | Evento Publicado o Borrador con motivo |
 
-Tabla: Especificación del CU Revisar el primer evento
 
 ## Análisis de requisitos: modelo de dominio
 
@@ -130,6 +135,8 @@ El dominio de esta iteración es chico: Organizador (propietario de locales), Lo
 
 ![Robustez de publicar y revisar un evento](../../diagramas/robustez-publicar-evento.png)
 
+Tabla: Objetos del diagrama de robustez
+
 | Objeto | Tipo | Clase o archivo real |
 |---|---|---|
 | Pantalla administrar evento | Frontera | `Visual/Propietario/frmAdministrarEvento.cs` |
@@ -139,7 +146,6 @@ El dominio de esta iteración es chico: Organizador (propietario de locales), Lo
 | GestorAuditoria | Control | `Repo/GestorAuditoria.cs` |
 | Evento, Sector, Local, Propietario | Entidad | tablas `Eventos`, `Sectores`, `Locales`, `Propietario` |
 
-Tabla: Objetos del diagrama de robustez
 
 ## Diseño detallado
 
@@ -157,6 +163,8 @@ La actualización de estado es condicional (`ActualizarEstadoSiEs`, `WHERE Estad
 
 ## Implementación
 
+Tabla: Archivos de RF-21
+
 | Capa | Archivo | Qué implementa |
 |---|---|---|
 | Visual | `Visual/Propietario/frmAdministrarEvento.cs` | Publicar y mostrar el motivo |
@@ -164,9 +172,10 @@ La actualización de estado es condicional (`ActualizarEstadoSiEs`, `WHERE Estad
 | Datos | `Datos/RepositorioEventos.cs` | `ActualizarEstadoSiEs`, `AprobarPrimerEvento` (en una transacción con `Propietario.PrimerEventoAprobado`), `RechazarPrimerEvento` |
 | Base | `BaseDatos/13-revision-primer-evento.sql`, `14-primer-evento-aprobado.sql`, `15-motivo-rechazo-evento.sql` | Estados, marca del organizador y motivo |
 
-Tabla: Archivos de RF-21
 
 ![DER: seguridad y organizadores](../../diagramas/er-4-seguridad-organizadores.png)
+
+Tabla: Restricciones de RF-21
 
 | Restricción | Tabla | Qué garantiza |
 |---|---|---|
@@ -174,4 +183,3 @@ Tabla: Archivos de RF-21
 | `PrimerEventoAprobado` (BIT, por defecto 0) | Propietario | Distingue el primer evento de los siguientes |
 | `MotivoRechazo` (NVARCHAR 500) | Eventos | Conserva el motivo para el Organizador |
 
-Tabla: Restricciones de RF-21

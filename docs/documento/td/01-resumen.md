@@ -6,4 +6,4 @@ En la segunda iteración, el Organizador publica un evento cuando él lo decide;
 
 Los anexos propios de esta entrega son **Auditoría** (qué registra hoy el sistema y qué falta: el cierre de sesión y los valores anteriores de cada cambio), **Resguardo y restauración** (política y procedimientos, redactados como diseño porque el código todavía no los trae) y los anexos de patrones, reporte e instructivo.
 
-**Honestidad técnica.** El SMS y la pasarela de pago son simulados; el correo es real por SMTP en la demostración, con un modo simulado como plan B. Lo que depende de código que no existe se marca `[[PENDIENTE CÓDIGO]]` con el ticket que lo cubrirá y no se declara implementado. Las cifras de la batería de pruebas se cierran con la etiqueta `muestra-6`. [[CIFRA: batería]]
+**Honestidad técnica.** El SMS y la pasarela de pago son simulados; el correo es real por SMTP en la demostración, con un modo simulado como plan B. Lo que depende de código que no existe se marca como «PENDIENTE CÓDIGO» con el ticket que lo cubrirá y no se declara implementado. Las cifras de la batería de pruebas se cierran con la etiqueta `muestra-6`. [[CIFRA: batería]]

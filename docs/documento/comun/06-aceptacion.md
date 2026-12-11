@@ -42,4 +42,4 @@ Tabla: Criterios de aceptación de RF-05, con sus reglas y sus casos de prueba
 | CA-10 | El seguro solo se ofrece durante la compra, a $5.000 por entrada. Al suscriptor no se le cobra; en una preventa, solo el suscriptor puede iniciar la compra | RN-28, RN-37, RN-39 | CP-41, CP-79, CP-61 |
 | CA-11 | Con títulos de 100 caracteres, cuatro servicios y seguro, el resumen muestra completos cada importe y el total, sin superponerse, también al 125 % y al 150 % | RNF-02, RNF-03 | CP-13, CP-25 |
 
-[[PENDIENTE: los criterios del requerimiento core del Trabajo de Diploma van en su propio documento]]
+Los criterios de la segunda iteración (RF-21, CA-12 a CA-17) se detallan en el capítulo de esa iteración, que corresponde a la entrega de Trabajo de Diploma.

@@ -4,6 +4,8 @@
 
 La auditoría registra las operaciones sensibles en la tabla `Auditoria` (RN-45). `GestorAuditoria.Registrar` toma el usuario de la sesión y guarda el mail, la acción, la entidad afectada, el identificador, la fecha en UTC y el resultado. Solo el Administrador la consulta (`GestorAuditoria.Consultar`, con filtro por período y acción) desde la pantalla `frmAuditoria`.
 
+Tabla: Estructura de `Auditoria`
+
 | Columna | Tipo | Contenido |
 |---|---|---|
 | `ID` | BIGINT, identidad | Clave |
@@ -13,7 +15,6 @@ La auditoría registra las operaciones sensibles en la tabla `Auditoria` (RN-45)
 | `Fecha` | DATETIME2, por defecto la hora UTC | Cuándo |
 | `Resultado` | VARCHAR(200) | «Correcto» o el motivo (por ejemplo, el motivo de un rechazo) |
 
-Tabla: Estructura de `Auditoria`
 
 Hay un índice por fecha y acción (`IX_Auditoria_Fecha_Accion`) y la cuenta de conexión de la aplicación no puede modificar ni borrar registros (se documentó el permiso mínimo de esa cuenta).
 
@@ -21,12 +22,13 @@ Hay un índice por fecha y acción (`IX_Auditoria_Fecha_Accion`) y la cuenta de 
 
 ## Qué falta
 
+Tabla: Lo que la auditoría todavía no hace
+
 | Faltante | Por qué importa | Estado |
 |---|---|---|
 | **Cierre de sesión** | Sin el cierre no se sabe cuánto duró una sesión ni se detecta una sesión que no se cerró | [[PENDIENTE CÓDIGO: ticket a abrir por la terminal de código]] |
 | **Valores anteriores y nuevos de cada cambio** | `Resultado` guarda un texto, no el valor previo: no se puede reconstruir qué cambió | [[PENDIENTE CÓDIGO: ticket a abrir por la terminal de código]] |
 
-Tabla: Lo que la auditoría todavía no hace
 
 ## Diseño propuesto (no implementado)
 

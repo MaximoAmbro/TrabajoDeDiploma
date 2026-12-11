@@ -6,6 +6,8 @@ Las métricas de seguimiento del proyecto, con sus cifras tomadas del repositori
 
 ## Cómo se obtuvo cada cifra
 
+Tabla: Origen de las métricas
+
 | Cifra | Fuente | Comando o archivo |
 |---|---|---|
 | Commits por semana | historial de git | `git log --format=%ad --date=format:%G-W%V` |
@@ -15,6 +17,5 @@ Las métricas de seguimiento del proyecto, con sus cifras tomadas del repositori
 | Tickets | registro de defectos | `docs/TICKETS.md` |
 | Mutación | prueba dirigida del 16/11 | `docs/INFORME-MUTACION-SEGURIDAD.md` |
 
-Tabla: Origen de las métricas
 
 [[CIFRA: batería]] Las cifras de la batería final se cierran con la etiqueta `muestra-6`.

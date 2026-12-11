@@ -2,6 +2,8 @@
 
 ## Requerimiento → caso de uso → diagramas → código → pruebas
 
+Tabla: Trazabilidad del requerimiento core
+
 | Requerimiento | Caso de uso | Diagramas (capítulo 12) | Archivos | Pruebas |
 |---|---|---|---|---|
 | RF-05 Armado de paquetes | Comprar paquete | Actividad, estados, robustez, dominio, secuencias 1 a 6, clases 2, 4 y 7, DER 1 y 2 | `Repo/GestorCompras.cs`, `Repo/GestorPaquetes.cs`, `Datos/RepositorioCompras.cs`, `Visual/Cliente/FrmCompraCliente.cs`, `Visual/Web/armador-paquete.html` | CA-01 a CA-11 (abajo) |
@@ -9,7 +11,6 @@
 | RF-05 (seguro) | Contratar seguro | Secuencia 6 | `Repo/GestorCompras.cs` (`PolizasDe`) | CP-41, CP-79, CP-61 (CA-10) |
 | RF-06 Simulación de pago seguro | Pagar la compra | Secuencias 4 y 5 | `Repo/PasarelaSimulada.cs`, `Visual/Cliente/frmPago.cs` | CP-32, CP-33 (CA-09); CP-34, CP-43 (CA-07) |
 
-Tabla: Trazabilidad del requerimiento core
 
 ## Criterios de aceptación → casos de prueba
 

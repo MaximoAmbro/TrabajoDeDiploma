@@ -100,6 +100,8 @@ th, td { border: 0.6pt solid #555; padding: 2.5pt 4pt; vertical-align: top; text
 th { background: #e6e6e6; }
 tr { break-inside: avoid; }
 thead { display: table-header-group; }
+p:has(> strong:only-child), p:has(+ ul), p:has(+ ol), p:has(+ table) { break-after: avoid; }
+thead tr, tr:first-child + tr { break-after: avoid; }
 code { font-family: Consolas, monospace; font-size: 9pt; }
 pre { font-size: 8.5pt; background: #f4f4f4; padding: 6pt; white-space: pre-wrap; }
 .cap { font-size: 9.5pt; font-weight: bold; margin: 10pt 0 2pt 0; text-align: left; break-after: avoid; }
@@ -177,6 +179,10 @@ def preprocesar(md, base, estado):
             estado["h"] += 1
             hid = f"h{estado['h']}"
             numero = ""
+            if nivel == 1:
+                estado["sinnum"] = sin_numero
+            elif estado.get("sinnum"):
+                sin_numero = True
             if not sin_numero:
                 anexo = re.match(r"Anexo ([A-Z])\b", texto) if nivel == 1 else None
                 if nivel == 1:

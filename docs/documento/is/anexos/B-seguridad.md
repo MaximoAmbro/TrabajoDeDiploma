@@ -6,6 +6,8 @@ Un usuario tiene un único perfil excluyente: Cliente, Organizador o Administrad
 
 ## Contraseñas, bloqueo y códigos
 
+Tabla: Mecanismos de seguridad de cuentas
+
 | Mecanismo | Qué hace | Regla |
 |---|---|---|
 | Contraseña | Mínimo 8 caracteres con una letra y un dígito; se guarda con PBKDF2-HMAC-SHA256, 310.000 iteraciones y sal por cuenta | RN-02 |
@@ -13,7 +15,6 @@ Un usuario tiene un único perfil excluyente: Cliente, Organizador o Administrad
 | Códigos de correo | De 6 dígitos, de un solo uso, guardados como hash, con vencimiento y un máximo de intentos | RN-44 |
 | Auditoría | Inicio de sesión, cambio de contraseña, compras, devoluciones, ingresos y gestión de eventos quedan registrados | RN-45 |
 
-Tabla: Mecanismos de seguridad de cuentas
 
 ## Qué cambió después de la auditoría del 01/12
 
@@ -26,12 +27,13 @@ La auditoría que sigue marcó como corregido que «Reenviar código» del alta 
 
 El sistema trata de dos maneras distintas un correo que ya existe, y lo hace a propósito:
 
+Tabla: Tratamiento del correo existente en alta y recuperación
+
 | Flujo | Qué ve quien lo usa | Por qué | Pruebas |
 |---|---|---|---|
 | Alta de cuenta (RF-01, RN-01) | «Ya existe una cuenta con ese correo.» La base garantiza una sola cuenta por correo con `UQ_Usuario_Mail`, también con mayúsculas, espacios y dos altas simultáneas | **Claridad:** sin el aviso, quien se registra dos veces cree que creó otra cuenta. Es una decisión de JC (T-201) | CP-485, CP-486, CP-487 |
 | Recuperación de contraseña (RF-15, RN-44) | La pantalla responde igual exista o no la cuenta. A una dirección sin cuenta le llega un aviso, sin código, y la base no guarda ningún código | **Privacidad:** la recuperación no revela qué correos tienen cuenta (T-200) | CP-488 |
 
-Tabla: Tratamiento del correo existente en alta y recuperación
 
 El costo de la claridad en el alta es que ese formulario sí permite saber si un correo está registrado (enumeración). Se acepta porque el alta no entrega ningún dato de la cuenta y el inicio de sesión mantiene el bloqueo por intentos (RN-04). Se declara como limitación junto a RNF-04.
 

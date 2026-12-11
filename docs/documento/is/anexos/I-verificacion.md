@@ -4,6 +4,8 @@ Este anexo vuelve a correr, sobre **este documento**, los 16 errores frecuentes 
 
 ## Los 16 errores frecuentes
 
+Tabla: Los 16 errores frecuentes sobre este documento
+
 | # | Error | Resultado | Cómo se comprobó |
 |---|---|---|---|
 | 1 | Atributo FK y línea a la vez | Pasa | Las clases de entidad no repiten las propiedades `IdX` como atributo cuando hay línea (regla de las fuentes) |
@@ -21,11 +23,12 @@ Este anexo vuelve a correr, sobre **este documento**, los 16 errores frecuentes 
 | 13 | Estados distintos entre listas | Pasa para la entrada | Cuatro estados idénticos en diagrama, clase, enum `EstadoEntrada` y `CK_Entradas_Estado`; las transiciones están en la tabla de 12.1 |
 | 14 | Objetivos que son funciones o no medibles | Pasa | OE-1 a OE-6 con indicador, umbral y plazo |
 | 15 | Patrón nombrado sin estructura en el diagrama | Pasa | Solo se nombran Singleton y Strategy, con estereotipo y diagrama |
-| 16 | Figuras ilegibles a 100 % | Pasa con una condición | Todas las figuras nuevas salen a 8,0 pt o más según `Renderizar.py`; [[PENDIENTE: confirmar en la lectura del PDF]] |
+| 16 | Figuras ilegibles a 100 % | Pasa | Todas las figuras salen a 8,0 pt o más según `Renderizar.py` (las secuencias 1 y 3 a 8,0 y 8,3 pt; el resto a 8,5 pt o más); se revisó el PDF página por página el 11/12 |
 
-Tabla: Los 16 errores frecuentes sobre este documento
 
 ## Las 10 comprobaciones de coherencia
+
+Tabla: Las 10 comprobaciones de coherencia sobre este documento
 
 | # | Comprobación | Resultado | Evidencia |
 |---|---|---|---|
@@ -40,7 +43,6 @@ Tabla: Los 16 errores frecuentes sobre este documento
 | 9 | Nombres consistentes y glosario | Sí | Un solo nombre por rol (Cliente, Organizador, Administrador) y glosario al final |
 | 10 | Devolución del Parcial 1 en la hoja de seguimiento | Bloqueada | [[DATO JC: devolución del Parcial 1]] |
 
-Tabla: Las 10 comprobaciones de coherencia sobre este documento
 
 ## Comprobaciones automáticas
 

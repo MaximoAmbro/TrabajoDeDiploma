@@ -2,6 +2,8 @@
 
 Los 16 errores frecuentes y las 10 comprobaciones de coherencia se corrieron sobre las dos iteraciones. El resultado de la iteración 1 es el del documento de Ingeniería de Software, y para la iteración 2 se agrega:
 
+Tabla: Verificación de la iteración 2
+
 | Comprobación | Resultado | Evidencia |
 |---|---|---|
 | Estados idénticos en las cuatro listas (diagrama, constantes de `GestorEventos`, `CK_Eventos_Estado`, código) | Sí | Cuatro estados: Borrador, EnRevision, Publicado, Suspendido |
@@ -10,6 +12,5 @@ Los 16 errores frecuentes y las 10 comprobaciones de coherencia se corrieron sob
 | Objetivos medibles | Sí | OE-3 y los criterios CA-12 a CA-17 |
 | Lo no implementado se marca | Sí | Anexos A y B con `[[PENDIENTE CÓDIGO]]` |
 
-Tabla: Verificación de la iteración 2
 
 [[PENDIENTE: completar con la lectura del PDF de Diploma página por página]]

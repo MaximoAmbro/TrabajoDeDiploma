@@ -31,13 +31,14 @@ Uso: `GestorCompras.Instance.Iniciar(p, c)` en `FrmCompraCliente`. Limitación c
 
 **Dónde se aplica.**
 
+Tabla: Estrategias existentes
+
 | Estrategia | Interfaz | Variantes | Quién elige |
 |---|---|---|---|
 | Exportación de reportes | `IExportador` (`Repo/IExportador.cs`) | `ExportadorPDF` (`Visual/ExportadorPDF.cs`) | `frmReportes` la pasa a `GestorReportes.Exportar(r, new ExportadorPDF(), ruta)` |
 | Envío de códigos | `IEnviadorCodigos` (`Repo/IEnviadorCodigos.cs`) | `EnviadorSimulado` y `EnviadorSmtp` (`Visual/EnviadorSmtp.cs`) | `SeleccionEnviadorCodigos.Actual`, fijado en `Program.cs` según el modo del lanzador |
 | Verificación de identidad del organizador | `IVerificadorIdentidad` | `VerificadorIdentidadSimulado` y `VerificadorIdentidadExterno` | `SeleccionVerificadorIdentidad.Actual` |
 
-Tabla: Estrategias existentes
 
 **Motivo.** Cambiar el formato o el canal sin tocar los gestores que los usan. En la demostración el correo es real (SMTP) y el modo simulado es el plan B sin internet; el SMS siempre es simulado.
 

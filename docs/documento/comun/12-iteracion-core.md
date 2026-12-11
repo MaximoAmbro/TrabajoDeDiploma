@@ -12,6 +12,8 @@ El proceso que soporta la iteración es «armar y comprar un paquete». Particip
 
 ![Diagrama de actividad: armado y compra de un paquete](../../diagramas/actividad-1-armado.png)
 
+Tabla: Pasos del proceso de armado y compra
+
 | Paso | Carril | Actividad | Regla que la gobierna |
 |---|---|---|---|
 | 1 | Organizador | Publica el evento con sectores, precios y capacidad | RN-08 |
@@ -23,13 +25,14 @@ El proceso que soporta la iteración es «armar y comprar un paquete». Particip
 | 7 | Cliente | Confirma: se reserva el cupo | RN-08, RN-15 |
 | 8 | Cliente | Paga (parte 2 del caso de uso) | RN-17, RN-30 a RN-32 |
 
-Tabla: Pasos del proceso de armado y compra
 
 ### Diagrama de transición de estados (punto b de la guía)
 
 La entidad con ciclo de vida de la iteración es la **entrada** (una fila de `Entradas` por unidad comprada). Sus estados coinciden en las cuatro listas: el diagrama, la clase `Entrada`, el enum `EstadoEntrada` (`Entidade/EstadoEntrada.cs`) y la restricción `CK_Entradas_Estado` de `BaseDatos/01-esquema.sql`: **Pendiente, Confirmada, Reembolsada, Vencida**. La compra (`CK_Compras_Estado`) usa los mismos cuatro valores y cambia de estado en la misma transacción que sus entradas.
 
 ![Diagrama de transición de estados de la entrada](../../diagramas/estados-entrada.png)
+
+Tabla: Transiciones de la entrada con su regla
 
 | Transición | Evento que la dispara | Regla de negocio | Dónde se aplica |
 |---|---|---|---|
@@ -41,11 +44,12 @@ La entidad con ciclo de vida de la iteración es la **entrada** (una fila de `En
 | Confirmada sin ingreso → Reembolsada | El cliente la devuelve con seguro y faltando más de 48 h | RN-28, RN-29 | `GestorCompras.Reembolsar` y el `UPDATE … WHERE FechaIngreso IS NULL` de `RepositorioCompras.Reembolsar` |
 | Vencida → (fin) | Baja del evento: se borra la fila | RN-15 | baja del evento |
 
-Tabla: Transiciones de la entrada con su regla
 
 El ingreso no es un estado de venta: la entrada sigue Confirmada y solo se completa `FechaIngreso`. Por eso una entrada ingresada ya no se devuelve, y una segunda lectura del mismo QR se rechaza (RN-18).
 
 ## Especificación del requerimiento core
+
+Tabla: Especificación de RF-05
 
 | Campo | Contenido |
 |---|---|
@@ -61,13 +65,14 @@ El ingreso no es un estado de venta: la entrada sigue Confirmada y solo se compl
 | Criterios de aceptación | CA-01 a CA-11 (capítulo 6) |
 | Casos de prueba | los enlazados en la tabla de CA y en el anexo de trazabilidad |
 
-Tabla: Especificación de RF-05
 
 ## Guion de la interfaz de usuario
 
 La pantalla del armador es la vista web `Visual/Web/armador-paquete.html`, alojada en `FrmCompraCliente`. Los números del guion son los elementos de la pantalla en el orden en que el cliente los usa; el identificador entre paréntesis es el del HTML.
 
 ![Armador de paquetes con un sector elegido](../../capturas/final/armador-paquete.png)
+
+Tabla: Guion del armador de paquetes
 
 | N.º | Elemento (id) | Qué hace | Regla o validación |
 |---|---|---|---|
@@ -83,7 +88,6 @@ La pantalla del armador es la vista web `Visual/Web/armador-paquete.html`, aloja
 | 10 | Continuar al pago (`continuar`) | Inicia la compra y reserva el cupo; deshabilitado sin entradas | RN-13, RN-15 |
 | 11 | Volver a eventos (`volver`) | Vuelve al catálogo sin reservar | — |
 
-Tabla: Guion del armador de paquetes
 
 ![Resumen del paquete antes de pagar](../../capturas/final/armador-resumen.png)
 
@@ -97,6 +101,8 @@ Tabla: Guion del armador de paquetes
 
 ![Casos de uso del cliente](../../diagramas/casos-uso-cliente.png)
 
+Tabla: Justificación de include y extend
+
 | Relación | Tipo | Justificación |
 |---|---|---|
 | Comprar paquete → Aplicar descuento por nivel | include | El descuento se calcula en todas las compras, aunque sea 0 %: `GestorCompras.Iniciar` llama a `GestorFidelizacion.CalcularDescuento` sin condición |
@@ -105,7 +111,6 @@ Tabla: Guion del armador de paquetes
 | Inscribirse en lista de espera → Comprar paquete | extend | Solo se ofrece cuando el evento está agotado (RN-10) |
 | Devolver entrada → Ver historial de compras | extend | Solo procede con seguro y faltando más de 48 h (RN-28, RN-29) |
 
-Tabla: Justificación de include y extend
 
 ### Especificación de los casos de uso
 
@@ -129,6 +134,8 @@ Tabla: Especificación del CU Comprar paquete
 
 Tabla: Especificación del CU Aplicar descuento por nivel
 
+Tabla: Especificación del CU Contratar seguro
+
 | Campo | CU «Contratar seguro» (extend) |
 |---|---|
 | Punto de extensión | paso 4 de Comprar paquete, y otra vez antes del paso 5 |
@@ -136,13 +143,14 @@ Tabla: Especificación del CU Aplicar descuento por nivel
 | Flujo | 1. El sistema muestra el precio. 2. El cliente lo agrega. 3. Se suma al total y, al confirmar, se graba una póliza por entrada |
 | Reglas | RN-28; con suscripción activa el seguro no tiene cargo (RN-37) |
 
-Tabla: Especificación del CU Contratar seguro
 
 ## Análisis de requisitos: modelo de dominio
 
 El modelo de dominio conceptual muestra los conceptos del negocio sin atributos técnicos ni métodos: evento, local, sector, servicio, paquete, cliente con su nivel, compra, entrada, pago y seguro.
 
 ![Modelo de dominio conceptual](../../diagramas/dominio-conceptual.png)
+
+Tabla: Conceptos del dominio de la iteración
 
 | Concepto | Definición en el negocio |
 |---|---|
@@ -157,13 +165,14 @@ El modelo de dominio conceptual muestra los conceptos del negocio sin atributos 
 | Pago | Cada intento de cobro de una compra, aprobado o rechazado |
 | Seguro | Póliza de devolución, una por entrada |
 
-Tabla: Conceptos del dominio de la iteración
 
 ## Análisis del diseño preliminar
 
 ### Diagrama de robustez
 
 ![Diagrama de robustez del CU Comprar paquete](../../diagramas/robustez-comprar-paquete.png)
+
+Tabla: Objetos del diagrama de robustez
 
 | Objeto | Tipo ICONIX | Clase o archivo real | Responsabilidad en el CU |
 |---|---|---|---|
@@ -184,7 +193,6 @@ Tabla: Conceptos del dominio de la iteración
 | Cliente, Inscripción | Entidad | `Entidade/` y tablas de usuarios y de listas de espera | Nivel y espera |
 | Compra, Entrada, Pago, Seguro | Entidad | tablas `Compras`, `Entradas`, `Pagos`, `Seguros` | La operación y su resultado |
 
-Tabla: Objetos del diagrama de robustez
 
 ### Diagrama de dominio actualizado
 
@@ -224,6 +232,8 @@ Los diagramas de clases muestran la visibilidad de cada operación (`+` pública
 
 ![Clases de datos: repositorios y conexión](../../diagramas/clases-7-datos.png)
 
+Tabla: Relaciones del diagrama de clases de la iteración
+
 | Origen | Destino | Relación | Multiplicidad | Navegabilidad | Dónde se ve en el código |
 |---|---|---|---|---|---|
 | Visual (`FrmCompraCliente`) | `GestorCompras` | usa | 1 a 1 | del formulario al gestor | `GestorCompras.Instance.Iniciar` |
@@ -236,11 +246,12 @@ Los diagramas de clases muestran la visibilidad de cada operación (`+` pública
 | `Paquete` | `Servicio` | asociación | 0..* a 0..* | del paquete a los servicios | `Paquete.Servicios` |
 | `CompraServicio` | `Compra`, `Servicio` | asociación | 0..* a 1 | de la línea a ambos | `IdCompra`, `IdServicio` |
 
-Tabla: Relaciones del diagrama de clases de la iteración
 
 ## Implementación
 
 ### Código
+
+Tabla: Archivos que implementan RF-05
 
 | Capa | Archivo | Qué implementa de RF-05 |
 |---|---|---|
@@ -254,7 +265,6 @@ Tabla: Relaciones del diagrama de clases de la iteración
 | Datos | `Datos/RepositorioSectores.cs`, `RepositorioEntradas.cs`, `RepositorioPagos.cs` | Cupo condicionado, entradas, pagos |
 | Base | `BaseDatos/01-esquema.sql` | Tablas, claves, restricciones e índices |
 
-Tabla: Archivos que implementan RF-05
 
 El fragmento que sostiene OE-3 es la reserva condicionada de `RepositorioSectores.ReservarCompra`: el `UPDATE` solo se aplica si a la capacidad le quedan lugares después de descontar las entradas confirmadas y las reservas vigentes; si no, la compra se deshace y el cliente recibe «cupo agotado».
 
@@ -281,6 +291,8 @@ El esquema de este requerimiento está en dos figuras: usuarios y catálogo (con
 
 Tabla: Relaciones del DER
 
+Tabla: Restricciones e índices verificados contra `BaseDatos/01-esquema.sql`
+
 | Restricción | Tabla | Qué garantiza | Regla |
 |---|---|---|---|
 | `UQ_Usuario_Mail` (UNIQUE) | Usuario | Un correo por cuenta, también ante altas simultáneas | RN-01 |
@@ -293,4 +305,3 @@ Tabla: Relaciones del DER
 | `CK_Eventos_Estado` | Eventos | Borrador, EnRevision, Publicado o Suspendido | RN-09 |
 | `IX_Compras_Usuario_Fecha`, `IX_Pagos_Compra` (índices) | Compras, Pagos | Consulta del historial y de los pagos de una compra | RN-19 |
 
-Tabla: Restricciones e índices verificados contra `BaseDatos/01-esquema.sql`

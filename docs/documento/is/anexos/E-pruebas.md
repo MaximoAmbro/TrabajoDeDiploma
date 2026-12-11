@@ -2,6 +2,8 @@
 
 ## Estrategia
 
+Tabla: Niveles de prueba
+
 | Nivel | Qué se prueba | Cómo | Dónde |
 |---|---|---|---|
 | Integración con la base | Gestores y repositorios con SQL Server real | MSTest; la base `BddEventAura_Pruebas` se crea de cero en cada corrida y la prueba se niega a correr si la cadena no apunta a un catálogo `_Pruebas` | `Pruebas/` |
@@ -10,7 +12,6 @@
 | Mutación | Que la batería detecte cambios en reglas críticas | 73 de 77 mutantes detectados (94,8 %) sobre `65225e7`, 16/11 | `docs/INFORME-MUTACION-SEGURIDAD.md` |
 | Usabilidad | Tiempo y satisfacción por perfil | Seis perfiles sobre la aplicación real | `docs/usabilidad/INFORME-USABILIDAD.md` |
 
-Tabla: Niveles de prueba
 
 Los casos no son unitarios puros: `GestorParametros` lee las reglas de la tabla `Parametros`, por lo que cada caso usa la base real por los mismos gestores que usa la aplicación. Se corren sin paralelismo y cada prueba arma sus datos con marcas que se borran antes y después.
 
@@ -27,19 +28,22 @@ fin                                                      // nodo 5
 
 La condición tiene dos predicados simples, así que la complejidad ciclomática es V(G) = 2 + 1 = 3: tres caminos independientes.
 
+Tabla: Caminos básicos de `ValidarTopeEntradasParaEvento`
+
 | Camino | Condición | Entrada de prueba (tope 6) | Resultado esperado |
 |---|---|---|---|
 | 1 | `cantidad > 0` falso | cantidad 0 | no lanza |
 | 2 | `cantidad > 0` verdadero y suma ≤ tope | 4 activas, cantidad 2 | no lanza |
 | 3 | ambos verdaderos | 4 activas, cantidad 3 | lanza RN-55 con «hasta 6 … ya tenés 4» |
 
-Tabla: Caminos básicos de `ValidarTopeEntradasParaEvento`
 
 El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. Los caminos 1 y 2 son casos de diseño de esta tabla: [[DATO CÓDIGO: confirmar con la terminal de código si tienen CP propio]].
 
 ## Prueba de unidad: caja negra
 
 Variable bajo prueba: cantidad de entradas que se suman en un evento (tope 6 por cliente y evento, parámetro `COMPRA_ENTRADAS_MAX`).
+
+Tabla: Particiones y valores límite de RN-55
 
 | Partición | Valores límite | Esperado | CP |
 |---|---|---|---|
@@ -48,7 +52,6 @@ Variable bajo prueba: cantidad de entradas que se suman en un evento (tope 6 por
 | Fuera del tope (activas + cantidad > 6) | 7 con 0 activas; 3 nuevas con 4 activas | RN-55 y no se reserva | CP-447 |
 | Concurrencia: dos compras simultáneas del mismo cliente | 4 + 4 en dos transacciones | una se rechaza | CP-448 |
 
-Tabla: Particiones y valores límite de RN-55
 
 ## Batería automática
 

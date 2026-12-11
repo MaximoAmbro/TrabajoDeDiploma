@@ -4,6 +4,8 @@
 
 ## Política de resguardo
 
+Tabla: Política de resguardo
+
 | Aspecto | Definición |
 |---|---|
 | Qué se resguarda | La base de datos de EventAura (SQL Server): compras, entradas, pagos (solo últimos 4 dígitos y token), eventos, cuentas y auditoría |
@@ -14,9 +16,10 @@
 | Soporte | Disco externo y una segunda copia en un servicio de almacenamiento distinto del equipo de producción |
 | Verificación | Cada copia se verifica con `RESTORE VERIFYONLY ... WITH CHECKSUM`, y una vez por semana se restaura en una base de prueba |
 
-Tabla: Política de resguardo
 
 ## Tipos de resguardo
+
+Tabla: Tipos de resguardo con ventajas y desventajas
 
 | Tipo | Qué copia | Ventajas | Desventajas |
 |---|---|---|---|
@@ -24,7 +27,6 @@ Tabla: Política de resguardo
 | Diferencial (`WITH DIFFERENTIAL`) | Lo cambiado desde el último completo | Rápido y chico | Necesita el completo base |
 | Del registro de transacciones (`BACKUP LOG`) | Las transacciones desde la última copia | Permite volver a un instante exacto | Exige el modelo de recuperación completo y administrar la cadena |
 
-Tabla: Tipos de resguardo con ventajas y desventajas
 
 ## Instructivo de resguardo (diseño)
 

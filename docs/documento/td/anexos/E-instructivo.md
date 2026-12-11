@@ -20,6 +20,8 @@
 
 ## Si algo sale mal
 
+Tabla: Problemas frecuentes
+
 | Mensaje | Qué pasó | Qué hacer |
 |---|---|---|
 | «Solo podés publicar un evento que esté en borrador» | El evento ya está en revisión o publicado | Esperá la revisión |
@@ -27,4 +29,3 @@
 | «Escribí el motivo del rechazo» | Se rechazó sin motivo | Escribí el motivo |
 | «El evento cambió mientras…» | Otra persona actuó a la vez | Actualizá la pantalla |
 
-Tabla: Problemas frecuentes

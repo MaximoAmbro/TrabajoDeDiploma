@@ -6,6 +6,8 @@ La matriz completa (probabilidad, impacto, mitigación y responsable) está en l
 
 ## Hechos verificados que pesan en los riesgos
 
+Tabla: Evidencia de los riesgos
+
 | Hecho | Evidencia | Riesgo |
 |---|---|---|
 | T-182 (la sesión se renovaba con una pantalla que vuelve sola) lo encontró un recorrido independiente en la aplicación real; se corrigió y CP-475 lo prueba | `docs/TICKETS.md`, `323c1dd` | R-04 |
@@ -13,4 +15,3 @@ La matriz completa (probabilidad, impacto, mitigación y responsable) está en l
 | El correo real depende de una cuenta dedicada y de internet; el modo simulado por archivos es el plan B | `docs/CAMBIOS-PARA-DOCUMENTACION.md` (T-199) | R-03 |
 | El cupo se controla con una reserva condicionada y un bloqueo por cliente; CP-31 y CP-33 prueban que no hay sobreventa | `Datos/RepositorioCompras.cs` | R-01 |
 
-Tabla: Evidencia de los riesgos

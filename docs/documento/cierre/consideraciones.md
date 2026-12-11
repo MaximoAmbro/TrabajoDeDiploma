@@ -5,9 +5,11 @@
 - El documento corresponde a la entrega de Ingeniería de Software y desarrolla una iteración completa: el armado personalizado de paquetes (RF-05). La segunda iteración, la publicación de eventos con revisión del primer evento, pertenece a la entrega de Trabajo de Diploma.
 - Todo nombre de clase, método, tabla, estado y regla de este documento sale del código y del script de la base entregados. Donde el documento anterior (versión 2.4) decía otra cosa, se corrigió el documento.
 - Las reglas de negocio no se copian: se incluyen desde `docs/02-reglas-negocio.md`, para que el documento y el repositorio no se contradigan.
-- Las cifras de la batería, los tickets abiertos y las capturas tienen marcadores `[[CIFRA: …]]` y `[[PENDIENTE CÓDIGO: …]]` hasta que exista la etiqueta `muestra-6`. Si el sábado 12/12 a mediodía no existe, el documento se cierra con las cifras de `muestra-5` y se declara en esta sección.
+- Las cifras de la batería, los tickets abiertos y las capturas tienen marcadores resaltados en amarillo, de tipo «CIFRA» y «PENDIENTE CÓDIGO», hasta que exista la etiqueta `muestra-6`. Si el sábado 12/12 a mediodía no existe, el documento se cierra con las cifras de `muestra-5` y se declara en esta sección.
 
 ## Aclaraciones: lo simulado, lo real y los límites
+
+Tabla: Aclaraciones
 
 | N.º | Aclaración |
 |---|---|
@@ -19,7 +21,6 @@
 | A-6 | **Limitaciones conocidas.** Ventanas de tamaño fijo en «Mi cuenta» y el panel del Organizador; la lista de espera del Organizador quedó en Windows Forms; un parámetro (5 códigos por hora) está fijo en el código (T-141); sin WebView2 la aplicación usa las pantallas originales. El alta de cuenta revela si un correo ya está registrado, por decisión de diseño (anexo B). La prueba CP-357 falló una vez de forma intermitente en el catálogo (T-202, P2); aislada pasa y se investiga, sin causa confirmada. [[CIFRA: tickets abiertos sobre `muestra-6`]] |
 | A-7 | **Uso de herramientas de IA.** [[DATO JC: cómo se declara el uso de asistentes de IA en la construcción y en la documentación]] |
 
-Tabla: Aclaraciones
 
 ## Fuera de alcance
 

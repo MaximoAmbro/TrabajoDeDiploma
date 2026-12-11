@@ -6,6 +6,8 @@ EventAura es una aplicación de escritorio de cuatro capas. Cada capa solo conoc
 
 ![Arquitectura de cuatro capas](../../../diagramas/arquitectura-capas.png)
 
+Tabla: Capas del sistema
+
 | Capa | Proyecto (carpeta) | Responsabilidad | Regla de dependencia |
 |---|---|---|---|
 | Visual | `Visual` (`Visual/`), .NET Framework 4.8 | Formularios WinForms y 17 vistas web alojadas en WebView2 | Solo habla con Negocio; nunca abre una conexión ni escribe SQL |
@@ -13,7 +15,6 @@ EventAura es una aplicación de escritorio de cuatro capas. Cada capa solo conoc
 | Datos | `Datos`, netstandard2.0 | 16 repositorios y `Conexion`; único lugar con `SqlCommand` y texto SQL, siempre con parámetros | Solo lo llama Negocio |
 | Entidades | `Entidades` (`Entidade/`), netstandard2.0 | Objetos simples y enumeraciones; sin lógica | No referencia a nadie |
 
-Tabla: Capas del sistema
 
 La base es SQL Server. Los importes son `decimal`; los valores numéricos de las reglas no están en el código sino en la tabla `Parametros`.
 
@@ -29,6 +30,8 @@ La aplicación corre en una sola PC con acceso directo a SQL Server (cuenta de W
 
 ## Decisiones de arquitectura
 
+Tabla: Decisiones de arquitectura
+
 | Decisión | Motivo | Consecuencia |
 |---|---|---|
 | Cuatro capas con dependencia en un solo sentido | Poder probar las reglas sin interfaz | La batería ejecuta Negocio y Datos contra una base propia |
@@ -36,4 +39,3 @@ La aplicación corre en una sola PC con acceso directo a SQL Server (cuenta de W
 | Vistas web con respaldo WinForms | Aspecto moderno sin perder la pantalla original | Dos implementaciones de cada pantalla migrada |
 | Reglas numéricas en `Parametros` | Cambiar una regla sin recompilar | Un parámetro, el tope de 5 códigos por hora, sigue fijo en el código (T-141) |
 
-Tabla: Decisiones de arquitectura

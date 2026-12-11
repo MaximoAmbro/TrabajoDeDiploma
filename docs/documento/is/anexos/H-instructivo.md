@@ -31,6 +31,8 @@ Para quién: un cliente con la cuenta creada y el correo verificado. Duración e
 
 ## Si algo sale mal
 
+Tabla: Problemas frecuentes
+
 | Mensaje | Qué pasó | Qué hacer |
 |---|---|---|
 | «Podés comprar hasta 6 entradas por evento; ya tenés N.» | Superaste el tope (RN-55) | Reducí la cantidad |
@@ -38,6 +40,5 @@ Para quién: un cliente con la cuenta creada y el correo verificado. Duración e
 | Venció el plazo de la reserva | Pasaron más de 10 minutos | Volvé a armar el paquete |
 | Pago rechazado | La tarjeta fue rechazada | Reintentá con otra; el lugar se libera y se vuelve a reservar si hay cupo |
 
-Tabla: Problemas frecuentes
 
 [[PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las figuras de este instructivo]]
