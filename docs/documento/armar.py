@@ -343,6 +343,10 @@ def main():
     salida.mkdir(exist_ok=True)
     tmp = salida / "tmp"
     tmp.mkdir(exist_ok=True)
+    if os.environ.get("SOLO_HTML"):  # verificación sin Edge: solo arma el HTML y cuenta
+        (tmp / "doc.html").write_text(f'<html><body>{"".join(cuerpo)}</body></html>', encoding="utf-8")
+        print(f"HTML ok: {len(estado['titulos'])} títulos, {estado['t']} tablas, {estado['f']} figuras")
+        return
     if True:
         pdf = str(tmp / "borrador.pdf")
         paginas = {}
