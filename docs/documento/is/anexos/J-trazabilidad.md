@@ -13,7 +13,7 @@ Tabla: Trazabilidad del requerimiento core
 
 ## Criterios de aceptación → casos de prueba
 
-@@incluir ../../comun/06-aceptacion.md :: ## Criterios del requerimiento core :: :: 1
+@@incluir comun/06-aceptacion.md :: ## Criterios del requerimiento core :: :: 1
 
 ## Reglas de negocio → casos de prueba
 

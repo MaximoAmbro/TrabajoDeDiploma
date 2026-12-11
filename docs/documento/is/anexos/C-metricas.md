@@ -2,7 +2,7 @@
 
 Las métricas de seguimiento del proyecto, con sus cifras tomadas del repositorio y del historial de git, están en el capítulo 5 y se reproducen acá para consulta.
 
-@@incluir ../../comun/05-cronograma.md :: ## Métricas de seguimiento :: :: 1
+@@incluir comun/05-cronograma.md :: ## Métricas de seguimiento :: :: 1
 
 ## Cómo se obtuvo cada cifra
 

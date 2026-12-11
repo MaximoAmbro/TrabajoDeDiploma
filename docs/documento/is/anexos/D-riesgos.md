@@ -2,7 +2,7 @@
 
 La matriz completa (probabilidad, impacto, mitigación y responsable) está en la sección 8.2. Este anexo agrega el estado de los riesgos al cierre y los hechos verificados que los sostienen.
 
-@@incluir ../../comun/08-restricciones-riesgos.md :: ## Gestión de riesgos :: :: 1
+@@incluir comun/08-restricciones-riesgos.md :: ## Gestión de riesgos :: :: 1
 
 ## Hechos verificados que pesan en los riesgos
 
