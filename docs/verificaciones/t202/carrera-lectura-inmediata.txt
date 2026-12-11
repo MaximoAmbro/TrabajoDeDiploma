@@ -1,0 +1,1 @@
+03:58:43.994 frmEventosCliente paso 7: inmediato=61 a300ms=74 yaVisitado=True

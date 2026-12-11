@@ -1,0 +1,10 @@
+1 OK 04:16:01 
+2 SIN-RESULTADO 04:18:02 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+3 SIN-RESULTADO 04:20:06 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+4 OK 04:22:08 
+5 OK 04:24:08 
+6 SIN-RESULTADO 04:26:12 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+7 OK 04:28:10 
+8 SIN-RESULTADO 04:30:08 Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. Interacción real defectuosa: frmRegistrarLocal | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Enter no disparó el botón p
+9 SIN-RESULTADO 04:32:12 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+10 OK 04:34:09 

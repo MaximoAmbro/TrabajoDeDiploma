@@ -1,0 +1,84 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-357: Teclado y geometría de las 26 ventanas reales [21 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. Interacción real defectuosa: frmEventosCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Tab repitió un elemento del documento antes de volver al origen.
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:línea 60
+   en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:línea 56
+   en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4696
+   en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4610
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass129_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4468
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.CP357_InteraccionRealDeLasPantallas() en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4498
+
+  Mensajes de salida estándar:
+ frmAdministrarEvento | foco DOM: OK (BUTTON#portada; 11 controles tabulables) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmAgregarEvento | foco DOM: OK (INPUT#nombre; 7 controles tabulables) | Enter: btnRegistrar; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarSector | foco DOM: OK (INPUT#nombre; 5 controles tabulables) | Enter: btnregistrarse; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAuditoria | foco/tab nativo y web: OK (3 controles nativos, 1 DOM) | Enter: buscarAuditoria; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmBienvenida | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmCambiarContraseña | foco DOM: OK (INPUT#mail; 9 controles tabulables) | Enter: btnconfirmar; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ FrmCompraCliente | foco DOM: OK (BUTTON#; 6 controles tabulables) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmConfirmacion | foco DOM: OK (BUTTON#aceptar; 1 controles tabulables) | Enter: btnAceptar; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedDialog)
+ frmControlIngreso | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: btnRegistrar (deshabilitado por falta de selección/contexto); Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmCrearUsuario | foco DOM: OK (INPUT#; 4 controles tabulables) | Enter: btnregistrarse; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmEventosCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Tab repitió un elemento del documento antes de volver al origen.
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:línea 60
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:línea 56
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4696
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4610
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass129_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4468
+ frmEventosLocal | foco DOM: OK (BUTTON#; 5 controles tabulables) | Enter: btnAgregarEvento; Esc: vuelve a Mis locales | ventana: OK (96 DPI; Sizable)
+ frmHistorialCliente | foco DOM: OK (BUTTON#; 2 controles tabulables) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmInicio | foco DOM: OK (BUTTON#; 7 controles tabulables) | Enter: btninicio; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmListasEspera | foco/tab nativo y web: OK (2 controles nativos, 0 DOM) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuAdministrador | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarSesion | ventana: OK (96 DPI; Sizable)
+ frmMenuCliente | foco: btnInicio | Enter: sin acción predeterminada; Esc: mantiene la sesion | ventana: OK (96 DPI; FixedSingle)
+ frmMenuPropietario | foco:  | Enter: sin acción predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMisLocales | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: btnEventosLocal; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmPago | foco DOM: OK (INPUT#titular; 6 controles tabulables) | Enter: btnPagar; Esc: btnCancelar | ventana: OK (96 DPI; FixedDialog)
+ frmRegistrarLocal | foco/tab nativo y web: OK (5 controles nativos, 0 DOM) | Enter: btnregistrarse; Esc: lblyatengocuen | ventana: OK (96 DPI; FixedSingle)
+ frmReportes | foco/tab nativo y web: OK (6 controles nativos, 4 DOM) | Enter: btnGenerar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmRevisarEventos | foco DOM: OK (BUTTON#; 2 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarRevision | ventana: OK (96 DPI; Sizable)
+ frmRevisarSolicitudesOrganizador | foco/tab nativo y web: OK (3 controles nativos, 0 DOM) | Enter: ; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmSolicitudOrganizador | foco DOM: OK (INPUT#responsable; 14 controles tabulables) | Enter: ; Esc:  | ventana: OK (96 DPI; FixedSingle)
+ frmSuscripcion | foco DOM: OK (INPUT#; 3 controles tabulables) | Enter no enviado: abriría confirmación modal; pendiente de portón humano; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ 
+ 
+ Mensajes de TestContext:
+ frmAdministrarEvento | foco DOM: OK (BUTTON#portada; 11 controles tabulables) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmAgregarEvento | foco DOM: OK (INPUT#nombre; 7 controles tabulables) | Enter: btnRegistrar; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAgregarSector | foco DOM: OK (INPUT#nombre; 5 controles tabulables) | Enter: btnregistrarse; Esc: lblVolver | ventana: OK (96 DPI; FixedSingle)
+ frmAuditoria | foco/tab nativo y web: OK (3 controles nativos, 1 DOM) | Enter: buscarAuditoria; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmBienvenida | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; Sizable)
+ frmCambiarContraseña | foco DOM: OK (INPUT#mail; 9 controles tabulables) | Enter: btnconfirmar; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ FrmCompraCliente | foco DOM: OK (BUTTON#; 6 controles tabulables) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmConfirmacion | foco DOM: OK (BUTTON#aceptar; 1 controles tabulables) | Enter: btnAceptar; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedDialog)
+ frmControlIngreso | foco DOM: OK (BUTTON#; 1 controles tabulables) | Enter: btnRegistrar (deshabilitado por falta de selección/contexto); Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmCrearUsuario | foco DOM: OK (INPUT#; 4 controles tabulables) | Enter: btnregistrarse; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmEventosCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.IsTrue. Tab repitió un elemento del documento antes de volver al origen.
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.cs:línea 60
+    en Microsoft.VisualStudio.TestTools.UnitTesting.Assert.IsTrue(Boolean condition, String message) en /_/src/TestFramework/TestFramework/Assertions/Assert.IsTrue.cs:línea 56
+    en Pruebas.PruebasInteraccionPantallas.VerificarFocoNativo(Form formulario, Control esperado) en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4696
+    en Pruebas.PruebasInteraccionPantallas.VerificarFoco(Form formulario) en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4610
+    en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass129_0.<CP357_InteraccionRealDeLasPantallas>b__3() en C:\EA\vs\Pruebas\PruebasInteraccionPantallas.cs:línea 4468
+ frmEventosLocal | foco DOM: OK (BUTTON#; 5 controles tabulables) | Enter: btnAgregarEvento; Esc: vuelve a Mis locales | ventana: OK (96 DPI; Sizable)
+ frmHistorialCliente | foco DOM: OK (BUTTON#; 2 controles tabulables) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmInicio | foco DOM: OK (BUTTON#; 7 controles tabulables) | Enter: btninicio; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmListasEspera | foco/tab nativo y web: OK (2 controles nativos, 0 DOM) | Enter: sin acción predeterminada; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+ frmMenuAdministrador | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarSesion | ventana: OK (96 DPI; Sizable)
+ frmMenuCliente | foco: btnInicio | Enter: sin acción predeterminada; Esc: mantiene la sesion | ventana: OK (96 DPI; FixedSingle)
+ frmMenuPropietario | foco:  | Enter: sin acción predeterminada; Esc: lblvolver | ventana: OK (96 DPI; FixedSingle)
+ frmMisLocales | foco DOM: OK (BUTTON#; 3 controles tabulables) | Enter: btnEventosLocal; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmPago | foco DOM: OK (INPUT#titular; 6 controles tabulables) | Enter: btnPagar; Esc: btnCancelar | ventana: OK (96 DPI; FixedDialog)
+ frmRegistrarLocal | foco/tab nativo y web: OK (5 controles nativos, 0 DOM) | Enter: btnregistrarse; Esc: lblyatengocuen | ventana: OK (96 DPI; FixedSingle)
+ frmReportes | foco/tab nativo y web: OK (6 controles nativos, 4 DOM) | Enter: btnGenerar; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ frmRevisarEventos | foco DOM: OK (BUTTON#; 2 controles tabulables) | Enter: sin acción predeterminada; Esc: btnCerrarRevision | ventana: OK (96 DPI; Sizable)
+ frmRevisarSolicitudesOrganizador | foco/tab nativo y web: OK (3 controles nativos, 0 DOM) | Enter: ; Esc: cierra la ventana sin CancelButton | ventana: OK (96 DPI; FixedSingle)
+ frmSolicitudOrganizador | foco DOM: OK (INPUT#responsable; 14 controles tabulables) | Enter: ; Esc:  | ventana: OK (96 DPI; FixedSingle)
+ frmSuscripcion | foco DOM: OK (INPUT#; 3 controles tabulables) | Enter no enviado: abriría confirmación modal; pendiente de portón humano; Esc: btnVolver | ventana: OK (96 DPI; FixedSingle)
+
+
+
