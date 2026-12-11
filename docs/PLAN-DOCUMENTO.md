@@ -495,3 +495,21 @@ Relevado en el repositorio.
 6. Revisión de JC.
 7. Importantes, en el mismo orden.
 8. Los condicionados (23 y 25), cuando Codex entregue.
+
+---
+
+## Estado al 11/12 (mañana): PDF generados y revisados — LISTA PARA REGENERAR
+
+PDF generados una sola vez en la mañana del 11/12 con el candado respetado (IS 95 págs, TD 97 págs). No se regeneran hasta que JC avise (hay pruebas con entrada real).
+
+**Correcciones hechas en la fuente tras leer el PDF 1:**
+- 46 epígrafes «Tabla:» estaban después de la tabla (quedaban sueltos en la página siguiente y duplicaban el título): movidos antes de cada tabla en 20 archivos.
+- Los capítulos sin número («Consideraciones y aclaraciones») numeraban sus subtítulos como 12.9, 12.10, 12.11: `armar.py` ya no los numera.
+- Marcadores entre comillas de código se mostraban como HTML crudo: reescritos en consideraciones, td/consideraciones, td/00-consigna y td/01-resumen.
+- Marcador raro del capítulo 6 («los criterios del requerimiento core… van en su propio documento») reemplazado por una frase real.
+- CSS: un párrafo en negrita o que precede a una lista o tabla no queda solo al pie de página; la fila de títulos de la tabla no se separa de la primera fila.
+- Anexo I, comprobación 16 (figuras legibles): pasa. Medido con `Renderizar.py`: todas ≥ 8,5 pt salvo las secuencias 1 y 3 (8,0 y 8,3 pt).
+
+**Pendientes (no son de redacción):** marcadores DATO JC, CIFRA y PENDIENTE CÓDIGO (lista en `docs/PREGUNTAS-PARA-JC.md`, sección E); comprobación 10 del anexo I (devolución del Parcial 1); capturas 42, 43, 45 y 49 dependen de `muestra-6`.
+
+**Sin releer aún:** páginas 13–40 y 69–84 del PDF 1 se revisaron solo por muestreo (listado automático de páginas cortas y miniaturas); el PDF 2 (TD) no se leyó en imagen. Tras regenerar: releer ambos y verificar que ningún epígrafe quede suelto.
