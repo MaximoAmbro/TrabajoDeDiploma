@@ -482,6 +482,7 @@ sección 0).
 | CP-487 | PruebasUnicidadCorreo | INSERT directo en SQL del mismo correo, en mayúsculas y con espacios al final | La base lo rechaza (`UQ_Usuario_Mail`, error 2627/2601) (T-201) | RF-01 | RN-01 | 10/12 |
 | CP-488 | PruebasCorreoSmtp | Recuperación con correo real para una dirección sin cuenta | A esa dirección llega un aviso real sin código; SQL no guarda código (T-200) | RF-15 | RN-44 | 10/12 |
 | CP-489 | PruebasSeguridadCuenta | Alta nueva desde el formulario y paso de verificación de la vista web | Dice «Te enviamos un código…» (simulado y real), sin «Si la cuenta existe»; la recuperación conserva la respuesta uniforme | RF-14 | RN-43 | 11/12 (JC-pulido) |
+| CP-490 | PruebasInteraccionPantallas | «Mis entradas» de una cuenta sin compras (vista web) | Un solo estado vacío («Todavía no compraste entradas.» con «Ver eventos») y «Volver»; sin «Todavía no tenés compras», «Elegí un pedido» ni «Devolver» | RF-12 | — | 11/12 (JC-pulido) |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

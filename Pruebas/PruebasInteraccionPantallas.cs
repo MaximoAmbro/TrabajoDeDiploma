@@ -3920,6 +3920,34 @@ namespace Pruebas
             });
         }
 
+        // CP-490 — RF-12 (JC-pulido, 11/12): «Mis entradas» de una cuenta sin compras muestra un solo estado vacío con su
+        // invitación («Ver eventos») y «Volver»; no repite avisos ni ofrece «Devolver» ni «Elegí un pedido».
+        [TestMethod("CP-490: Mis entradas sin compras muestra un solo estado vacío con su invitación")]
+        public void CP490_MisEntradasVacioSinRepetir()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@U", "@U", cliente.Id));
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    Esperar(() => Ejecutar(panel, "!!document.querySelector('#app')&&document.querySelector('#app').textContent.includes('Todavía no compraste')") == "true",
+                        "Debe verse el estado vacío.");
+                    string texto = Ejecutar(panel, "document.querySelector('#app').innerText");
+                    Assert.IsFalse(texto.Contains("Elegí un pedido"), "No hay pedidos para elegir: " + texto);
+                    Assert.IsFalse(texto.Contains("Todavía no tenés compras"), "El estado vacío no se repite: " + texto);
+                    Assert.AreEqual("false", Ejecutar(panel, "!!document.getElementById('devolver-entradas')"), "Sin compras no se ofrece Devolver.");
+                    Assert.AreEqual("true", Ejecutar(panel, "[...document.querySelectorAll('#app button')].some(b=>b.textContent.trim()==='Ver eventos')"));
+                    Assert.AreEqual("true", Ejecutar(panel, "[...document.querySelectorAll('#app button')].some(b=>b.textContent.trim()==='Volver')"));
+                }
+            });
+        }
+
         // CP-484 — T-200, RF-15, RN-44: con correo real, la recuperación de punta a punta por la pantalla: el código sale por
         // SMTP a la dirección de la cuenta, se escribe con el teclado y cambia la contraseña en SQL.
         [TestMethod("CP-484: La recuperación envía el código por SMTP y con él cambia la contraseña")]
