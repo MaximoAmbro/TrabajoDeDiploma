@@ -2,6 +2,8 @@
 
 Para quién: un cliente con la cuenta creada y el correo verificado. Duración esperada: menos de 5 minutos (objetivo OE-1).
 
+[[PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las figuras de este instructivo]]
+
 ## Antes de empezar
 
 1. Abrí EventAura e iniciá sesión con tu correo y tu contraseña.
@@ -39,6 +41,3 @@ Tabla: Problemas frecuentes
 | Cupo agotado | Otro cliente tomó el último lugar | Elegí otro sector o anotate en la lista de espera |
 | Venció el plazo de la reserva | Pasaron más de 10 minutos | Volvé a armar el paquete |
 | Pago rechazado | La tarjeta fue rechazada | Reintentá con otra; el lugar se libera y se vuelve a reservar si hay cupo |
-
-
-[[PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las figuras de este instructivo]]

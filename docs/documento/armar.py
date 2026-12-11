@@ -100,6 +100,7 @@ th, td { border: 0.6pt solid #555; padding: 2.5pt 4pt; vertical-align: top; text
 th { background: #e6e6e6; }
 tr { break-inside: avoid; }
 thead { display: table-header-group; }
+table.chica { break-inside: avoid; }
 p:has(> strong:only-child), p:has(+ ul), p:has(+ ol), p:has(+ table) { break-after: avoid; }
 thead tr, tr:first-child + tr { break-after: avoid; }
 code { font-family: Consolas, monospace; font-size: 9pt; }
@@ -235,6 +236,7 @@ def posprocesar(texto):
     # Una tabla marcada {apaisada} va con su título en una hoja apaisada.
     texto = re.sub(r'(<p class="cap capa".*?</p>\s*<table>.*?</table>)', r'<div class="apaisada">\1</div>', texto, flags=re.S)
     # Los identificadores cortos (RF-05, R-03*, CA-10...) no se parten en dos renglones.
+    texto = re.sub(r'<table>(.*?)</table>', lambda m: ('<table class="chica">' if m.group(1).count('<tr>') <= 8 else '<table>') + m.group(1) + '</table>', texto, flags=re.S)
     return re.sub(r"<td>([A-Z]{1,3}-\d+\*?|M-0\d)</td>", r'<td class="id">\1</td>', texto)
 
 
