@@ -6,10 +6,10 @@
    - nueve organizadores (el de la semilla base y ocho nuevos), con 17 sedes en seis ciudades:
      Rosario, Buenos Aires, Córdoba, Santa Fe, Mendoza y Paraná. Una es el local de la semilla
      base, renombrado;
-   - **40 eventos de cartelera** en ocho categorías (Concierto, Teatro, Stand-up, Deportivo,
-     Festival, Infantil, Danza y Gastronomía): 35 de esta agenda, los tres de la semilla base y
-     los dos con el ingreso abierto. Quedan **34 futuros publicados** en el catálogo; de ellos,
-     **3 agotados** y **4 con pocas entradas** (todos sus sectores con lugar al 10 % o menos,
+   - **58 eventos de cartelera** en ocho categorías (Concierto, Teatro, Stand-up, Deportivo,
+     Festival, Infantil, Danza y Gastronomía): 53 de esta agenda, los tres de la semilla base y
+     los dos con el ingreso abierto. Quedan **52 futuros publicados** en el catálogo; de ellos,
+     **4 agotados**, **5 con pocas entradas** y **3 en preventa** (todos sus sectores con lugar al 10 % o menos,
      el criterio de la tarjeta del catálogo). Además, **2 suspendidos**, **2 que ya pasaron** y
      los dos en curso. Aparte, los dos «En revisión» de una organizadora nueva;
    - artistas, elencos y obras ficticios. «Duki en Rosario», de la semilla base, pasa a ser
@@ -179,7 +179,7 @@ SELECT u.ID, p.Nivel, p.Objetivo FROM Usuario u JOIN @personas p ON p.Mail = u.M
 INSERT @clientes (ID, Nivel, Objetivo) VALUES (@bronce, 'Bronce', 2), (@plata, 'Plata', 4), (@oro, 'Oro', 0);
 
 -- ═══════════════ Agenda ═══════════════
--- 35 eventos. Con los tres de la semilla base y los dos con el ingreso abierto, 40 de cartelera.
+-- 53 eventos. Con los tres de la semilla base y los dos con el ingreso abierto, 58 de cartelera.
 -- Dias es relativo a hoy: uno ya pasó (Milonga de los andenes) y el resto cae en los próximos
 -- cuatro meses. Estado: Publicado salvo los dos suspendidos (10 y 20).
 DECLARE @agenda TABLE (Pos INT PRIMARY KEY, Nombre VARCHAR(100), Dias INT, Hora INT,
@@ -255,7 +255,44 @@ INSERT @agenda (Pos, Nombre, Dias, Hora, Categoria, Sede, Estado, Descripcion) V
 (34,'Feria de sabores del litoral',         20,12,'Gastronomía','Molino Cultural','Publicado',
     N'Cocineros de la región, pescados de río, dulces caseros y cerveza artesanal. Entrada con o sin degustación.'),
 (35,'Asado criollo a cielo abierto',        66,13,'Gastronomía','Predio Ferial del Suquía','Publicado',
-    N'Asadores de cinco provincias, fuegos encendidos desde temprano y música folclórica durante la tarde.');
+    N'Asadores de cinco provincias, fuegos encendidos desde temprano y música folclórica durante la tarde.'),
+-- 36 a 53: más variedad para quien entra por primera vez (11/12/2026). 40, 45 y 52 tienen preventa (RN-39, al final).
+(36,'Rock en el Molino',                    33,21,'Concierto','Molino Cultural','Publicado',
+    N'Tres bandas de rock de la ciudad comparten escenario en el patio del molino, con sonido de estadio y barra propia.'),
+(37,'Cantoras del Paraná',                  21,21,'Concierto','Teatro 3 de Febrero','Publicado',
+    N'Cuatro voces de la costa entrerriana cantan chamarritas, valses y canciones propias con guitarra y acordeón.'),
+(38,'El inspector de pájaros',              29,20,'Teatro','Sala Belgrano','Publicado',
+    N'Comedia de enredos sobre un censo de aves que termina revelando los secretos de todo un edificio.'),
+(39,'Cartas a una vecina',                  14,20,'Teatro','Cultural Fontanarrosa','Publicado',
+    N'Dos vecinas se escriben durante un año sin conocerse. Una obra íntima para dos actrices y un piano.'),
+(40,'Humor de sobremesa mendocina',         37,22,'Stand-up','Teatro Cordillera','Publicado',
+    N'Tres comediantes cuyanos cuentan la sobremesa de domingo como nadie se animó a contarla. En preventa para suscriptores.'),
+(41,'Risas en el litoral',                  55,22,'Stand-up','Teatro 3 de Febrero','Publicado',
+    N'Noche de humor con cinco comediantes de Paraná, Santa Fe y Rosario, y un presentador que improvisa con el público.'),
+(42,'Torneo de handball del Litoral',       18,19,'Deportivo','Estadio Cubierto del Parque','Publicado',
+    N'Los ocho mejores equipos de la región juegan las semifinales y la final en una sola jornada.'),
+(43,'Velada de boxeo amateur',              42,21,'Deportivo','Estadio Cubierto Costanera','Publicado',
+    N'Doce combates de la liga amateur con la pelea de fondo por el título regional de peso mediano.'),
+(44,'Final de futsal femenino',              9,18,'Deportivo','Centro Cultural Parque Alem','Publicado',
+    N'Las dos mejores formaciones del torneo local definen el campeonato en una cancha a pocos metros de la tribuna.'),
+(45,'Festival de verano en el Suquía',      88,17,'Festival','Predio Ferial del Suquía','Publicado',
+    N'Dos escenarios junto al río, quince bandas y patio gastronómico de la tarde a la madrugada. En preventa para suscriptores.'),
+(46,'Noche electrónica en el Galpón',       47,23,'Festival','Galpón 17','Publicado',
+    N'Seis artistas de música electrónica, pantalla de luces y una pista que no se detiene hasta el amanecer.'),
+(47,'Cuentos con canciones',                10,16,'Infantil','Teatro Municipal La Comedia','Publicado',
+    N'Una narradora y dos músicos cuentan cuentos clásicos con canciones para cantar entre todos. Para chicos de 3 a 9 años.'),
+(48,'Magia para chicos',                    25,16,'Infantil','Teatro Cordillera','Publicado',
+    N'Un mago y su ayudante hacen desaparecer objetos, adivinan cartas y suben a los chicos al escenario.'),
+(49,'Malambo y bombo legüero',              39,21,'Danza','Teatro Municipal 1° de Mayo','Publicado',
+    N'Veinte malambistas y un ensamble de bombos legüeros en una obra sobre el zapateo y el ritmo del norte.'),
+(50,'Flamenco del sur',                     61,21,'Danza','Teatro Ópera','Publicado',
+    N'Una compañía de flamenco con cante, guitarra y cajón en vivo recorre soleás, alegrías y bulerías.'),
+(51,'Ruta de la cerveza artesanal',         13,19,'Gastronomía','Galpón 11','Publicado',
+    N'Diez cervecerías de la región, comida al paso y música en vivo. La entrada con degustación incluye cinco pintas chicas.'),
+(52,'Cocina de río y fuego',                72,13,'Gastronomía','Galpón 17','Publicado',
+    N'Cocineros del litoral preparan pescados de río a la parrilla y al disco frente al público. En preventa para suscriptores.'),
+(53,'Vendimia de otoño',                   100,19,'Gastronomía','Bodega El Retiro','Publicado',
+    N'Cena de cosecha entre las viñas, con cinco pasos y los vinos de la última vendimia.');
 
 -- Siempre hay algo «este fin de semana» (el filtro de Fecha del catálogo): los títeres (26) van al
 -- sábado y la feria (34) al domingo de la semana en que se arma la base. Si se arma un sábado, los
@@ -309,7 +346,26 @@ INSERT @sectores (Pos, Orden, Nombre, Precio, Capacidad, Vendidas) VALUES
 (32,1,'Platea',                   20000, 400,  8),(32,2,'Pullman',              14000, 300,  2),
 (33,1,'Experiencia con maridaje', 65000,  30, 28),(33,2,'Degustación general',  32000,  60, 55),
 (34,1,'Acceso con degustación',   18000, 300, 20),(34,2,'Acceso general',        9000, 600, 20),
-(35,1,'Mesa preferencial',        42000, 120,  8),(35,2,'Acceso general',       22000, 600, 14);
+(35,1,'Mesa preferencial',        42000, 120,  8),(35,2,'Acceso general',       22000, 600, 14),
+-- Agotado: 44. Pocas entradas: 39. Con preventa y sin ventas todavía: 40, 45 y 52.
+(36,1,'Campo delantero', 30000, 300, 12),(36,2,'Campo general', 20000, 700,  8),
+(37,1,'Platea', 24000, 300,  6),(37,2,'Pullman', 16000, 300,  3),
+(38,1,'Platea', 30000, 250,  8),(38,2,'Pullman', 21000, 180,  2),
+(39,1,'Platea', 17000,  40, 37),(39,2,'Pullman', 12000,  30, 28),
+(40,1,'Platea',                   23000, 500,  0),(40,2,'Pullman',              15000, 300,  0),
+(41,1,'Platea', 21000, 400,  4),(41,2,'Galería', 13000, 250,  0),
+(42,1,'Platea', 15000,1000, 10),(42,2,'Popular', 8000,2000,  6),
+(43,1,'Ringside', 50000, 200,  6),(43,2,'Platea', 30000,1500, 10),(43,3,'Popular', 12000,3000,  8),
+(44,1,'Preferencial', 11000,  20, 20),(44,2,'General', 8000,  30, 30),
+(45,1,'Campo VIP',                60000, 500,  0),(45,2,'Campo general',        32000,3500,  0),
+(46,1,'VIP', 45000, 200,  4),(46,2,'Campo', 25000,2500, 10),
+(47,1,'Platea', 10000, 300, 12),(47,2,'Tertulia', 8000, 200,  4),
+(48,1,'Platea', 11000, 400,  5),(48,2,'Pullman', 8000, 300,  2),
+(49,1,'Platea', 26000, 400,  4),(49,2,'Paraíso', 12000, 300,  0),
+(50,1,'Platea preferencial', 46000, 500,  6),(50,2,'Platea', 34000, 900,  8),(50,3,'Pullman', 22000, 500,  2),
+(51,1,'Acceso con degustación', 20000, 150, 10),(51,2,'Acceso general', 9000, 250,  6),
+(52,1,'Mesa preferencial',        38000, 200,  0),(52,2,'Acceso general',       18000, 800,  0),
+(53,1,'Experiencia con maridaje', 70000,  40,  2),(53,2,'Degustación general', 34000, 120,  3);
 
 -- Servicios que ofrece cada evento (RN-14), por tipo de servicio de la semilla base.
 DECLARE @ofertas TABLE (Pos INT, Tipo VARCHAR(20));
@@ -322,10 +378,12 @@ INSERT @ofertas VALUES
 (21,'Merchandising'),(21,'Traslado'),(21,'Hospedaje'),(21,'VIP'),
 (22,'Hospedaje'),(22,'Traslado'),(22,'Merchandising'),(22,'VIP'),
 (23,'Merchandising'),(23,'Traslado'),(24,'Merchandising'),(26,'Merchandising'),
-(31,'Hospedaje'),(33,'Traslado'),(33,'Hospedaje'),(35,'Traslado');
+(31,'Hospedaje'),(33,'Traslado'),(33,'Hospedaje'),(35,'Traslado'),
+(36,'Merchandising'),(38,'Hospedaje'),(40,'Hospedaje'),(43,'Traslado'),(45,'Hospedaje'),(45,'Traslado'),
+(45,'Merchandising'),(45,'VIP'),(46,'Merchandising'),(46,'Traslado'),(50,'Hospedaje'),(50,'VIP'),(53,'Traslado');
 
 DECLARE @pos INT = 1, @evento INT;
-WHILE @pos <= 35
+WHILE @pos <= (SELECT MAX(Pos) FROM @agenda)
 BEGIN
     INSERT Eventos (Nombre, Fecha, LocalID, Categoria, Estado, Descripcion)
     SELECT a.Nombre, DATEADD(HOUR, a.Hora, CONVERT(DATETIME, DATEADD(DAY, a.Dias, @hoy))), l.ID, a.Categoria, a.Estado, a.Descripcion
@@ -345,6 +403,10 @@ FROM @sectores s JOIN @agenda a ON a.Pos = s.Pos JOIN Sectores x ON x.EventoID =
 
 IF EXISTS (SELECT 1 FROM @agenda WHERE Evento IS NULL) OR EXISTS (SELECT 1 FROM @sectores WHERE Sector IS NULL)
     THROW 51004, 'No se pudo ubicar una sede o un sector de la agenda.', 1;
+
+-- Preventa (RN-39): solo los suscriptores compran hasta FinPreventa. Ninguno de los tres tiene ventas cargadas.
+UPDATE e SET FinPreventa = DATEADD(HOUR, 10, CONVERT(DATETIME, DATEADD(DAY, p.Dias, @hoy)))
+FROM Eventos e JOIN @agenda a ON a.Evento = e.ID JOIN (VALUES (40, 8), (45, 15), (52, 12)) AS p(Pos, Dias) ON p.Pos = a.Pos;
 
 -- ═══════════════ Los eventos de la semilla base ═══════════════
 -- «Duki en Rosario» nombra a un artista real: acá pasa a ser una banda ficticia. La semilla base
@@ -706,10 +768,10 @@ VALUES ((SELECT ID FROM Usuario WHERE Mail = 'malena.rios@demo.eventaura.example
 
 -- ═══════════════ Comprobaciones de lo que pidió JC (26/11 y 03/12) ═══════════════
 -- Cartelera: todo lo publicado o suspendido; los dos «En revisión» van aparte.
-IF (SELECT COUNT(*) FROM Eventos WHERE Estado IN ('Publicado', 'Suspendido')) <> 40
-    THROW 51009, 'La cartelera no tiene exactamente 40 eventos.', 1;
-IF (SELECT COUNT(*) FROM Eventos WHERE Estado = 'Publicado' AND Fecha > @ahora) <> 34
-    THROW 51022, 'El catálogo no tiene exactamente 34 eventos futuros publicados.', 1;
+IF (SELECT COUNT(*) FROM Eventos WHERE Estado IN ('Publicado', 'Suspendido')) <> 58
+    THROW 51009, 'La cartelera no tiene exactamente 58 eventos.', 1;
+IF (SELECT COUNT(*) FROM Eventos WHERE Estado = 'Publicado' AND Fecha > @ahora) <> 52
+    THROW 51022, 'El catálogo no tiene exactamente 52 eventos futuros publicados.', 1;
 IF (SELECT COUNT(DISTINCT Categoria) FROM Eventos WHERE Estado IN ('Publicado', 'Suspendido')) <> 8
     THROW 51023, 'La cartelera no tiene exactamente ocho categorías.', 1;
 IF (SELECT COUNT(DISTINCT l.PropietarioID) FROM Eventos e JOIN Locales l ON l.ID = e.LocalID
@@ -722,14 +784,14 @@ SELECT e.ID, x.ID, x.Capacidad, x.Capacidad - (SELECT COUNT(*) FROM Entradas en 
                                                 AND en.Estado IN ('Pendiente','Confirmada'))
 FROM Eventos e JOIN Sectores x ON x.EventoID = e.ID
 WHERE e.Estado = 'Publicado' AND e.Fecha > @ahora;
-IF (SELECT COUNT(*) FROM (SELECT Evento FROM @cupos GROUP BY Evento HAVING MAX(Quedan) <= 0) t) <> 3
-    THROW 51011, 'No hay exactamente tres eventos futuros agotados.', 1;
+IF (SELECT COUNT(*) FROM (SELECT Evento FROM @cupos GROUP BY Evento HAVING MAX(Quedan) <= 0) t) <> 4
+    THROW 51011, 'No hay exactamente cuatro eventos futuros agotados.', 1;
 -- «Pocas entradas», como la tarjeta del catálogo: no agotado y todos los sectores con lugar
 -- tienen como mucho el 10 % de su capacidad (mínimo 1).
 IF (SELECT COUNT(*) FROM (SELECT Evento FROM @cupos GROUP BY Evento
         HAVING MAX(Quedan) > 0
-           AND SUM(IIF(Quedan > 0 AND Quedan > IIF(Capacidad / 10 > 1, Capacidad / 10, 1), 1, 0)) = 0) t) <> 4
-    THROW 51024, 'No hay exactamente cuatro eventos con pocas entradas.', 1;
+           AND SUM(IIF(Quedan > 0 AND Quedan > IIF(Capacidad / 10 > 1, Capacidad / 10, 1), 1, 0)) = 0) t) <> 5
+    THROW 51024, 'No hay exactamente cinco eventos con pocas entradas.', 1;
 IF (SELECT COUNT(*) FROM Eventos WHERE Estado = 'Suspendido') <> 2
     THROW 51025, 'No hay exactamente dos eventos suspendidos.', 1;
 IF (SELECT COUNT(*) FROM Eventos WHERE Estado = 'Publicado' AND Fecha < DATEADD(DAY, -1, @ahora)) <> 2

@@ -8,7 +8,7 @@ nombres de los eventos son ficticios: la foto ilustra el tipo de evento, no ese 
 **Cambios hechos a todas:** recortadas al centro a 16:9, reducidas a 960 × 540 y guardadas en JPEG de hasta 200 KB.
 Las carga `tools/RearmarDemostracion.ps1` en `Eventos.ImagenPortada`, el mismo dato que guarda «Cambiar portada».
 
-Son 42: una por evento de la base de demostración. Elegidas y revisadas una por una por Claude Code el 03/12/2026.
+Son 42 archivos. Desde el 11/12/2026, los 18 eventos agregados a la demostración (del 36 al 53 de la semilla) **reutilizan** portadas de esta misma lista, de su categoría, según `BaseDatos/portadas/portadas.csv`: no se agregó ninguna imagen. Elegidas y revisadas una por una por Claude Code el 03/12/2026.
 
 | Evento | Archivo | Autor | Original en Commons | Licencia |
 |---|---|---|---|---|
