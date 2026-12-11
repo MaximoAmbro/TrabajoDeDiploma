@@ -1,0 +1,11 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-494: La Auditoría muestra los rechazos de ingreso en castellano, sin nombres internos [82 ms]
+  Mensaje de error:
+   Error de CollectionAssert.AreEqual. Se leyó: Rechazado: FueraDeHorario | Rechazado: NoConfirmado | Rechazado: OtroEvento | Rechazado: YaUsado(El elemento del índice 11 no coincide.)
+  Seguimiento de la pila:
+     en Pruebas.PruebasTextosLegibles.CP494_AuditoriaMuestraRechazosLegibles() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasTextosLegibles.cs:línea 31
+
+
