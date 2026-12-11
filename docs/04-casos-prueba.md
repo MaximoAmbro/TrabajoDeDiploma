@@ -488,6 +488,7 @@ sección 0).
 | CP-493 | PruebasInteraccionPantallas | Eventos en revisión con dos eventos: clic real en el primero y en «Aprobar y publicar» | El evento queda Publicado en SQL y ningún control nativo del respaldo se ve junto a la vista web (T-206) | RF-13 | — | 11/12 |
 | CP-494 | PruebasTextosLegibles | Auditoría con rechazos de ingreso guardados con el nombre interno | Se leen «Rechazado: ya utilizada», «otro evento», «fuera de horario» y «no confirmada»; ningún nombre interno pegado (T-207) | RF-12 | — | 11/12 |
 | CP-495 | PruebasInteraccionPantallas | Compra confirmada con «Abrir carpeta» a la vista, al frente | El foco inicial queda en «Volver a eventos»: Enter no abre el Explorador | RF-07 | — | 11/12 |
+| CP-496 | PruebasArnes | Carpeta con un perfil `WebView2-Pruebas-<PID>` de un proceso terminado, uno de un proceso vivo y otra carpeta ajena | Se borra solo el del proceso terminado | RNF-01 | — | 11/12 |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

@@ -18,7 +18,7 @@
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 346 |
+| Casos en el catálogo | 347 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz

@@ -2,6 +2,26 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 11/12 tarde — candidato único `JC-pulido`. **Ahora corresponde la B3, sesión nueva e independiente.**
+
+Decisión de JC: un solo candidato, la rama `JC-pulido` (contiene a `JC`). `JC` no se toca. Todo lo de abajo está **probado por el autor**, no verificado.
+
+- **Commit candidato de código: `c8c86d0`** (la punta publicada agrega solo documentos encima).
+- **Baterías en clon limpio `C:\EA\vb6` sobre `c8c86d0`: 545/545 y 545/545 seguidas** (14:36–14:44 y 14:44–14:52). Logs en `docs/verificaciones/t212/`.
+  - Las corridas anteriores sobre `1091f65` no cuentan: cuatro con CP-148 «Primer plano ajeno» (la consola de la terminal de documentación retenía el frente estando oculta; se resolvió con una ventana neutra propia al frente) y después el disco C se llenó (ver T-212). CP-460 no falló en ninguna.
+- **Cerrados por el autor, cada uno con prueba que falla sin el arreglo:**
+  - T-205 (`15dc7d1`): el reintento de un alta sin verificar retoma el alta (código nuevo, contraseña del reintento); con cuenta verificada sigue «Ya existe una cuenta con ese correo.» sin gastar código. CP-491 (rojo→verde), CP-492 (guarda). Riesgo aceptado: alguien puede reescribir un alta ajena **sin verificar**, pero no la puede usar sin el código del correo.
+  - T-206 (`3749dd5`): el respaldo nativo asomaba tras «Aprobar y publicar». CP-493.
+  - T-204 (`9b724a2`): CP-475 mueve el puntero con ventana propia al frente; sigue fallando sin el arreglo de T-182.
+  - T-207 (`e133b79`): rechazos de Auditoría en castellano. CP-494.
+  - T-211 (`dcdeca6`): foco inicial de Compra confirmada en «Volver a eventos». CP-495.
+  - T-208 (`1091f65`): enmascarado el `.trx`.
+  - T-212 (`c8c86d0`, nuevo P2 de arnés): la batería borra los perfiles WebView2 huérfanos que llenaron el disco. CP-496.
+- **Limitaciones:** T-210 (resumen del armador cortado a 1200×790), T-191, T-192, T-194, resto de T-196, T-197.
+- **T-209 (Decorator `EnviadorConRegistro`) no se hizo**: sin margen para hacerlo con dos baterías; mejor no tenerlo que a medias.
+- **Sin verificar por nadie; la B3 debe cubrirlo:** devolución por pantalla, Cliente Oro, barrido de tildes en ventana mínima, recorrido de los cuatro perfiles con cuenta nueva, recorrido del guion con el catálogo nuevo (52 eventos), más el rojo de CP-491/493/494/495/496 y T-205/T-206 en pantalla.
+- **Para la B3:** si la consola de documentación queda oculta con el frente, abrir una ventana propia neutra antes de la batería; mirar el espacio libre en C antes de empezar.
+
 ## Sesión B, parte 2 (11/12, 10:43–12:05) sobre `55b4c1d`. **No se etiqueta `muestra-6`.** Ahora corresponde la terminal de código (T-204 y T-205), y después una B3.
 
 **Por qué no se etiqueta:** las baterías no dan 100 % en esta PC (T-204), y quedan abiertos dos P2 del producto (T-205 y T-206).
