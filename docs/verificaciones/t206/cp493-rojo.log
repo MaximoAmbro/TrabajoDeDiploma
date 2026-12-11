@@ -1,0 +1,16 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-493: Aprobar en Eventos en revisión no deja asomar la lista nativa del respaldo [2 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <lstEventosEnRevision {X=24,Y=152,Width=620,Height=395}>. Después de aprobar, ningún control nativo del respaldo debe verse junto a la vista web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP493_AprobarNoDejaAsomarElRespaldo>b__120_0() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasInteraccionPantallas.cs:línea 4147
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en D:\proyectos\TrabajoDeDiploma\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en D:\proyectos\TrabajoDeDiploma\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP493_AprobarNoDejaAsomarElRespaldo() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasInteraccionPantallas.cs:línea 4118
+
+

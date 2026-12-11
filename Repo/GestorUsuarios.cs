@@ -114,7 +114,18 @@ namespace Negocio
             {
                 // T-201: un correo ya registrado se rechaza con un aviso claro; antes se reenviaba la verificación en silencio
                 // y la pantalla seguía como si hubiera creado otra cuenta.
-                int id = Registrar(mail, pwd, nombre, apellido, TipoCliente);
+                int id;
+                try { id = Registrar(mail, pwd, nombre, apellido, TipoCliente); }
+                catch (ReglaNegocioException ex) when (ex.Regla == "RN-01" && ex.Message == MailDuplicado().Message)
+                {
+                    // T-205: si el correo pertenece a un cliente que nunca lo verificó (por ejemplo, porque el envío del código
+                    // falló), el reintento retoma el alta con los datos y la contraseña nuevos y envía otro código. La
+                    // propiedad del correo recién se prueba con el código, así que nadie puede quedarse con un correo ajeno
+                    // sin verificarlo. Una cuenta verificada sigue rechazando el alta repetida.
+                    id = RepositorioUsuarios.Instance.RetomarAltaSinVerificar(mail.Trim(), NormalizarNombre(nombre),
+                        NormalizarNombre(apellido), Seguridad.Hash(pwd));
+                    if (id == 0) throw;
+                }
                 GestorCodigosCorreo.Instance.EnviarVerificacion(id, mail.Trim());
             }
             finally

@@ -3901,10 +3901,20 @@ namespace Pruebas
                     Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddSeconds(-5),
                         "Mover el mouse de verdad sobre la vista es actividad.");
                     // Se va a otra pantalla (como el Pago) y mueve el puntero a otro lugar; después deja de tocar todo.
-                    historial.Hide();
-                    for (int i = 0; i < 10; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
-                    Assert.IsTrue(SetCursorPos(centro.X - 60, centro.Y - 40));
-                    for (int i = 0; i < 60; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    // T-204: desde la actualización de Windows del 11/12 solo el proceso que tiene el primer plano puede mover el
+                    // puntero. La otra pantalla es una ventana propia en el mismo lugar, que la prueba trae al frente y espera
+                    // tener antes de moverlo. La exigencia no cambia: la vista vuelve con el puntero en otro lugar.
+                    using (var otraPantalla = new Form { StartPosition = FormStartPosition.Manual, Bounds = historial.Bounds, Text = "Pago (prueba)" })
+                    {
+                        historial.Hide();
+                        InterfazGrupoA.Mostrar(otraPantalla);
+                        Esperar(() => { ActivarVentana(otraPantalla); return GetForegroundWindow() == otraPantalla.Handle; },
+                            "La otra pantalla debe tener el primer plano antes de mover el puntero.");
+                        Assert.IsTrue(SetCursorPos(centro.X - 60, centro.Y - 40));
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                        otraPantalla.Hide();
+                    }
+                    for (int i = 0; i < 40; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
                     DateTime antes = DateTime.Now.AddMinutes(-10);
                     GestorSesion.Instance.RegistrarActividad(antes);
                     // Vence la reserva y la misma vista vuelve sola debajo del puntero quieto.
@@ -4108,6 +4118,51 @@ namespace Pruebas
                         "Sin motivo, el evento sigue en revisión.");
                 }
             });
+        }
+
+        // CP-493 — T-206, RF-13: después de «Aprobar y publicar» con la vista web, ningún control nativo del respaldo vuelve
+        // a verse (la lista de eventos asomaba en el margen izquierdo, paso 7:30 del guion). El evento queda Publicado en SQL.
+        [TestMethod("CP-493: Aprobar en Eventos en revisión no deja asomar la lista nativa del respaldo")]
+        public void CP493_AprobarNoDejaAsomarElRespaldo()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var primero = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                var segundo = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                Fake.CambiarEstadoDeEvento(primero.Id, GestorEventos.EstadoEnRevision);
+                Fake.CambiarEstadoDeEvento(segundo.Id, GestorEventos.EstadoEnRevision);
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmRevisarEventos())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "revisionEventosWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La revisión debe cargar la vista web.");
+                    Esperar(() => { ActivarVentana(form); return GetForegroundWindow() == form.Handle; }, "La revisión debe estar en primer plano.");
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('.grilla .tarjeta').length") == "2", "Debe listar los dos eventos en revisión.");
+                    Func<string> asomados = () => string.Join(", ", Descendientes(form)
+                        .Where(c => c.Visible && c != panel && !EsAncestroDe(c, panel) && !EsAncestroDe(panel, c) && c.Top >= panel.Top && c.Parent == form)
+                        .Select(c => c.Name + " " + c.Bounds));
+                    Assert.AreEqual("", asomados(), "Antes de aprobar, el respaldo nativo no se ve.");
+                    ClicWebReal(panel, ".grilla .tarjeta");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#accion-revision-aprobar').disabled") == "true", "Aprobar debe habilitarse.");
+                    ClicWebReal(panel, "#accion-revision-aprobar");
+                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID IN (@A,@B) AND Estado=@E", "@A", primero.Id, "@B", segundo.Id, "@E", GestorEventos.EstadoPublicado) == 1,
+                        "Aprobar debe publicar el evento en SQL.");
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('.grilla .tarjeta').length") == "1", "Queda un evento en revisión.");
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                    CapturarSiSeSolicito(form, "t206-despues-de-aprobar");
+                    Assert.AreEqual("", asomados(), "Después de aprobar, ningún control nativo del respaldo debe verse junto a la vista web.");
+                }
+            });
+        }
+
+        private static bool EsAncestroDe(Control posibleAncestro, Control c)
+        {
+            for (Control p = c.Parent; p != null; p = p.Parent) if (p == posibleAncestro) return true;
+            return false;
         }
 
         // CP-391 — T-58: revisión web ocupa el área del diálogo y contiene todas sus acciones.

@@ -394,6 +394,8 @@ namespace Pruebas
                     Assert.IsNotNull(nuevo.Controls.Find("verificacionCorreo", true).Single());
                     Assert.IsNotNull(EnviadorSimulado.Ultimo(correo, "Verificacion"));
                 }
+                // T-205 (JC, 11/12): el aviso vale para una cuenta verificada; una sin verificar retoma el alta (CP-491).
+                GestorCodigosCorreo.Instance.ConfirmarVerificacion(correo, EnviadorSimulado.Ultimo(correo, "Verificacion").Codigo);
                 string hashAnterior = RepositorioUsuarios.Instance.ObtenerPorMail(correo).Contraseña;
                 int codigosAntes = Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo c JOIN Usuario u ON u.ID=c.UsuarioID WHERE u.Mail=@Mail", "@Mail", correo);
                 using (var existente = new Visual.frmCrearUsuario())

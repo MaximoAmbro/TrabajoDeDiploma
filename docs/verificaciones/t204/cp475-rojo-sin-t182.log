@@ -1,0 +1,16 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-475: La vista ya usada que reaparece sola no renueva la sesión; el mouse real sí [8 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <11/12/2026 12:05:58>, pero es <11/12/2026 12:15:58>. La vista ya usada que reaparece sola bajo el puntero quieto no es actividad: no puede renovar la sesión.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP475_VistaUsadaQueReapareceNoRenuevaLaSesion>b__114_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 3924
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP475_VistaUsadaQueReapareceNoRenuevaLaSesion() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 3886
+
+
