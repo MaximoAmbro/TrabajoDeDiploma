@@ -2,7 +2,7 @@
 !include _estilo.iuml
 hide footbox
 autonumber "<b>0."
-skinparam maxMessageSize 50
+skinparam maxMessageSize 60
 ' CU «Comprar paquete», parte 3 de 4: reserva transaccional del cupo.
 ' Fuente: Repo/GestorCompras.cs (Iniciar), Datos/RepositorioCompras.cs (Iniciar),
 ' Datos/RepositorioSectores.cs (ReservarCompra).

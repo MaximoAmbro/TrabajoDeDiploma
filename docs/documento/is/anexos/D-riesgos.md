@@ -1,8 +1,8 @@
 # Anexo D — Riesgos
 
-La matriz completa (probabilidad, impacto, mitigación y responsable) está en la sección 8.2. Este anexo agrega el estado de los riesgos al cierre y los hechos verificados que los sostienen.
+La matriz de riesgos (probabilidad, impacto, mitigación y responsable) se presenta en la sección 8.2. Este anexo la reproduce y agrega los hechos verificados que sostienen los riesgos.
 
-@@incluir comun/08-restricciones-riesgos.md :: ## Gestión de riesgos :: :: 1
+@@incluir comun/08-restricciones-riesgos.md :: ## Gestión de riesgos :: :: 0
 
 ## Hechos verificados que pesan en los riesgos
 

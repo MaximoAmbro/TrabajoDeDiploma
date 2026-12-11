@@ -28,7 +28,7 @@ fin                                                      // nodo 5
 
 La condición tiene dos predicados simples, así que la complejidad ciclomática es V(G) = 2 + 1 = 3: tres caminos independientes.
 
-Tabla: Caminos básicos de `ValidarTopeEntradasParaEvento`
+Tabla: Caminos básicos de ValidarTopeEntradasParaEvento
 
 | Camino | Condición | Entrada de prueba (tope 6) | Resultado esperado |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Tabla: Caminos básicos de `ValidarTopeEntradasParaEvento`
 | 3 | ambos verdaderos | 4 activas, cantidad 3 | lanza RN-55 con «hasta 6 … ya tenés 4» |
 
 
-El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. Los caminos 1 y 2 son casos de diseño de esta tabla: [[DATO CÓDIGO: confirmar con la terminal de código si tienen CP propio]].
+El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. El camino 1 lo cubre CP-50 (cero entradas) y el camino 2, cualquier compra dentro del tope, por ejemplo CP-11.
 
 ## Prueba de unidad: caja negra
 
@@ -47,7 +47,7 @@ Tabla: Particiones y valores límite de RN-55
 
 | Partición | Valores límite | Esperado | CP |
 |---|---|---|---|
-| Menor o igual que 0 | 0 | sin efecto | [[DATO CÓDIGO]] |
+| Menor o igual que 0 | 0 | sin efecto | CP-50 |
 | Dentro del tope (activas + cantidad ≤ 6) | 6 con 0 activas; 6 con 4 activas y 2 nuevas | se reserva | CA-04 |
 | Fuera del tope (activas + cantidad > 6) | 7 con 0 activas; 3 nuevas con 4 activas | RN-55 y no se reserva | CP-447 |
 | Concurrencia: dos compras simultáneas del mismo cliente | 4 + 4 en dos transacciones | una se rechaza | CP-448 |

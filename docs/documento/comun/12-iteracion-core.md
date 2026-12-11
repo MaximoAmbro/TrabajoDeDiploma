@@ -2,8 +2,6 @@
 
 Este capítulo desarrolla la iteración 1 con la cadena completa de artefactos. Cada nombre de clase, método, tabla, estado y regla sale del código entregado; la columna «Dónde se aplica» o «Clase o archivo real» de las tablas dice en qué archivo se verificó. Las figuras se generan desde `docs/diagramas/fuentes/` con PlantUML.
 
-Las imágenes salen de los diagramas fuente (`docs/diagramas/fuentes/`) y se regeneran con `tools/Diagramas/Renderizar.py`, que mide la letra impresa de cada una.
-
 ## Procesos de negocio
 
 ### Diagrama de actividad (punto a de la guía)
@@ -294,7 +292,7 @@ Tabla: Relaciones del DER
 | Entradas → Seguros | 1 a 0..1 | `ID_Entrada` con `UX_Seguros_ID_Entrada` | ya hay póliza (RN-28) |
 
 
-Tabla: Restricciones e índices verificados contra `BaseDatos/01-esquema.sql`
+Tabla: Restricciones e índices verificados contra BaseDatos/01-esquema.sql
 
 | Restricción | Tabla | Qué garantiza | Regla |
 |---|---|---|---|

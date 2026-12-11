@@ -4,7 +4,7 @@
 
 La auditoría registra las operaciones sensibles en la tabla `Auditoria` (RN-45). `GestorAuditoria.Registrar` toma el usuario de la sesión y guarda el mail, la acción, la entidad afectada, el identificador, la fecha en UTC y el resultado. Solo el Administrador la consulta (`GestorAuditoria.Consultar`, con filtro por período y acción) desde la pantalla `frmAuditoria`.
 
-Tabla: Estructura de `Auditoria`
+Tabla: Estructura de Auditoria
 
 | Columna | Tipo | Contenido |
 |---|---|---|

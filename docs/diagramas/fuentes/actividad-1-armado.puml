@@ -11,6 +11,10 @@ skinparam ActivityDiamondBackgroundColor #F7F7F7
 ' reserva del cupo. Un carril por actor; el sistema no es un carril (regla 12).
 
 |Organizador|
+:Publicar el evento con sectores,
+precios y capacidad;
+:Habilitar los servicios
+complementarios;
 |Cliente|
 (P)
 :Buscar un evento;

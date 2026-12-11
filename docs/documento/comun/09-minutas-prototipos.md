@@ -74,7 +74,7 @@ Tabla: Pantallas del sistema por requerimiento
 | Pantalla | Perfil | Requerimientos | Captura |
 |---|---|---|---|
 | Bienvenida, acceso, alta y verificación del correo, recuperación | Todos | RF-01, RF-02, RF-14, RF-15 | 01 a 06 [[PENDIENTE CÓDIGO: 03 a 06 cambian con el correo real]] |
-| Inicio del cliente, catálogo con filtros y portadas | Cliente | RF-03, RF-19 | 07 a 10, N1 a N4, N8 |
+| Inicio del cliente, catálogo con filtros y portadas | Cliente | RF-03, RF-19 | 07 a 10, N1 a N4, N8 [[PENDIENTE CÓDIGO: N1 y el catálogo se rehacen con `muestra-6`: la base de demostración trae más eventos]] |
 | Ficha del evento y mapa de sectores | Cliente | RF-04, RF-18 | 11, 12, N5, N6 |
 | Armado del paquete, resumen y seguro | Cliente | RF-05, RF-08 | 13 a 16, N7 |
 | Pago y confirmación con QR | Cliente | RF-06, RF-07 | 17 a 20 |
