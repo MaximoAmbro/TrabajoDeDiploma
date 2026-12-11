@@ -718,8 +718,13 @@ namespace Pruebas
                         Visual.frmMenuCliente menu = null;
                         bool clic = false;
                         Exception error = null;
+                        bool enCurso = false;
                         espera.Tick += (s, e) =>
                         {
+                            // T-203: pedir el primer plano bombea mensajes (Application.DoEvents) y podía despachar otro tick
+                            // dentro de este; el tick anidado cerraba el menú y el de afuera tocaba un formulario desechado.
+                            if (enCurso) return;
+                            enCurso = true;
                             try
                             {
                                 if (menu == null)
@@ -743,6 +748,7 @@ namespace Pruebas
                                     throw new AssertFailedException("El proceso quedo sin terminar desde " + seccion);
                             }
                             catch (Exception ex) { error = ex; Application.ExitThread(); }
+                            finally { enCurso = false; }
                         };
                         espera.Start();
                         Application.Run(raiz);
