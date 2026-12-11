@@ -32,12 +32,32 @@ namespace Pruebas
         private static readonly Regex NombreValido = new Regex(@"^[A-Za-z0-9_]+$");
         private static bool modoErroresConfigurado;
 
+        // T-212: cada testhost deja un perfil WebView2-Pruebas-<PID> de varios cientos de MB.
+        // Nadie los borraba y 777 perfiles llenaron el disco C el 11/12 a media batería. Se
+        // borran los de procesos que ya no existen; el de un proceso vivo (otra corrida, un
+        // hijo de CP-199 o CP-408) no se toca. Un perfil en uso que falle al borrar se deja.
+        internal static void BorrarPerfilesHuerfanos(string carpeta)
+        {
+            if (!Directory.Exists(carpeta)) return;
+            foreach (string dir in Directory.GetDirectories(carpeta, "WebView2-Pruebas-*"))
+            {
+                int pid;
+                if (!int.TryParse(Path.GetFileName(dir).Substring("WebView2-Pruebas-".Length), out pid)) continue;
+                bool vivo;
+                try { using (Process.GetProcessById(pid)) vivo = true; }
+                catch (ArgumentException) { vivo = false; }
+                if (vivo) continue;
+                try { Directory.Delete(dir, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            }
+        }
+
         [AssemblyInitialize]
         public static void Preparar(TestContext contexto)
         {
             // La batería tiene un perfil de navegador exclusivo del testhost. Un WebView2 manual
             // de Visual.exe nunca comparte el directorio de datos con las pruebas.
             string perfilWeb = Path.Combine(Path.GetTempPath(), "EventAura", "WebView2-Pruebas-" + Process.GetCurrentProcess().Id);
+            BorrarPerfilesHuerfanos(Path.GetDirectoryName(perfilWeb));
             Environment.SetEnvironmentVariable("EVENTAURA_WEBVIEW2_USER_DATA", perfilWeb);
             // También para los hilos STA creados por los casos: una excepción hace
             // fallar el caso, nunca abre el diálogo modal del framework.

@@ -1,0 +1,11 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-496: La batería borra los perfiles WebView2 huérfanos y conserva los vivos [71 ms]
+  Mensaje de error:
+   Error de Assert.IsFalse. El perfil de un proceso terminado debe borrarse.
+  Seguimiento de la pila:
+     en Pruebas.PruebasArnes.CP496_PerfilesHuerfanosSeBorran() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasArnes.cs:línea 36
+
+
