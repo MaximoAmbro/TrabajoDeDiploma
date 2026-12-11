@@ -1,0 +1,3 @@
+﻿1 SIN-RESULTADO 11:22:57 Error de Assert.IsTrue. 
+2 SIN-RESULTADO 11:23:00 Error de Assert.IsTrue. 
+3 SIN-RESULTADO 11:23:03 Error de Assert.IsTrue. 
