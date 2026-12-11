@@ -1,0 +1,10 @@
+=== frmEventosCliente
+1 catalogoWeb:15 "BUTTON#.boton boton-secundario|Todas|n=106|y=0|rs=complete" t=03:58:41.484
+2 catalogoWeb:16 "BUTTON#.boton boton-secundario|Concierto|n=106|y=0|rs=complete" t=03:58:41.911
+3 catalogoWeb:17 "BUTTON#.boton boton-secundario|Deportivo|n=106|y=0|rs=complete" t=03:58:42.336
+4 catalogoWeb:18 "BUTTON#limpiar-filtros.boton boton-secundario|Limpiar filtros|n=106|y=0|rs=complete" t=03:58:42.756
+5 catalogoWeb:20 "SUMMARY#.|MÃ¡s filtros y orden|n=106|y=0|rs=complete" t=03:58:43.179
+6 catalogoWeb:61 "BUTTON#.accion|Ver entradas|n=106|y=0|rs=complete" t=03:58:43.595
+7 catalogoWeb:61 "BUTTON#.accion|Ver entradas|n=106|y=0|rs=complete" t=03:58:44.019
+400ms despues: "74 BUTTON#|Ver entradas|n=106" | frente pid=24780 propio=24780 hwndFrente=159059358 form=159059358
+

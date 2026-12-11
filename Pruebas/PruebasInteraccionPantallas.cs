@@ -718,8 +718,13 @@ namespace Pruebas
                         Visual.frmMenuCliente menu = null;
                         bool clic = false;
                         Exception error = null;
+                        bool enCurso = false;
                         espera.Tick += (s, e) =>
                         {
+                            // T-203: pedir el primer plano bombea mensajes (Application.DoEvents) y podía despachar otro tick
+                            // dentro de este; el tick anidado cerraba el menú y el de afuera tocaba un formulario desechado.
+                            if (enCurso) return;
+                            enCurso = true;
                             try
                             {
                                 if (menu == null)
@@ -743,6 +748,7 @@ namespace Pruebas
                                     throw new AssertFailedException("El proceso quedo sin terminar desde " + seccion);
                             }
                             catch (Exception ex) { error = ex; Application.ExitThread(); }
+                            finally { enCurso = false; }
                         };
                         espera.Start();
                         Application.Run(raiz);
@@ -4661,10 +4667,28 @@ namespace Pruebas
             const string focoWeb = "(()=>{if(!document.hasFocus())return -1;const e=document.activeElement;" +
                 "return e&&e.tabIndex>=0&&e.getClientRects().length&&!e.disabled?" +
                 "Array.from(document.querySelectorAll('*')).indexOf(e):-2})()";
+            // T-202: WebView2 procesa la tecla en el proceso del navegador y la consulta del foco viaja por otro canal; si
+            // la consulta llegaba antes que la tecla, se leía el elemento anterior y se informaba una repetición que el
+            // usuario no ve (traza en docs/verificaciones/t202/). Después de cada Tab se espera hasta 3 s a que el foco
+            // cambie de lugar; si no cambia, la comprobación de siempre lo cuenta como repetición.
+            const string marcaWeb = "(()=>{if(!document.hasFocus())return 'fuera';return String(Array.from(document.querySelectorAll('*')).indexOf(document.activeElement))})()";
+            Func<string> estadoFoco = () =>
+            {
+                Control nativo = FocoProfundo(formulario);
+                return (nativo == null ? "ninguno" : nativo.GetHashCode().ToString()) + "|" +
+                    string.Join(",", vistas.Select(v => Ejecutar(v, marcaWeb)));
+            };
             for (int i = 0; i < 80; i++)
             {
+                string antes = estadoFoco();
                 EnviarTeclaReal(0x09);
                 Application.DoEvents();
+                var cambio = Stopwatch.StartNew();
+                while (cambio.ElapsedMilliseconds < 3000 && estadoFoco() == antes)
+                {
+                    Application.DoEvents();
+                    Thread.Sleep(20);
+                }
                 Control siguiente = FocoProfundo(formulario);
                 if (vistas.Length > 0)
                 {

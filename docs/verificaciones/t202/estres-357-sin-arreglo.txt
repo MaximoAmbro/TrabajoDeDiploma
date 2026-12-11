@@ -1,0 +1,10 @@
+1 OK 03:55:43 
+2 SIN-RESULTADO 03:57:47 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+3 SIN-RESULTADO 03:59:44 Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. Interacción real defectuosa: frmEventosCliente | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Error de Assert.Fail. Tab r
+4 SIN-RESULTADO 04:01:48 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+5 SIN-RESULTADO 04:03:51 Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. Interacción real defectuosa: frmRegistrarLocal | DEFECTO: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: Tab repitió el control btnr
+6 SIN-RESULTADO 04:05:56 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+7 OK 04:07:59 
+8 SIN-RESULTADO 04:10:02 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+9 SIN-RESULTADO 04:12:07 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+10 SIN-RESULTADO 04:14:11 Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
