@@ -2,7 +2,7 @@
 !include _estilo.iuml
 hide footbox
 autonumber "<b>0."
-skinparam maxMessageSize 40
+skinparam maxMessageSize 24
 ' CU «Comprar paquete», parte 6 de 6: emisión de las entradas con pago aprobado.
 ' Fuente: Repo/GestorCompras.cs (Confirmar, segunda mitad), Repo/GeneradorQR.cs.
 
@@ -17,16 +17,16 @@ loop por cada entrada Pendiente
   QR --> GC : código QR único
 end
 opt la compra tiene seguro
-  GC -> GC : PolizasDe(compra, entradas) [RN-28]
+  GC -> GC : PolizasDe\n(compra, entradas)\n[RN-28]
 end
-GC -> RC : Confirmar(id, entradas, ahora, seguros)
+GC -> RC : Confirmar(id,\nentradas, ahora,\nseguros)
 alt la reserva seguía vigente
   RC --> GC : true
-  GC -> GC : GestorAuditoria.Registrar("Compra confirmada")
-  GC -> GF : ReevaluarNivel y AscenderSiCorresponde [RN-22, RN-23]
+  GC -> GC : GestorAuditoria.\nRegistrar\n("Compra confirmada")
+  GC -> GF : ReevaluarNivel,\nAscenderSiCorresponde\n[RN-22, RN-23]
   GC --> FP : true
 else la reserva ya no estaba vigente
   RC --> GC : false
-  GC --> FP : InvalidOperationException
+  GC --> FP : InvalidOperation\nException
 end
 @enduml

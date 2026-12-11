@@ -2,7 +2,7 @@
 !include _estilo.iuml
 hide footbox
 autonumber "<b>0."
-skinparam maxMessageSize 40
+skinparam maxMessageSize 26
 ' CU «Comprar paquete», parte 1 de 4: precondiciones y armado de la compra.
 ' Fuente: Repo/GestorCompras.cs (Iniciar, ValidarTopeEntradasParaEvento) y
 ' Repo/GestorPaquetes.cs (PrepararParaCompra). Corregida el 10/12 (RN-55).
@@ -14,15 +14,15 @@ control "Gestor\nUsuarios" as GU
 control "Gestor\nPaquetes" as GP
 
 Frm -> GC : Iniciar(p, c)
-GC -> GS : RequerirUsuario(c.Id) [RN-41]
+GC -> GS : RequerirUsuario\n(c.Id) [RN-41]
 GC -> GU : ExigirCorreo\nVerificado(c.Id) [RN-43]
-GC -> GP : PrepararParaCompra(p, validarTope)
-GP -> GP : VerificarEventoVigente [RN-09]
+GC -> GP : Preparar\nParaCompra(p, ..)
+GP -> GP : Verificar\nEventoVigente [RN-09]
 GP -> GP : RN-13 y RN-12
-GP -> GC : ValidarTope\nEntradasParaEvento(..)
-opt total + entradas activas supera el tope (RN-55)
-  GC --> Frm : ReglaNegocioException RN-55
+GP -> GC : ValidarTope\nEntradas\nParaEvento(..)
+opt supera el tope (RN-55)
+  GC --> Frm : ReglaNegocio\nException RN-55
 end
 GP --> GC : paquete preparado
-GC -> GP : VerificarPreventa(evento, c.Id) [RN-39]
+GC -> GP : Verificar\nPreventa(..) [RN-39]
 @enduml
