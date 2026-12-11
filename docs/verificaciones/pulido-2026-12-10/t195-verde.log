@@ -1,0 +1,10 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-483: El Pago abierto no llena errores.log con una l├¡nea por segundo [6 s]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 1
+     Correcto: 1
+ Tiempo total: 7,5367 Segundos

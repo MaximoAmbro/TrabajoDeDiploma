@@ -1076,6 +1076,120 @@ namespace Pruebas
             });
         }
 
+        // CP-483 — T-195: con el Pago abierto (se redibuja cada segundo por la cuenta regresiva), errores.log anota la
+        // etapa «dom» de la carga una sola vez y no una línea por segundo.
+        [TestMethod("CP-483: El Pago abierto no llena errores.log con una línea por segundo")]
+        public void CP483_PagoAbiertoNoLlenaElRegistro()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EventAura", "errores.log");
+                long largo = File.Exists(log) ? new FileInfo(log).Length : 0;
+                using (var pago = new Visual.frmPago())
+                {
+                    pago.Compra = CrearCompraPendiente();
+                    Assert.AreEqual("Pendiente", Fake.Escalar<string>("SELECT Estado FROM Compras WHERE ID=@Id", "@Id", pago.Compra.Id));
+                    InterfazGrupoA.Mostrar(pago);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(pago, "pagoWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "El Pago debe abrir su vista web.");
+                    for (int i = 0; i < 100; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                }
+                string agregado = string.Empty;
+                if (File.Exists(log))
+                    using (var lector = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    {
+                        lector.Seek(largo, SeekOrigin.Begin);
+                        agregado = new StreamReader(lector).ReadToEnd();
+                    }
+                int lineas = agregado.Split('\n').Count(l => l.Contains("pantalla=pago etapa=dom"));
+                Assert.IsTrue(lineas <= 1, "En 5 s de Pago abierto, errores.log anotó " + lineas + " líneas «pantalla=pago etapa=dom».");
+            });
+        }
+
+        // CP-482 — T-196: los estados se leen en castellano: «con seguro»/«sin seguro» en Mis entradas y «En revisión» al publicar.
+        [TestMethod("CP-482: Mis entradas y Administrar evento muestran el seguro y el estado en castellano")]
+        public void CP482_TextosDeEstadoEnCastellano()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                Fake.Ejecutar("UPDATE Propietario SET PrimerEventoAprobado=0 WHERE ID=@Id", "@Id", organizador.Id);
+                var evento = Fake.EventoBorradorSinSectores(organizador);
+                GestorEventos.Instance.AgregarSector(evento.Id, new Entidades.Sector { Nombre = "Campo", Capacidad = 10, Precio = 1000 });
+                using (var ventana = new Visual.Vendedor.frmAdministrarEvento
+                    { IDEvento = evento.Id, IDlocal = evento.IdLocal, IDUsuario = organizador.Id, NombreEvento = evento.Nombre })
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "administrarEventoWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir la pantalla web.");
+                    ActivarVentana(ventana);
+                    Esperar(() => GetForegroundWindow() == ventana.Handle, "Publicar requiere la ventana de EventAura en primer plano.");
+                    ClicWebReal(web, "#publicar");
+                    Esperar(() => Fake.Escalar<string>("SELECT Estado FROM Eventos WHERE ID=@Id", "@Id", evento.Id) == GestorEventos.EstadoEnRevision,
+                        "Sin un primer evento aprobado, publicar lo manda a revisión.");
+                    Esperar(() => Ejecutar(web, "document.getElementById('estado').textContent.includes('En revisión')") == "true",
+                        "El estado se lee «En revisión» y no «" + Ejecutar(web, "document.getElementById('estado').textContent") + "».");
+                }
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var publicado = Fake.EventoPublicado(1000m, 10);
+                Fake.CompraConfirmada(cliente, publicado, 1, true);
+                Fake.CompraConfirmada(cliente, publicado, 1, false);
+                Assert.AreEqual(2, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@U", "@U", cliente.Id));
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    ActivarVentana(historial);
+                    var compras = Ejecutar(panel, "[...document.querySelectorAll('#app .grilla .tarjeta')].length");
+                    Assert.AreNotEqual("0", compras, "Mis entradas muestra las compras.");
+                    foreach (string selector in new[] { "#app .grilla .tarjeta:nth-of-type(1)", "#app .grilla .tarjeta:nth-of-type(2)" })
+                    {
+                        ClicWebReal(panel, selector);
+                        Esperar(() => Ejecutar(panel, "document.querySelectorAll('.entrada-ticket').length>0") == "true", "Se ven las entradas del pedido.");
+                        string texto = Ejecutar(panel, "[...document.querySelectorAll('.entrada-ticket')].map(e=>e.textContent).join('|')");
+                        Assert.IsFalse(texto.Contains("seguro Sí") || texto.Contains("seguro No"), "«seguro Sí/No» no se entiende: " + texto);
+                        Assert.IsTrue(texto.Contains("con seguro") || texto.Contains("sin seguro"), "Dice «con seguro» o «sin seguro»: " + texto);
+                    }
+                }
+            });
+        }
+
+        // CP-480 — T-198, RN-10: con entradas previas, el contador del armador entra en un renglón aun en la ventana mínima.
+        [TestMethod("CP-480: El contador de entradas del armador no se parte en renglones")]
+        public void CP480_ContadorDelArmadorEnUnRenglon()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var evento = Fake.EventoPublicado(2500m, 50);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                Fake.CompraConfirmada(cliente, evento, 1, false);
+                Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Compras WHERE ID_Usuario=@U AND Estado='Confirmada'", "@U", cliente.Id));
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.Size = menu.MinimumSize;
+                    menu.AbrirDesdeMenu(new Visual.frmEventosCliente { IDUsuario = cliente.Id });
+                    menu.NavegarDesdePantalla(new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id });
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(menu, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "Debe abrir el armador dentro del menú, con la barra lateral.");
+                    Esperar(() => Ejecutar(web, "document.getElementById('entradas-previas').textContent.includes('ya tenés 1')") == "true",
+                        "El armador avisa las entradas que ya tiene.");
+                    for (int i = 0; i < 10; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.AreEqual("true", Ejecutar(web,
+                        "(()=>{const c=document.getElementById('cupo');const r=document.createRange();r.selectNodeContents(c);" +
+                        "const tops=new Set([...r.getClientRects()].map(x=>Math.round(x.top)));return tops.size===1})()"),
+                        "«0 de N» va en un solo renglón: " + Ejecutar(web, "document.getElementById('cupo').getBoundingClientRect().height"));
+                }
+            });
+        }
+
         // CP-461 - T-163: vacío de texto y de filtros, resultado único y limpieza con clics reales.
         [TestMethod("CP-461: El catálogo web nunca ofrece Comprar sobre una lista vacía")]
         public void CP461_CatalogoVacioSinCompraNativa()
@@ -3380,9 +3494,10 @@ namespace Pruebas
             });
         }
 
-        // CP-426: el reenvío público tiene la misma respuesta y no intenta iniciar sesión.
+        // CP-426: el reenvío público no intenta iniciar sesión. Con un correo ya registrado (cambiado por JC el 10/12, T-201)
+        // el alta se detiene con «Ya existe una cuenta con ese correo.», sin registrar un fallo ni pasar al paso del correo.
         [DataTestMethod]
-        [DataRow(true, DisplayName = "CP-426: Reenviar en el alta no revela una cuenta existente ni registra un fallo")]
+        [DataRow(true, DisplayName = "CP-426: El alta con un correo registrado avisa sin registrar un fallo")]
         [DataRow(false, DisplayName = "CP-426: Reenviar en un alta nueva muestra la misma respuesta")]
         public void CP426_ReenvioPublicoUniforme(bool cuentaExistente)
         {
@@ -3411,6 +3526,15 @@ namespace Pruebas
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtPassword"), "OtraClave123");
                     EscribirReal(InterfazGrupoA.ControlDe<TextBox>(alta, "TxtConfirmpassword"), "OtraClave123");
                     ClicReal(registrar.PointToScreen(new Point(registrar.Width / 2, registrar.Height / 2)));
+                    if (cuentaExistente)
+                    {
+                        Esperar(() => Descendientes(alta).Any(c => c.Visible && c.Text.Contains("Ya existe una cuenta con ese correo.")),
+                            "El alta con un correo registrado debe avisarlo.");
+                        Assert.IsFalse(Descendientes(alta).Any(c => c.Name == "btnReenviarCorreo" && c.Visible), "No pasa al paso del correo.");
+                        Assert.AreEqual(0, Fake.Escalar<int>("SELECT IntentosFallidos FROM Usuario WHERE Mail=@Mail", "@Mail", mail));
+                        Assert.IsFalse(GestorSesion.Instance.HaySesion, "El alta repetida no inicia sesión.");
+                        return;
+                    }
                     Esperar(() => Descendientes(alta).Any(c => c.Name == "btnReenviarCorreo" && c.Visible),
                         "El alta no llegó al paso de correo.");
                     var reenviar = InterfazGrupoA.ControlDe<Button>(alta, "btnReenviarCorreo");
@@ -3736,16 +3860,177 @@ namespace Pruebas
                             "Una vista que aparece sola debajo del puntero quieto no es actividad del usuario: no puede renovar la sesión.");
                         Point otroCentro = otroPanel.PointToScreen(new Point(otroPanel.Width / 2, otroPanel.Height / 2));
                         Assert.AreEqual(centro, otroCentro, "La vista nueva tiene que quedar debajo del puntero.");
-                        Assert.IsTrue(SetCursorPos(centro.X + 40, centro.Y + 20));
+                        MoverReal(40, 20);
                         Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
                             "Mover el puntero de verdad sobre la vista nueva sí es actividad.");
                     }
                     GestorSesion.Instance.RegistrarActividad(antes);
-                    Assert.IsTrue(SetCursorPos(centro.X - 30, centro.Y - 10));
+                    MoverReal(-30, -10);
                     Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
                         "Mover el puntero de verdad sí es actividad.");
                 }
             });
+        }
+
+        // CP-475 — T-182, RN-46: la vista ya usada que reaparece sola bajo el puntero quieto (en otro lugar que la última
+        // vez) no renueva la sesión; mover el mouse de verdad (SendInput) sí.
+        [TestMethod("CP-475: La vista ya usada que reaparece sola no renueva la sesión; el mouse real sí")]
+        public void CP475_VistaUsadaQueReapareceNoRenuevaLaSesion()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe estar en primer plano.");
+                    Point centro = panel.PointToScreen(new Point(panel.Width / 2, panel.Height / 2));
+                    Assert.IsTrue(SetCursorPos(centro.X, centro.Y));
+                    // La persona usa la vista: el documento anota dónde estaba el puntero.
+                    MoverReal(30, 15);
+                    Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddSeconds(-5),
+                        "Mover el mouse de verdad sobre la vista es actividad.");
+                    // Se va a otra pantalla (como el Pago) y mueve el puntero a otro lugar; después deja de tocar todo.
+                    historial.Hide();
+                    for (int i = 0; i < 10; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.IsTrue(SetCursorPos(centro.X - 60, centro.Y - 40));
+                    for (int i = 0; i < 60; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    DateTime antes = DateTime.Now.AddMinutes(-10);
+                    GestorSesion.Instance.RegistrarActividad(antes);
+                    // Vence la reserva y la misma vista vuelve sola debajo del puntero quieto.
+                    historial.Show();
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe volver al frente.");
+                    for (int i = 0; i < 60; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    Assert.AreEqual(antes, GestorSesion.Instance.UltimaActividadEl,
+                        "La vista ya usada que reaparece sola bajo el puntero quieto no es actividad: no puede renovar la sesión.");
+                    MoverReal(-25, 10);
+                    Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddMinutes(-1),
+                        "Mover el mouse de verdad sobre la vista que volvió sí es actividad.");
+                }
+            });
+        }
+
+        // CP-484 — T-200, RF-15, RN-44: con correo real, la recuperación de punta a punta por la pantalla: el código sale por
+        // SMTP a la dirección de la cuenta, se escribe con el teclado y cambia la contraseña en SQL.
+        [TestMethod("CP-484: La recuperación envía el código por SMTP y con él cambia la contraseña")]
+        public void CP484_RecuperacionPorSmtpDePuntaAPunta()
+        {
+            var emisorAnterior = SeleccionEnviadorCodigos.Actual;
+            try
+            {
+                InterfazGrupoA.EnSta(() =>
+                {
+                    Fake.Limpiar();
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    string hashAntes = Fake.Escalar<string>("SELECT Contraseña FROM Usuario WHERE ID=@Id", "@Id", cliente.Id);
+                    using (var servidor = new PruebasCorreoSmtp.ServidorSmtpFalso())
+                    using (var recuperacion = new Visual.frmCambiarContraseña(true))
+                    {
+                        PruebasCorreoSmtp.ConfigurarSmtp(servidor.Puerto);
+                        InterfazGrupoA.Mostrar(recuperacion);
+                        var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(recuperacion, "recuperacionWeb");
+                        Esperar(() => panel.Preparado && panel.Visible, "La recuperación debe mostrar su vista web.");
+                        Esperar(() => { ActivarVentana(recuperacion); return GetForegroundWindow() == recuperacion.Handle; }, "La recuperación debe estar al frente.");
+                        ClicWebReal(panel, "#mail");
+                        foreach (char letra in cliente.Mail.ToUpperInvariant()) EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#enviar");
+                        Esperar(() => Ejecutar(panel, "!document.querySelector('[data-paso=codigo]').classList.contains('oculto')") == "true",
+                            "Después de pedir el código, la pantalla pasa al paso del código.");
+                        string dialogo = servidor.Esperar();
+                        StringAssert.Contains(dialogo, "RCPT TO:<" + cliente.Mail + ">", "El código va a la dirección de la cuenta.");
+                        var codigo = System.Text.RegularExpressions.Regex.Match(servidor.Datos.Replace("=\r\n", ""), @"C=C3=B3digo: ([0-9]{6})=0D=0A");
+                        Assert.IsTrue(codigo.Success, "El correo de recuperación trae el código.");
+                        Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID=@Id AND Proposito='Recuperacion'", "@Id", cliente.Id));
+                        ClicWebReal(panel, "#codigo");
+                        foreach (char letra in codigo.Groups[1].Value) EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#contrasena");
+                        foreach (char letra in "Nueva2026Segura") EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#confirmar");
+                        foreach (char letra in "Nueva2026Segura") EnviarTeclaReal((short)letra, unicode: true);
+                        ClicWebReal(panel, "#restablecer");
+                        Esperar(() => Fake.Escalar<string>("SELECT Contraseña FROM Usuario WHERE ID=@Id", "@Id", cliente.Id) != hashAntes,
+                            "Con el código recibido por correo, la contraseña cambia en SQL.");
+                        GestorSesion.Instance.Cerrar();
+                        Assert.IsNotNull(GestorUsuarios.Instance.Autenticar(cliente.Mail, "Nueva2026Segura"));
+                    }
+                });
+            }
+            finally
+            {
+                foreach (string variable in new[] { "EVENTAURA_SMTP_HOST", "EVENTAURA_SMTP_PORT", "EVENTAURA_SMTP_USER", "EVENTAURA_SMTP_PASSWORD", "EVENTAURA_SMTP_FROM", "EVENTAURA_SMTP_SSL" })
+                    Environment.SetEnvironmentVariable(variable, null);
+                SeleccionEnviadorCodigos.Actual = emisorAnterior;
+            }
+        }
+
+        // CP-478 — RF-01, RN-44: sin servidor de correo, la recuperación avisa junto al correo, sigue abierta y deja reintentar.
+        [TestMethod("CP-478: Sin servidor SMTP la recuperación avisa junto al correo y la pantalla sigue viva")]
+        public void CP478_RecuperacionSinServidorAvisaYSigueViva()
+        {
+            var emisorAnterior = SeleccionEnviadorCodigos.Actual;
+            try
+            {
+                InterfazGrupoA.EnSta(() =>
+                {
+                    Fake.Limpiar();
+                    var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                    PruebasCorreoSmtp.ConfigurarSmtp(PruebasCorreoSmtp.PuertoSinServidor());
+                    using (var recuperacion = new Visual.frmCambiarContraseña(true))
+                    {
+                        InterfazGrupoA.Mostrar(recuperacion);
+                        var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(recuperacion, "recuperacionWeb");
+                        Esperar(() => panel.Preparado && panel.Visible, "La recuperación debe mostrar su vista web.");
+                        Esperar(() => { ActivarVentana(recuperacion); return GetForegroundWindow() == recuperacion.Handle; }, "La recuperación debe estar al frente.");
+                        StringAssert.Contains(Ejecutar(panel, "document.body.innerText"), "los códigos llegan a tu correo",
+                            "Con correo real, la pantalla no habla de un canal simulado.");
+                        ClicWebReal(panel, "#mail");
+                        foreach (char letra in cliente.Mail) EnviarTeclaReal((short)letra, unicode: true);
+                        Esperar(() => Ejecutar(panel, "document.getElementById('mail').value") == Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail),
+                            "El correo se escribe con el teclado.");
+                        ClicWebReal(panel, "#enviar");
+                        Esperar(() => Ejecutar(panel, "document.getElementById('estado-mail').textContent") ==
+                            Newtonsoft.Json.JsonConvert.SerializeObject("No pudimos enviar el correo. Revisá tu conexión y reintentá."),
+                            "El aviso de envío fallido aparece junto al correo.");
+                        Assert.AreEqual("false", Ejecutar(panel, "document.querySelector('[data-paso=mail]').classList.contains('oculto')"),
+                            "Sigue en el paso del correo para reintentar.");
+                        Assert.AreEqual("false", Ejecutar(panel, "document.getElementById('enviar').disabled"), "Se puede reintentar.");
+                        Assert.IsFalse(recuperacion.IsDisposed, "La pantalla sigue abierta.");
+                        Assert.IsTrue(recuperacion.Visible && panel.Visible, "La aplicación sigue viva y la vista web no cae al respaldo.");
+                        Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID = @ID", "@ID", cliente.Id),
+                            "Un envío fallido no guarda código.");
+                    }
+                });
+            }
+            finally
+            {
+                foreach (string variable in new[] { "EVENTAURA_SMTP_HOST", "EVENTAURA_SMTP_PORT", "EVENTAURA_SMTP_USER", "EVENTAURA_SMTP_PASSWORD", "EVENTAURA_SMTP_FROM", "EVENTAURA_SMTP_SSL" })
+                    Environment.SetEnvironmentVariable(variable, null);
+                SeleccionEnviadorCodigos.Actual = emisorAnterior;
+            }
+        }
+
+        // Movimiento relativo del mouse con SendInput (MOUSEEVENTF_MOVE), sobre la ventana de EventAura al frente.
+        private static void MoverReal(int dx, int dy)
+        {
+            ExigirVentanaEventAura();
+            int size = IntPtr.Size == 8 ? 40 : 28;
+            int union = IntPtr.Size == 8 ? 8 : 4;
+            IntPtr entrada = Marshal.AllocHGlobal(size);
+            try
+            {
+                Marshal.Copy(new byte[size], 0, entrada, size);
+                Marshal.WriteInt32(entrada, 0, 0); // INPUT_MOUSE
+                Marshal.WriteInt32(entrada, union, dx);
+                Marshal.WriteInt32(entrada, union + 4, dy);
+                Marshal.WriteInt32(entrada, union + 12, 1); // MOUSEEVENTF_MOVE
+                ExigirVentanaEventAura();
+                Assert.AreEqual(1u, SendInput(1, entrada, size));
+            }
+            finally { Marshal.FreeHGlobal(entrada); }
         }
 
         // CP-471 — T-187, RN-54: rechazar sin motivo muestra el error como error, junto al campo, sin tapar nada.

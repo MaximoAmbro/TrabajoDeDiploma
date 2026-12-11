@@ -1,0 +1,18 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-480: El contador de entradas del armador no se parte en renglones [2 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <true>, pero es <false>. ┬½0 de N┬╗ va en un solo rengl├│n: 54
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP480_ContadorDelArmadorEnUnRenglon>b__41_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1102
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP480_ContadorDelArmadorEnUnRenglon() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1083
+
+
+Pruebas totales: 1
+     Incorrecto: 1

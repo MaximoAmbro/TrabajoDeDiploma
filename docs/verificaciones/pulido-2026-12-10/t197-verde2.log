@@ -1,0 +1,12 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-463: El cat├ílogo encuentra nombres y direcciones sin escribir las tildes [1 s]
+  Correctas CP-479: Sin resultados, el cat├ílogo no conserva el chip de la b├║squeda anterior [887 ms]
+  Correctas CP-461: El cat├ílogo web nunca ofrece Comprar sobre una lista vac├¡a [1 s]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 3
+     Correcto: 3
+ Tiempo total: 5,2792 Segundos

@@ -1,0 +1,18 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-479: Sin resultados, el cat├ílogo no conserva el chip de la b├║squeda anterior [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <"Todas">, pero es <"Todas|Danza">. Sin resultados no queda el chip ┬½Danza┬╗ de la b├║squeda anterior.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP479_SinResultadosNoQuedaChipAnterior>b__41_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1113
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP479_SinResultadosNoQuedaChipAnterior() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1083
+
+
+Pruebas totales: 1
+     Incorrecto: 1

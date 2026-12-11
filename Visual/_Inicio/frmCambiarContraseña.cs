@@ -101,6 +101,11 @@ namespace Visual
                 GestorUsuarios.Instance.CambiarContrasena(mail, (string)mensaje["actual"], (string)mensaje["nueva"]);
                 _cambioWeb.Actualizar(new { estado = "ok", mensaje = "La contraseña se cambió correctamente." });
             }
+            catch (EnvioCorreoException ex)
+            {
+                // El correo no salió: la persona sigue en el paso del correo, con el aviso junto al campo, y puede reintentar.
+                _recuperacionWeb.Actualizar(new { paso = "mail", mail = (string)mensaje["mail"], error = new { campo = "mail", mensaje = ex.Message } });
+            }
             catch (ReglaNegocioException ex)
             {
                 string campo = ex.Regla == "RN-02" || ex.Regla == "RN-47" ? "nueva" : "actual";
@@ -163,6 +168,11 @@ namespace Visual
                     _recuperacionWeb.Actualizar(new { paso = "listo", mail = (string)mensaje["mail"] });
                 }
             }
+            catch (EnvioCorreoException ex)
+            {
+                // El correo no salió: la persona sigue en el paso del correo, con el aviso junto al campo, y puede reintentar.
+                _recuperacionWeb.Actualizar(new { paso = "mail", mail = (string)mensaje["mail"], error = new { campo = "mail", mensaje = ex.Message } });
+            }
             catch (ReglaNegocioException ex)
             {
                 string campo = ex.Regla == "RN-02" || ex.Regla == "RN-47" ? "contrasena" : "codigo";
@@ -220,7 +230,9 @@ namespace Visual
                 {
                     using (Avisos.Esperar(this, _enviarCodigo))
                         GestorCodigosCorreo.Instance.SolicitarRecuperacion(txtMail.Text);
-                    _estadoCorreo.Text = "Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección.";
+                    _estadoCorreo.Text = Negocio.SeleccionEnviadorCodigos.Actual is Negocio.EnviadorSimulado
+                        ? "Si la cuenta existe, enviamos un código. Para continuar, abrí fuera de EventAura el correo simulado de esa dirección."
+                        : "Si la cuenta existe, te enviamos un código por correo. Revisá tu bandeja de entrada (y la de correo no deseado).";
                 }
                 catch (ReglaNegocioException ex) { _estadoCorreo.Text = ex.Message; }
                 catch (Exception)

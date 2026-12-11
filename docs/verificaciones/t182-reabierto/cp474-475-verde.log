@@ -1,0 +1,13 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-474: La sesión inactiva no se renueva cuando la vista cambia sola bajo el puntero [7 s]
+  Correctas CP-475: La vista ya usada que reaparece sola no renueva la sesión; el mouse real sí [8 s]
+  Correctas CP-413: Mouse y teclado en WebView2 mantienen la sesión [3 s]
+  Correctas CP-413: La inactividad vuelve al acceso y conserva el bucle principal [3 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 4
+     Correcto: 4
+ Tiempo total: 22,6413 Segundos

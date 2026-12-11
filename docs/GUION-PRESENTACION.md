@@ -29,6 +29,17 @@ del aula sin Visual Studio ni SQL Server no puede compilar ni armar la base.
 | 6 | Dejá abierta la carpeta `%LOCALAPPDATA%\EventAura\BandejaSimulada` en el Explorador, minimizada | Ahí están los códigos de verificación si alguien pide crear una cuenta en vivo |
 | 7 | Tené a mano, abiertos y minimizados, el plan B: el video y la carpeta de capturas (sección 5) | Podés pasar a ellos en 5 segundos |
 
+### Checklist de la PC de la presentación (correo real)
+
+1. **Internet:** la PC abre `https://mail.google.com`. Si no hay internet, el plan B es el correo simulado (punto 6).
+2. **Lanzador:** `powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor '<tu instancia>' -CorreoReal -Remitente '<cuenta de Gmail de EventAura>'`.
+3. **Contraseña de aplicación:** la escribís cuando la orden la pide; no se ve ni se guarda.
+4. **Modo real:** la orden dice «Gmail aceptó la cuenta» y «Modo de correo: REAL».
+5. **Prueba propia antes de empezar:** creá una cuenta con tu correo y confirmá que el código llega (mirá también
+   correo no deseado). Después cerrá y repetí la orden para dejar la base limpia.
+6. **Plan B:** si el correo no llega o no hay internet, cerrá y abrí con `-Simulado`; el código queda en
+   `%LOCALAPPDATA%\EventAura\BandejaSimulada` (punto 6 de la tabla de arriba).
+
 **Tiene que ser el mismo día.** El control de ingreso usa dos eventos que empiezan media hora y hora y media antes
 de armar la base, y el ingreso cierra 12 horas después del inicio. Si armás la base a las 8, sirve hasta la noche.
 
@@ -168,6 +179,7 @@ su mensaje y el aviso de lugares disponibles.
 | La aplicación no abre o dice que no llega a la base | Plan B, el video (sección 6). Explicá lo que muestra el video con el mismo guion |
 | Se cerró sola | Volvé a correr `tools\IniciarDemostracion.ps1 -SinRearmar` (abre la misma base sin borrar lo hecho) y seguí desde la cuenta en la que estabas |
 | Una pantalla queda en blanco o con un rectángulo negro | Esperá 3 segundos. Si sigue, cerrala con **Volver** y abrila de nuevo |
+| Al crear una cuenta, «No pudimos enviar el correo…» | Sin internet o Gmail caído. Decí que el código no se gastó y que se puede reintentar; para seguir, cerrá y abrí con `-Simulado` (el código queda en `BandejaSimulada`) |
 | El control de ingreso dice que el evento ya cerró | Armaste la base otro día. Mostrá la captura o el tramo del video |
 | Cualquier otra cosa | Las capturas de pantalla, en el orden de la demostración |
 

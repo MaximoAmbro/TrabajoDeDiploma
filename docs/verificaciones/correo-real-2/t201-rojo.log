@@ -1,0 +1,33 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-485: Alta repetida con el mismo correo [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepci├│n esperada:<Negocio.ReglaNegocioException> pero no se lanz├│ ninguna excepci├│n. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en <repo>\Pruebas\PruebasUnicidadCorreo.cs:l├¡nea 39
+
+  Con error CP-485: Alta repetida con el correo en may├║sculas [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepci├│n esperada:<Negocio.ReglaNegocioException> pero no se lanz├│ ninguna excepci├│n. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en <repo>\Pruebas\PruebasUnicidadCorreo.cs:l├¡nea 39
+
+  Con error CP-485: Alta repetida con espacios al principio y al final [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepci├│n esperada:<Negocio.ReglaNegocioException> pero no se lanz├│ ninguna excepci├│n. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en <repo>\Pruebas\PruebasUnicidadCorreo.cs:l├¡nea 39
+
+  Con error CP-486: Dos altas simult├íneas con el mismo correo crean una sola cuenta [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <2>. Entra una sola alta.
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP486_AltasSimultaneasCreanUnaSola() en <repo>\Pruebas\PruebasUnicidadCorreo.cs:l├¡nea 64
+
+  Correctas CP-487: La base rechaza dos cuentas con el mismo correo [1 s]
+
+Pruebas totales: 5
+     Correcto: 1
+     Incorrecto: 4

@@ -165,7 +165,7 @@ namespace Visual
             int restantes = Math.Max(0, (int)Math.Ceiling((_proximoReenvioCorreo - DateTime.UtcNow).TotalSeconds));
             string ayuda = Negocio.SeleccionEnviadorCodigos.Actual is EnviadorSimulado
                 ? "Abrí la carpeta BandejaSimulada (" + EnviadorSimulado.RutaBandejaActual + ") y buscá el archivo más reciente."
-                : "Revisá tu correo para encontrar el código de verificación más reciente.";
+                : "Te enviamos el código a tu correo. Revisá tu bandeja de entrada (y la de correo no deseado).";
             return new
             {
                 paso = "correo",
@@ -434,7 +434,7 @@ namespace Visual
             if (desdeSesion)
                 contenido.Text = Negocio.SeleccionEnviadorCodigos.Actual is EnviadorSimulado
                     ? "Abrí la carpeta BandejaSimulada (" + EnviadorSimulado.RutaBandejaActual + ") y buscá el archivo más reciente."
-                    : "Revisá tu correo para encontrar el código de verificación más reciente.";
+                    : "Te enviamos el código a tu correo. Revisá tu bandeja de entrada (y la de correo no deseado).";
             ColocarRotulo(etiqueta, codigo);
             var estado = new Componentes.EtiquetaAyuda { Name = "estadoVerificacion", Location = new Point(px(8), px(232)), Size = new Size(ancho - px(24), px(54)) };
             codigo.TabIndex = 0;

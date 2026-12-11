@@ -164,6 +164,35 @@ namespace Pruebas
                 Assert.IsFalse(lectura.Contains(mal), "Concordancia: «" + mal + "» en «" + lectura + "».");
         }
 
+        // CP-481 — T-193, RF-11: en la lectura de RPT-05 el «$» no se separa del importe al cortar el renglón.
+        [TestMethod("CP-481: RPT-05 une el signo $ al importe con un espacio duro")]
+        public void CP481_LecturaUneSignoEImporte()
+        {
+            var nombres = new List<string>();
+            for (int i = 0; i < 2; i++)
+            {
+                Evento evento = Fake.EventoPublicado(24498m, 1);
+                nombres.Add(evento.Nombre);
+                Cliente comprador = Fake.Cliente(NivelFidelidad.Bronce);
+                Cliente enEspera = Fake.Cliente(NivelFidelidad.Bronce);
+                Fake.ComoCliente(comprador);
+                Fake.CompraConfirmada(comprador, evento, 1, false);
+                Fake.ComoCliente(enEspera);
+                GestorListaEspera.Instance.Inscribir(evento.Id, enEspera.Id);
+            }
+            Fake.ComoAdministrador();
+            var reporte = (ReporteDemandaInsatisfecha)GestorReportes.Instance.Crear(ReporteDemandaInsatisfecha.CodigoReporte, Desde, Hasta);
+            DataTable tabla = GestorReportes.Instance.Ejecutar(reporte);
+            DataTable propias = tabla.Clone();
+            propias.ExtendedProperties.Clear();
+            foreach (DataRow fila in tabla.Rows)
+                if (nombres.Contains(Convert.ToString(fila["Evento"]))) propias.ImportRow(fila);
+            string lectura = reporte.Lectura(propias);
+            StringAssert.Contains(lectura, "ticket promedio", "La lectura menciona el importe: " + lectura);
+            StringAssert.Matches(lectura, new System.Text.RegularExpressions.Regex("\\$\u00A0[0-9]"), "El «$» va pegado al número con un espacio duro: " + lectura);
+            Assert.IsFalse(lectura.Contains("$ "), "Ningún «$» seguido de un espacio que permita cortar el renglón: " + lectura);
+        }
+
         // CP-38 — RF-11: exportador recibe los datos del reporte y se rechazan período/código inválidos.
         [TestMethod("CP-38: Exportación de datos y rechazo de período o reporte inválido")]
         public void CP38_ExportacionYPeriodoInvalido()

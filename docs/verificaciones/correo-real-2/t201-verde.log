@@ -1,0 +1,14 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-485: Alta repetida con el mismo correo [2 s]
+  Correctas CP-485: Alta repetida con el correo en may├║sculas [2 s]
+  Correctas CP-485: Alta repetida con espacios al principio y al final [2 s]
+  Correctas CP-486: Dos altas simult├íneas con el mismo correo crean una sola cuenta [3 s]
+  Correctas CP-487: La base rechaza dos cuentas con el mismo correo [1 s]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 5
+     Correcto: 5
+ Tiempo total: 11,3326 Segundos

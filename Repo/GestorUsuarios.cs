@@ -112,17 +112,10 @@ namespace Negocio
             var reloj = Stopwatch.StartNew();
             try
             {
-                try
-                {
-                    int id = Registrar(mail, pwd, nombre, apellido, TipoCliente);
-                    GestorCodigosCorreo.Instance.EnviarVerificacion(id, mail.Trim());
-                }
-                catch (ReglaNegocioException ex) when (ex.Regla == "RN-01" && !string.IsNullOrWhiteSpace(mail))
-                {
-                    var existente = RepositorioUsuarios.Instance.ObtenerPorMail(mail.Trim());
-                    if (existente == null) throw;
-                    GestorCodigosCorreo.Instance.EnviarVerificacion(existente.Id, existente.Mail);
-                }
+                // T-201: un correo ya registrado se rechaza con un aviso claro; antes se reenviaba la verificación en silencio
+                // y la pantalla seguía como si hubiera creado otra cuenta.
+                int id = Registrar(mail, pwd, nombre, apellido, TipoCliente);
+                GestorCodigosCorreo.Instance.EnviarVerificacion(id, mail.Trim());
             }
             finally
             {
@@ -299,7 +292,7 @@ namespace Negocio
 
         private static ReglaNegocioException MailDuplicado()
         {
-            return new ReglaNegocioException("RN-01", "Ya existe una cuenta registrada con ese mail.");
+            return new ReglaNegocioException("RN-01", "Ya existe una cuenta con ese correo.");
         }
     }
 }

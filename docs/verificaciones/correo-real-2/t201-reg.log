@@ -1,0 +1,59 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL [100 ms]
+  Correctas CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite [4 s]
+  Correctas CP-484: La recuperación envía el código por SMTP y con él cambia la contraseña [6 s]
+  Correctas CP-207: El archivo de correo simulado es MIME y contiene el código en el cuerpo [12 ms]
+  Correctas CP-208: El emisor se selecciona según las cinco variables SMTP [< 1 ms]
+  Correctas CP-167: Una cuenta sin verificar no inicia una compra [31 ms]
+  Correctas CP-168: El alta guarda el código fuera de la aplicación y verifica el correo [1 s]
+  Correctas CP-367: Cuenta que sale del alta puede reenviar un codigo vencido sin cerrar sesion [2 s]
+  Correctas CP-169: Un código de recuperación vencido se rechaza sin cambiar la contraseña [1 s]
+  Correctas CP-170: La recuperación activa cambia la contraseña con el hash del sistema [2 s]
+  Correctas CP-171: SMTP no envía si faltan variables de entorno [< 1 ms]
+  Correctas CP-172: Registro y cambio muestran y exigen la fortaleza mínima [105 ms]
+  Correctas CP-173: La recuperación no muestra el código y permite restablecer desde la pantalla [2 s]
+  Correctas CP-200: Recuperación no enumera correos y la respuesta tarda lo mismo [2 s]
+  Correctas CP-201: Un nuevo código invalida el anterior y solo se usa una vez [3 s]
+  Con error CP-203: El alta existente y nueva entrega la misma respuesta de verificación [2 s]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasSeguridadCuenta.CP203_RegistroNoEnumeraCorreoExistente:
+System.InvalidOperationException: La secuencia no contiene elementos
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   en Pruebas.PruebasSeguridadCuenta.<>c.<CP203_RegistroNoEnumeraCorreoExistente>b__15_0() en <repo>\Pruebas\PruebasSeguridadCuenta.cs:línea 412
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasSeguridadCuenta.CP203_RegistroNoEnumeraCorreoExistente() en <repo>\Pruebas\PruebasSeguridadCuenta.cs:línea 384
+
+  Correctas CP-174: La sesión avisa y vence por inactividad, y la auditoría queda consultable solo por administración [536 ms]
+  Correctas CP-175: El administrador abre el registro de auditoría desde su pantalla [125 ms]
+  Correctas CP-184: Solicitud pendiente no concede permisos de Organizador [582 ms]
+  Correctas CP-185: CUIT con dígito verificador incorrecto se rechaza [554 ms]
+  Correctas CP-186: CBU con dígito verificador incorrecto se rechaza [12 ms]
+  Correctas CP-187: Cliente no puede aprobar una solicitud [12 ms]
+  Correctas CP-188: Rechazar una solicitud exige motivo [67 ms]
+  Correctas CP-190: Organizador no puede rechazar solicitud de plataforma [7 ms]
+  Correctas CP-191: Teléfono sin verificar impide solicitar perfil Organizador [606 ms]
+  Correctas CP-192: Documentación que no es imagen válida se rechaza [17 ms]
+  Correctas CP-193: Solicitud visible para Cliente y revisión protegida [13 ms]
+  Correctas CP-194: Alias bancario válido se acepta [13 ms]
+  Correctas CP-196: Rechazo con motivo queda auditado [19 ms]
+  Correctas CP-195: Teléfono fuera del formato argentino se rechaza [6 ms]
+  Correctas CP-189: Aprobación promueve a Organizador y audita [21 ms]
+  Correctas CP-202: El código telefónico queda fuera de la interfaz [102 ms]
+  Correctas CP-355: Solicitud de Organizador completa con SMTP configurado usa SMS simulado [19 ms]
+  Correctas CP-356: Envío fallido no persiste el código [1 s]
+  Correctas CP-485: Alta repetida con el mismo correo [2 s]
+  Correctas CP-485: Alta repetida con el correo en mayúsculas [2 s]
+  Correctas CP-485: Alta repetida con espacios al principio y al final [2 s]
+  Correctas CP-486: Dos altas simultáneas con el mismo correo crean una sola cuenta [3 s]
+  Correctas CP-487: La base rechaza dos cuentas con el mismo correo [1 s]
+
+Pruebas totales: 39
+     Correcto: 38
+     Incorrecto: 1

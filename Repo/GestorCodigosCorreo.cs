@@ -31,9 +31,11 @@ namespace Negocio
                 if (usuario != null && !RepositorioUsuarios.Instance.CorreoVerificado(usuario.Id))
                     Emitir(usuario.Id, usuario.Mail, "Verificacion");
             }
+            catch (EnvioCorreoException) { throw; }
             catch (Exception error)
             {
-                // La respuesta pública tampoco distingue fallos del proveedor de correo.
+                // La respuesta pública tampoco distingue otros fallos. Si el correo no salió, la persona tiene que saberlo para
+                // reintentar: el código no se guardó y el intento no descuenta del límite (T-123).
                 Trace.TraceError("Error al reenviar verificación: " + error.GetType().FullName);
             }
             finally { CompletarEsperaPublica(reloj); }
@@ -48,7 +50,14 @@ namespace Negocio
                 var usuario = string.IsNullOrWhiteSpace(destino) ? null : RepositorioUsuarios.Instance.ObtenerPorMail(destino);
                 if (usuario != null)
                     Emitir(usuario.Id, usuario.Mail, "Recuperacion");
-                else if (SeleccionEnviadorCodigos.Actual is EnviadorSimulado)
+                else if (!(SeleccionEnviadorCodigos.Actual is EnviadorSimulado))
+                {
+                    // T-200: con correo real, la dirección sin cuenta recibe un aviso real (sin código). La pantalla responde
+                    // igual que con una cuenta, así no revela cuáles existen.
+                    if (PareceCorreo(destino))
+                        SeleccionEnviadorCodigos.Actual.Enviar(destino, PropositoRecuperacionSinCuenta, null, DateTime.UtcNow);
+                }
+                else
                 {
                     // El archivo señuelo conserva la respuesta uniforme, pero no crea un código utilizable.
                     int minutos = GestorParametros.Instance.ObtenerEntero("CORREO_CODIGO_MIN");
@@ -58,6 +67,15 @@ namespace Negocio
                     usuario == null ? "Señuelo sin cuenta asociada" : "Correcto", usuario?.Id, destino);
             }
             finally { CompletarEsperaPublica(reloj); }
+        }
+
+        public const string PropositoRecuperacionSinCuenta = "RecuperacionSinCuenta";
+
+        private static bool PareceCorreo(string texto)
+        {
+            int arroba = texto.IndexOf('@');
+            return arroba > 0 && arroba == texto.LastIndexOf('@') && texto.IndexOf('.', arroba) > arroba + 1 &&
+                !texto.Any(char.IsWhiteSpace) && texto.Length <= 150;
         }
 
         private static void CompletarEsperaPublica(Stopwatch reloj)

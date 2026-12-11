@@ -1,0 +1,18 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-482: Mis entradas y Administrar evento muestran el seguro y el estado en castellano [2 s]
+  Mensaje de error:
+   Error de Assert.IsFalse. «seguro Sí/No» no se entiende: "Campo · $ 1.000,00 · Confirmada · seguro No"
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP482_TextosDeEstadoEnCastellano>b__41_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 1124
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP482_TextosDeEstadoEnCastellano() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 1083
+
+
+Pruebas totales: 1
+     Incorrecto: 1

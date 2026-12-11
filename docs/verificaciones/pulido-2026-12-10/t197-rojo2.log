@@ -1,0 +1,18 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-479: Sin resultados, el catálogo no conserva el chip de la búsqueda anterior [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <"Todas|Concierto|Deportivo|Teatro|Cultural|Stand-up|Festival|Infantil|Danza|Gastronomía">, pero es <"Todas|Danza">. Sin resultados no queda solo el chip «Danza» de la búsqueda anterior.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP479_SinResultadosNoQuedaChipAnterior>b__44_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 1228
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP479_SinResultadosNoQuedaChipAnterior() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 1197
+
+
+Pruebas totales: 1
+     Incorrecto: 1

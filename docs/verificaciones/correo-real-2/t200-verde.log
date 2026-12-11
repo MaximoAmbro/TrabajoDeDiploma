@@ -1,0 +1,29 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-476: El c├│digo de verificaci├│n sale por SMTP real y confirma la cuenta en SQL [95 ms]
+  Correctas CP-477: Sin servidor SMTP el env├¡o avisa claro y no consume el c├│digo ni el l├¡mite [4 s]
+  Correctas CP-488: Recuperar un correo sin cuenta env├¡a un aviso real sin c├│digo [1 s]
+  Correctas CP-484: La recuperaci├│n env├¡a el c├│digo por SMTP y con ├®l cambia la contrase├▒a [6 s]
+  Correctas CP-478: Sin servidor SMTP la recuperaci├│n avisa junto al correo y la pantalla sigue viva [4 s]
+  Correctas CP-207: El archivo de correo simulado es MIME y contiene el c├│digo en el cuerpo [6 ms]
+  Correctas CP-208: El emisor se selecciona seg├║n las cinco variables SMTP [< 1 ms]
+  Correctas CP-167: Una cuenta sin verificar no inicia una compra [33 ms]
+  Correctas CP-168: El alta guarda el c├│digo fuera de la aplicaci├│n y verifica el correo [1 s]
+  Correctas CP-367: Cuenta que sale del alta puede reenviar un codigo vencido sin cerrar sesion [2 s]
+  Correctas CP-169: Un c├│digo de recuperaci├│n vencido se rechaza sin cambiar la contrase├▒a [1 s]
+  Correctas CP-170: La recuperaci├│n activa cambia la contrase├▒a con el hash del sistema [2 s]
+  Correctas CP-171: SMTP no env├¡a si faltan variables de entorno [< 1 ms]
+  Correctas CP-172: Registro y cambio muestran y exigen la fortaleza m├¡nima [103 ms]
+  Correctas CP-173: La recuperaci├│n no muestra el c├│digo y permite restablecer desde la pantalla [2 s]
+  Correctas CP-200: Recuperaci├│n no enumera correos y la respuesta tarda lo mismo [2 s]
+  Correctas CP-201: Un nuevo c├│digo invalida el anterior y solo se usa una vez [3 s]
+  Correctas CP-203: El alta repetida avisa que el correo ya tiene cuenta y no la modifica [2 s]
+  Correctas CP-174: La sesi├│n avisa y vence por inactividad, y la auditor├¡a queda consultable solo por administraci├│n [544 ms]
+  Correctas CP-175: El administrador abre el registro de auditor├¡a desde su pantalla [121 ms]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 20
+     Correcto: 20
+ Tiempo total: 36,0049 Segundos

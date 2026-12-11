@@ -152,3 +152,6 @@ body { padding: 0; }
     .resumen > .pila { height: auto; min-height: 0; display: flex; }
     .desglose { min-height: 0; max-height: 440px; overflow-y: auto; }
 }
+
+/* T-198: el contador «0 de N» va siempre en un renglón; el texto de los topes es el que se acomoda. */
+#cupo { white-space: nowrap; flex-shrink: 0; }

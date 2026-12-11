@@ -1,0 +1,13 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-481: RPT-05 une el signo $ al importe con un espacio duro [698 ms]
+  Mensaje de error:
+   Error de StringAssert.Matches. La cadena 'Los 2 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del per├¡odo ($ 33.625), la demanda insatisfecha equivale a $ 67.250. Es el insumo para decidir una segunda funci├│n o la habilitaci├│n de sectores adicionales.' no coincide con el patr├│n '\$┬á[0-9]'. El ┬½$┬╗ va pegado al n├║mero con un espacio duro: Los 2 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del per├¡odo ($ 33.625), la demanda insatisfecha equivale a $ 67.250. Es el insumo para decidir una segunda funci├│n o la habilitaci├│n de sectores adicionales..
+  Seguimiento de la pila:
+     en Pruebas.PruebasReportes.CP481_LecturaUneSignoEImporte() en <repo>\Pruebas\PruebasReportes.cs:l├¡nea 192
+
+
+Pruebas totales: 1
+     Incorrecto: 1

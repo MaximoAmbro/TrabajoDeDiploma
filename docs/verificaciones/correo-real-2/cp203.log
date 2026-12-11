@@ -1,0 +1,10 @@
+Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-203: El alta repetida avisa que el correo ya tiene cuenta y no la modifica [2 s]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 1
+     Correcto: 1
+ Tiempo total: 3,4889 Segundos

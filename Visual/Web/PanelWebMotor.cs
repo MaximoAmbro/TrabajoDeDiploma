@@ -250,18 +250,21 @@ namespace Visual.Web
             {
                 string json = JsonConvert.SerializeObject(new { tema = Tema.VariablesWeb(), datos });
                 string tieneLateral = (FindForm() as FormularioEventAura)?.LateralDeNavegacion() != null ? "true" : "false";
+                // Correo real (SMTP) o simulado: las páginas de acceso ajustan sus textos (entrada-puente.js).
+                string correoReal = SeleccionEnviadorCodigos.Actual is EnviadorSimulado ? "false" : "true";
                 string respuesta = await navegador.ExecuteScriptAsync("(()=>{try{window.eventAuraTieneLateral=" +
-                    tieneLateral + ";return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
+                    tieneLateral + ";window.eventAuraCorreoReal=" + correoReal + ";return window.eventAuraActualizar(" + json + ");}catch(e){return 'EVENTAURA_ERROR:'+String(e&&e.message||e);}})()");
                 if (IsDisposed || fallida || ciclo != generacion || actual != version) return;
                 if (respuesta != "true")
                 {
                     Desactivar(new InvalidOperationException("WebView2 did not render data: " + (respuesta ?? "<null>")));
                     return;
                 }
-                ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "dom", (int)relojEtapa.ElapsedMilliseconds);
-                relojEtapa.Restart();
                 if (!mostrada)
                 {
+                    // T-195: la etapa «dom» se anota solo en el primer dibujo de la carga, no en cada actualización.
+                    ManejadorErrores.RegistrarEtapaCarga(Path.GetFileNameWithoutExtension(pagina.LocalPath), "dom", (int)relojEtapa.ElapsedMilliseconds);
+                    relojEtapa.Restart();
                     string aviso = JsonConvert.SerializeObject(new { tipo = "vistaPintada", ciclo, actual });
                     await navegador.ExecuteScriptAsync("requestAnimationFrame(()=>requestAnimationFrame(()=>chrome.webview.postMessage(" + aviso + ")))");
                 }
@@ -315,7 +318,7 @@ namespace Visual.Web
             }
             if (mensaje["tipo"]?.ToString() == "actividadUsuario")
             {
-                if (mostrada && Visible) GestorSesion.Instance.RegistrarActividad();
+                if (mostrada && Visible && ControlSesionInactiva.HuboEntradaRealReciente()) GestorSesion.Instance.RegistrarActividad();
                 return;
             }
             if (mensaje["tipo"]?.ToString() == "escape") Escape?.Invoke(null);

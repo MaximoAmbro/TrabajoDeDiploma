@@ -2,6 +2,79 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 10/12 noche — T-200 y T-201 (errores que JC encontró con el correo real). **Ahora corresponde la Sesión B.**
+
+**Commit candidato: `4b8c092`** (rama `JC`, publicada; sin tag, `main` intacto).
+
+- **T-200 (P1):** con correo real, «Recuperar contraseña» no mandaba nada. Para una cuenta existente el código ya salía
+  por SMTP; CP-484 lo prueba de punta a punta por la pantalla (pedir, recibir, usar, contraseña cambiada en SQL). El
+  caso de JC era un correo **sin cuenta en esa base**, porque el lanzador rearma la base y borra las altas anteriores.
+  Ahora esa dirección recibe un aviso real sin código (CP-488: falla sin el arreglo y pasa con él), `4f93136`. Todos
+  los flujos con código pasan por `IEnviadorCodigos`; el SMS sigue simulado (inventario en
+  `docs/verificaciones/correo-real-2/LEEME.md`).
+- **T-201 (P1):** el alta repetida se «aceptaba» porque reenviaba la verificación en silencio. La base nunca admitió
+  el duplicado (`UQ_Usuario_Mail`, CP-487). Ahora el alta avisa «Ya existe una cuenta con ese correo.»: CP-485 cubre
+  mayúsculas y espacios y CP-486 altas simultáneas, las dos fallan sin el arreglo y pasan con él. Lo comprobé en la
+  aplicación. Commits `a0f26a2` y `4b8c092`. CP-203 y la fila de cuenta existente de CP-426 cambian por decisión de JC
+  (antes, anti-enumeración).
+- **Baterías en `C:\EA\vc`:**
+  - `9a32979`: 536/537. La fila de CP-426 todavía exigía la regla vieja; se corrigió en `4b8c092`.
+  - `4b8c092`: 535/537. CP-357 y CP-420 fallaron con otra terminal en el frente; aisladas pasan 4/4.
+  - `4b8c092`: **537/537**.
+  - Logs en `docs/verificaciones/correo-real-2/`.
+- **Sin hacer:**
+  - el barrido de la ruta del guion en modo real: solo crucé el alta duplicada en la aplicación;
+  - la prueba manual de JC con dos direcciones reales;
+  - la segunda batería al 100 %, que queda para la Sesión B;
+  - `muestra-6`, que crea la Sesión B.
+
+## Al 10/12/2026: cerró la Sesión A (implementación). **Ahora corresponde la Sesión B**
+
+- **Commit candidato:** el último de la rama `JC` que trae este archivo. El último commit de código es `9379dde`; después
+  solo hay documentos. **No hay tag:** `muestra-6` lo crea la Sesión B. `main` sin tocar.
+- **Baterías (clon limpio `C:\EA\vc`, logs en `docs/verificaciones/cierre-2026-12-10/`): NO hay dos corridas al 100 %.**
+  Sobre el código final `2caf11b`: **528/530** (17:42 a 17:51) y **528/530** (17:51 a 18:00). Las dos únicas fallas son
+  CP-148 y CP-408 por «Primer plano ajeno a EventAura. No se envió ninguna entrada»: durante todas las corridas del
+  10/12 la terminal de documentación («Auditoría del documento EventAura») retuvo el primer plano. Según la regla, no
+  cuentan. **Hay que repetir las dos corridas con esa terminal cerrada o minimizada.** Corridas anteriores del día
+  (`64305df`, `10109ea`, `9379dde`) encontraron los dos tropiezos de abajo.
+- **Código congelado el viernes 11/12 a la noche; presentación el martes 15/12, 8:00, la expone Máximo.**
+
+### Qué se cerró, con qué prueba (cada una falla sin su arreglo)
+
+| Ticket | Commit | Prueba | Evidencia |
+|---|---|---|---|
+| T-182 (P2) | `323c1dd` | CP-475 (nuevo: la vista ya usada reaparece sola); CP-474 mueve el mouse con SendInput | `docs/verificaciones/t182-reabierto/` (incluye la aplicación real con temporizadores cortos: cierra 3 min después de la última entrada real) |
+| T-199 (P2) correo real | `647da99` + `10109ea`, `e16c68e`, `3c1b115` | CP-476 a CP-478 | `docs/verificaciones/correo-real/` |
+| T-198 | `aa18116` | CP-480 | ídem |
+| T-193 | `ce44d61` | CP-481 | ídem |
+| T-196 (en parte) | `4815c95` | CP-482 | ídem |
+| T-195 | `744b237` | CP-483 | ídem |
+
+**Dos tropiezos que encontró la batería del clon limpio, ya corregidos:** `647da99` se commiteó con el `EnviadorSmtp`
+viejo (la restauración después de la prueba en rojo no se aplicó; `10109ea` lo repone), y T-197 se **revirtió**: la primera versión rompía
+CP-463 (T-167) y la segunda hacía fallar CP-357 (Tab repetido en el catálogo vacío reciclado). Queda como limitación.
+
+### Lo que quedó sin hacer
+
+- **Evidencia manual del correo real:** la corre JC con su contraseña de aplicación
+  (`docs/verificaciones/correo-real/LEEME.md`).
+- **Limitaciones** (en TICKETS y en `docs/CAMBIOS-PARA-DOCUMENTACION.md`): T-197, T-191, T-192, T-194; de T-196, el aviso del
+  código de correo errado, el color del error de CUIT y el aviso al agregar un sector. El SMS sigue simulado.
+- Capturas antes/después en la aplicación: las «antes» son las de la Sesión B
+  (`docs/verificaciones/sesion-b-2026-12-09/capturas/`); las «después» no se tomaron (la evidencia es la prueba en rojo
+  y verde).
+- README, `GUIA-PRUEBA-MAXIMO.md` (número de pruebas y tag) y las capturas 42, 43, 45 y 49: las hace la Sesión B
+  desde `muestra-6`. La guía y el guion ya tienen el correo real y el checklist de la PC de la presentación.
+
+### Para la Sesión B
+
+1. Clonar el candidato en `C:\EA\...`, correr la batería **dos veces con la PC libre: sin otra terminal ni app al
+   frente**. El 10/12 la terminal de documentación retuvo el primer plano y CP-148, CP-408 y CP-420 fallaron «sin
+   enviar entrada», como corresponde.
+2. Reproducir T-182 en la aplicación con temporizadores cortos y probar el lanzador en `-Simulado` y `-CorreoReal`.
+3. Si todo cierra: etiquetar `muestra-6`, actualizar README y la guía, y tomar las capturas.
+
 ## Al 09/12/2026, 15:10: cerró la Sesión B (verificación independiente) **sin etiquetar `muestra-6`**
 
 **Por qué no hay tag:** T-182 figura cerrado en el candidato, pero en la aplicación real la vista que vuelve sola tras
