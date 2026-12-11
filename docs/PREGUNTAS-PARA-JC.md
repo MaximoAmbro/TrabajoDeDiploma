@@ -46,3 +46,8 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 | C-1 (resuelta: RN-43 ya corregida en la rama JC, `docs/CAMBIOS-PARA-DOCUMENTACION.md`) | `docs/02-reglas-negocio.md`, RN-43: dice «la entrega usa la bandeja simulada del sistema». Desde T-199 (`647da99`) puede ser correo real | El documento incluye las reglas desde ese archivo (fuente única). Hasta que se corrija, la aclaración A-2 lo explica |
 | C-2 | Capturas 03 a 06 (alta y recuperación) cambian de texto en modo correo real; 42, 43, 45 y 49 se rehacen con `muestra-6` | Están marcadas «[[PENDIENTE CÓDIGO]]» en 9.2 |
 | C-3 | Cifras finales de la batería sobre `muestra-6` | Resumen ejecutivo, CG-02, métricas y OE-6 |
+
+
+## D. Patrón estructural: propuesta mínima (lote 3, 11/12)
+
+`PanelWeb` se evaluó con criterio estricto y **no se documenta como patrón**: envuelve un solo `PanelWebMotor`, lo alcanza por reflexión y no comparte una interfaz declarada. El anexo F declara que no hay patrón estructural. Si la cátedra exige uno, el cambio mínimo y real, **solo después de etiquetar `muestra-6` y en una rama aparte**, a cargo de la terminal de código: extraer una interfaz `IVistaWeb` (Cargar, Actualizar, CapturarAsync, eventos) que implementen `PanelWebMotor` y `PanelWeb`, de modo que `PanelWeb` sea un Proxy virtual explícito del motor, sin reflexión. Se agrega una prueba que falle sin el cambio. Sin ese cambio, la declaración honesta del anexo F alcanza para Ingeniería de Software (un patrón implementado, y hay dos).

@@ -19,7 +19,7 @@ no como instrucciones para el Word.
 |---|---|---|
 | 1 (Opus) | Esqueleto, `armar.py`, tabla «consigna → sección», resumen, puntos 1 a 11 (objetivos, aceptación, interesados, cronograma, costos, métricas, riesgos, supuestos, restricciones, minutas, requerimientos) | **Hecho 10/12** |
 | 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código | **Hecho 11/12** (partes A y B) |
-| 3 (Sonnet) | Anexos A a H y J; consideraciones (A-1 a A-7), conclusiones, glosario, bibliografía y hoja de seguimiento con fechas de git (incluye la corrección del Parcial 2) | Pendiente |
+| 3 (Sonnet) | **Hecho 11/12** (anexos A a H y J, cierre, seguimiento). Quedan [[CIFRA]] y [[DATO JC]]. Original: anexos A a H y J; consideraciones (A-1 a A-7), conclusiones, glosario, bibliografía y hoja de seguimiento con fechas de git (incluye la corrección del Parcial 2) | Pendiente |
 | 4 (Sonnet + Opus) | Armado, lectura del PDF página por página, checklist de calidad, Anexo I (16 errores y 10 comprobaciones) | Pendiente |
 | 5 (extra) | PDF de Trabajo de Diploma (`docs/DIPLOMA-PENDIENTE.md`) | Pendiente |
 

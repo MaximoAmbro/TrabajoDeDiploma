@@ -1,0 +1,30 @@
+@startuml arquitectura-capas
+!include _estilo.iuml
+skinparam nodesep 6
+skinparam ranksep 22
+' Arquitectura de 4 capas. Fuente: CLAUDE.md (reglas de dependencia), Visual/Web/PanelWeb.cs
+' y Visual/Web/PanelWebMotor.cs.
+
+package "Visual (WinForms)" {
+  [Formularios frm] as F
+  [PanelWeb] as PW
+  [PanelWebMotor\nWebView2] as PM
+}
+package "Negocio (Repo/)" {
+  [Gestores y reglas] as G
+}
+package "Datos" {
+  [Repositorios] as RP
+}
+database "SQL Server" as BD
+package "Entidades" {
+  [POCOs y enums] as P
+}
+
+F --> G
+F --> PW
+PW ..> PM
+G --> RP
+RP --> BD
+G ..> P
+@enduml

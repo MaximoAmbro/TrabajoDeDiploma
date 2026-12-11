@@ -1,3 +1,67 @@
 # Anexo E — Prueba del software
 
-[[LOTE 3: estrategia, prueba de unidad, caja blanca (ruta básica de un método real), caja negra (particiones y valores límite), batería, mutación, usabilidad]]
+## Estrategia
+
+| Nivel | Qué se prueba | Cómo | Dónde |
+|---|---|---|---|
+| Integración con la base | Gestores y repositorios con SQL Server real | MSTest; la base `BddEventAura_Pruebas` se crea de cero en cada corrida y la prueba se niega a correr si la cadena no apunta a un catálogo `_Pruebas` | `Pruebas/` |
+| Interfaz con entrada real | Formularios y vistas web reales | Teclado y mouse reales (SendInput), con comparación contra SQL | `Pruebas/PruebasInterfaz*.cs` |
+| Seguridad | Autorización, contraseñas, códigos, inyección | Llamadas directas a la API de Negocio sin sesión o con otro perfil (anexo B) | `docs/AUDITORIA-SEGURIDAD-2026-12-01.md` |
+| Mutación | Que la batería detecte cambios en reglas críticas | 73 de 77 mutantes detectados (94,8 %) sobre `65225e7`, 16/11 | `docs/INFORME-MUTACION-SEGURIDAD.md` |
+| Usabilidad | Tiempo y satisfacción por perfil | Seis perfiles sobre la aplicación real | `docs/usabilidad/INFORME-USABILIDAD.md` |
+
+Tabla: Niveles de prueba
+
+Los casos no son unitarios puros: `GestorParametros` lee las reglas de la tabla `Parametros`, por lo que cada caso usa la base real por los mismos gestores que usa la aplicación. Se corren sin paralelismo y cada prueba arma sus datos con marcas que se borran antes y después.
+
+## Prueba de unidad: caja blanca
+
+Método elegido: `GestorCompras.ValidarTopeEntradasParaEvento(usuario, evento, cantidad)`, que aplica RN-55.
+
+```
+tope = TopeEntradasParaEvento(usuario, evento)           // nodo 1
+si (cantidad > 0 && cantidad + tope.Activas > tope.Maximo) // nodos 2 y 3
+    lanzar ReglaNegocioException("RN-55")                // nodo 4
+fin                                                      // nodo 5
+```
+
+La condición tiene dos predicados simples, así que la complejidad ciclomática es V(G) = 2 + 1 = 3: tres caminos independientes.
+
+| Camino | Condición | Entrada de prueba (tope 6) | Resultado esperado |
+|---|---|---|---|
+| 1 | `cantidad > 0` falso | cantidad 0 | no lanza |
+| 2 | `cantidad > 0` verdadero y suma ≤ tope | 4 activas, cantidad 2 | no lanza |
+| 3 | ambos verdaderos | 4 activas, cantidad 3 | lanza RN-55 con «hasta 6 … ya tenés 4» |
+
+Tabla: Caminos básicos de `ValidarTopeEntradasParaEvento`
+
+El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. Los caminos 1 y 2 son casos de diseño de esta tabla: [[DATO CÓDIGO: confirmar con la terminal de código si tienen CP propio]].
+
+## Prueba de unidad: caja negra
+
+Variable bajo prueba: cantidad de entradas que se suman en un evento (tope 6 por cliente y evento, parámetro `COMPRA_ENTRADAS_MAX`).
+
+| Partición | Valores límite | Esperado | CP |
+|---|---|---|---|
+| Menor o igual que 0 | 0 | sin efecto | [[DATO CÓDIGO]] |
+| Dentro del tope (activas + cantidad ≤ 6) | 6 con 0 activas; 6 con 4 activas y 2 nuevas | se reserva | CA-04 |
+| Fuera del tope (activas + cantidad > 6) | 7 con 0 activas; 3 nuevas con 4 activas | RN-55 y no se reserva | CP-447 |
+| Concurrencia: dos compras simultáneas del mismo cliente | 4 + 4 en dos transacciones | una se rechaza | CP-448 |
+
+Tabla: Particiones y valores límite de RN-55
+
+## Batería automática
+
+La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12). La última medida fue 537 de 537 sobre el candidato `4b8c092` (10/12). [[CIFRA: batería]] La cifra final se cierra con `muestra-6` y dos corridas seguidas sobre un clon limpio.
+
+**Severidad.** P0 impide un recorrido principal (no se entrega con uno abierto); P1 impide o confunde una tarea; P2 se ve mal o incomoda y hay otro camino; P3 es un detalle. Una prueba que falla no siempre señala un defecto del producto: se clasifica por causa (defecto del producto, prueba frágil o datos de prueba) y ninguna se resolvió quitando la comprobación.
+
+**Lo que la batería no vio.** El 30/11, con la batería en 397 de 398, el recorrido manual encontró un defecto P0: en «Eventos del local» los botones se veían y no respondían, porque las pruebas comprobaban que el botón estuviera pero no lo usaban. Se corrigió y CP-395 ahora toca cada botón y mira su efecto. Por eso se conservan las dos verificaciones: la batería y el recorrido independiente sobre la aplicación real.
+
+**Una corrida cuenta solo si se hace sobre un clon limpio** del commit que se entrega: el 29/11 la misma batería que pasaba en la carpeta de trabajo dio once fallas en una copia nueva.
+
+**Defecto intermitente declarado.** CP-357 falló una vez en el catálogo (T-202, P2) con otra terminal usando el escritorio; aislada pasa. No se afirma una causa: la terminal de código lo investiga.
+
+## Usabilidad
+
+Seis perfiles completaron la compra sin ayuda; tiempo promedio 2:35 y máximo 4:27; SUS 78,8 (el umbral del objetivo OE-4 es 68). El estudio es simulado por diseño y aceptado por la cátedra (aclaración A-1): los tiempos se miden sobre la aplicación real y de ellos se derivan los resultados por perfil.
