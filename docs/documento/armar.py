@@ -111,7 +111,7 @@ figure { margin: 6pt 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 21cm; }
 .apaisada { page: apaisada; break-before: page; }
 .apaisada img { max-height: 15.5cm; }
-.apaisada table { font-size: 8.5pt; }
+.apaisada table { font-size: 10pt; }
 td.id { white-space: nowrap; }
 .dato { background: #fff3a0; }
 .marca { font-size: 1px; color: #fff; }

@@ -513,3 +513,56 @@ PDF generados una sola vez en la mañana del 11/12 con el candado respetado (IS 
 **Pendientes (no son de redacción):** marcadores DATO JC, CIFRA y PENDIENTE CÓDIGO (lista en `docs/PREGUNTAS-PARA-JC.md`, sección E); comprobación 10 del anexo I (devolución del Parcial 1); capturas 42, 43, 45 y 49 dependen de `muestra-6`.
 
 **Sin releer aún:** páginas 13–40 y 69–84 del PDF 1 se revisaron solo por muestreo (listado automático de páginas cortas y miniaturas); el PDF 2 (TD) no se leyó en imagen. Tras regenerar: releer ambos y verificar que ningún epígrafe quede suelto.
+
+---
+
+## 11/12 tarde: lectura completa de los dos PDF y segunda regeneración
+
+PDF generados dos veces más con el candado respetado (último: IS 94 págs, TD 96 págs). Rama de código tomada: `JC-pulido` (merge hasta `570a0c3`). T-205 y T-209 no aparecen en el código ni en CAMBIOS-PARA-DOCUMENTACION: no se describen. T-204 y T-206 siguen abiertos en TICKETS, así que el documento los declara abiertos (T-204) o no los menciona (T-206).
+
+### Tabla de defectos (PDF 1, salvo donde se indica)
+
+| Página (PDF previo) | Defecto | Estado |
+|---|---|---|
+| 8–9 | Tabla de la consigna partida (4 filas en la página siguiente), con la numeración «11» repetida | Corregido: tabla compacta en una página |
+| 9, 11, 41 y otras | 46 epígrafes de tabla estaban después de su tabla: quedaban sueltos. La baja de 104 a 74 tablas es esa: eran epígrafes duplicados, no contenido perdido (74 tablas = 74 epígrafes; el número de filas no cambió) | Corregido en 20 archivos y verificado con el conteo del HTML |
+| 63–64 | Capítulos 12 y 13: tablas seguidas con epígrafe cruzado | Corregido: cada epígrafe va antes de su tabla |
+| 65 | Subtítulos de «Consideraciones» numerados 12.9 a 12.11 | Corregido en `armar.py` |
+| 65, 66 | Marcadores entre comillas de código salían como HTML crudo | Corregido (consideraciones, consigna TD, resumen TD) |
+| 22 | Marcador raro del capítulo 6 | Corregido: frase real |
+| 53–60 | Secuencias 1 y 3 a 8,0 y 8,3 pt | Corregido: 10,6 y 9,1 pt (mensajes en varias líneas) |
+| 41 | Diagrama de actividad con el carril Organizador vacío | Corregido: el carril lleva los pasos 1 y 2 |
+| 75–76 | Anexos C y D: subtítulos «C.0.1» y «D.0.1» | Corregido: C.1, C.2, D.1, D.2 |
+| 63, 64, 83–84 | Tablas chicas partidas con una fila sola en la página siguiente | Corregido por CSS (tablas de hasta 8 filas no se parten) |
+| 92 | Página casi vacía con un solo marcador | Corregido: el marcador sube al inicio del anexo H |
+| 62, 79 | Epígrafes con comillas de código visibles | Corregido |
+| 80 | Dos marcadores «DATO CÓDIGO» en RN-55 | Resueltos con CP-50 y CP-11 (existen en `docs/04-casos-prueba.md`) |
+| 20 | Cifra de tickets sin marcador | Marcada [[CIFRA]] |
+| 28 | Captura N1 (catálogo con 34 eventos) frente a los 52 de `JC-pulido` | Marcada [[PENDIENTE CÓDIGO]] |
+| 66, 74 | «JC» escrito en el texto del documento | Corregido: «el equipo» |
+| PDF 2, 81, 94 | Epígrafe con comillas y marcador de verificación sin resolver | Corregido |
+| Todas | Encabezado en todas las páginas menos la portada, número en el pie, ninguna página toca el borde, ninguna imagen fuera del margen | Verificado por píxeles en ambos PDF |
+| 49–50, 62 y otras | Espacios en blanco al pie cuando una figura grande no entra | Aceptado: es el costo de no achicar figuras por debajo de 8 pt |
+| 91 | Figura 35 (confirmación y comprobante) con letra de captura chica | Pendiente: la captura la rehace la terminal de código con `muestra-6` |
+| Todas | Letra de las tablas apaisadas a 7 pt | Corregido en la fuente (10 pt de origen); se confirma al regenerar |
+
+Letra mínima impresa: el texto corrido y las tablas salen entre 7,4 y 9,5 pt; los diagramas, a 8,5 pt o más (todos medidos con `Renderizar.py`). El renglón 2 del encabezado baja a 6,8–7,5 pt solo mientras tenga los marcadores largos de comisión, turno y año.
+
+### Las diez cosas que todavía restan puntos (con costo estimado)
+
+| # | Qué resta | Criterio | Costo |
+|---|---|---|---|
+| 1 | Carátula con marcadores: comisión, turno, año, legajos, fecha | Formalidades | 0,2 h de JC |
+| 2 | Cifras de la batería, tickets y cobertura sin cerrar (`muestra-6`) | Funcionalidad, estimaciones | 0,5 h tras el tag |
+| 3 | Capturas 03–06, 42, 43, 45, 49 y la figura 35 con la versión anterior a `JC-pulido` | Funcionalidad, corrección | 1 h tras el tag |
+| 4 | Fechas y contenido de las minutas M-01 y M-02, y devolución del Parcial 1 | Coherencia de iteraciones | 0,3 h de JC |
+| 5 | Valor hora y horas reales por integrante sin confirmar | Estimaciones de costo | 0,3 h de JC |
+| 6 | Sin patrón estructural en el código (PanelWeb no califica) | Diseño arquitectónico | 3 a 4 h de código tras `muestra-6` (propuesta en PREGUNTAS D) |
+| 7 | Auditoría sin cierre de sesión ni valores anteriores; sin resguardo ni restauración | TD, funcionalidad | 4 a 6 h de código (ver DIPLOMA-PENDIENTE) |
+| 8 | Declaración del uso de asistentes de IA | Honestidad académica | 0,2 h de JC |
+| 9 | Una sola iteración desarrollada a fondo en IS; la segunda (RF-21) vive en TD | Coherencia de iteraciones | 0 h: es la estructura pedida; solo hay que explicarlo en la defensa |
+| 10 | Minutas y estudio de usabilidad simulados (aceptado por la cátedra, A-1) | Técnicas de gestión | 0 h; confirmar la aceptación por escrito, 0,1 h de JC |
+
+### Lista para regenerar
+
+Quedan cambios en la fuente (letra de tablas apaisadas) que se ven en la próxima generación. Se regenera una sola vez al cierre, con el candado, y se relee en imagen lo que cambie.
