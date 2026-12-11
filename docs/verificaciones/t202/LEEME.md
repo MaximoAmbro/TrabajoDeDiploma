@@ -40,3 +40,18 @@ siempre**. Si el foco no se mueve o vuelve a un elemento ya visitado, la prueba 
 
 CP-420 falló una sola vez en batería (Sesión A, 10/12), con «El documento no tomó el primer plano», sin enviar entrada,
 mientras otra terminal tenía el frente: es la condición de foco legítima, no un defecto.
+
+## Confirmación (11/12)
+
+- `8648c72` (clon limpio `C:\EA\vb4`):
+  - CP-357 aislada: **50/50** (`confirmacion-357-x50.txt`).
+  - CP-420 aislada: **30/30** (`confirmacion-420-x30.txt`).
+  - Batería 1: **537/537**.
+  - Batería 2: 536/537. CP-408 falló con `ObjectDisposedException` dentro de `TraerAlFrente`, una reentrada del
+    temporizador de la prueba: **T-203**.
+- **T-203** (`55b4c1d`): un tick no corre mientras otro está en curso.
+  - CP-408 aislada: 8/8.
+  - Con una ventana que retiene el frente cada 10 ms: 3/3 fallan con «Primer plano ajeno» y la ventana no recibe
+    ninguna entrada (`t203-*`).
+- **`55b4c1d`: batería 1 537/537 (05:22–05:30) y batería 2 537/537 (05:30–05:39), seguidas**, con las terminales y
+  la aplicación de Claude minimizadas (`bat-55b4c1d-B*.log`).

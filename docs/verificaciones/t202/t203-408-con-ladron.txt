@@ -1,0 +1,3 @@
+1 FALLA 05:22:00 Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. btnEventos
+2 FALLA 05:22:10 Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. btnInicio
+3 FALLA 05:22:20 Error de Assert.AreEqual. Se esperaba <0>, pero es <1>. btnInicio

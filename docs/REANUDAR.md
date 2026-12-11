@@ -2,6 +2,31 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 11/12 madrugada — T-202 y T-203 cerrados. **Ahora corresponde la Sesión B, parte 2.**
+
+**Commit candidato: `55b4c1d`** (rama `JC`, publicada; **la rama `JC` queda congelada como candidato**; sin tag, `main`
+intacto). Entre `55b4c1d` y la punta de `JC` solo hay documentos.
+
+- **T-202 (P2): defecto del arnés, no del producto.** CP-357 leía el foco del documento antes de que WebView2 procesara
+  el Tab. La traza lo muestra: el mismo índice leído enseguida y el siguiente 400 ms después, con el DOM estable y el
+  frente propio. Ya pasaba en `muestra-5` (1/30 aislada).
+  - Arreglo (`8648c72`): después de cada Tab, el arnés espera hasta 3 s a que el foco cambie y aplica la misma
+    comprobación.
+  - Con el orden de Tab roto a propósito, CP-357 sigue fallando (sabotaje A y B).
+  - CP-357 aislada 50/50 y CP-420 30/30.
+- **T-203 (P2): reentrada del temporizador en CP-408** al pedir el primer plano. Arreglo en `55b4c1d`.
+- **Punto 4:** el usuario y el equipo de la PC quedan enmascarados en `bateria-final.trx` (`ef53ca0`).
+- **Baterías:** sobre `55b4c1d`, **537/537 y 537/537 seguidas** en el clon limpio `C:\EA\vb4`. Evidencia en
+  `docs/verificaciones/t202/`.
+- **Sesión B, parte 2:**
+  1. Batería 2 limpia.
+  2. Pruebas nuevas en rojo sin su arreglo (CP-484 a CP-488, T-182, T-202 con sabotaje).
+  3. T-182 en la aplicación real.
+  4. Correo y cuentas con SMTP falso.
+  5. Pulido y recorrido del guion.
+  6. Después, el tag `muestra-6`.
+- La fase 2 (pulido) va en la rama **`JC-pulido`** y no se fusiona con `JC`.
+
 ## Sesión B, parte 1 (10/12, 23:23–23:36). **No se etiqueta.**
 
 - **Diff de `muestra-5` (`cf357e5`) a `4b8c092`:** coincide con TICKETS (T-182, T-184 a T-187, T-193, T-195, T-196
