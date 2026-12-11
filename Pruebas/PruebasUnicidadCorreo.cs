@@ -35,6 +35,8 @@ namespace Pruebas
             string correo = CorreoNuevo();
             GestorUsuarios.Instance.RegistrarCliente(correo, "Clave2026Segura", "Ana", "Prueba");
             Assert.AreEqual(1, Cuentas(correo));
+            // T-205 (JC, 11/12): el aviso vale para una cuenta verificada; una sin verificar retoma el alta (CP-491).
+            Fake.Ejecutar("UPDATE Usuario SET CorreoVerificado=1 WHERE Mail=@Mail", "@Mail", correo);
             string otra = variante == "mayusculas" ? correo.ToUpperInvariant() : variante == "espacios" ? "  " + correo + "  " : correo;
             var error = Assert.ThrowsException<ReglaNegocioException>(() =>
                 GestorUsuarios.Instance.RegistrarCliente(otra, "OtraClave2026", "Otra", "Persona"));
@@ -43,7 +45,9 @@ namespace Pruebas
             Assert.AreEqual(1, Cuentas(correo), "SQL conserva una sola cuenta con ese correo.");
         }
 
-        // CP-486 — T-201, RN-01: dos altas casi simultáneas con el mismo correo: entra una sola y la otra recibe el aviso.
+        // CP-486 — T-201, RN-01: dos altas casi simultáneas con el mismo correo dejan una sola cuenta en SQL. Desde T-205 (JC,
+        // 11/12) la segunda puede retomar el alta todavía sin verificar en lugar de recibir el aviso: cada intento termina
+        // bien o con el aviso claro, nunca con otro error, y la base conserva una sola cuenta.
         [TestMethod("CP-486: Dos altas simultáneas con el mismo correo crean una sola cuenta")]
         public void CP486_AltasSimultaneasCreanUnaSola()
         {
@@ -61,8 +65,8 @@ namespace Pruebas
                     largada.Set();
                     Task.WaitAll(tareas);
                     var resultados = tareas.Select(t => t.Result).ToArray();
-                    Assert.AreEqual(1, resultados.Count(r => r == null), "Entra una sola alta.");
-                    Assert.AreEqual(1, resultados.Count(r => r == MensajeDuplicado), "La otra recibe el aviso claro.");
+                    Assert.IsTrue(resultados.All(r => r == null || r == MensajeDuplicado), "Cada alta termina bien o con el aviso claro: " + string.Join(" | ", resultados));
+                    Assert.IsTrue(resultados.Any(r => r == null), "Al menos una alta entra.");
                     Assert.AreEqual(1, Cuentas(correo));
                 }
             }

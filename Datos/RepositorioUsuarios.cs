@@ -153,6 +153,26 @@ namespace Datos
             }
         }
 
+        // T-205: retoma el alta de un cliente cuyo correo todavía no se verificó; guarda los datos y la contraseña del reintento.
+        // La condición va en el mismo UPDATE para que una verificación simultánea no se pise. Devuelve el ID, o 0 si no hay
+        // un cliente sin verificar con ese mail.
+        public int RetomarAltaSinVerificar(string mail, string nombre, string apellido, string contrasena)
+        {
+            const string consulta =
+                "UPDATE dbo.Usuario SET Nombre=@Nombre, Apellido=@Apellido, Contraseña=@Contraseña, IntentosFallidos=0, BloqueadoHasta=NULL " +
+                "OUTPUT inserted.ID WHERE Mail=@Mail AND TipoUsuario='Cliente' AND CorreoVerificado=0";
+            using (SqlConnection conexion = AbrirConexion())
+            using (SqlCommand comando = CrearComando(conexion, consulta))
+            {
+                AgregarParametro(comando, "@Nombre", nombre);
+                AgregarParametro(comando, "@Apellido", apellido);
+                AgregarParametro(comando, "@Contraseña", contrasena);
+                AgregarParametro(comando, "@Mail", mail);
+                object id = comando.ExecuteScalar();
+                return id == null || id == DBNull.Value ? 0 : Convert.ToInt32(id);
+            }
+        }
+
         // Devuelve false si no existe ningún usuario con ese mail.
         public bool ActualizarContrasena(string mail, string contrasena)
         {

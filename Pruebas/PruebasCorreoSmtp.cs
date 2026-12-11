@@ -144,6 +144,59 @@ namespace Pruebas
             Assert.AreEqual(codigosAntes, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo"), "No se guarda código para un correo sin cuenta.");
         }
 
+        // CP-491 — T-205, RF-01, RN-01, RN-43: si el envío del código falla en el alta, la cuenta queda sin verificar y el
+        // reintento retoma el alta (código nuevo por SMTP y la contraseña del reintento) en lugar de decir «Ya existe».
+        // Al final hay una sola cuenta en SQL y queda verificada con el código que llegó por correo.
+        [TestMethod("CP-491: Alta con el envío caído y reintento exitoso: una sola cuenta, verificada")]
+        public void CP491_ReintentoDeAltaTrasEnvioFallido()
+        {
+            string correo = "retoma" + Guid.NewGuid().ToString("N").Substring(0, 10) + "@pruebas.eventaura.com";
+            ConfigurarSmtp(PuertoSinServidor());
+            var fallo = Assert.ThrowsException<EnvioCorreoException>(() =>
+                GestorUsuarios.Instance.RegistrarCliente(correo, "Clave2026Segura!", "Ana", "Primera"));
+            Assert.AreEqual("No pudimos enviar el correo. Revisá tu conexión y reintentá.", fallo.Message);
+            Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo c JOIN Usuario u ON u.ID=c.UsuarioID WHERE u.Mail=@Mail", "@Mail", correo),
+                "El envío fallido no deja código.");
+
+            using (var servidor = new ServidorSmtpFalso())
+            {
+                ConfigurarSmtp(servidor.Puerto);
+                GestorUsuarios.Instance.RegistrarCliente("  " + correo.ToUpperInvariant() + " ", "Reintento2026Seguro!", "ana", "retoma");
+                StringAssert.Contains(servidor.Esperar(), "RCPT TO:<", "El reintento envía el código por SMTP.");
+                var codigo = Regex.Match(servidor.Datos.Replace("=\r\n", string.Empty), @"C=C3=B3digo: ([0-9]{6})=0D=0A");
+                Assert.IsTrue(codigo.Success, "El correo del reintento trae el código.");
+                GestorCodigosCorreo.Instance.ConfirmarVerificacion(correo, codigo.Groups[1].Value);
+            }
+            Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Usuario WHERE LOWER(LTRIM(RTRIM(Mail)))=LOWER(@Mail)", "@Mail", correo),
+                "SQL tiene una sola cuenta con ese correo.");
+            Assert.IsTrue(Fake.Escalar<bool>("SELECT CorreoVerificado FROM Usuario WHERE Mail=@Mail", "@Mail", correo), "La cuenta termina verificada.");
+            var usuario = Datos.RepositorioUsuarios.Instance.ObtenerPorMail(correo);
+            Assert.IsTrue(Seguridad.Verificar("Reintento2026Seguro!", usuario.Contraseña), "Vale la contraseña elegida en el reintento.");
+            Assert.AreEqual("Retoma", usuario.Apellido, "El reintento guarda los datos que se escribieron en él.");
+        }
+
+        // CP-492 — T-205, RN-01: con la cuenta ya verificada, el alta repetida sigue diciendo «Ya existe una cuenta con ese
+        // correo.», no envía nada, no guarda código y no cambia la contraseña. (Regla vigente desde T-201: pasa también sin
+        // el arreglo de T-205; protege que el arreglo no la abra.)
+        [TestMethod("CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada")]
+        public void CP492_AltaRepetidaConCuentaVerificada()
+        {
+            var cliente = ClienteSinVerificar();
+            Fake.Ejecutar("UPDATE Usuario SET CorreoVerificado=1 WHERE ID=@Id", "@Id", cliente.Id);
+            string hash = Datos.RepositorioUsuarios.Instance.ObtenerPorMail(cliente.Mail).Contraseña;
+            int codigos = Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID=@Id", "@Id", cliente.Id);
+            using (var servidor = new ServidorSmtpFalso())
+            {
+                ConfigurarSmtp(servidor.Puerto);
+                var error = Assert.ThrowsException<ReglaNegocioException>(() =>
+                    GestorUsuarios.Instance.RegistrarCliente(" " + cliente.Mail.ToUpperInvariant(), "Intruso2026Seguro!", "Otro", "Dueño"));
+                Assert.AreEqual("Ya existe una cuenta con ese correo.", error.Message);
+                Assert.IsFalse(servidor.Recibio, "No se envía ningún correo.");
+            }
+            Assert.AreEqual(codigos, Fake.Escalar<int>("SELECT COUNT(*) FROM CodigosCorreo WHERE UsuarioID=@Id", "@Id", cliente.Id), "No se gasta código.");
+            Assert.AreEqual(hash, Datos.RepositorioUsuarios.Instance.ObtenerPorMail(cliente.Mail).Contraseña, "La contraseña no cambia.");
+        }
+
         // Servidor SMTP mínimo para una sola conexión: anuncia AUTH, acepta todo y guarda el diálogo y el mensaje.
         internal sealed class ServidorSmtpFalso : IDisposable
         {
@@ -153,6 +206,7 @@ namespace Pruebas
             private readonly ManualResetEventSlim listo = new ManualResetEventSlim();
             public int Puerto { get; }
             public string Datos { get; private set; } = string.Empty;
+            public bool Recibio { get { lock (dialogo) return dialogo.Length > 0; } }
 
             public ServidorSmtpFalso()
             {

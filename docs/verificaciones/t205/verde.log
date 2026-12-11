@@ -1,0 +1,22 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL [105 ms]
+  Correctas CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite [4 s]
+  Correctas CP-491: Alta con el envío caído y reintento exitoso: una sola cuenta, verificada [4 s]
+  Correctas CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada [1 s]
+  Correctas CP-426: El alta con un correo registrado avisa sin registrar un fallo [2 s]
+  Correctas CP-426: Reenviar en un alta nueva muestra la misma respuesta [32 s]
+  Correctas CP-203: El alta repetida avisa que el correo ya tiene cuenta y no la modifica [2 s]
+  Correctas CP-489: El alta nueva dice que el código se envió, sin «Si la cuenta existe» [1 s]
+  Correctas CP-485: Alta repetida con el mismo correo [2 s]
+  Correctas CP-485: Alta repetida con el correo en mayúsculas [2 s]
+  Correctas CP-485: Alta repetida con espacios al principio y al final [2 s]
+  Correctas CP-486: Dos altas simultáneas con el mismo correo crean una sola cuenta [4 s]
+  Correctas CP-487: La base rechaza dos cuentas con el mismo correo [1 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 13
+     Correcto: 13
+ Tiempo total: 1,0037 Minutos
