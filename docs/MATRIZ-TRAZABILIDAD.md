@@ -18,14 +18,14 @@
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 341 |
+| Casos en el catálogo | 346 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz
 
 | Regla | Qué dice (resumido) | Casos de prueba | Archivos de prueba | Tickets | Cobertura |
 |---|---|---|---|---|---|
-| RN-01 | Un correo identifica unívocamente a un usuario: no pueden coexistir dos cuentas con el mismo correo. | CP-26, CP-203, CP-485, CP-486, CP-487 | PruebasCuentas, PruebasSeguridadCuenta, PruebasUnicidadCorreo | — | 5 casos |
+| RN-01 | Un correo identifica unívocamente a un usuario: no pueden coexistir dos cuentas con el mismo correo. | CP-26, CP-203, CP-485, CP-486, CP-487, CP-491, CP-492 | PruebasCorreoSmtp, PruebasCuentas, PruebasSeguridadCuenta, PruebasUnicidadCorreo | — | 7 casos |
 | RN-02 | La contraseña tiene 8 caracteres como mínimo, con al menos una letra y un dígito. | CP-15, CP-170, CP-172, CP-211 | PruebasInterfaz, PruebasSeguridadCuenta, PruebasVistasVisibles | — | 4 casos |
 | RN-03 | Toda cuenta nueva se crea con nivel Bronce y sin suscripción activa. | CP-26, CP-45 | PruebasCuentas | — | 2 casos |
 | RN-04 | Tras 5 intentos fallidos consecutivos la cuenta se bloquea por 15 minutos. | CP-28, CP-68, CP-95, CP-96, CP-114, CP-124, CP-130, CP-422 | PruebasCuentas, PruebasGrupoALogin, PruebasGuardasMutacion, PruebasK7K8, PruebasRevisionSeguridad, PruebasSeguridad | T-122 | 8 casos |
@@ -67,7 +67,7 @@
 | RN-40 | Para cambiar una contraseña se debe comprobar la contraseña actual | CP-95, CP-97, CP-98, CP-124 | PruebasK7K8, PruebasSeguridad | — | 4 casos |
 | RN-41 | Las operaciones sobre datos privados de una cuenta solo pueden devolverlos o modificarlos para el usuario a… | CP-91, CP-92, CP-94, CP-113, CP-117, CP-118, CP-127, CP-128, CP-129, CP-137, CP-138, CP-139, CP-140, CP-161 | PruebasGuardasMutacion, PruebasListaEsperaCliente, PruebasRevisionSeguridad, PruebasSeguridad, PruebasVistasVisibles | — | 14 casos |
 | RN-42 | DADA DE BAJA | — | — | — | dada de baja |
-| RN-43 | Una cuenta de Cliente debe verificar el correo antes de iniciar una compra | CP-167, CP-168, CP-207, CP-208, CP-356, CP-364, CP-367, CP-368, CP-376, CP-489 | PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasT45Detalles, PruebasVistasVisibles | — | 10 casos |
+| RN-43 | Una cuenta de Cliente debe verificar el correo antes de iniciar una compra | CP-167, CP-168, CP-207, CP-208, CP-356, CP-364, CP-367, CP-368, CP-376, CP-489, CP-491 | PruebasCorreoSmtp, PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasT45Detalles, PruebasVistasVisibles | T-205 | 11 casos |
 | RN-44 | Los códigos de verificación de correo, recuperación de contraseña y confirmación telefónica son de un solo… | CP-169, CP-170, CP-171, CP-173, CP-176, CP-200, CP-201, CP-202, CP-207, CP-208, CP-356, CP-367, CP-423, CP-426 y 5 más | PruebasCorreoSmtp, PruebasInteraccionPantallas, PruebasSeguridad, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 19 casos |
 | RN-45 | Las operaciones de inicio de sesión, cambio de contraseña, compras, devoluciones, control de ingreso y gest… | CP-174, CP-175, CP-189, CP-196, CP-206, CP-424, CP-425 | PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 7 casos |
 | RN-46 | Una sesión sin actividad se cierra al cumplirse `SESION_INACTIVIDAD_MIN` | CP-174, CP-413, CP-474, CP-475 | PruebasInteraccionPantallas, PruebasSeguridadCuenta | T-126 | 4 casos |
