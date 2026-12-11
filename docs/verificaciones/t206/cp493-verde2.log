@@ -1,0 +1,19 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+Se ha detectado un total de 523 pruebas, pero algunas no coinciden con los criterios de selección especificados (CapturasSemilla). Use valores correctos y vuelva a intentarlo.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-385: Auditoría y revisión de eventos no superan 790 px [820 ms]
+  Correctas CP-359: Quitar las DLL de WebView2 y Newtonsoft activa el respaldo de las vistas [8 s]
+  Correctas CP404_EscapeWebCierraPantalla ("frmEventosLocal","eventosLocalWeb") [704 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmControlIngreso","controlIngresoWeb") [876 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmRevisarEventos","revisionEventosWeb") [563 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmPago","pagoWeb") [695 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmMisLocales","localesWeb") [618 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmHistorialCliente","historialWeb") [558 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("FrmCompraCliente","resumenCompraWeb") [792 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 9
+     Correcto: 9
+ Tiempo total: 14,8652 Segundos

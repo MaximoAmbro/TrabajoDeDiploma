@@ -58,9 +58,9 @@ namespace Visual
         {
             pendientes.DataSource = null;
             pendientes.DataSource = GestorEventos.Instance.PendientesDeRevision();
-            bool hayPendientes = pendientes.Items.Count > 0;
-            pendientes.Visible = hayPendientes;
-            estadoSinEventos.Visible = !hayPendientes;
+            // T-206: la visibilidad del respaldo nativo la decide ActualizarVistaRevision, que mira si la vista web está activa.
+            // Antes se mostraba la lista acá en cada recarga (por ejemplo, después de aprobar) y asomaba junto a la vista web.
+            ActualizarVistaRevision();
             MostrarSeleccion();
             ActualizarModeloRevision();
         }

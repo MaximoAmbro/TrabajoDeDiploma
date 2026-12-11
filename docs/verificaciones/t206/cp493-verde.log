@@ -1,0 +1,14 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+Se ha detectado un total de 523 pruebas, pero algunas no coinciden con los criterios de selección especificados (frmRevisarEventos). Use valores correctos y vuelva a intentarlo.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-471: Rechazar sin motivo marca el campo con un error que no tapa el título [1 s]
+  Correctas CP-493: Aprobar en Eventos en revisión no deja asomar la lista nativa del respaldo [1 s]
+  Correctas CP-391: Revisión de eventos muestra título, motivo y acciones dentro de la vista web [1 s]
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [16 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 4
+     Correcto: 4
+ Tiempo total: 21,7452 Segundos

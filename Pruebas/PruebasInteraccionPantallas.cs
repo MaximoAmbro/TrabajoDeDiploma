@@ -4110,6 +4110,51 @@ namespace Pruebas
             });
         }
 
+        // CP-493 — T-206, RF-13: después de «Aprobar y publicar» con la vista web, ningún control nativo del respaldo vuelve
+        // a verse (la lista de eventos asomaba en el margen izquierdo, paso 7:30 del guion). El evento queda Publicado en SQL.
+        [TestMethod("CP-493: Aprobar en Eventos en revisión no deja asomar la lista nativa del respaldo")]
+        public void CP493_AprobarNoDejaAsomarElRespaldo()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var organizador = Fake.PropietarioSinLocales();
+                Fake.ComoOrganizador(organizador);
+                var primero = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                var segundo = Fake.EventoPublicadoPara(organizador, 1000m, 100);
+                Fake.CambiarEstadoDeEvento(primero.Id, GestorEventos.EstadoEnRevision);
+                Fake.CambiarEstadoDeEvento(segundo.Id, GestorEventos.EstadoEnRevision);
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmRevisarEventos())
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "revisionEventosWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "La revisión debe cargar la vista web.");
+                    Esperar(() => { ActivarVentana(form); return GetForegroundWindow() == form.Handle; }, "La revisión debe estar en primer plano.");
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('.grilla .tarjeta').length") == "2", "Debe listar los dos eventos en revisión.");
+                    Func<string> asomados = () => string.Join(", ", Descendientes(form)
+                        .Where(c => c.Visible && c != panel && !EsAncestroDe(c, panel) && !EsAncestroDe(panel, c) && c.Top >= panel.Top && c.Parent == form)
+                        .Select(c => c.Name + " " + c.Bounds));
+                    Assert.AreEqual("", asomados(), "Antes de aprobar, el respaldo nativo no se ve.");
+                    ClicWebReal(panel, ".grilla .tarjeta");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#accion-revision-aprobar').disabled") == "true", "Aprobar debe habilitarse.");
+                    ClicWebReal(panel, "#accion-revision-aprobar");
+                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Eventos WHERE ID IN (@A,@B) AND Estado=@E", "@A", primero.Id, "@B", segundo.Id, "@E", GestorEventos.EstadoPublicado) == 1,
+                        "Aprobar debe publicar el evento en SQL.");
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('.grilla .tarjeta').length") == "1", "Queda un evento en revisión.");
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                    CapturarSiSeSolicito(form, "t206-despues-de-aprobar");
+                    Assert.AreEqual("", asomados(), "Después de aprobar, ningún control nativo del respaldo debe verse junto a la vista web.");
+                }
+            });
+        }
+
+        private static bool EsAncestroDe(Control posibleAncestro, Control c)
+        {
+            for (Control p = c.Parent; p != null; p = p.Parent) if (p == posibleAncestro) return true;
+            return false;
+        }
+
         // CP-391 — T-58: revisión web ocupa el área del diálogo y contiene todas sus acciones.
         [TestMethod("CP-391: Revisión de eventos muestra título, motivo y acciones dentro de la vista web")]
         public void CP391_RevisionCompletaEnWeb()
