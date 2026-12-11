@@ -2,6 +2,28 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 11/12 mañana — rama `JC-pulido` (fase 2). `JC` sigue congelada en `55b4c1d` (código) / `6cf94f7`.
+
+`JC-pulido` sale de `6cf94f7` y **no se fusiona con `JC`**. Punta: ver `git log origin/JC-pulido`.
+**Batería en clon limpio sobre `d5a68ae`: 539/539** (`docs/verificaciones/pulido-2026-12-11/`).
+
+- **Bloque B (`4894562`):** la demostración pasa de 34 a **52 eventos futuros** (58 de cartelera).
+  - Cobertura: las 8 categorías (6 a 8 por categoría), 6 ciudades y 17 locales.
+  - Estados: 4 agotados, 5 con pocas entradas y 3 en preventa sin ventas (RN-39).
+  - Portadas: se reutilizan las ya acreditadas, sin repetir foto entre eventos cercanos.
+  - Comprobación: «Problemas: ninguno»; «jazz» y «Brisa» siguen devolviendo un evento.
+  - La guía, el README, los créditos y `GUION-DEMOSTRACION` quedaron al día.
+- **Bloque A:**
+  - El alta dice «Te enviamos un código…» en vez de «Si la cuenta existe» (CP-489, `b6caca3`).
+  - «Mis entradas» sin compras muestra un solo estado vacío, con «Ver eventos» y «Volver» (CP-490, `d5a68ae`).
+  - Las dos pruebas fallan sin su arreglo y pasan con él. Capturas «antes» en `docs/verificaciones/pulido-2026-12-11/`.
+- **Sin hacer en la fase 2:**
+  - Recorrido de compra completo con la cuenta nueva (catálogo → ficha → armado → pago → Mis entradas lleno).
+  - Bloque C (cuatro perfiles con entrada real).
+  - Capturas «después».
+- **Para la Sesión B:** verificar `JC` (`55b4c1d`) para `muestra-6`. `JC-pulido` es opcional y se verifica aparte,
+  si JC decide usarla.
+
 ## 11/12 madrugada — T-202 y T-203 cerrados. **Ahora corresponde la Sesión B, parte 2.**
 
 **Commit candidato: `55b4c1d`** (rama `JC`, publicada; **la rama `JC` queda congelada como candidato**; sin tag, `main`
