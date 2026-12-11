@@ -1,40 +1,33 @@
 @startuml secuencia-compra-2-pago
 !include _estilo.iuml
 hide footbox
-' Secuencia de CU «Comprar paquete», parte 2 de 3: pago.
-' Fuente: Visual/Cliente/frmPago.cs y Repo/GestorCompras.cs (Confirmar, primera mitad).
+autonumber "<b>0."
+skinparam maxMessageSize 60
+' CU «Comprar paquete», parte 4 de 6: validaciones previas al cobro.
+' Fuente: Repo/GestorCompras.cs (Confirmar, primera mitad, y Liberar).
 
-actor Cliente
 boundary "frm\nPago" as FP
 control "Gestor\nCompras" as GC
-control "Gestor\nSesion" as GS
 participant "Repositorio\nCompras" as RC
-control "Pasarela\nSimulada" as PS
-participant "Repositorio\nPagos" as RP
+participant "Repositorio\nEventos" as RV
 
-Cliente -> FP : tarjeta
 FP -> GC : Confirmar(c, t)
-GC -> GS : RequerirUsuario(..)\n[RN-41]
+GC -> GC : RequerirCompra(c.Id) [RN-41]
 GC -> GC : ValidarTarjeta(t)
 GC -> RC : ObtenerPorId(c.Id)
 RC --> GC : compra Pendiente
-alt venció el plazo de reserva
-  GC -> RC : MarcarVencidas(..)
-  GC --> FP : excepción\n[RN-15]
+alt venció el plazo (ahora >= VencimientoDe)
+  GC -> GC : LiberarVencidas()
+  GC --> FP : ReglaNegocioException RN-15
 else dentro del plazo
-  opt reintento después de un rechazo
-    GC -> RC : Rereservar(..)
-  end
-  GC -> PS : Cobrar(t, total)
-  PS --> GC : ResultadoPago
-  GC -> RP : Insertar(pago)\n[RN-30, RN-31]
-  alt pago aprobado
-    GC -> GC : emite las\nentradas (parte 3)
-    GC --> FP : true
-  else pago rechazado
-    GC -> RC : Liberar(c.Id)\n[RN-32]
-    GC --> FP : false
-    FP --> Cliente : reintentar
+  GC -> RV : ObtenerPorId(evento)
+  alt evento suspendido o retirado
+    GC -> GC : Liberar(c) [RN-32]
+    GC --> FP : ReglaNegocioException RN-09
+  else evento publicado
+    opt reintento tras un rechazo
+      GC -> RC : Rereservar(id, vence)
+    end
   end
 end
 @enduml

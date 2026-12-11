@@ -2,70 +2,27 @@
 !include _estilo.iuml
 hide footbox
 autonumber "<b>0."
-' Secuencia de CU «Comprar paquete», parte 1 de 3: reserva del cupo.
-' Fuente: Visual/Cliente/FrmCompraCliente.cs, Repo/GestorCompras.cs (Iniciar,
-' ValidarTopeEntradasParaEvento), Repo/GestorPaquetes.cs (PrepararParaCompra),
-' Datos/RepositorioCompras.cs (Iniciar) y Datos/RepositorioSectores.cs (ReservarCompra).
-' Corregido en el lote 2 (10/12): Validar(p) se reemplazó por PrepararParaCompra con
-' el tope de RN-55, y se agregó ObtenerCliente, la transacción y el bloqueo por cliente.
+skinparam maxMessageSize 40
+' CU «Comprar paquete», parte 1 de 4: precondiciones y armado de la compra.
+' Fuente: Repo/GestorCompras.cs (Iniciar, ValidarTopeEntradasParaEvento) y
+' Repo/GestorPaquetes.cs (PrepararParaCompra). Corregida el 10/12 (RN-55).
 
-actor Cliente
 boundary "Frm\nCompra\nCliente" as Frm
 control "Gestor\nCompras" as GC
 control "Gestor\nSesion" as GS
 control "Gestor\nUsuarios" as GU
-control "Gestor\nFidelizacion" as GF
 control "Gestor\nPaquetes" as GP
-participant "Repositorio\nCompras" as RC
-participant "Repositorio\nSectores" as RS
-database "SQL\nServer" as BD
 
-Cliente -> Frm : confirma el paquete
 Frm -> GC : Iniciar(p, c)
 GC -> GS : RequerirUsuario(c.Id) [RN-41]
-GC -> GU : ExigirCorreoVerificado(c.Id) [RN-43]
-GC -> GF : ObtenerCliente(c.Id)
-GF --> GC : cliente con nivel persistido
+GC -> GU : ExigirCorreo\nVerificado(c.Id) [RN-43]
 GC -> GP : PrepararParaCompra(p, validarTope)
-GP -> GP : VerificarEventoVigente(p.IdEvento)
-GP -> GP : al menos una entrada [RN-13]\ncantidades positivas [RN-12]
-GP -> GC : ValidarTopeEntradasParaEvento\n(c.Id, evento, total) [RN-55]
-opt total + entradas activas > tope (parámetro, hoy 6)
+GP -> GP : VerificarEventoVigente [RN-09]
+GP -> GP : RN-13 y RN-12
+GP -> GC : ValidarTope\nEntradasParaEvento(..)
+opt total + entradas activas supera el tope (RN-55)
   GC --> Frm : ReglaNegocioException RN-55
-  Frm --> Cliente : «Podés comprar hasta 6 entradas\npor evento; ya tenés N.»
 end
 GP --> GC : paquete preparado
-GC -> GP : VerificarPreventa(p.IdEvento, c.Id) [RN-39]
-GC -> GF : CalcularDescuento(c, p) [RN-19, RN-22]
-GF --> GC : ResumenDescuento
-loop por cada entrada pedida y cada unidad
-  GC -> GC : new Entrada(Pendiente,\nprecio congelado) [RN-16]
-end
-GC -> RC : Iniciar(compra, servicios, entradas) [RN-15]
-RC -> BD : BEGIN TRAN
-RC -> BD : sp_getapplock por cliente\n(BloquearReservasDeCliente)
-RC -> BD : VerificarTopeEvento [RN-55]
-RC -> BD : INSERT Compras, CompraServicios, Entradas
-RC -> RS : ReservarCompra(idCompra)
-RS -> BD : UPDATE condicionado del cupo
-alt hay cupo en todos los sectores
-  RC -> BD : COMMIT
-  RC --> GC : idCompra
-  GC -> GC : GestorAuditoria.Registrar\n(«Compra iniciada»)
-  GC --> Frm : compra Pendiente
-  Frm -> Frm : abre frmPago (parte 2)
-else tope superado en la transacción
-  RC -> BD : ROLLBACK
-  RC --> GC : TopeEntradasEventoException
-  GC --> Frm : ReglaNegocioException RN-55
-else cupo reservado a la lista de espera
-  RC -> BD : ROLLBACK
-  RC --> GC : CupoPrioritarioException
-  GC --> Frm : ReglaNegocioException RN-35
-else sin cupo en un sector
-  RC -> BD : ROLLBACK
-  RC --> GC : CupoInsuficienteException
-  GC --> Frm : cupo agotado
-  Frm --> Cliente : aviso de cupo agotado
-end
+GC -> GP : VerificarPreventa(evento, c.Id) [RN-39]
 @enduml

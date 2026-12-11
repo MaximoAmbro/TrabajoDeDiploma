@@ -1,0 +1,20 @@
+@startuml secuencia-compra-1b-descuento
+!include _estilo.iuml
+hide footbox
+autonumber "<b>0."
+skinparam maxMessageSize 60
+' CU «Comprar paquete», parte 2 de 4: descuento y entradas pendientes.
+' Fuente: Repo/GestorCompras.cs (Iniciar) y Repo/GestorFidelizacion.cs.
+
+control "Gestor\nCompras" as GC
+control "Gestor\nFidelizacion" as GF
+
+GC -> GF : ObtenerCliente(c.Id)
+GF --> GC : cliente con nivel persistido
+GC -> GF : CalcularDescuento(c, p) [RN-19 a RN-22]
+GF --> GC : ResumenDescuento
+loop por cada entrada pedida y cada unidad
+  GC -> GC : nueva Entrada Pendiente con el precio congelado [RN-16]
+end
+GC -> GC : nueva Compra Pendiente, ReservaVence = ahora + RESERVA_MINUTOS [RN-15]
+@enduml

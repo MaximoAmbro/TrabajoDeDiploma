@@ -1,0 +1,30 @@
+@startuml secuencia-compra-1c-reserva
+!include _estilo.iuml
+hide footbox
+autonumber "<b>0."
+skinparam maxMessageSize 50
+' CU «Comprar paquete», parte 3 de 4: reserva transaccional del cupo.
+' Fuente: Repo/GestorCompras.cs (Iniciar), Datos/RepositorioCompras.cs (Iniciar),
+' Datos/RepositorioSectores.cs (ReservarCompra).
+
+control "Gestor\nCompras" as GC
+participant "Repositorio\nCompras" as RC
+database "SQL\nServer" as BD
+
+GC -> RC : Iniciar(compra, servicios, entradas)
+RC -> BD : BEGIN TRAN, sp_getapplock por cliente y VerificarTopeEvento [RN-55]
+RC -> BD : INSERT Compras, CompraServicios y Entradas
+RC -> BD : Repositorio\nSectores.ReservarCompra:\nUPDATE condicionado del cupo
+alt hay cupo en todos los sectores
+  RC -> BD : COMMIT
+  RC --> GC : idCompra
+  GC -> GC : GestorAuditoria.Registrar("Compra iniciada")
+  [<-- GC : compra Pendiente
+else tope superado dentro de la transacción
+  RC --> GC : ROLLBACK y TopeEntradasEventoException (RN-55)
+else cupo reservado a la lista de espera
+  RC --> GC : ROLLBACK y CupoPrioritarioException (RN-35)
+else sin cupo en un sector
+  RC --> GC : ROLLBACK y CupoInsuficienteException (RN-08)
+end
+@enduml

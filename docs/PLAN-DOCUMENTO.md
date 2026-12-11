@@ -18,7 +18,7 @@ no como instrucciones para el Word.
 | Lote | Qué | Estado |
 |---|---|---|
 | 1 (Opus) | Esqueleto, `armar.py`, tabla «consigna → sección», resumen, puntos 1 a 11 (objetivos, aceptación, interesados, cronograma, costos, métricas, riesgos, supuestos, restricciones, minutas, requerimientos) | **Hecho 10/12** |
-| 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código | **Parte A hecha 10/12** (ver abajo) |
+| 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código | **Hecho 11/12** (partes A y B) |
 | 3 (Sonnet) | Anexos A a H y J; consideraciones (A-1 a A-7), conclusiones, glosario, bibliografía y hoja de seguimiento con fechas de git (incluye la corrección del Parcial 2) | Pendiente |
 | 4 (Sonnet + Opus) | Armado, lectura del PDF página por página, checklist de calidad, Anexo I (16 errores y 10 comprobaciones) | Pendiente |
 | 5 (extra) | PDF de Trabajo de Diploma (`docs/DIPLOMA-PENDIENTE.md`) | Pendiente |
@@ -32,7 +32,8 @@ de include/extend; especificación de 3 CU; tabla de objetos de robustez con arc
 transacción con `sp_getapplock`, 4 salidas) y `er-1` (`Eventos.Descripcion NVARCHAR(400)`). **Los PNG no se regeneraron**
 (PlantUML pendiente para el lote 4). Anexo B: decisión de diseño T-200/T-201 con CP-485 a CP-488. Cifras de batería con
 «[[CIFRA: batería]]» (537/537 en `4b8c092`).
-**Sigue (lote 2, parte B):** tabla de conceptos del dominio; dominio actualizado; secuencias 2 y 3 con autonumber y texto;
+**Lote 2B hecho (11/12):** conceptos, dominio actualizado, 6 secuencias (autonumber, nombres reales, opt/loop/alt; la 1 y la 3 salen a 8,0 y 8,3 pt), clases con tabla de relaciones, tablas de código, DER con tablas de relaciones y restricciones; PNG regenerados con `Renderizar.py` (Java, sin ventanas). Lo que sigue en la lista de abajo ya está hecho; sigue el lote 3.
+**(Historial) Sigue (lote 2, parte B):** tabla de conceptos del dominio; dominio actualizado; secuencias 2 y 3 con autonumber y texto;
 diagrama de clases con navegabilidad, multiplicidad y estereotipos (`<<Singleton>>`, `<<Strategy>>`); implementación
 (archivos por capa) y DER con tabla de relaciones y restricciones (FK, UNIQUE, CHECK de `01-esquema.sql`); regenerar PNG.
 

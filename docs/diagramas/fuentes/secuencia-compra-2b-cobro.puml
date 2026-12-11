@@ -1,0 +1,24 @@
+@startuml secuencia-compra-2b-cobro
+!include _estilo.iuml
+hide footbox
+autonumber "<b>0."
+skinparam maxMessageSize 60
+' CU «Comprar paquete», parte 5 de 6: cobro por la pasarela.
+' Fuente: Repo/GestorCompras.cs (Confirmar), Repo/PasarelaSimulada.cs, Datos/RepositorioPagos.cs.
+
+boundary "frm\nPago" as FP
+control "Gestor\nCompras" as GC
+control "Pasarela\nSimulada" as PS
+participant "Repositorio\nPagos" as RP
+
+GC -> PS : Cobrar(t, TotalPagado) [RN-17]
+PS --> GC : ResultadoPago
+GC -> RP : Insertar(pago con últimos 4 y token) [RN-30, RN-31]
+alt pago aprobado
+  GC -> GC : emite las entradas (parte 6)
+  GC --> FP : true
+else pago rechazado
+  GC -> GC : Liberar(c) [RN-32]
+  GC --> FP : false
+end
+@enduml
