@@ -27,7 +27,7 @@ namespace Pruebas
             SeleccionEnviadorCodigos.Actual.Enviar(correo, "Verificacion", codigo, vence);
             string ruta = EnviadorSimulado.ArchivoDeBandejaParaPruebas(correo);
             string eml = File.ReadAllText(ruta, System.Text.Encoding.UTF8);
-            int separador = eml.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+            int separador = eml.IndexOf("\r\n\r\n", System.StringComparison.Ordinal);
             Assert.IsTrue(separador > 0, "El mensaje debe separar encabezados y cuerpo MIME con una línea vacía.");
             string encabezados = eml.Substring(0, separador);
             string cuerpo = eml.Substring(separador + 4);
@@ -411,6 +411,32 @@ namespace Pruebas
                     "No se emite otro código.");
                 Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Usuario WHERE Mail=@Mail", "@Mail", correo));
             });
+        }
+
+        // CP-489 — RF-14, RN-43 (JC-pulido, 11/12): después de crear la cuenta, el paso de verificación afirma que el código
+        // se envió. «Si la cuenta existe» confundía a quien acababa de crearla; T-201 ya avisa el correo repetido antes.
+        [TestMethod("CP-489: El alta nueva dice que el código se envió, sin «Si la cuenta existe»")]
+        public void CP489_AltaNuevaAfirmaElEnvio()
+        {
+            EnSta(() =>
+            {
+                string correo = Fake.MailNuevo();
+                using (var form = new Visual.frmCrearUsuario())
+                {
+                    Mostrar(form);
+                    CompletarAlta(form, correo, "PrimeraClave123", "Nueva");
+                    ControlDe<Button>(form, "btnregistrarse").PerformClick();
+                    string texto = ControlDe<Label>(form, "instruccionesVerificacion").Text;
+                    Assert.IsFalse(texto.Contains("Si la cuenta existe"), texto);
+                    StringAssert.StartsWith(texto, "Te enviamos un código");
+                }
+            });
+            string html = File.ReadAllText(Path.Combine(Path.GetDirectoryName(typeof(Visual.frmCrearUsuario).Assembly.Location), "Web", "alta-cuenta.html"));
+            int paso = html.IndexOf("Verificá tu correo", System.StringComparison.Ordinal);
+            string parrafo = html.Substring(paso, html.IndexOf("</p>", paso, System.StringComparison.Ordinal) - paso);
+            Assert.IsFalse(parrafo.Contains("Si la cuenta existe"), parrafo);
+            Assert.AreEqual(2, System.Text.RegularExpressions.Regex.Matches(parrafo, "Te enviamos un código").Count,
+                "El texto simulado y el del correo real afirman el envío.");
         }
 
         private static void CompletarAlta(Visual.frmCrearUsuario form, string correo, string clave, string nombre)

@@ -114,7 +114,7 @@ En otra PC, agregá `-Servidor '<instancia>'`. Sin `-Servidor`, prueba `.\SQLEXP
 
 > **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.** La
 > ventana todavía no dice a qué base está conectada (T-161). La señal más rápida es el catálogo: en la
-> demostración tiene 34 eventos.
+> demostración tiene 52 eventos.
 
 Lo que sigue explica qué hace la orden por dentro. Hace falta solo si la orden falla o para armar la base a mano.
 
@@ -141,7 +141,7 @@ El programa queda en `Visual\bin\Debug`. Para llevarlo a otra PC, copiá esa car
 > En otra instancia de SQL Server, agregá `-Servidor '<instancia>'` (por ejemplo `-Servidor '.\SQLEXPRESS'`).
 > Solo borra y crea una base cuyo nombre termine en `_Demostracion` (por defecto, `BddEventAura_Demostracion`):
 > **no toca `BddEventAura` ni `BddEventAura_Pruebas`**, la base de la batería. Corre el esquema, la semilla
-> base y la de demostración, carga las 42 portadas de `BaseDatos/portadas/` y al final corre
+> base y la de demostración, carga las portadas de `BaseDatos/portadas/` y al final corre
 > `tools/ComprobarDemostracion.sql`: muestra los eventos por categoría y estado, los totales y una lista de
 > datos rotos (acentos perdidos, nulos, fechas absurdas, cupos o capacidades imposibles, sectores fuera de
 > orden y portadas de más de 512 KB), que **tiene que decir «Problemas: ninguno»**. Si encuentra uno, termina
@@ -164,7 +164,7 @@ Hace falta SQL Server 2017 o posterior. Todo esto se verificó el 24/11/2026 sob
 **Lo que deja la base:**
 - la semilla base: 5 cuentas, el local «Sala Demostrativa EventAura» (pasa a ser el Galpón 17) y tres eventos. La semilla de demostración renombra «Duki en Rosario» como **«Brisa Norte en Rosario»** (artistas y obras de la demostración son ficticios), lleva «Clásico Rosarino» (agotado) al Estadio Cubierto del Parque y deja «Noche de Teatro Independiente» (pasado);
 - la demostración (ampliada el 03/12): 8 organizadores más, 16 sedes más en Rosario, Buenos Aires, Córdoba, Santa Fe, Mendoza y Paraná, 35 eventos más con una descripción breve cada uno, unas 1.700 entradas vendidas (unas 550 compras), unos 110 clientes `@demo.eventaura.example` (alrededor de un tercio por nivel; `oro@` con 11 compras en el año), 3 personas en la lista de espera de Clásico Rosarino y solicitudes de Organizador en varios estados;
-- **40 eventos de cartelera en ocho categorías** (Concierto, Teatro, Stand-up, Deportivo, Festival, Infantil, Danza y Gastronomía): **34 futuros en el catálogo**, de 9 organizadores, con precios de $8.000 a $120.000. **Agotados:** «Clásico Rosarino», «Risas bajo cero» y «El circo de las burbujas». **Con pocas entradas:** «Noches de jazz en el puerto», «Contame otra», «Raíces: ballet contemporáneo» y «Noche de vinos de altura». **Suspendidos:** «Bajo la misma luna» y «Encuentro de vóley mixto». **Ya pasaron:** «Milonga de los andenes» y «Noche de Teatro Independiente». Más los dos con el ingreso abierto y los dos «En revisión». En cada evento, el precio de los sectores baja a medida que se alejan del escenario (Platea preferencial, Platea, Cabecera, Popular);
+- **58 eventos de cartelera en ocho categorías** (Concierto, Teatro, Stand-up, Deportivo, Festival, Infantil, Danza y Gastronomía; 18 más desde el 11/12): **52 futuros en el catálogo**, 3 en preventa,, de 9 organizadores, con precios de $8.000 a $120.000. **Agotados:** «Clásico Rosarino», «Risas bajo cero» y «El circo de las burbujas». **Con pocas entradas:** «Noches de jazz en el puerto», «Contame otra», «Raíces: ballet contemporáneo» y «Noche de vinos de altura». **Suspendidos:** «Bajo la misma luna» y «Encuentro de vóley mixto». **Ya pasaron:** «Milonga de los andenes» y «Noche de Teatro Independiente». Más los dos con el ingreso abierto y los dos «En revisión». En cada evento, el precio de los sectores baja a medida que se alejan del escenario (Platea preferencial, Platea, Cabecera, Popular);
 - **las categorías Stand-up, Festival, Infantil, Danza y Gastronomía se ven en el catálogo, pero el filtro por categoría y el alta de eventos las ofrecen recién cuando Codex cierre T-149.**
 
 **Las fechas son relativas al día en que se corre cada semilla.** Brisa Norte queda 60 días adelante, Clásico Rosarino 30, y los eventos de la demostración entre 20 días atrás y cuatro meses adelante. El más próximo, «El circo de las burbujas», queda 6 días adelante. Corré las semillas en la semana de la presentación, no un mes antes.

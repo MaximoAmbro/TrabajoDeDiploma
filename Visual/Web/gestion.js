@@ -60,6 +60,8 @@ function dibujarHistorial(m) {
   const volver = nodo("button", "accion accion-neutra", "Volver");
   volver.type = "button";
   volver.addEventListener("click", () => enviar({ tipo: "volver" }));
+  // Sin compras: un solo estado vacío con su invitación; el detalle y «Devolver» no tienen nada que mostrar.
+  if (!m.compras || !m.compras.length) { acciones.append(volver); compras.append(acciones); app.append(compras); return; }
   acciones.append(volver, devolver); detalle.append(acciones); app.append(compras, detalle);
 }
 function dibujarLocales(m) {

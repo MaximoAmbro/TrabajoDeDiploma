@@ -59,8 +59,8 @@ usuario.
    del 04 al 16 son para actualizar una base vieja, y el 03 es una carga grande para medir
    reportes.
 
-**Para la demostración** hay una base aparte con más datos: 40 eventos de cartelera en ocho categorías
-y seis ciudades (34 futuros en el catálogo), cada uno con descripción y portada, unos 110 clientes y unas
+**Para la demostración** hay una base aparte con más datos: 58 eventos de cartelera en ocho categorías
+y seis ciudades (52 futuros en el catálogo), cada uno con descripción y portada, unos 110 clientes y unas
 1.700 entradas vendidas. Su nombre tiene que terminar en `_Demostracion`, y después de `01` y `02` se
 corre `BaseDatos/semilla-demostracion.sql`. Las portadas son fotos de licencia libre:
 autor, enlace y licencia de cada una en `docs/CREDITOS-IMAGENES.md`.

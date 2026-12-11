@@ -1,0 +1,55 @@
+X-Sobre: MAIL FROM:<remitente@prueba.invalid>
+X-Sobre: RCPT TO:<valeria.b2@eventaura.example>
+MIME-Version: 1.0
+From: "EventAura" <remitente@prueba.invalid>
+To: valeria.b2@eventaura.example
+Date: 11 Dec 2026 11:50:31 -0300
+Subject: =?utf-8?B?VHUgY8OzZGlnbyBwYXJhIHZlcmlmaWNhciBlbCBjb3JyZW8g?=
+ =?utf-8?B?ZW4gRXZlbnRBdXJhOiA5MTgwNTQ=?=
+Content-Type: multipart/alternative;
+ boundary=--boundary_1_d6950516-4b42-4fd3-bf9b-c2c166481d0a
+
+
+----boundary_1_d6950516-4b42-4fd3-bf9b-c2c166481d0a
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Verific=C3=A1 tu correo=0D=0A=0D=0AUs=C3=A1 este c=C3=B3digo para=
+ terminar de crear tu cuenta en EventAura.=0D=0A=0D=0AC=C3=B3digo=
+: 918054=0D=0AVence el 11/12/2026 a las 12:00.=0D=0A=0D=0ASi no f=
+uiste vos, ignor=C3=A1 este correo: nadie puede usar el c=C3=B3di=
+go sin tu contrase=C3=B1a.=0D=0A=0D=0AEventAura =C2=B7 Entradas y=
+ paquetes para espect=C3=A1culos de Rosario
+----boundary_1_d6950516-4b42-4fd3-bf9b-c2c166481d0a
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html lang=3D"es"><head><meta charset=3D"utf-8"><m=
+eta name=3D"viewport" content=3D"width=3Ddevice-width,initial-sca=
+le=3D1"><title>Verific&#225; tu correo</title></head><body style=3D=
+"margin:0;padding:0;background:#f4f2f8;font-family:Segoe UI,Arial=
+,sans-serif;color:#1f1b2d"><table role=3D"presentation" width=3D"=
+100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"background:#f4=
+f2f8"><tr><td align=3D"center" style=3D"padding:24px 12px"><table=
+ role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"max-width:520px;background:#ffffff;border-radiu=
+s:12px"><tr><td style=3D"padding:20px 28px;background:#4b2a8c;bor=
+der-radius:12px 12px 0 0;color:#ffffff;font-size:20px;font-weight=
+:700">EventAura</td></tr><tr><td style=3D"padding:28px"><h1 style=
+=3D"margin:0 0 12px;font-size:22px;line-height:1.3">Verific&#225;=
+ tu correo</h1><p style=3D"margin:0 0 20px;font-size:16px;line-he=
+ight:1.5">Us&#225; este c&#243;digo para terminar de crear tu cue=
+nta en EventAura.</p><p style=3D"margin:0 0 8px;font-size:14px;co=
+lor:#5a5670">Tu c=C3=B3digo</p><p style=3D"margin:0 0 20px;font-s=
+ize:34px;font-weight:700;letter-spacing:8px;font-family:Consolas,=
+Courier New,monospace">918054</p><p style=3D"margin:0 0 20px;font=
+-size:15px">Vence el <strong>11/12/2026 a las 12:00</strong>.</p>=
+<p style=3D"margin:0;font-size:13px;line-height:1.5;color:#5a5670=
+">Si no fuiste vos, ignor&#225; este correo: nadie puede usar el =
+c&#243;digo sin tu contrase&#241;a.</p></td></tr><tr><td style=3D=
+"padding:16px 28px;border-top:1px solid #e6e3ee;font-size:12px;co=
+lor:#5a5670">EventAura =C2=B7 Entradas y paquetes para espect=C3=A1=
+culos de Rosario</td></tr></table></td></tr></table></body></html=
+>
+----boundary_1_d6950516-4b42-4fd3-bf9b-c2c166481d0a--
+
