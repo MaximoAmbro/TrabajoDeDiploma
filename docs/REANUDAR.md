@@ -2,6 +2,34 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## Sesión B, parte 2 (11/12, 10:43–12:05) sobre `55b4c1d`. **No se etiqueta `muestra-6`.** Ahora corresponde la terminal de código (T-204 y T-205), y después una B3.
+
+**Por qué no se etiqueta:** las baterías no dan 100 % en esta PC (T-204), y quedan abiertos dos P2 del producto (T-205 y T-206).
+**Independencia:** esta sesión corrió en la misma conversación que implementó T-202 y T-203 y JC-pulido. Por eso todo se
+comprobó ejecutando y no se tomó ningún reporte por bueno, pero la B3 tiene que ser una sesión nueva. Evidencia en
+`docs/verificaciones/sesion-b2-2026-12-11/`.
+
+| Paso | Resultado |
+|---|---|
+| Diff `muestra-5`..`55b4c1d` | Coincide con TICKETS. Después de `4b8c092` (ya auditado en la parte 1) solo cambian CP-357 (T-202) y CP-408 (T-203). Las dos mantienen la exigencia: CP-357 espera a que el foco se mueva y después aplica la misma comprobación, y CP-408 solo evita un tick anidado. Las aserciones quitadas desde `muestra-5` son las de CP-203, legítimas por T-201. Entre `55b4c1d` y `6cf94f7` solo hay documentos |
+| Sabotaje del orden de Tab (`catalogo.js`: el 6.º Tab vuelve a un elemento visitado) | CP-357 **falla** con «Tab repitió un elemento del documento» (`sabotaje-357.log`) |
+| Secretos | No hay contraseñas ni correos reales. Queda el usuario de la PC en un `.trx` (T-208, P3) |
+| 4 baterías en `C:\EA\vb5` (10:46–11:17) | **536/537 en las cuatro**: falla CP-475 siempre en la línea 3906 (T-204, entorno y arnés). B2 también tuvo CP-460 «Debe volver al listado»; aislada pasa 5/5. Ninguna corrida tuvo «Primer plano ajeno» |
+| Rojo sin cada arreglo (`C:\EA\vrA`, `vrB` y `vrC`, arreglos revertidos) | Fallan CP-476, 477, 478, 480, 481, 482, 483, 484, 485 (3 filas), 486 y 488. CP-487 pasa también sin el arreglo, como se espera: la restricción única de la base ya existía. El rojo de CP-475 no sirve en esta PC (T-204) |
+| T-182 en la aplicación real (reserva 1 min, sesión 3 min) | Sin entrada: el Pago vuelve a la Ficha a las 11:25:42 y la sesión cierra a las **11:27:42**, 3 min después de la última entrada real, no después de la Ficha. Mouse real a las 11:40:02: cierra a las 11:43:06. Tecla real a las 11:45:32: cierra a las 11:48:34 |
+| Correo con SMTP falso local y aplicación real por teclado | Alta, reenvío y confirmación: el correo sale por SMTP en texto y HTML, con remitente «EventAura» y código; SQL queda con `CorreoVerificado=1`. Recuperación de punta a punta con la cuenta recién creada: el código llega, la contraseña cambia en SQL y se puede entrar. Alta duplicada con `  VALERIA.B2@EVENTAURA.EXAMPLE `: «Ya existe una cuenta con ese correo.», una sola cuenta y sin código nuevo; igual al reabrir con `-SinRearmar`. Con el servidor caído: mensaje claro y aplicación viva; en la recuperación no se gasta ningún código, y en el alta aparece **T-205**. La contraseña no queda en `errores.log` |
+| Guion de la presentación, de punta a punta | Funciona: total **$ 111.625**; compra 565 confirmada en SQL; tope en 4; organizador con «Ingreso válido», «ya ingresó» y «otro evento»; aprobar Cantautoras queda `Publicado` en SQL; auditoría; RPT-01 a PDF. Automatizado tardó unos 4 min de pantalla (sin narración: no mide el tiempo de Máximo). Hallazgos: **T-206** y **T-207** |
+| Otros a la vista (P3, sin ticket) | Compra confirmada: el foco inicial queda en «Abrir carpeta», y Enter abre el Explorador encima, justo lo que el guion pide no tocar. Resumen del armador a 1200×790: el renglón de Servicios queda cortado al pie de la lista. Alta en `55b4c1d`: dice «Si la cuenta existe, te enviamos un código» en un alta nueva; lo arregla JC-pulido, CP-489. «No se renueva automáticamente» aparece tres veces en Mi suscripción. La devolución por pantalla no se pudo recorrer: la automatización no marca la casilla; la cubre la batería |
+| Cuatro perfiles con cuenta nueva | Solo en parte: Cliente nuevo (alta, verificación, recuperación, acceso), Plata (guion, suscripción), Organizador y Administrador (guion). Falta Cliente Oro y el barrido completo de tildes en ventana mínima |
+
+**Etapa 2 (JC-pulido, `muestra-7`): no se hizo**, porque la etapa 1 no quedó etiquetada.
+
+**Qué le toca a la terminal de código:** T-204 (arnés de CP-475) y T-205 (alta con el envío fallido), cada uno con rojo y
+verde; T-206 si entra (y comprobar si viene de `muestra-5`); T-207 y T-208 son P3. Después, una **Sesión B3 nueva**: dos
+baterías seguidas al 100 %, el rojo de las pruebas nuevas, T-205 y T-206 en pantalla, Cliente Oro, el barrido de tildes y
+el tag. Atención: la consola «Auditoría del documento EventAura» quedó en modo «Seleccionar», que congela su salida, y
+retiene el primer plano. Hay que cerrarla o minimizarla antes de cada batería.
+
 ## 11/12 mañana — rama `JC-pulido` (fase 2). `JC` sigue congelada en `55b4c1d` (código) / `6cf94f7`.
 
 `JC-pulido` sale de `6cf94f7` y **no se fusiona con `JC`**. Punta: ver `git log origin/JC-pulido`.
