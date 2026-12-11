@@ -1,6 +1,30 @@
-# Reanudar: dónde quedó el trabajo
+﻿# Reanudar: dónde quedó el trabajo
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
+
+## Sesión B, parte 1 (10/12, 23:23–23:36). **No se etiqueta.**
+
+- **Diff de `muestra-5` (`cf357e5`) a `4b8c092`:** coincide con TICKETS (T-182, T-184 a T-187, T-193, T-195, T-196
+  parcial, T-197 revertido sin rastro en `catalogo.js`, T-198, T-199, T-200, T-201, arnés). No hay cambios en `Datos/`,
+  `BaseDatos/` ni `Entidade/`. El arnés (`InterfazGrupoA.cs`) no cambió desde `96213c1`, que ya se había auditado.
+  - **Aserciones quitadas, todas legítimas.** En CP-203, igualar tiempos y respuestas entre un alta nueva y una existente:
+    T-201 lo reemplaza. Que el código no se vea en pantalla lo sigue exigiendo `PruebasSeguridadCuenta.cs:98`. La fila
+    de cuenta existente de CP-426 cambia por T-201 y conserva la entrada real, la cuenta de intentos y la sesión. CP-474
+    pasa de `SetCursorPos` a SendInput, que exige más. CP-114/116/118, CP-357, CP-408, CP-420, CP-428, CP-463 y
+    CP-471 a CP-488 no perdieron aserciones.
+- **Secretos:** no hay contraseñas, ni la cuenta personal, ni direcciones de Gmail, Hotmail, Outlook, Yahoo o Live en
+  `7020a13`. Hallazgo P3 que ya venía de antes: `Pruebas/EVIDENCIA-CIERRE-DEFINITIVO-2026-11-16/bateria-final.trx`
+  tiene una ruta con el nombre de usuario de la PC (desde el 16/11).
+- **Batería 1** (`C:\EA\vb3`, `4b8c092`, frente: escritorio, 23:25–23:33): **536/537**. CP-357 falló con «Tab repitió
+  un elemento» en `frmEventosCliente`, no por foco, así que cuenta. Sola pasa. Ticket **T-202 (P2)**.
+- **Falta para etiquetar `muestra-6`:**
+  1. Resolver T-202 o demostrar que es foco.
+  2. Batería 2 limpia seguida de la 1, las dos al 100 %.
+  3. Pruebas nuevas en rojo sin su arreglo (CP-484 a CP-488 y T-182).
+  4. T-182 en la aplicación real.
+  5. Correo y cuentas con SMTP falso.
+  6. Pulido en pantalla.
+  7. Recorrido del guion de la demostración.
 
 ## 10/12 noche — T-200 y T-201 (errores que JC encontró con el correo real). **Ahora corresponde la Sesión B.**
 
