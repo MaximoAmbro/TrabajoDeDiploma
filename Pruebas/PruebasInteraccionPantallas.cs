@@ -3901,10 +3901,20 @@ namespace Pruebas
                     Esperar(() => GestorSesion.Instance.UltimaActividadEl > DateTime.Now.AddSeconds(-5),
                         "Mover el mouse de verdad sobre la vista es actividad.");
                     // Se va a otra pantalla (como el Pago) y mueve el puntero a otro lugar; después deja de tocar todo.
-                    historial.Hide();
-                    for (int i = 0; i < 10; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
-                    Assert.IsTrue(SetCursorPos(centro.X - 60, centro.Y - 40));
-                    for (int i = 0; i < 60; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                    // T-204: desde la actualización de Windows del 11/12 solo el proceso que tiene el primer plano puede mover el
+                    // puntero. La otra pantalla es una ventana propia en el mismo lugar, que la prueba trae al frente y espera
+                    // tener antes de moverlo. La exigencia no cambia: la vista vuelve con el puntero en otro lugar.
+                    using (var otraPantalla = new Form { StartPosition = FormStartPosition.Manual, Bounds = historial.Bounds, Text = "Pago (prueba)" })
+                    {
+                        historial.Hide();
+                        InterfazGrupoA.Mostrar(otraPantalla);
+                        Esperar(() => { ActivarVentana(otraPantalla); return GetForegroundWindow() == otraPantalla.Handle; },
+                            "La otra pantalla debe tener el primer plano antes de mover el puntero.");
+                        Assert.IsTrue(SetCursorPos(centro.X - 60, centro.Y - 40));
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
+                        otraPantalla.Hide();
+                    }
+                    for (int i = 0; i < 40; i++) { Application.DoEvents(); System.Threading.Thread.Sleep(50); }
                     DateTime antes = DateTime.Now.AddMinutes(-10);
                     GestorSesion.Instance.RegistrarActividad(antes);
                     // Vence la reserva y la misma vista vuelve sola debajo del puntero quieto.
