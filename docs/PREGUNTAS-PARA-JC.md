@@ -32,10 +32,17 @@ al contestarlo, se completa en el lugar indicado y se tacha acá. Claude Code (t
 | X-5 | Si `muestra-6` no está el sábado 12/12, ¿se cierran las cifras con `muestra-5` y se declara? | Sí / no | Sí |
 | X-6 | ¿El correo real por SMTP queda como modo de la demostración o solo como opción? | Afecta el riesgo R-03 y la aclaración A-2 | Simulado por defecto y real como opción |
 
+**Respuestas de JC del 10/12 (noche):** X-1, se verifica con criterio estricto en el lote 3; si `PanelWeb` no cumple, se declara
+faltante y se pide un cambio mínimo a la terminal de código después de `muestra-6`, en una rama aparte. X-2, Ingeniería de
+Software documenta solo lo que existe; lo faltante va como «[[PENDIENTE CÓDIGO]]» en el PDF de Diploma. X-3, confirmado RF-21
+(publicación con revisión del primer evento). X-4, sin confirmar: la hoja de seguimiento registra la corrección sin afirmar
+si se entregó. X-5, marcadores «[[CIFRA: batería]]» hasta `muestra-6`; sin la etiqueta el sábado 12/12 a mediodía, se cierra
+con `muestra-5` y se declara. X-6 sigue abierta.
+
 ## C. Para la terminal de código (no las resuelve la documentación)
 
 | # | Qué | Por qué |
 |---|---|---|
-| C-1 | `docs/02-reglas-negocio.md`, RN-43: dice «la entrega usa la bandeja simulada del sistema». Desde T-199 (`647da99`) puede ser correo real | El documento incluye las reglas desde ese archivo (fuente única). Hasta que se corrija, la aclaración A-2 lo explica |
+| C-1 (resuelta: RN-43 ya corregida en la rama JC, `docs/CAMBIOS-PARA-DOCUMENTACION.md`) | `docs/02-reglas-negocio.md`, RN-43: dice «la entrega usa la bandeja simulada del sistema». Desde T-199 (`647da99`) puede ser correo real | El documento incluye las reglas desde ese archivo (fuente única). Hasta que se corrija, la aclaración A-2 lo explica |
 | C-2 | Capturas 03 a 06 (alta y recuperación) cambian de texto en modo correo real; 42, 43, 45 y 49 se rehacen con `muestra-6` | Están marcadas «[[PENDIENTE CÓDIGO]]» en 9.2 |
 | C-3 | Cifras finales de la batería sobre `muestra-6` | Resumen ejecutivo, CG-02, métricas y OE-6 |

@@ -18,10 +18,23 @@ no como instrucciones para el Word.
 | Lote | Qué | Estado |
 |---|---|---|
 | 1 (Opus) | Esqueleto, `armar.py`, tabla «consigna → sección», resumen, puntos 1 a 11 (objetivos, aceptación, interesados, cronograma, costos, métricas, riesgos, supuestos, restricciones, minutas, requerimientos) | **Hecho 10/12** |
-| 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código. Corregir `secuencia-compra-1-reserva.puml` (RN-55: `PrepararParaCompra` y `ValidarTopeEntradasParaEvento`) y `er-1` (`Eventos.Descripcion`); numerar los mensajes; tabla de relaciones del DER | Sigue |
+| 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código | **Parte A hecha 10/12** (ver abajo) |
 | 3 (Sonnet) | Anexos A a H y J; consideraciones (A-1 a A-7), conclusiones, glosario, bibliografía y hoja de seguimiento con fechas de git (incluye la corrección del Parcial 2) | Pendiente |
 | 4 (Sonnet + Opus) | Armado, lectura del PDF página por página, checklist de calidad, Anexo I (16 errores y 10 comprobaciones) | Pendiente |
 | 5 (extra) | PDF de Trabajo de Diploma (`docs/DIPLOMA-PENDIENTE.md`) | Pendiente |
+
+**Lote 2, parte A (10/12, 30 min, sin abrir ventanas ni armar el PDF):** merge de `JC` en `JC-docs`. Escritos en
+`comun/12-iteracion-core.md`: actividad con tabla de pasos por carril y regla; estados de la entrada con tabla de
+transiciones (regla y método por transición, verificados contra `EstadoEntrada`, `CK_Entradas_Estado` y `GestorCompras`);
+especificación de RF-05; guion del armador con 11 elementos numerados (ids reales de `armador-paquete.html`); justificación
+de include/extend; especificación de 3 CU; tabla de objetos de robustez con archivos reales. Fuentes corregidas:
+`secuencia-compra-1-reserva.puml` (autonumber, `PrepararParaCompra` + `ValidarTopeEntradasParaEvento` RN-55, `opt`/`loop`/`alt`,
+transacción con `sp_getapplock`, 4 salidas) y `er-1` (`Eventos.Descripcion NVARCHAR(400)`). **Los PNG no se regeneraron**
+(PlantUML pendiente para el lote 4). Anexo B: decisión de diseño T-200/T-201 con CP-485 a CP-488. Cifras de batería con
+«[[CIFRA: batería]]» (537/537 en `4b8c092`).
+**Sigue (lote 2, parte B):** tabla de conceptos del dominio; dominio actualizado; secuencias 2 y 3 con autonumber y texto;
+diagrama de clases con navegabilidad, multiplicidad y estereotipos (`<<Singleton>>`, `<<Strategy>>`); implementación
+(archivos por capa) y DER con tabla de relaciones y restricciones (FK, UNIQUE, CHECK de `01-esquema.sql`); regenerar PNG.
 
 **Para retomar:** `py -3 -X utf8 docs/documento/armar.py is` (corre Edge: en la terminal de Claude Code, fuera del
 sandbox). Datos y decisiones de JC: `docs/PREGUNTAS-PARA-JC.md`. Identificadores fijos ya usados en el texto, que los

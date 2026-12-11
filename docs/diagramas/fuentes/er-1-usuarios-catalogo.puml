@@ -52,6 +52,7 @@ entity Eventos {
   FinPreventa : DATETIME
   ImagenPortada : VARBINARY(MAX)
   MotivoRechazo : NVARCHAR(500)
+  Descripcion : NVARCHAR(400)
 }
 entity Sectores {
   * ID : INT <<PK>>

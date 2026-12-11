@@ -81,13 +81,13 @@ batería de pruebas y el registro de defectos.
 
 Tabla: Métricas de seguimiento con sus valores reales
 
-| Métrica | Definición | Umbral | 19/10 (it. 1) | 17/11 (it. 2) | 01/12 (`muestra-2`) | 08/12 (`muestra-5`) | 09/12 |
+| Métrica | Definición | Umbral | 19/10 (it. 1) | 17/11 (it. 2) | 01/12 (`muestra-2`) | 08/12 (`muestra-5`) | 10/12 |
 |---|---|---|---|---|---|---|---|
-| Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 522 |
+| Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 537 (`4b8c092`) [[CIFRA: batería]] |
 | Resultado de la batería | Correctas sobre ejecutadas, dos corridas seguidas | 100 % | 100 % | 100 % | 100 % | 100 % ×2 | 100 % ×2 |
 | Cobertura de reglas | Reglas vigentes con al menos un caso | ≥ 95 % (OE-6) | — | — | — | 96,2 % | 96,2 % |
 | Defectos registrados | Tickets T-xxx registrados desde el 24/11 | — | — | — | — | — | 193 registrados, 132 cerrados |
-| Defectos bloqueantes abiertos | Tickets P0 o P1 sin cerrar | 0 para congelar | — | — | 0 | 0 | 1 (T-182 reabierto) |
+| Defectos bloqueantes abiertos | Tickets P0 o P1 sin cerrar | 0 para congelar | — | — | 0 | 0 | 0 en el candidato `4b8c092` (T-182 corregido en `323c1dd`; falta la verificación independiente) [[CIFRA: batería]] |
 | Pruebas de mutación | Mutantes que la batería detecta | ≥ 90 % | — | 73 de 77 (94,8 %), sobre `65225e7` del 16/11 | — | — | — |
 | Líneas de código | C# sin archivos generados, más HTML de las vistas web | — | — | — | — | — | 19.330 de producto; 15.250 de pruebas; 5.027 de vistas web |
 
