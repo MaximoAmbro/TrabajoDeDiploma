@@ -1,0 +1,22 @@
+@startuml estados-evento
+!include _estilo.iuml
+' Fuente: Repo/GestorEventos.cs (Publicar, AprobarPrimerEvento, RechazarPrimerEvento, Suspender),
+' Datos/RepositorioEventos.cs y el CHECK CK_Eventos_Estado de BaseDatos/01-esquema.sql.
+' Los cuatro estados son los de las constantes de GestorEventos y los del CHECK.
+' Suspender no exige un estado de origen (GestorEventos.Suspender).
+' No hay en el código una operación que saque a un evento de Suspendido.
+
+state Borrador : sin ventas ni catálogo
+state EnRevision : primera publicación\nsin ventas ni catálogo
+state Publicado : en el catálogo, con ventas
+state Suspendido : fuera de la venta
+
+[*] --> Borrador : el Organizador crea\nel evento [RN-06]
+Borrador --> EnRevision : Publicar,\nprimer evento\n[RN-06, RN-54]
+Borrador --> Publicado : Publicar,\nya tuvo uno aprobado\n[RN-06, RN-54]
+EnRevision --> Publicado : aprueba el Administrador\n/ PrimerEventoAprobado = 1\n[RN-54]
+EnRevision --> Borrador : rechaza con motivo\n(hasta 500) [RN-54]
+Publicado --> Suspendido : suspende el\nOrganizador [RN-11]
+Borrador --> Suspendido : suspende [RN-11]
+EnRevision --> Suspendido : suspende [RN-11]
+@enduml

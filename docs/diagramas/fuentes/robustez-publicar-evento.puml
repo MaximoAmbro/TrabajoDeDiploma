@@ -1,0 +1,31 @@
+@startuml robustez-publicar-evento
+!include _estilo.iuml
+left to right direction
+skinparam nodesep 6
+skinparam ranksep 40
+' CU «Publicar evento» y «Revisar el primer evento». Fuente: Repo/GestorEventos.cs,
+' Visual/Propietario/frmAdministrarEvento.cs y la vista de revisión del Administrador.
+
+actor Organizador
+actor Administrador
+boundary "Pantalla\nadministrar\nevento" as FA
+boundary "Pantalla\nde revisión" as FR
+control GestorEventos
+control GestorSesion
+control GestorAuditoria
+entity Evento
+entity Sector
+entity Local
+entity "Propietario" as Prop
+
+Organizador -- FA
+Administrador -- FR
+FA -- GestorEventos
+FR -- GestorEventos
+GestorEventos -- GestorSesion
+GestorEventos -- GestorAuditoria
+GestorEventos -- Evento
+GestorEventos -- Sector
+GestorEventos -- Local
+GestorEventos -- Prop
+@enduml

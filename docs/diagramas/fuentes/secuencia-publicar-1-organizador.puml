@@ -1,0 +1,33 @@
+@startuml secuencia-publicar-1-organizador
+!include _estilo.iuml
+hide footbox
+autonumber "<b>0."
+skinparam maxMessageSize 40
+' CU «Publicar evento». Fuente: Repo/GestorEventos.cs (Publicar), Datos/RepositorioEventos.cs.
+
+boundary "frmAdministrar\nEvento" as Frm
+control "Gestor\nEventos" as GE
+participant "Repositorio\nEventos" as RE
+participant "Repositorio\nSectores" as RS
+
+Frm -> GE : Publicar(idEvento)
+GE -> GE : RequerirOrganizador y\nRequerirEventoPropio [RN-48, RN-49]
+GE -> RE : ObtenerPorId(idEvento)
+alt el evento no está en Borrador
+  GE --> Frm : ReglaNegocioException RN-06
+else en Borrador
+  GE -> GE : ValidarFechaFutura(fecha)
+  GE -> RS : ObtenerPorEvento(idEvento)
+  opt ningún sector con capacidad > 0
+    GE --> Frm : ReglaNegocioException RN-06
+  end
+  GE -> GE : VerificarCapacidadLocal [RN-38]
+  GE -> RE : OrganizadorYaTuvoEventoAprobado(id)
+  alt ya tuvo un evento aprobado
+    GE -> RE : ActualizarEstadoSiEs(Borrador, Publicado)
+  else es su primer evento
+    GE -> RE : ActualizarEstadoSiEs(Borrador, EnRevision) [RN-54]
+  end
+  GE -> GE : GestorAuditoria.Registrar
+end
+@enduml

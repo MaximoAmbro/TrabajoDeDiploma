@@ -16,6 +16,6 @@ Tabla: Iteraciones, requerimiento core, objetivos, entregables y criterio de cie
 
 **Qué iteración se desarrolla en este documento.** La entrega de Ingeniería de Software desarrolla la **iteración 1**,
 cuyo requerimiento core es el **armado de paquetes personalizados (RF-05)**, con la cadena completa de artefactos del
-capítulo siguiente. La iteración 2, con su requerimiento core RF-21, se desarrolla en la entrega de Trabajo de Diploma.
+capítulo siguiente. La iteración 2, con su requerimiento core RF-21, se desarrolla en la entrega de Trabajo de Diploma, que incluye también la iteración 1 como base común.
 Como el sistema siguió creciendo después de la iteración 1, los artefactos de RF-05 muestran el **código que se entrega**,
 no el de octubre. Por ejemplo, la secuencia de reserva incluye el tope por evento de RN-55, que se agregó el 03/12.

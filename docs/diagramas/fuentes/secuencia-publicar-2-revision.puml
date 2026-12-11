@@ -1,0 +1,34 @@
+@startuml secuencia-publicar-2-revision
+!include _estilo.iuml
+hide footbox
+autonumber "<b>0."
+skinparam maxMessageSize 40
+' CU «Revisar el primer evento». Fuente: Repo/GestorEventos.cs (PendientesDeRevision,
+' AprobarPrimerEvento, RechazarPrimerEvento) y Datos/RepositorioEventos.cs.
+
+boundary "Vista\nde revisión" as Frm
+control "Gestor\nEventos" as GE
+participant "Repositorio\nEventos" as RE
+
+Frm -> GE : PendientesDeRevision()
+GE -> GE : RequerirAdministrador [RN-53]
+GE -> RE : ObtenerPorEstado(EnRevision)
+RE --> Frm : eventos en revisión
+alt aprueba
+  Frm -> GE : AprobarPrimerEvento(id)
+  GE -> RE : AprobarPrimerEvento(id)
+  RE --> GE : true
+  GE -> GE : GestorAuditoria.Registrar
+else rechaza
+  Frm -> GE : RechazarPrimerEvento(id, motivo)
+  opt motivo vacío o de más de 500 caracteres
+    GE --> Frm : ReglaNegocioException RN-54
+  end
+  GE -> RE : RechazarPrimerEvento(id, motivo)
+  RE --> GE : true
+  GE -> GE : GestorAuditoria.Registrar(motivo)
+end
+opt el evento ya no está en revisión
+  GE --> Frm : ReglaNegocioException RN-54
+end
+@enduml

@@ -72,7 +72,16 @@ PDFS = {
         "documento": "Documentación del sistema — Entrega de Trabajo de Diploma",
         "version": "3.0",
         "archivo": "EventAura_TrabajoDeDiploma.pdf",
-        "capitulos": [],  # lote 5
+        "capitulos": ["td/01-resumen.md", "td/00-consigna.md"]
+                     + [f"comun/{c}" for c in ["01-identificacion.md", "02-objetivos.md", "03-alcance.md",
+                                              "04-interesados.md", "05-cronograma.md", "06-aceptacion.md",
+                                              "07-supuestos.md", "08-restricciones-riesgos.md",
+                                              "09-minutas-prototipos.md", "10-requerimientos.md",
+                                              "11-iteraciones.md", "12-iteracion-core.md"]]
+                     + ["td/13-iteracion-2.md", "td/consideraciones.md", "td/conclusiones.md"]
+                     + [f"cierre/{c}.md" for c in ["glosario", "bibliografia", "seguimiento"]]
+                     + [f"td/anexos/{c}.md" for c in ["A-auditoria", "B-resguardo", "C-patrones", "D-reporte",
+                                                      "E-instructivo", "F-verificacion", "G-trazabilidad"]],
     },
 }
 
