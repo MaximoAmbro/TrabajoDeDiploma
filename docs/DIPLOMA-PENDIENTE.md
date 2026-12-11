@@ -12,3 +12,19 @@ Ingeniería de Software. Comparte los capítulos 1 a 11 desde `docs/documento/co
 
 Lo que dependa de código que no existe se redacta como **diseño**, marcado «[[PENDIENTE CÓDIGO]]» con el ticket que lo
 cubra. No se declara implementado.
+
+
+## Estado al 11/12 (fuente escrita, PDF sin generar)
+
+La fuente del PDF de Trabajo de Diploma está en `docs/documento/td/` y se arma con `py -3 -X utf8 docs/documento/armar.py td`.
+
+| Pieza | Estado |
+|---|---|
+| Iteración 2 (RF-21): actividad, estados del evento, especificación con CA-12 a CA-17, guion, CU, robustez, secuencias, clases, DER | Escrita y verificada contra `GestorEventos` y el esquema |
+| Anexo Auditoría | Escrito: lo que existe y lo que falta (`[[PENDIENTE CÓDIGO]]`: cierre de sesión y valores anteriores) |
+| Anexo Resguardo y restauración | Escrito como **diseño**; no hay código ni ticket: decide la terminal de código |
+| Patrones, Reporte | Reutilizan los del PDF 1 (sin patrón estructural) |
+| Instructivo «Publicar un evento» | Escrito |
+| Limitación declarada | Un evento Suspendido no se puede reactivar desde la aplicación |
+
+Para la terminal de código: tickets a abrir si JC quiere cerrar los faltantes: cierre de sesión en la auditoría, valores anteriores y nuevos, resguardo y restauración, reactivar un evento suspendido.

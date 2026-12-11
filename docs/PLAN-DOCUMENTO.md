@@ -20,8 +20,8 @@ no como instrucciones para el Word.
 | 1 (Opus) | Esqueleto, `armar.py`, tabla «consigna → sección», resumen, puntos 1 a 11 (objetivos, aceptación, interesados, cronograma, costos, métricas, riesgos, supuestos, restricciones, minutas, requerimientos) | **Hecho 10/12** |
 | 2 (Opus) | Capítulo 12: iteración 1 (RF-05) con todos los artefactos, verificados contra el código | **Hecho 11/12** (partes A y B) |
 | 3 (Sonnet) | **Hecho 11/12** (anexos A a H y J, cierre, seguimiento). Quedan [[CIFRA]] y [[DATO JC]]. Original: anexos A a H y J; consideraciones (A-1 a A-7), conclusiones, glosario, bibliografía y hoja de seguimiento con fechas de git (incluye la corrección del Parcial 2) | Pendiente |
-| 4 (Sonnet + Opus) | Armado, lectura del PDF página por página, checklist de calidad, Anexo I (16 errores y 10 comprobaciones) | Pendiente |
-| 5 (extra) | PDF de Trabajo de Diploma (`docs/DIPLOMA-PENDIENTE.md`) | Pendiente |
+| 4 (Sonnet + Opus) | Armado, lectura del PDF página por página, checklist de calidad, Anexo I (16 errores y 10 comprobaciones) | Anexo I y comprobaciones automáticas hechos (11/12). **Falta generar y leer el PDF**: Edge estuvo bloqueado por `ESCRITORIO.lock` de la terminal de código |
+| 5 (extra) | PDF de Trabajo de Diploma (`docs/DIPLOMA-PENDIENTE.md`) | Fuente escrita (11/12, `docs/documento/td/`); PDF sin generar |
 
 **Lote 2, parte A (10/12, 30 min, sin abrir ventanas ni armar el PDF):** merge de `JC` en `JC-docs`. Escritos en
 `comun/12-iteracion-core.md`: actividad con tabla de pasos por carril y regla; estados de la entrada con tabla de
