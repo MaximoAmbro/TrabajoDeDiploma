@@ -1,0 +1,16 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-495: Compra confirmada empieza con el foco en Volver a eventos, no en Abrir carpeta [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <"aceptar">, pero es <"abrir-carpeta">. El foco inicial va a «Volver a eventos»: Enter no debe abrir el Explorador.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP495_ConfirmacionFocoInicialSeguro>b__9_0() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasInteraccionPantallas.cs:línea 310
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en D:\proyectos\TrabajoDeDiploma\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en D:\proyectos\TrabajoDeDiploma\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP495_ConfirmacionFocoInicialSeguro() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasInteraccionPantallas.cs:línea 290
+
+
