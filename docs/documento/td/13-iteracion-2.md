@@ -42,6 +42,8 @@ Solo un evento Publicado y con fecha futura se muestra y se vende (RN-09). El c�
 
 ## Especificación del requerimiento core
 
+Tabla: Especificación de RF-21
+
 | Campo | Contenido |
 |---|---|
 | Identificador | RF-21 |
@@ -52,7 +54,6 @@ Solo un evento Publicado y con fecha futura se muestra y se vende (RN-09). El c�
 | Salidas | Evento en un estado válido; registro en auditoría de cada decisión |
 | Criterios de aceptación | CA-12 a CA-17 (abajo) |
 
-Tabla: Especificación de RF-21
 
 Tabla: Criterios de aceptación de RF-21
 
@@ -95,12 +96,15 @@ Tabla: Guion de la publicación y la revisión
 
 ![Casos de uso del Administrador](../../diagramas/casos-uso-administrador.png)
 
+Tabla: Justificación de las relaciones
+
 | Relación | Tipo | Justificación |
 |---|---|---|
 | Gestionar sectores → Gestionar eventos | extend | Solo ocurre cuando el organizador agrega o quita un sector |
 | Publicar evento (Organizador) y Revisar el primer evento (Administrador) | sin relación | Son casos de uso de actores distintos; se encadenan por el estado EnRevision, no por include ni extend |
 
-Tabla: Justificación de las relaciones
+
+Tabla: Especificación del CU Publicar evento
 
 | Campo | CU «Publicar evento» |
 |---|---|
@@ -110,7 +114,6 @@ Tabla: Justificación de las relaciones
 | Alternativos | 2a. Falta un sector con capacidad: RN-06. 2b. El evento cambió mientras tanto: aviso y se vuelve a intentar |
 | Postcondición | Evento Publicado o EnRevision |
 
-Tabla: Especificación del CU Publicar evento
 
 Tabla: Especificación del CU Revisar el primer evento
 

@@ -114,6 +114,8 @@ Tabla: Justificación de include y extend
 
 ### Especificación de los casos de uso
 
+Tabla: Especificación del CU Comprar paquete
+
 | Campo | CU «Comprar paquete» |
 |---|---|
 | Actor principal | Cliente |
@@ -124,7 +126,8 @@ Tabla: Justificación de include y extend
 | Postcondiciones | Compra Confirmada con importes congelados, pago registrado sin el número de tarjeta (RN-30, RN-31), entradas con QR y la operación auditada |
 | Reglas | las de RF-05 (sección anterior) |
 
-Tabla: Especificación del CU Comprar paquete
+
+Tabla: Especificación del CU Aplicar descuento por nivel
 
 | Campo | CU «Aplicar descuento por nivel» (include) |
 |---|---|
@@ -132,7 +135,6 @@ Tabla: Especificación del CU Comprar paquete
 | Flujo | 1. Se lee el nivel persistido del cliente (`GestorFidelizacion.ObtenerCliente`). 2. Se aplica el porcentaje del nivel solo sobre las entradas. 3. Los servicios, el cargo y el seguro no se descuentan. 4. Se devuelve el desglose (`ResumenDescuento`) |
 | Reglas | RN-19 a RN-22 |
 
-Tabla: Especificación del CU Aplicar descuento por nivel
 
 Tabla: Especificación del CU Contratar seguro
 
@@ -276,6 +278,8 @@ El esquema de este requerimiento está en dos figuras: usuarios y catálogo (con
 
 ![DER: compras](../../diagramas/er-2-compras.png)
 
+Tabla: Relaciones del DER
+
 | Relación | Cardinalidad | Clave foránea (nombre en el script) | Se rechaza si… |
 |---|---|---|---|
 | Locales → Eventos | 1 a 0..* | `Eventos.LocalID`, obligatoria | el local no existe |
@@ -289,7 +293,6 @@ El esquema de este requerimiento está en dos figuras: usuarios y catálogo (con
 | Servicios → CompraServicios, ServiciosEvento | 1 a 0..* | `ID_Servicio` | el servicio no existe |
 | Entradas → Seguros | 1 a 0..1 | `ID_Entrada` con `UX_Seguros_ID_Entrada` | ya hay póliza (RN-28) |
 
-Tabla: Relaciones del DER
 
 Tabla: Restricciones e índices verificados contra `BaseDatos/01-esquema.sql`
 
