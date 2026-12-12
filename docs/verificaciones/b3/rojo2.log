@@ -1,0 +1,95 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL [99 ms]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'EHLO <equipo>
+MAIL FROM:<remitente@prueba.invalid>
+RCPT TO:<test0001@pruebas.eventaura.com>
+DATA
+QUIT
+' no contiene la cadena 'AUTH '. .
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP476_CodigoSalePorSmtpYConfirmaLaCuenta() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 72
+
+  Con error CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.EnvioCorreoException>. Tipo de excepción actual: <System.Net.Mail.SmtpException>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP477_SinServidorAvisaSinConsumirCodigo() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 105
+
+  Con error CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada [1 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP492_AltaRepetidaConCuentaVerificada() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 191
+
+  Correctas CP-484: La recuperación envía el código por SMTP y con él cambia la contraseña [5 s]
+  Con error CP-478: Sin servidor SMTP la recuperación avisa junto al correo y la pantalla sigue viva [22 s]
+  Mensaje de error:
+   Error de Assert.Fail. El aviso de envío fallido aparece junto al correo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 890
+   en Pruebas.PruebasInteraccionPantallas.<>c.<CP478_RecuperacionSinServidorAvisaYSigueViva>b__118_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4070
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP478_RecuperacionSinServidorAvisaYSigueViva() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4052
+
+  Mensajes de salida estándar:
+ 
+ 
+ Seguimiento de depuración:
+ System.Net.Mail.SmtpException: Error al enviar correo. ---> System.Net.WebException: No es posible conectar con el servidor remoto ---> System.Net.Sockets.SocketException: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión 127.0.0.1:59867
+    en System.Net.Sockets.Socket.DoConnect(EndPoint endPointSnapshot, SocketAddress socketAddress)
+    en System.Net.ServicePoint.ConnectSocketInternal(Boolean connectFailure, Socket s4, Socket s6, Socket& socket, IPAddress& address, ConnectSocketState state, IAsyncResult asyncResult, Exception& exception)
+    --- Fin del seguimiento de la pila de la excepción interna ---
+    en System.Net.ServicePoint.GetConnection(PooledStream PooledStream, Object owner, Boolean async, IPAddress& address, Socket& abortSocket, Socket& abortSocket6)
+    en System.Net.PooledStream.Activate(Object owningObject, Boolean async, GeneralAsyncDelegate asyncCallback)
+    en System.Net.ConnectionPool.GetConnection(Object owningObject, GeneralAsyncDelegate asyncCallback, Int32 creationTimeout)
+    en System.Net.Mail.SmtpConnection.GetConnection(ServicePoint servicePoint)
+    en System.Net.Mail.SmtpClient.GetConnection()
+    en System.Net.Mail.SmtpClient.Send(MailMessage message)
+    --- Fin del seguimiento de la pila de la excepción interna ---
+    en System.Net.Mail.SmtpClient.Send(MailMessage message)
+    en Visual.EnviadorSmtp.Enviar(String correo, String proposito, String codigo, DateTime venceEl) en C:\EA\vr7\Visual\EnviadorSmtp.cs:línea 65
+    en Negocio.GestorCodigosCorreo.<>c__DisplayClass17_0.<Emitir>b__0() en C:\EA\vr7\Repo\GestorCodigosCorreo.cs:línea 139
+    en Datos.RepositorioCodigosCorreo.EmitirSiHayCupo(Int32 usuarioId, String proposito, Byte[] sal, Byte[] hash, Int32 minutos, String destinatario, Int32 maximoPorHora, Action entregar) en C:\EA\vr7\Datos\RepositorioCodigosCorreo.cs:línea 53
+    en Negocio.GestorCodigosCorreo.Emitir(Int32 idUsuario, String correo, String proposito) en C:\EA\vr7\Repo\GestorCodigosCorreo.cs:línea 137
+    en Negocio.GestorCodigosCorreo.SolicitarRecuperacion(String correo) en C:\EA\vr7\Repo\GestorCodigosCorreo.cs:línea 52
+    en Visual.frmCambiarContraseña.ProcesarMensajeRecuperacion(String json) en C:\EA\vr7\Visual\_Inicio\frmCambiarContraseña.cs:línea 161
+
+
+  Con error CP-485: Alta repetida con el mismo correo [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en C:\EA\vr7\Pruebas\PruebasUnicidadCorreo.cs:línea 41
+
+  Con error CP-485: Alta repetida con el correo en mayúsculas [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en C:\EA\vr7\Pruebas\PruebasUnicidadCorreo.cs:línea 41
+
+  Con error CP-485: Alta repetida con espacios al principio y al final [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en C:\EA\vr7\Pruebas\PruebasUnicidadCorreo.cs:línea 41
+
+  Correctas CP-486: Dos altas simultáneas con el mismo correo crean una sola cuenta [3 s]
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En línea: 1 Carácter: 1067
++ ...  -First 1); & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:C ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 9
+     Correcto: 2
+     Incorrecto: 7
+ Tiempo total: 48,0634 Segundos
