@@ -27,3 +27,7 @@
 | Singleton | Patrón que garantiza una sola instancia de una clase |
 | SUS | Escala de usabilidad de 0 a 100 |
 | WebView2 | Componente de Microsoft que muestra páginas web dentro de una aplicación de escritorio |
+| Bitácora | Registro de la actividad de los usuarios; en EventAura, la tabla `Auditoria` |
+| Decorator | Patrón estructural que agrega una responsabilidad envolviendo un objeto con la misma interfaz |
+| RPO, RTO | Pérdida máxima de datos y tiempo máximo de recuperación que admite la política de resguardo |
+

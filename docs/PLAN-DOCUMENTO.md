@@ -566,3 +566,18 @@ Letra mínima impresa: el texto corrido y las tablas salen entre 7,4 y 9,5 pt; l
 ### Lista para regenerar
 
 Quedan cambios en la fuente (letra de tablas apaisadas) que se ven en la próxima generación. Se regenera una sola vez al cierre, con el candado, y se relee en imagen lo que cambie.
+
+## 12/12: lectura completa de los dos PDF y correcciones
+
+| Defecto | Estado |
+|---|---|
+| Edge achicaba toda la impresión (0,82) por nombres de código sin cortes: texto a 9 pt y tablas a 7,4 pt | Corregido: 11 pt y 9 pt; figuras a 7,8 pt o más en la medición del PDF |
+| Epígrafes y títulos perdían la última letra | Corregido (`.marca` con margen) |
+| `<span>` visible en las consideraciones de TD | Corregido |
+| Instructivo de IS con pantallas anteriores al rediseño | Corregido: capturas de `docs/capturas/final/` (`muestra-5`) |
+| Reporte sin captura | Corregido: pantalla RPT-01; falta la primera página del PDF |
+| Tablas que cortaban identificadores (relaciones, estrategias) | Corregido: apaisadas |
+| Interesados: tabla y explicación en hojas casi vacías | Mejorado |
+| Anexos de TD: Auditoría, Resguardo, Decorator y trazabilidad | Completados como diseño; lo no implementado está marcado |
+
+Pendiente: `muestra-6` (no existe), rama `JC-mejoras` (no existe) y la carpeta de referencia indicada (no está en el equipo).

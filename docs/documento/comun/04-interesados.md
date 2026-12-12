@@ -8,6 +8,15 @@ hospedaje y los demás interesados externos con nombre son ficticios. Los integr
 - **Clasificación:** interno, si pertenece a la organización del proyecto; externo, si no pertenece.
 - **Postura:** apoyo, neutral u opositor, según el proyecto lo beneficie o lo perjudique.
 
+**Cómo se usó el registro.**
+
+- I-01 originó las reglas de fidelización y de paquetes (minuta M-01).
+- I-07 originó la revisión del primer evento de cada organizador (RN-54).
+- I-13 se refleja en dos reglas: el precio total se muestra antes de pagar y se congela al iniciar la compra (RN-16), y
+  la devolución es por entrada (RN-29).
+- I-12 es el único opositor. Su influencia sobre el proyecto académico es baja. En la factibilidad económica se tiene en
+  cuenta como presión sobre el porcentaje de comisión.
+
 Tabla: Registro de interesados {apaisada}
 
 | ID | Interesado | Organización · localización | Rol en el proyecto | Expectativas principales | Influencia | Fase de mayor interés | Clasificación · postura |
@@ -25,12 +34,3 @@ Tabla: Registro de interesados {apaisada}
 | I-11 | Proveedor del servicio de correo | Servicio de correo electrónico | Entrega los códigos de un solo uso | Uso dentro de sus límites de envío | Baja | Seguridad de cuentas | Externo · neutral |
 | I-12 | Ticketeras competidoras | Plataformas nacionales de venta de entradas | Competencia en el mercado local | Conservar su cuota y sus comisiones | Baja | Lanzamiento | Externo · opositor |
 | I-13 | Autoridad de defensa del consumidor | Provincia de Santa Fe | Fija condiciones de devolución y de información de precios | Precio final visible antes de pagar; devoluciones claras | Media | Reglas de devolución y de precio | Externo · neutral |
-
-**Cómo se usó el registro.**
-
-- I-01 originó las reglas de fidelización y de paquetes (minuta M-01).
-- I-07 originó la revisión del primer evento de cada organizador (RN-54).
-- I-13 se refleja en dos reglas: el precio total se muestra antes de pagar y se congela al iniciar la compra (RN-16), y
-  la devolución es por entrada (RN-29).
-- I-12 es el único opositor. Su influencia sobre el proyecto académico es baja. En la factibilidad económica se tiene en
-  cuenta como presión sobre el porcentaje de comisión.

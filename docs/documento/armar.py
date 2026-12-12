@@ -103,18 +103,20 @@ thead { display: table-header-group; }
 table.chica { break-inside: avoid; }
 p:has(> strong:only-child), p:has(+ ul), p:has(+ ol), p:has(+ table) { break-after: avoid; }
 thead tr, tr:first-child + tr { break-after: avoid; }
-code { font-family: Consolas, monospace; font-size: 9pt; }
+code { font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Sin estos cortes un nombre largo ensancha la página y Edge achica TODA la impresión (0,82). */
 pre { font-size: 8.5pt; background: #f4f4f4; padding: 6pt; white-space: pre-wrap; }
 .cap { font-size: 9.5pt; font-weight: bold; margin: 10pt 0 2pt 0; text-align: left; break-after: avoid; }
 .figcap { font-size: 9.5pt; font-weight: bold; text-align: center; margin: 3pt 0 10pt 0; }
 figure { margin: 6pt 0; text-align: center; break-inside: avoid; }
-figure img { max-width: 100%; max-height: 21cm; }
+figure img { max-width: 100%; max-height: 22.5cm; }
 .apaisada { page: apaisada; break-before: page; }
 .apaisada img { max-height: 15.5cm; }
-.apaisada table { font-size: 10pt; }
+.apaisada table { font-size: 9pt; }
+.apaisada td, .apaisada th { padding: 1.5pt 3pt; }
 td.id { white-space: nowrap; }
 .dato { background: #fff3a0; }
-.marca { font-size: 1px; color: #fff; }
+.marca { font-size: 1px; color: #fff; margin-left: 3px; }
 blockquote { margin: 6pt 0 6pt 12pt; padding-left: 8pt; border-left: 2pt solid #999; }
 .portada { height: 24cm; text-align: center; break-after: page; }
 .portada p { text-align: center; }
@@ -307,11 +309,12 @@ def estampar(pdf, final, cfg, estado, paginas):
     doc = fitz.open(pdf)
     total = len(doc)
     secciones = sorted((paginas[i], t) for n, t, i in estado["titulos"] if n == 1 and i in paginas)
-    alumnos = " · ".join(f"{a} (legajo {l})" for a, l in DATOS["alumnos"])
+    corto = lambda v: "[[DATO JC]]" if v.startswith("[[") else v  # el encabezado entra en letra legible
+    alumnos = " · ".join(f"{a} (legajo {corto(l)})" for a, l in DATOS["alumnos"])
     for numero, pagina in enumerate(doc, start=1):
         for bloque in re.findall(r"ZQ[htf]\d+ZQ", pagina.get_text()):
             for r in pagina.search_for(bloque):
-                pagina.add_redact_annot(r)
+                pagina.add_redact_annot(r + (0.4, 0, 0, 0))  # sin tocar la última letra del epígrafe
         pagina.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE)
         if numero == 1:
             continue
@@ -322,8 +325,8 @@ def estampar(pdf, final, cfg, estado, paginas):
         seccion = next((t for p, t in reversed(secciones) if p <= numero), "Índice")
         renglones = [
             (f"{DATOS['universidad']} — {DATOS['facultad']} — {DATOS['sede']}", f"Página {numero} de {total}", "arb"),
-            (f"Materia: {cfg['materia']} · Docente: {DATOS['docente']} · Comisión: {DATOS['comision']} · "
-             f"Turno: {DATOS['turno']} · Año: {DATOS['anio']}", "", "ar"),
+            (f"Materia: {cfg['materia']} · Docente: {DATOS['docente']} · Comisión: {corto(DATOS['comision'])} · "
+             f"Turno: {corto(DATOS['turno'])} · Año: {corto(DATOS['anio'])}", "", "ar"),
             (f"EventAura — {cfg['documento']} — versión {cfg['version']}", "", "ar"),
             (f"Alumnos: {alumnos}", "", "ar"),
             (f"Sección: {seccion}", "", "arb"),

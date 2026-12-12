@@ -81,7 +81,7 @@ batería de pruebas y el registro de defectos.
 
 Tabla: Métricas de seguimiento con sus valores reales
 
-| Métrica | Definición | Umbral | 19/10 (it. 1) | 17/11 (it. 2) | 01/12 (`muestra-2`) | 08/12 (`muestra-5`) | 10/12 |
+| Métrica | Definición | Umbral | 19/10 (it. 1) | 17/11 (it. 2) | 01/12 | 08/12 | 10/12 |
 |---|---|---|---|---|---|---|---|
 | Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 537 (`4b8c092`) [[CIFRA: batería]] |
 | Resultado de la batería | Correctas sobre ejecutadas, dos corridas seguidas | 100 % | 100 % | 100 % | 100 % | 100 % ×2 | 100 % ×2 |
@@ -91,4 +91,4 @@ Tabla: Métricas de seguimiento con sus valores reales
 | Pruebas de mutación | Mutantes que la batería detecta | ≥ 90 % | — | 73 de 77 (94,8 %), sobre `65225e7` del 16/11 | — | — | — |
 | Líneas de código | C# sin archivos generados, más HTML de las vistas web | — | — | — | — | — | 19.330 de producto; 15.250 de pruebas; 5.027 de vistas web |
 
-Las celdas con «—» no se midieron en esa fecha. Los valores intermedios de la batería están en el Anexo E.
+Las columnas 01/12 y 08/12 corresponden a `muestra-2` y `muestra-5`. Las celdas con «—» no se midieron en esa fecha. Los valores intermedios de la batería están en el Anexo E.

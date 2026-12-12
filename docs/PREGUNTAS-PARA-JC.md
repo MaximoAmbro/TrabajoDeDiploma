@@ -53,59 +53,61 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 `PanelWeb` se evaluó con criterio estricto y **no se documenta como patrón**: envuelve un solo `PanelWebMotor`, lo alcanza por reflexión y no comparte una interfaz declarada. El anexo F declara que no hay patrón estructural. Si la cátedra exige uno, el cambio mínimo y real, **solo después de etiquetar `muestra-6` y en una rama aparte**, a cargo de la terminal de código: extraer una interfaz `IVistaWeb` (Cargar, Actualizar, CapturarAsync, eventos) que implementen `PanelWebMotor` y `PanelWeb`, de modo que `PanelWeb` sea un Proxy virtual explícito del motor, sin reflexión. Se agrega una prueba que falle sin el cambio. Sin ese cambio, la declaración honesta del anexo F alcanza para Ingeniería de Software (un patrón implementado, y hay dos).
 
 
-## E. Marcadores visibles en el documento (generado el 11/12, tarde)
+## E. Marcadores visibles en el documento (generado el 12/12)
 
-Total en las fuentes (los capítulos compartidos cuentan una vez): DATO JC 21, PENDIENTE CÓDIGO 17, CIFRA 12. Se resuelven con el dato de JC o con `muestra-6`.
-
-| Tipo | Archivo | Qué falta |
-|---|---|---|
-| DATO JC | `documento/cierre/bibliografia.md` | fecha de consulta de cada fuente en línea, si la cátedra la pide |
-| CIFRA | `documento/cierre/conclusiones.md` | batería final sobre `muestra-6` |
-| DATO JC | `documento/cierre/conclusiones.md` | confirmar el valor hora y las horas reales de cada integrante |
-| CIFRA | `documento/cierre/consideraciones.md` | tickets abiertos sobre `muestra-6` |
-| DATO JC | `documento/cierre/consideraciones.md` | cómo se declara el uso de asistentes de IA en la construcción y en la documentación |
-| DATO JC | `documento/cierre/seguimiento.md` | nombres y legajos de cada integrante |
-| DATO JC | `documento/cierre/seguimiento.md` | confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante |
-| DATO JC | `documento/comun/01-identificacion.md` | período del análisis |
-| DATO JC | `documento/comun/05-cronograma.md` | fechas |
-| DATO JC | `documento/comun/05-cronograma.md` | fecha |
-| DATO JC | `documento/comun/05-cronograma.md` | contenido y devolución |
-| PENDIENTE CÓDIGO | `documento/comun/05-cronograma.md` | `muestra-6` |
-| DATO JC | `documento/comun/05-cronograma.md` | horas reales aproximadas por integrante, si se quieren declarar |
-| DATO JC | `documento/comun/05-cronograma.md` | confirmar el valor hora |
-| CIFRA | `documento/comun/05-cronograma.md` | batería |
-| CIFRA | `documento/comun/05-cronograma.md` | tickets sobre `muestra-6` |
-| CIFRA | `documento/comun/05-cronograma.md` | batería |
-| PENDIENTE CÓDIGO | `documento/comun/06-aceptacion.md` | `muestra-6` |
-| DATO JC | `documento/comun/08-restricciones-riesgos.md` | resultado |
-| DATO JC | `documento/comun/09-minutas-prototipos.md` | confirmar si fue real y su fecha |
-| DATO JC | `documento/comun/09-minutas-prototipos.md` | fecha |
-| DATO JC | `documento/comun/09-minutas-prototipos.md` | fecha |
-| DATO JC | `documento/comun/09-minutas-prototipos.md` | devolución del Parcial 1 |
-| PENDIENTE CÓDIGO | `documento/comun/09-minutas-prototipos.md` | 03 a 06 cambian con el correo real |
-| PENDIENTE CÓDIGO | `documento/comun/09-minutas-prototipos.md` | N1 y el catálogo se rehacen con `muestra-6`: la base de demostración trae más eventos |
-| PENDIENTE CÓDIGO | `documento/comun/09-minutas-prototipos.md` | 42 y 43 se rehacen con `muestra-6` |
-| PENDIENTE CÓDIGO | `documento/comun/09-minutas-prototipos.md` | 45 se rehace con `muestra-6` |
-| PENDIENTE CÓDIGO | `documento/comun/09-minutas-prototipos.md` | 49 se rehace con `muestra-6` |
-| DATO JC | `documento/comun/11-iteraciones.md` | fechas |
-| PENDIENTE CÓDIGO | `documento/comun/11-iteraciones.md` | `muestra-6` |
-| PENDIENTE CÓDIGO | `documento/comun/12-iteracion-core.md` | muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las de esta sección |
-| CIFRA | `documento/is/01-resumen.md` | batería sobre `muestra-6`; última medida 537 de 537 sobre el candidato `4b8c092` (10/12), segunda corrida pendiente; si el sábado 12/12 a mediodía no existe `muestra-6`, se cierra con 513 de 513 de `muestra-5` y se declara en las aclaraciones |
-| DATO JC | `documento/is/01-resumen.md` | confirmar |
-| CIFRA | `documento/is/anexos/C-metricas.md` | batería |
-| CIFRA | `documento/is/anexos/E-pruebas.md` | batería |
-| CIFRA | `documento/is/anexos/E-pruebas.md` | estado de T-204 sobre `muestra-6` |
-| PENDIENTE CÓDIGO | `documento/is/anexos/G-reporte.md` | muestra-6. Incluir una captura del reporte y la primera página del PDF generado |
-| PENDIENTE CÓDIGO | `documento/is/anexos/H-instructivo.md` | muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las figuras de este instructivo |
-| DATO JC | `documento/is/anexos/I-verificacion.md` | devolución del Parcial 1 |
-| CIFRA | `documento/is/anexos/J-trazabilidad.md` | cobertura de reglas sobre `muestra-6`; 96,2 % al 08/12 |
-| CIFRA | `documento/td/01-resumen.md` | batería |
-| PENDIENTE CÓDIGO | `documento/td/13-iteracion-2.md` | muestra-6. Si cambian las capturas de estas pantallas, se reemplazan |
-| PENDIENTE CÓDIGO | `documento/td/anexos/A-auditoria.md` | ticket a abrir por la terminal de código |
-| PENDIENTE CÓDIGO | `documento/td/anexos/A-auditoria.md` | ticket a abrir por la terminal de código |
-| PENDIENTE CÓDIGO | `documento/td/anexos/B-resguardo.md` | el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es diseño; ningún ticket lo cubre todavía y la terminal de código decide si se implementa |
-| DATO JC | `documento/td/anexos/B-resguardo.md` | nombre del rol responsable |
-| DATO JC | `documento/td/anexos/B-resguardo.md` | confirmar la retención |
-| PENDIENTE CÓDIGO | `documento/td/anexos/B-resguardo.md` | la prueba y el procedimiento automatizado no existen todavía |
-| CIFRA | `documento/td/conclusiones.md` | batería final sobre `muestra-6` |
-| PENDIENTE CÓDIGO | `documento/td/consideraciones.md` |  |
+| Archivo:línea | Marcador |
+|---|---|
+| `cierre/bibliografia.md:14` | DATO JC: fecha de consulta de cada fuente en línea, si la cátedra la pide |
+| `cierre/conclusiones.md:5` | CIFRA: batería final sobre `muestra-6` |
+| `cierre/conclusiones.md:7` | DATO JC: confirmar el valor hora y las horas reales de cada integrante |
+| `cierre/consideraciones.md:21` | CIFRA: tickets abiertos sobre `muestra-6` |
+| `cierre/consideraciones.md:22` | DATO JC: cómo se declara el uso de asistentes de IA en la construcción y en la documentación |
+| `cierre/seguimiento.md:3` | DATO JC: nombres y legajos de cada integrante |
+| `cierre/seguimiento.md:26` | DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante |
+| `comun/01-identificacion.md:40` | DATO JC: período del análisis |
+| `comun/05-cronograma.md:13` | DATO JC: fechas |
+| `comun/05-cronograma.md:14` | DATO JC: fecha |
+| `comun/05-cronograma.md:14` | DATO JC: contenido y devolución |
+| `comun/05-cronograma.md:21` | PENDIENTE CÓDIGO: `muestra-6` |
+| `comun/05-cronograma.md:58` | DATO JC: confirmar el valor hora |
+| `comun/05-cronograma.md:86` | CIFRA: batería |
+| `comun/05-cronograma.md:89` | CIFRA: tickets sobre `muestra-6` |
+| `comun/05-cronograma.md:90` | CIFRA: batería |
+| `comun/06-aceptacion.md:16` | PENDIENTE CÓDIGO: `muestra-6` |
+| `comun/08-restricciones-riesgos.md:45` | DATO JC: resultado |
+| `comun/09-minutas-prototipos.md:7` | DATO JC: confirmar si fue real y su fecha |
+| `comun/09-minutas-prototipos.md:14` | DATO JC: fecha |
+| `comun/09-minutas-prototipos.md:25` | DATO JC: fecha |
+| `comun/09-minutas-prototipos.md:30` | DATO JC: devolución del Parcial 1 |
+| `comun/09-minutas-prototipos.md:76` | PENDIENTE CÓDIGO: 03 a 06 cambian con el correo real |
+| `comun/09-minutas-prototipos.md:77` | PENDIENTE CÓDIGO: N1 y el catálogo se rehacen con `muestra-6`: la base de demostración trae más eventos |
+| `comun/09-minutas-prototipos.md:88` | PENDIENTE CÓDIGO: 42 y 43 se rehacen con `muestra-6` |
+| `comun/09-minutas-prototipos.md:89` | PENDIENTE CÓDIGO: 45 se rehace con `muestra-6` |
+| `comun/09-minutas-prototipos.md:91` | PENDIENTE CÓDIGO: 49 se rehace con `muestra-6` |
+| `comun/11-iteraciones.md:11` | DATO JC: fechas |
+| `comun/11-iteraciones.md:15` | PENDIENTE CÓDIGO: `muestra-6` |
+| `comun/12-iteracion-core.md:94` | PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las de esta sección |
+| `comun/decorator.md:3` | PENDIENTE CÓDIGO: `EnviadorConRegistro`, ticket T-209. Las clases de esta sección marcadas como nuevas no existen todavía en la versión documentada |
+| `is/01-resumen.md:26` | CIFRA: batería sobre `muestra-6`; última medida 537 de 537 sobre el candidato `4b8c092` (10/12), segunda corrida pendiente; si la etiqueta no existe al cierre `muestra-6`, se cierra con 513 de 513 de `muestra-5` y se declara en las aclaraciones |
+| `is/anexos/C-metricas.md:21` | CIFRA: batería |
+| `is/anexos/E-pruebas.md:58` | CIFRA: batería |
+| `is/anexos/E-pruebas.md:66` | CIFRA: verificación de T-204, T-205 y T-206 sobre `muestra-6` |
+| `is/anexos/G-reporte.md:53` | PENDIENTE CÓDIGO: primera página del PDF generado, sobre `muestra-6` |
+| `is/anexos/H-instructivo.md:5` | PENDIENTE CÓDIGO: muestra-6. las figuras son las de `muestra-5`; si cambian en `muestra-6`, se reemplazan |
+| `is/anexos/I-verificacion.md:44` | DATO JC: devolución del Parcial 1 |
+| `is/anexos/J-trazabilidad.md:21` | CIFRA: cobertura de reglas sobre `muestra-6`; 96,2 % al 08/12 |
+| `td/01-resumen.md:9` | CIFRA: batería |
+| `td/13-iteracion-2.md:91` | PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas de estas pantallas, se reemplazan |
+| `td/anexos/A-auditoria.md:48` | PENDIENTE CÓDIGO: registro del cierre de sesión |
+| `td/anexos/A-auditoria.md:49` | PENDIENTE CÓDIGO: control de cambios |
+| `td/anexos/A-auditoria.md:50` | PENDIENTE CÓDIGO: filtro por usuario y entidad |
+| `td/anexos/A-auditoria.md:51` | PENDIENTE CÓDIGO: exportación a PDF |
+| `td/anexos/B-resguardo.md:3` | PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es diseño; ningún ticket lo cubre todavía y la terminal de código decide si se implementa |
+| `td/anexos/B-resguardo.md:13` | DATO JC: nombre del rol responsable |
+| `td/anexos/B-resguardo.md:15` | DATO JC: confirmar la retención |
+| `td/anexos/B-resguardo.md:86` | PENDIENTE CÓDIGO: la prueba y el procedimiento automatizado no existen todavía |
+| `td/anexos/G-trazabilidad.md:9` | PENDIENTE CÓDIGO: sin archivos |
+| `td/anexos/G-trazabilidad.md:9` | PENDIENTE CÓDIGO: sin casos |
+| `td/anexos/G-trazabilidad.md:10` | PENDIENTE CÓDIGO: EnviadorConRegistro no existe |
+| `td/anexos/G-trazabilidad.md:10` | PENDIENTE CÓDIGO: sin casos |
+| `td/conclusiones.md:5` | CIFRA: batería final sobre `muestra-6` |

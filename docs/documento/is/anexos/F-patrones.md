@@ -31,7 +31,7 @@ Uso: `GestorCompras.Instance.Iniciar(p, c)` en `FrmCompraCliente`. Limitación c
 
 **Dónde se aplica.**
 
-Tabla: Estrategias existentes
+Tabla: Estrategias existentes {apaisada}
 
 | Estrategia | Interfaz | Variantes | Quién elige |
 |---|---|---|---|

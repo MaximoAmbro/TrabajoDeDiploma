@@ -5,7 +5,7 @@
 - El documento corresponde a la entrega de Ingeniería de Software y desarrolla una iteración completa: el armado personalizado de paquetes (RF-05). La segunda iteración, la publicación de eventos con revisión del primer evento, pertenece a la entrega de Trabajo de Diploma.
 - Todo nombre de clase, método, tabla, estado y regla de este documento sale del código y del script de la base entregados. Donde el documento anterior (versión 2.4) decía otra cosa, se corrigió el documento.
 - Las reglas de negocio no se copian: se incluyen desde `docs/02-reglas-negocio.md`, para que el documento y el repositorio no se contradigan.
-- Las cifras de la batería, los tickets abiertos y las capturas tienen marcadores resaltados en amarillo, de tipo «CIFRA» y «PENDIENTE CÓDIGO», hasta que exista la etiqueta `muestra-6`. Si el sábado 12/12 a mediodía no existe, el documento se cierra con las cifras de `muestra-5` y se declara en esta sección.
+- Las cifras de la batería, los tickets abiertos y las capturas tienen marcadores resaltados en amarillo, de tipo «CIFRA» y «PENDIENTE CÓDIGO», hasta que exista la etiqueta `muestra-6`. Si no existe al cierre, el documento se cierra con las cifras de `muestra-5` y se declara en esta sección.
 
 ## Aclaraciones: lo simulado, lo real y los límites
 

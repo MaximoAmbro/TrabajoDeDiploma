@@ -48,4 +48,6 @@ Tabla: Zonas del PDF
 
 El nombre es `EVAU_RPT01_AAAAMMDD-inicio_AAAAMMDD-fin.pdf`, en la carpeta de documentos del usuario. El detalle completo de los cinco reportes está en `docs/05-reportes.md`.
 
-[[PENDIENTE CÓDIGO: muestra-6. Incluir una captura del reporte y la primera página del PDF generado]]
+![Pantalla de reportes del Organizador con RPT-01](../../../capturas/final/reportes.png)
+
+[[PENDIENTE CÓDIGO: primera página del PDF generado, sobre `muestra-6`]]
