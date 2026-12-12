@@ -1,0 +1,13 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-148: Cerrar la confirmación vuelve al listado sin mostrar un armado vacío [2 m]
+  Mensaje de error:
+   Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+  Seguimiento de la pila:
+     en Pruebas.InterfazGrupoA.EnSta(Action accion) en D:\proyectos\TrabajoDeDiploma\Pruebas\InterfazGrupoA.cs:línea 123
+   en Pruebas.CapturasUltimasUI.RetornoCompra(String salida) en D:\proyectos\TrabajoDeDiploma\Pruebas\CapturasUltimasUI.cs:línea 14
+   en Pruebas.PruebasFinCompra.CP148_Retorno() en D:\proyectos\TrabajoDeDiploma\Pruebas\CapturasUltimasUI.cs:línea 125
+
+

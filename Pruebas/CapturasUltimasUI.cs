@@ -16,7 +16,7 @@ namespace Pruebas {
     string ticket=null;byte[] anterior=null;bool existia=false;bool protegido=false;
     using(var form=new Visual.FrmCompraCliente{IDUsuario=cliente.Id,IDEvento=evento.Id,NombreUsuario="Cliente"})
     using(var reloj=new Timer{Interval=50}){
-     int etapa=0;Exception error=null;
+     int etapa=0;int compraId=0;Exception error=null;
      reloj.Tick+=(s,e)=>{
       try{
        var pago=Application.OpenForms.OfType<Visual.frmPago>().FirstOrDefault();
@@ -27,8 +27,24 @@ namespace Pruebas {
         ticket=Path.GetFullPath(Path.Combine(carpeta,"Ticket_"+Visual.frmConfirmacion.NumeroPedido(pago.Compra)+"_Campo_1.PDF"));
         if(Path.GetDirectoryName(ticket)!=carpeta)throw new InvalidOperationException("Ticket fuera de la carpeta esperada.");
         existia=File.Exists(ticket);if(existia)anterior=File.ReadAllBytes(ticket);protegido=true;
-        var tarjeta=Fake.Tarjeta();C<TextBox>(pago,"txtTitular").Text=tarjeta.Titular;C<TextBox>(pago,"txtNumero").Text=tarjeta.Numero;C<TextBox>(pago,"txtVencimiento").Text=tarjeta.Vencimiento;C<TextBox>(pago,"txtCvv").Text=tarjeta.Cvv;
-        C<Button>(pago,"btnPagar").PerformClick();return;
+        // T-213: la tarjeta se escribe con teclas reales y «Pagar» se pulsa con un clic real (SendInput),
+        // como lo hace una persona. Con PerformClick el proceso no recibía entrada y Windows no le daba
+        // el frente a la Confirmación si otra ventana lo tenía. El reloj se detiene mientras tanto para
+        // que ningún tick corra dentro de otro (T-203).
+        reloj.Stop();
+        try{
+         compraId=pago.Compra.Id;
+         var web=InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(pago,"pagoWeb");
+         PruebasInteraccionPantallas.Esperar(()=>web.Visible&&web.Preparado,"No se cargó el pago.");
+         PruebasInteraccionPantallas.ExigirVentanaEventAura(pago);
+         var tarjeta=Fake.Tarjeta();
+         foreach(var campo in new[]{Tuple.Create("#titular",tarjeta.Titular),Tuple.Create("#numero",tarjeta.Numero),Tuple.Create("#vencimiento",tarjeta.Vencimiento),Tuple.Create("#cvv",tarjeta.Cvv)}){
+          PruebasInteraccionPantallas.ClicWebReal(web,campo.Item1);
+          foreach(char c in campo.Item2)PruebasInteraccionPantallas.EnviarTeclaReal((short)c,unicode:true);
+         }
+         PruebasInteraccionPantallas.ClicWebReal(web,"#pagar");
+        }finally{reloj.Start();}
+        return;
        }
        var conf=Application.OpenForms.OfType<Visual.frmConfirmacion>().FirstOrDefault();
        if(etapa==1&&conf!=null&&conf.Visible)
@@ -57,7 +73,9 @@ namespace Pruebas {
       grid.CurrentCell=fila.Cells["Cantidad"];fila.Cells["Cantidad"].Value=1;if(grid.EditingControl is TextBox)((TextBox)grid.EditingControl).Text="1";grid.EndEdit();C<CheckBox>(form,"chkSeguro").Checked=true;
       reloj.Start();C<Button>(form,"btnComprar").PerformClick();reloj.Stop();
       if(error!=null)throw error;
-      Assert.AreEqual(2,etapa,"Debe completar pago y cerrar la confirmación real.");Assert.IsFalse(form.Visible,"No debe volver a mostrar el armado.");
+      Assert.AreEqual(2,etapa,"Debe completar pago y cerrar la confirmación real.");
+      Assert.AreEqual("Confirmada",Fake.Escalar<string>("SELECT Estado FROM Compras WHERE ID=@Id","@Id",compraId),"SQL: la compra pagada con entrada real queda confirmada.");
+      Assert.AreEqual(1,Fake.Escalar<int>("SELECT COUNT(*) FROM Pagos WHERE ID_Compra=@Id","@Id",compraId),"SQL: un solo pago para la compra.");Assert.IsFalse(form.Visible,"No debe volver a mostrar el armado.");
       var listado=Application.OpenForms.OfType<Visual.frmEventosCliente>().Single(f=>f.Visible);
       Assert.AreEqual(cliente.Id,listado.IDUsuario);Assert.AreEqual(cliente.Id,GestorSesion.Instance.UsuarioActual.Id);
       Guardar(listado,Path.Combine(salida,"u09-retorno-listado.png"));

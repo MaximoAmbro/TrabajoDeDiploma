@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Diagnostics;
@@ -701,7 +701,7 @@ namespace Pruebas
             ClicReal(panel.PointToScreen(new Point((int)(partes[0] * escala), (int)(partes[1] * escala))));
         }
 
-        private static void ClicReal(Point punto, IntPtr dialogoArchivo = default)
+        internal static void ClicReal(Point punto, IntPtr dialogoArchivo = default)
         {
             void ExigirPrimerPlano()
             {
@@ -878,7 +878,7 @@ namespace Pruebas
             });
         }
 
-        private static void Esperar(Func<bool> condicion, string mensaje)
+        internal static void Esperar(Func<bool> condicion, string mensaje)
         {
             var reloj = Stopwatch.StartNew();
             while (reloj.Elapsed < TimeSpan.FromSeconds(20))
