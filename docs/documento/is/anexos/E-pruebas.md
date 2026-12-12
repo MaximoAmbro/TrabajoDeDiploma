@@ -63,7 +63,7 @@ La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el
 
 **Una corrida cuenta solo si se hace sobre un clon limpio** del commit que se entrega: el 29/11 la misma batería que pasaba en la carpeta de trabajo dio once fallas en una copia nueva.
 
-**Defecto intermitente declarado.** CP-357 falló de forma intermitente en el catálogo (T-202, P2) con otra terminal usando el escritorio. El ticket se cerró el 11/12: el arnés leía el foco antes de que WebView2 lo moviera; la prueba exige lo mismo que antes. Sigue abierto T-204 (P2, del arnés): CP-475 falla en las baterías de esta PC. [[CIFRA: estado de T-204 sobre `muestra-6`]]
+**Defecto intermitente declarado.** CP-357 falló de forma intermitente en el catálogo (T-202, P2) con otra terminal usando el escritorio. El ticket se cerró el 11/12: el arnés leía el foco antes de que WebView2 lo moviera; la prueba exige lo mismo que antes. El mismo 11/12 el autor corrigió T-204 (CP-475, arnés: la prueba mueve el puntero con una ventana propia al frente), T-205 (alta con el correo caído: el reintento retoma el alta sin verificar) y T-206 (lista nativa que asomaba tras «Aprobar y publicar»); falta la verificación independiente. [[CIFRA: verificación de T-204, T-205 y T-206 sobre `muestra-6`]]
 
 ## Usabilidad
 
