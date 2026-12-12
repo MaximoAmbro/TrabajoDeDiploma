@@ -2,6 +2,13 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 12/12 mediodía — T-213 y T-214 cerrados por el autor. `JC-pulido` CONGELADA en `8a1e0e1` (código). **Ahora corresponde la B3.**
+
+- Baterías del autor sobre `8a1e0e1` en `C:\EA\vb6`: **546/546 y 546/546** seguidas. Detalle y lista de cambios: `docs/verificaciones/b3/LISTO-PARA-B3.txt`.
+- T-214: 52 eventos en todos los textos; cifras fijadas por CP-497; ensayo de la parte de Paula en pantalla con SQL.
+- T-213: CP-148 paga con entrada real; no depende del frente.
+- Lo que sigue (fase B) va en la rama `JC-mejoras`, creada desde el candidato. No se usa la pantalla hasta que exista `docs/verificaciones/b3/B3-TERMINO.txt`.
+
 ## 11/12 tarde — candidato único `JC-pulido`. **Ahora corresponde la B3, sesión nueva e independiente.**
 
 Decisión de JC: un solo candidato, la rama `JC-pulido` (contiene a `JC`). `JC` no se toca. Todo lo de abajo está **probado por el autor**, no verificado.

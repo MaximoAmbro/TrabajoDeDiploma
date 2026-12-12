@@ -1,0 +1,23 @@
+LISTO PARA B3 — rama JC-pulido (congelada desde este commit)
+
+Commit candidato de código: 8a1e0e1 (lo que sigue en la rama son solo documentos y evidencia).
+Baterías del autor en clon limpio C:\EA\vb6 sobre 8a1e0e1, PC libre, ~59 GB libres en C:
+  B1 546/546 (12/12, fin 12:34)   B2 546/546 (12/12, fin 12:42)
+  Logs: docs/verificaciones/t213-t214-baterias/
+
+Cambios desde c8c86d0 (todo «probado por el autor», falta la B3):
+- T-214 (1647db8, evidencia 4f91e25): «34» -> 52 eventos en el guion, la guía de Máximo, el README
+  y Pruebas/GUION-DEMOSTRACION.md. Semilla sin cambios: el historial de Paula nunca tuvo Brisa Norte;
+  el «ya tenés 2» sale de la compra en vivo de las 3:00. CP-497 fija las cifras del guion
+  (52, 8 categorías, jazz/Brisa, Plata 5 %, 4 compras, tope 6, $ 111.625, evento en revisión,
+  códigos de ingreso); rojo con la semilla anterior. Ensayo en pantalla con capturas y SQL en
+  docs/verificaciones/t214/LEEME.txt.
+- T-213 (8a1e0e1): CP-148 escribe la tarjeta con teclas reales en la vista web, pulsa #pagar con
+  clic real y contrasta con SQL (Confirmada, un pago). 3/3 con una terminal ajena al frente; rojo
+  con el pago roto a propósito (docs/verificaciones/t213/).
+- Documentos: TICKETS (T-213, T-214), catálogo (CP-148, CP-497), matriz, CAMBIOS, REANUDAR.
+
+Para la B3: abrir el armador de Brisa Norte en el paso 4:15 DESPUÉS de comprar 2 en el paso 3:00.
+Pendiente de verificación independiente (lista de REANUDAR): devolución por pantalla, Cliente Oro,
+barrido de tildes en ventana mínima, cuatro perfiles con cuenta nueva, guion completo (organizador y
+administrador no se recorrieron en pantalla en esta pasada), rojos de CP-491/493-497.
