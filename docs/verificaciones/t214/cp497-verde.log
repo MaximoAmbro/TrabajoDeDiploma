@@ -1,0 +1,10 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-497: La semilla de demostración sostiene las cifras del guion de la presentación [620 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 1
+     Correcto: 1
+ Tiempo total: 1,2378 Segundos

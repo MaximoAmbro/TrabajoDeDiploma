@@ -91,7 +91,7 @@ que hiciste en ella.
 
 > **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla
 > que imprime la orden.** La barra de título dice a qué base está conectada: tiene que terminar en
-> «· Demostración». Si dice «· Trabajo», o si con tu cuenta ves dos eventos y no 34, estás en tu base de
+> «· Demostración». Si dice «· Trabajo», o si con tu cuenta ves dos eventos y no 52, estás en tu base de
 > trabajo y no en la de demostración.
 
 El detalle de la base está en `Pruebas/GUION-DEMOSTRACION.md`, «Armar la base de demostración».

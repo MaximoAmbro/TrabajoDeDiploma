@@ -1,0 +1,11 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-497: La semilla de demostración sostiene las cifras del guion de la presentación [574 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <52>, pero es <34>. El guion dice 52 eventos en el catálogo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasGuionDemostracion.CP497_CifrasDelGuion() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasGuionDemostracion.cs:línea 23
+
+
