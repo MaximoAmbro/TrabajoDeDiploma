@@ -58,12 +58,14 @@ Los 16 repositorios de `Datos/` encapsulan el SQL de cada entidad y heredan de `
 
 ![Jerarquía de reportes](../../../diagramas/clases-8c-jerarquia-reportes.png)
 
-## Patrón estructural: no hay uno que se pueda afirmar
+@@incluir comun/decorator.md :: ## Decorator :: :: 0
+
+## Patrón estructural en el código actual
 
 La consigna de la guía pide patrones de los tres tipos. En el código hay uno creacional (Singleton) y uno de comportamiento (Strategy). **No se documenta un patrón estructural**, y se explica el candidato descartado:
 
 `PanelWeb` envuelve a `PanelWebMotor` (el control WebView2), expone los mismos métodos principales (`Cargar`, `Actualizar`, `CapturarAsync`), lo crea recién al cargar y vuelve al formulario original si falla. Se parece a un Proxy virtual o a una Fachada, pero no cumple el patrón con rigor: no hay una interfaz común declarada entre los dos, la clase envuelta es una sola y `PanelWeb` llega al motor por reflexión (`Type.GetType`, `GetMethod().Invoke`). Declararlo como patrón sería afirmar más de lo que el código muestra.
 
-Para el entregable de Ingeniería de Software alcanza con un patrón implementado, y hay dos. Si la cátedra exige uno estructural, la propuesta mínima y real está en `docs/PREGUNTAS-PARA-JC.md` (X-1).
+Para el entregable de Ingeniería de Software alcanza con un patrón implementado, y hay dos.
 
 Hubo una versión anterior del documento (Parcial 2 del 27/10) que declaraba un Composite de permisos y un Strategy de fidelización sobre clases que no existen en el código. Esta versión no los repite: la hoja de seguimiento registra la corrección.
