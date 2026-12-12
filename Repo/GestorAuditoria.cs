@@ -36,9 +36,26 @@ namespace Negocio
                     Entidad = registro.Entidad,
                     EntidadId = registro.EntidadId,
                     Fecha = registro.Fecha,
-                    Resultado = registro.Resultado
+                    Resultado = ResultadoLegible(registro.Resultado)
                 })
                 .ToList();
+        }
+
+        // T-207: el control de ingreso guarda el motivo con el nombre interno (MotivoIngreso). Se muestra en castellano, con
+        // espacios y tildes; vale también para los registros ya guardados.
+        private static readonly Dictionary<string, string> Motivos = new Dictionary<string, string>
+        {
+            { "Valido", "válida" }, { "YaUsado", "ya utilizada" }, { "Reembolsado", "reembolsada" }, { "NoConfirmado", "no confirmada" },
+            { "OtroEvento", "otro evento" }, { "Inexistente", "inexistente" }, { "FueraDeHorario", "fuera de horario" },
+            { "NoAutorizado", "no autorizado" }
+        };
+
+        public static string ResultadoLegible(string resultado)
+        {
+            const string prefijo = "Rechazado: ";
+            if (resultado == null || !resultado.StartsWith(prefijo, StringComparison.Ordinal)) return resultado;
+            string motivo = resultado.Substring(prefijo.Length).Trim();
+            return Motivos.TryGetValue(motivo, out string legible) ? prefijo + legible : resultado;
         }
     }
 }

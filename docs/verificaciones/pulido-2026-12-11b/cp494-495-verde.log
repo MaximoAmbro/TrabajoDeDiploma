@@ -1,0 +1,20 @@
+Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [16 s]
+  Correctas CP-495: Compra confirmada empieza con el foco en Volver a eventos, no en Abrir carpeta [1 s]
+  Correctas CP-466: Compra confirmada muestra cada sector [1 s]
+  Correctas CP404_EscapeWebCierraPantalla ("frmEventosLocal","eventosLocalWeb") [560 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmControlIngreso","controlIngresoWeb") [869 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmRevisarEventos","revisionEventosWeb") [539 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmPago","pagoWeb") [638 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmMisLocales","localesWeb") [561 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("frmHistorialCliente","historialWeb") [564 ms]
+  Correctas CP404_EscapeWebCierraPantalla ("FrmCompraCliente","resumenCompraWeb") [654 ms]
+  Correctas CP-494: La Auditoría muestra los rechazos de ingreso en castellano, sin nombres internos [23 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 11
+     Correcto: 11
+ Tiempo total: 23,5577 Segundos

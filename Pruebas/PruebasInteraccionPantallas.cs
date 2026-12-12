@@ -282,6 +282,37 @@ namespace Pruebas
         }
 
         // CP-466 - T-177: identificar el sector de cada entrada en la confirmación.
+        // CP-495 — RF-07 (pulido, 11/12): en Compra confirmada el foco inicial va a «Volver a eventos». Antes caía en «Abrir
+        // carpeta», y un Enter abría el Explorador encima de la aplicación (lo que el guion pide no tocar).
+        [TestMethod("CP-495: Compra confirmada empieza con el foco en Volver a eventos, no en Abrir carpeta")]
+        public void CP495_ConfirmacionFocoInicialSeguro()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.PropietarioSinLocales();
+                var evento = Fake.EventoPublicadoPara(organizador, 25000m, 10);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var paquete = GestorPaquetes.Instance.Nuevo(evento.Id, cliente.Id);
+                GestorPaquetes.Instance.AgregarEntradas(paquete, evento.Sectores.Single().Id, 1);
+                var compra = GestorCompras.Instance.Iniciar(paquete, cliente);
+                Assert.IsTrue(GestorCompras.Instance.Confirmar(compra, Fake.Tarjeta()));
+                using (var form = new Visual.frmConfirmacion { Compra = GestorCompras.Instance.ObtenerPorId(compra.Id), Carpeta = Path.GetTempPath() })
+                {
+                    form.Rutas.Add("uno.pdf");
+                    InterfazGrupoA.Mostrar(form);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(form, "confirmacionWeb");
+                    Esperar(() => web.Preparado && web.Visible && Ejecutar(web, "!document.querySelector('#abrir-carpeta').classList.contains('oculto')") == "true",
+                        "La confirmación debe cargar con «Abrir carpeta» a la vista.");
+                    Esperar(() => { ActivarVentana(form); return GetForegroundWindow() == form.Handle; }, "La confirmación debe estar en primer plano.");
+                    Esperar(() => Ejecutar(web, "document.hasFocus()&&!!document.activeElement&&document.activeElement.tagName==='BUTTON'") == "true",
+                        "Al abrirse, el foco debe quedar en un botón de la confirmación.");
+                    Assert.AreEqual("\"aceptar\"", Ejecutar(web, "document.activeElement.id"),
+                        "El foco inicial va a «Volver a eventos»: Enter no debe abrir el Explorador.");
+                }
+            });
+        }
+
         [TestMethod("CP-466: Compra confirmada muestra cada sector")]
         public void CP466_ConfirmacionIdentificaElSectorDeCadaEntrada()
         {

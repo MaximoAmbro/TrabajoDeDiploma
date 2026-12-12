@@ -2,7 +2,7 @@
 <TestRun id="1ccab4a6-3823-4212-b0cf-ef8f5902080f" name="&lt;usuario&gt;@&lt;equipo&gt; 2026-11-16 17:22:23" runUser="&lt;equipo&gt;\&lt;usuario&gt;" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
   <Times creation="2026-11-16T17:22:23.5951647-03:00" queuing="2026-11-16T17:22:23.5951647-03:00" start="2026-11-16T17:22:22.0243408-03:00" finish="2026-11-16T17:23:18.4328522-03:00" />
   <TestSettings name="default" id="c64ae16c-7781-4845-90d0-b3e2a7eaae04">
-    <Deployment runDeploymentRoot="JUAN_CRUZ_&lt;equipo&gt;_2026-11-16_17_22_23" />
+    <Deployment runDeploymentRoot="&lt;usuario&gt;_&lt;equipo&gt;_2026-11-16_17_22_23" />
   </TestSettings>
   <Results>
     <UnitTestResult executionId="05141727-a653-4bbe-8d50-a4402691ddbc" testId="67277965-e60c-a1bd-7c6e-b8cbffac4a8c" testName="CP-125: Suscriptor inscripto compra dentro de la ventana" computerName="&lt;equipo&gt;" duration="00:00:00.0400236" startTime="2026-11-16T17:23:04.3892536-03:00" endTime="2026-11-16T17:23:04.4293759-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="05141727-a653-4bbe-8d50-a4402691ddbc" />
