@@ -1,0 +1,91 @@
+﻿
+== SQL Server
+Instancia .\SQLEXPRESS, SQL Server 16.0.1000.6
+
+== Rearmar BddEventAura_Demostracion con las fechas de hoy
+01-esquema.sql listo
+02-semilla.sql listo
+semilla-demostracion.sql listo
+portadas cargadas: 60
+ingreso abierto: Cumbia en el andén, desde 2026-12-12 03:00
+ingreso abierto: Peña de los viernes, desde 2026-12-12 04:00
+entradas EA-HOY sin usar: 8
+
+Eventos por categoría y estado de venta:
+
+Categoria   Disponible Pocas entradas Agotado Suspendido En curso Ya pasó En revisión Total
+---------   ---------- -------------- ------- ---------- -------- ------- ----------- -----
+Concierto            7              1       0          0        2       1           1    12
+Cultural             0              0       0          0        0       0           1     1
+Danza                5              1       0          0        0       0           0     6
+Deportivo            5              0       2          1        0       0           0     8
+Festival             6              0       0          0        0       0           0     6
+Gastronomía          5              1       0          0        0       0           0     6
+Infantil             5              0       1          0        0       0           0     6
+Stand-up             5              1       1          0        0       0           0     7
+Teatro               5              1       0          1        0       1           0     8
+TOTAL               43              5       4          2        2       2           2    60
+
+
+
+Totales:
+
+Dato                                             Valor
+----                                             -----
+Eventos de cartelera (publicados o suspendidos)     58
+Eventos futuros en el catálogo                      52
+Eventos del catálogo en los próximos 7 días          3
+Categorías en cartelera                              8
+Ciudades con eventos                                 6
+Organizadores con eventos futuros                    9
+Eventos con portada                                 60
+Eventos sin portada                                  0
+Compras confirmadas                                650
+Entradas vendidas                                 1987
+Clientes Bronce                                     38
+Clientes Plata                                      37
+Clientes Oro                                        38
+Compras confirmadas de oro@ en 12 meses             12
+Precio mínimo de un sector en cartelera           8000
+Precio máximo de un sector en cartelera         120000
+
+
+
+Problemas: ninguno (acentos, nulos, fechas, cupos, capacidades, orden de precios y portadas).
+lista en 1 s
+
+== Ejecutable
+Al día; no hace falta compilar.
+
+== Copia de la demostración
+La copia en C:\Users\<usuario>\AppData\Local\EventAura\Demostracion usa .\SQLEXPRESS, base BddEventAura_Demostracion.
+Visual\bin\Debug y los App.config quedan como estaban.
+
+== Cuentas de la demostración
+Las cuentas que creaste en otra base NO existen en la demostración: usá las de esta tabla.
+
+Rol            Correo                    Contraseña Qué mirar                                                                                                     
+---            ------                    ---------- ---------                                                                                                     
+Cliente Plata  plata@eventaura.com       Cliente123 Catálogo de 52 eventos con foto, filtros, ficha con mapa de sectores, compra, Mis entradas con QR, suscripción
+Cliente Oro    oro@eventaura.com         Cliente123 Nivel Oro (12 compras en 12 meses): descuento del 7,5 % en el armador, historial largo, tope de 6 entradas    
+Cliente Bronce bronce@eventaura.com      Cliente123 Sin descuento; tiene una solicitud de Organizador pendiente                                                   
+Organizador    organizador@eventaura.com Cliente123 Sus locales y eventos, crear evento con sectores y preventa, portada, control de ingreso, reportes            
+Administrador  admin@eventaura.com       Admin1234  Eventos en revisión (2), solicitudes de Organizador, auditoría, reportes globales                             
+
+
+
+Organizadores de las productoras: laura.mendez@demo.eventaura.example (y diego.sosa@, carla.peralta@, ramiro.quiroga@,
+ines.correa@, gabriel.ortiz@ del mismo dominio), contraseña Cliente123.
+Clientes con historial: cualquier …@demo.eventaura.example, contraseña Cliente123.
+
+Control de ingreso (Organizador), códigos para tipear; los pares no ingresaron todavía:
+  «Peña de los viernes»: EA-HOY-1-01 a 08
+  «Cumbia en el andén»: EA-HOY-2-01 a 08
+Tarjeta de prueba: Paula Plata, 4111 1111 1111 1111, 12/29, 123. La terminada en 0000 se rechaza. Nunca una real.
+Cuenta nueva: «Crear cuenta» en la bienvenida; el código llega a %LOCALAPPDATA%\EventAura\BandejaSimulada.
+Cinco contraseñas mal bloquean la cuenta 15 minutos; quince minutos sin uso cierran la sesión.
+
+Modo de correo: SIMULADO. Los códigos quedan en %LOCALAPPDATA%\EventAura\BandejaSimulada (no hace falta internet).
+El SMS del teléfono del Organizador es simulado en los dos modos.
+
+Lista en 1 s. No se abre la aplicación (-SinAbrir): C:\Users\<usuario>\AppData\Local\EventAura\Demostracion\Visual.exe

@@ -1,0 +1,143 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-496: La batería borra los perfiles WebView2 huérfanos y conserva los vivos [20 ms]
+  Mensaje de error:
+   Error de Assert.IsFalse. El perfil de un proceso terminado debe borrarse.
+  Seguimiento de la pila:
+     en Pruebas.PruebasArnes.CP496_PerfilesHuerfanosSeBorran() en C:\EA\vr7\Pruebas\PruebasArnes.cs:línea 36
+
+  Con error CP-488: Recuperar un correo sin cuenta envía un aviso real sin código [21 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. El servidor SMTP falso no recibió el mensaje.
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.ServidorSmtpFalso.Esperar() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 221
+   en Pruebas.PruebasCorreoSmtp.CP488_RecuperacionSinCuentaAvisaPorCorreo() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 138
+
+  Con error CP-491: Alta con el envío caído y reintento exitoso: una sola cuenta, verificada [4 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. Vale la contraseña elegida en el reintento.
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP491_ReintentoDeAltaTrasEnvioFallido() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 174
+
+  Con error CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada [1 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP492_AltaRepetidaConCuentaVerificada() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 191
+
+  Correctas CP-474: La sesión inactiva no se renueva cuando la vista cambia sola bajo el puntero [6 s]
+  Con error CP-475: La vista ya usada que reaparece sola no renueva la sesión; el mouse real sí [7 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <12/12/2026 04:15:32>, pero es <12/12/2026 04:25:32>. La vista ya usada que reaparece sola bajo el puntero quieto no es actividad: no puede renovar la sesión.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP475_VistaUsadaQueReapareceNoRenuevaLaSesion>b__115_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 3955
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP475_VistaUsadaQueReapareceNoRenuevaLaSesion() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 3917
+
+  Correctas CP-484: La recuperación envía el código por SMTP y con él cambia la contraseña [5 s]
+  Con error CP-493: Aprobar en Eventos en revisión no deja asomar la lista nativa del respaldo [2 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <lstEventosEnRevision {X=24,Y=152,Width=620,Height=395}>. Después de aprobar, ningún control nativo del respaldo debe verse junto a la vista web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP493_AprobarNoDejaAsomarElRespaldo>b__121_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4188
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP493_AprobarNoDejaAsomarElRespaldo() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4159
+
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [17 s]
+  Con error CP-495: Compra confirmada empieza con el foco en Volver a eventos, no en Abrir carpeta [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <"aceptar">, pero es <"abrir-carpeta">. El foco inicial va a «Volver a eventos»: Enter no debe abrir el Explorador.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP495_ConfirmacionFocoInicialSeguro>b__9_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 310
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP495_ConfirmacionFocoInicialSeguro() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 290
+
+  Con error CP-483: El Pago abierto no llena errores.log con una línea por segundo [6 s]
+  Mensaje de error:
+   Error de Assert.IsTrue. En 5 s de Pago abierto, errores.log anotó 8 líneas «pantalla=pago etapa=dom».
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP483_PagoAbiertoNoLlenaElRegistro>b__42_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 1143
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP483_PagoAbiertoNoLlenaElRegistro() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 1121
+
+  Con error CP-482: Mis entradas y Administrar evento muestran el seguro y el estado en castellano [21 s]
+  Mensaje de error:
+   Error de Assert.Fail. El estado se lee «En revisión» y no «"Concierto · EnRevision"».
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 890
+   en Pruebas.PruebasInteraccionPantallas.<>c.<CP482_TextosDeEstadoEnCastellano>b__43_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 1170
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP482_TextosDeEstadoEnCastellano() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 1151
+
+  Con error CP-480: El contador de entradas del armador no se parte en renglones [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <true>, pero es <false>. «0 de N» va en un solo renglón: 54
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP480_ContadorDelArmadorEnUnRenglon>b__44_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 1222
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP480_ContadorDelArmadorEnUnRenglon() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 1203
+
+  Con error CP-481: RPT-05 une el signo $ al importe con un espacio duro [54 ms]
+  Mensaje de error:
+   Error de StringAssert.Matches. La cadena 'Los 2 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del período ($ 33.625), la demanda insatisfecha equivale a $ 67.250. Es el insumo para decidir una segunda función o la habilitación de sectores adicionales.' no coincide con el patrón '\$ [0-9]'. El «$» va pegado al número con un espacio duro: Los 2 inscriptos en listas de espera representan una venta potencial no capturada. Aplicando el ticket promedio del período ($ 33.625), la demanda insatisfecha equivale a $ 67.250. Es el insumo para decidir una segunda función o la habilitación de sectores adicionales..
+  Seguimiento de la pila:
+     en Pruebas.PruebasReportes.CP481_LecturaUneSignoEImporte() en C:\EA\vr7\Pruebas\PruebasReportes.cs:línea 192
+
+  Con error CP-494: La Auditoría muestra los rechazos de ingreso en castellano, sin nombres internos [15 ms]
+  Mensaje de error:
+   Error de CollectionAssert.AreEqual. Se leyó: Rechazado: FueraDeHorario | Rechazado: NoConfirmado | Rechazado: OtroEvento | Rechazado: YaUsado(El elemento del índice 11 no coincide.)
+  Seguimiento de la pila:
+     en Pruebas.PruebasTextosLegibles.CP494_AuditoriaMuestraRechazosLegibles() en C:\EA\vr7\Pruebas\PruebasTextosLegibles.cs:línea 31
+
+  Con error CP-485: Alta repetida con el mismo correo [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en C:\EA\vr7\Pruebas\PruebasUnicidadCorreo.cs:línea 41
+
+  Con error CP-485: Alta repetida con el correo en mayúsculas [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en C:\EA\vr7\Pruebas\PruebasUnicidadCorreo.cs:línea 41
+
+  Con error CP-485: Alta repetida con espacios al principio y al final [2 s]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasUnicidadCorreo.CP485_AltaRepetidaSeRechaza(String variante) en C:\EA\vr7\Pruebas\PruebasUnicidadCorreo.cs:línea 41
+
+  Correctas CP-486: Dos altas simultáneas con el mismo correo crean una sola cuenta [3 s]
+  Correctas CP-487: La base rechaza dos cuentas con el mismo correo [1 s]
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En línea: 1 Carácter: 899
++ ...  -join ','; & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 20
+     Correcto: 5
+     Incorrecto: 15
+ Tiempo total: 1,7957 Minutos

@@ -1,0 +1,631 @@
+04:06:28.122 powershell|13044|? Auditoría del documento EventAura
+04:06:53.453 vstest.console|30320|Iniciar sesión · Pruebas
+04:06:54.118 powershell|13044|? Auditoría del documento EventAura
+04:07:14.795 vstest.console|30320|Armar paquete · Pruebas
+04:07:14.917 vstest.console|30320|Pago seguro · Pruebas
+04:07:15.032 powershell|13044|? Auditoría del documento EventAura
+04:07:15.148 vstest.console|30320|Eventos disponibles · Pruebas
+04:07:15.268 powershell|13044|? Auditoría del documento EventAura
+04:07:16.275 vstest.console|30320|Listas de espera · Pruebas
+04:07:16.395 powershell|13044|? Auditoría del documento EventAura
+04:07:16.502 vstest.console|30320|Organizador · Pruebas
+04:07:16.611 powershell|13044|? Auditoría del documento EventAura
+04:07:16.718 vstest.console|30320|Iniciar sesión · Pruebas
+04:07:17.511 vstest.console|30320|Administración de plataforma · Pruebas
+04:07:17.629 powershell|13044|? Auditoría del documento EventAura
+04:07:20.990 vstest.console|30320|Iniciar sesión · Pruebas
+04:07:22.136 powershell|13044|? Auditoría del documento EventAura
+04:07:22.243 vstest.console|30320|Eventos disponibles · Pruebas
+04:07:22.486 powershell|13044|? Auditoría del documento EventAura
+04:07:22.598 vstest.console|30320|Eventos disponibles · Pruebas
+04:07:22.713 powershell|13044|? Auditoría del documento EventAura
+04:07:22.834 vstest.console|30320|Eventos disponibles · Pruebas
+04:07:22.944 powershell|13044|? Auditoría del documento EventAura
+04:07:23.045 vstest.console|30320|Eventos disponibles · Pruebas
+04:07:23.153 powershell|13044|? Auditoría del documento EventAura
+04:07:23.264 vstest.console|30320|Registrar evento · Pruebas
+04:07:23.839 vstest.console|30320|Eventos del local · Pruebas
+04:07:24.185 vstest.console|30320|Administrar evento · Pruebas
+04:07:24.413 vstest.console|30320|Agregar sector · Pruebas
+04:07:24.733 powershell|13044|? Auditoría del documento EventAura
+04:07:24.856 vstest.console|30320|Registrar evento · Pruebas
+04:07:25.323 vstest.console|30320|Administrar evento · Pruebas
+04:07:25.888 powershell|13044|? Auditoría del documento EventAura
+04:07:25.994 vstest.console|30320|Administrar evento · Pruebas
+04:07:26.447 powershell|13044|? Auditoría del documento EventAura
+04:07:26.569 vstest.console|30320|Administrar evento · Pruebas
+04:07:27.016 vstest.console|30320|Listas de espera · Pruebas
+04:07:27.123 vstest.console|30320|Administrar evento · Pruebas
+04:07:27.712 powershell|13044|? Auditoría del documento EventAura
+04:07:27.833 vstest.console|30320|Mis locales · Pruebas
+04:07:28.265 vstest.console|30320|Eventos del local · Pruebas
+04:07:28.729 vstest.console|30320|Registrar evento · Pruebas
+04:07:28.850 vstest.console|30320|Eventos del local · Pruebas
+04:07:29.070 vstest.console|30320|Mis locales · Pruebas
+04:07:29.188 powershell|13044|? Auditoría del documento EventAura
+04:07:29.304 vstest.console|30320|Auditoría · Pruebas
+04:07:29.757 powershell|13044|? Auditoría del documento EventAura
+04:07:29.995 vstest.console|30320|Crear administrador · Pruebas
+04:07:30.119 powershell|13044|? Auditoría del documento EventAura
+04:07:30.238 vstest.console|30320|Reportes globales · Pruebas
+04:07:30.575 powershell|13044|? Auditoría del documento EventAura
+04:07:30.912 vstest.console|30320|Registrar evento · Pruebas
+04:07:32.090 powershell|13044|? Auditoría del documento EventAura
+04:07:32.204 vstest.console|30320|Registrar local · Pruebas
+04:07:32.440 powershell|13044|? Auditoría del documento EventAura
+04:07:32.667 vstest.console|30320|Mis locales · Pruebas
+04:07:32.784 powershell|13044|? Auditoría del documento EventAura
+04:07:32.904 vstest.console|30320|Agregar sector · Pruebas
+04:07:33.467 powershell|13044|? Auditoría del documento EventAura
+04:07:33.584 vstest.console|30320|Agregar sector · Pruebas
+04:07:34.510 powershell|13044|? Auditoría del documento EventAura
+04:07:34.623 vstest.console|30320|Registrar evento · Pruebas
+04:07:35.082 vstest.console|30320|Eventos del local · Pruebas
+04:07:35.436 powershell|13044|? Auditoría del documento EventAura
+04:07:35.552 vstest.console|30320|Registrar evento · Pruebas
+04:07:36.122 powershell|13044|? Auditoría del documento EventAura
+04:07:36.241 vstest.console|30320|Registrar evento · Pruebas
+04:07:36.794 powershell|13044|? Auditoría del documento EventAura
+04:07:37.375 vstest.console|30320|Administrar evento · Pruebas
+04:07:37.834 vstest.console|30320|Agregar sector · Pruebas
+04:07:38.067 vstest.console|30320|Eventos del local · Pruebas
+04:07:38.179 powershell|13044|? Auditoría del documento EventAura
+04:07:38.719 vstest.console|30320|Administrar evento · Pruebas
+04:07:39.277 vstest.console|30320|Agregar sector · Pruebas
+04:07:39.499 vstest.console|30320|Administrar evento · Pruebas
+04:07:39.731 vstest.console|30320|Agregar sector · Pruebas
+04:07:39.845 powershell|13044|? Auditoría del documento EventAura
+04:07:39.958 vstest.console|30320|Agregar sector · Pruebas
+04:07:40.402 powershell|13044|? Auditoría del documento EventAura
+04:07:40.515 vstest.console|30320|Administrar evento · Pruebas
+04:07:40.974 powershell|13044|? Auditoría del documento EventAura
+04:07:41.199 vstest.console|30320|Reportes · Pruebas
+04:07:41.319 powershell|13044|? Auditoría del documento EventAura
+04:07:41.771 vstest.console|30320|Reportes · Pruebas
+04:07:41.879 powershell|13044|? Auditoría del documento EventAura
+04:07:41.986 vstest.console|30320|Reportes · Pruebas
+04:07:42.099 powershell|13044|? Auditoría del documento EventAura
+04:07:42.214 vstest.console|30320|Reportes · Pruebas
+04:07:42.338 powershell|13044|? Auditoría del documento EventAura
+04:07:42.450 vstest.console|30320|Reportes · Pruebas
+04:07:42.694 powershell|13044|? Auditoría del documento EventAura
+04:07:42.810 vstest.console|30320|Reportes · Pruebas
+04:07:43.039 powershell|13044|? Auditoría del documento EventAura
+04:07:43.169 vstest.console|30320|Reportes · Pruebas
+04:07:43.290 powershell|13044|? Auditoría del documento EventAura
+04:07:43.403 vstest.console|30320|Reportes · Pruebas
+04:07:43.544 powershell|13044|? Auditoría del documento EventAura
+04:07:43.656 vstest.console|30320|Reportes · Pruebas
+04:07:46.235 powershell|13044|? Auditoría del documento EventAura
+04:07:46.351 vstest.console|30320|Reportes · Pruebas
+04:07:46.694 powershell|13044|? Auditoría del documento EventAura
+04:07:46.795 vstest.console|30320|Reportes · Pruebas
+04:07:46.914 powershell|13044|? Auditoría del documento EventAura
+04:07:47.029 vstest.console|30320|Reportes · Pruebas
+04:07:47.152 powershell|13044|? Auditoría del documento EventAura
+04:07:47.272 vstest.console|30320|Reportes · Pruebas
+04:07:47.505 powershell|13044|? Auditoría del documento EventAura
+04:07:47.610 vstest.console|30320|Reportes · Pruebas
+04:07:47.727 powershell|13044|? Auditoría del documento EventAura
+04:07:47.845 vstest.console|30320|Reportes · Pruebas
+04:07:48.071 powershell|13044|? Auditoría del documento EventAura
+04:07:48.187 vstest.console|30320|Reportes · Pruebas
+04:07:48.303 powershell|13044|? Auditoría del documento EventAura
+04:07:48.422 vstest.console|30320|Reportes · Pruebas
+04:07:48.658 powershell|13044|? Auditoría del documento EventAura
+04:07:48.770 vstest.console|30320|Mi suscripción · Pruebas
+04:07:49.215 powershell|13044|? Auditoría del documento EventAura
+04:07:49.327 vstest.console|30320|Mi suscripción · Pruebas
+04:07:49.798 powershell|13044|? Auditoría del documento EventAura
+04:07:49.916 vstest.console|30320|Mi suscripción · Pruebas
+04:07:50.369 powershell|13044|? Auditoría del documento EventAura
+04:07:50.489 vstest.console|30320|Mi suscripción · Pruebas
+04:07:51.152 powershell|13044|? Auditoría del documento EventAura
+04:07:51.267 vstest.console|30320|Armar paquete · Pruebas
+04:07:51.378 powershell|13044|? Auditoría del documento EventAura
+04:07:51.498 vstest.console|30320|Armar paquete · Pruebas
+04:07:51.614 powershell|13044|? Auditoría del documento EventAura
+04:07:51.724 vstest.console|30320|Pago seguro · Pruebas
+04:07:51.846 powershell|13044|? Auditoría del documento EventAura
+04:07:52.071 vstest.console|30320|Pago seguro · Pruebas
+04:07:52.190 powershell|13044|? Auditoría del documento EventAura
+04:07:57.204 vstest.console|30320|Iniciar sesión · Pruebas
+04:07:57.888 powershell|13044|? Auditoría del documento EventAura
+04:07:58.564 vstest.console|30320|Mis locales · Pruebas
+04:07:59.494 vstest.console|30320|Organizador · Pruebas
+04:07:59.614 powershell|13044|? Auditoría del documento EventAura
+04:08:00.165 vstest.console|30320|Organizador · Pruebas
+04:08:00.279 vstest.console|30320|Eventos del local · Pruebas
+04:08:01.083 vstest.console|30320|Organizador · Pruebas
+04:08:01.198 vstest.console|30320|Pago seguro · Pruebas
+04:08:05.207 powershell|13044|? Auditoría del documento EventAura
+04:08:05.781 vstest.console|30320|Pago seguro · Pruebas
+04:08:08.098 powershell|13044|? Auditoría del documento EventAura
+04:08:08.205 vstest.console|30320|Mi cuenta · Pruebas
+04:08:08.317 vstest.console|30320|Armar paquete · Pruebas
+04:08:11.032 powershell|13044|? Auditoría del documento EventAura
+04:08:11.829 vstest.console|30320|Reportes globales · Pruebas
+04:08:12.060 powershell|13044|? Auditoría del documento EventAura
+04:08:12.181 vstest.console|30320|Reportes globales · Pruebas
+04:08:12.535 powershell|13044|? Auditoría del documento EventAura
+04:08:12.645 vstest.console|30320|Administración de plataforma · Pruebas
+04:08:12.760 vstest.console|30320|Crear administrador · Pruebas
+04:08:13.457 vstest.console|30320|Administración de plataforma · Pruebas
+04:08:13.572 powershell|13044|? Auditoría del documento EventAura
+04:08:13.689 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:08:14.363 vstest.console|30320|Mi cuenta · Pruebas
+04:08:14.576 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:08:15.154 powershell|13044|? Auditoría del documento EventAura
+04:08:15.263 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:08:15.942 powershell|13044|? Auditoría del documento EventAura
+04:08:16.515 vstest.console|30320|Control de ingreso · Pruebas
+04:08:17.679 powershell|13044|? Auditoría del documento EventAura
+04:08:17.787 vstest.console|30320|Crear cuenta · Pruebas
+04:08:21.069 vstest.console|30320|EventAura · Verificar correo · Pruebas
+04:08:52.317 powershell|13044|? Auditoría del documento EventAura
+04:08:52.440 vstest.console|30320|Mi suscripción · Pruebas
+04:08:53.821 vstest.console|30320|Mi cuenta · Pruebas
+04:08:53.928 powershell|13044|? Auditoría del documento EventAura
+04:08:54.044 vstest.console|30320|Mis entradas · Pruebas
+04:08:55.509 powershell|13044|? Auditoría del documento EventAura
+04:08:55.621 vstest.console|30320|Mi cuenta · Pruebas
+04:08:55.740 vstest.console|30320|Cambiar contraseña · Pruebas
+04:08:57.348 powershell|13044|? Auditoría del documento EventAura
+04:08:57.468 vstest.console|30320|Mi cuenta · Pruebas
+04:08:57.587 vstest.console|30320|Eventos disponibles · Pruebas
+04:08:59.617 powershell|13044|? Auditoría del documento EventAura
+04:08:59.725 vstest.console|30320|Mi cuenta · Pruebas
+04:08:59.852 vstest.console|30320|Ficha del evento · Pruebas
+04:09:01.311 powershell|13044|? Auditoría del documento EventAura
+04:09:01.420 vstest.console|30320|Mi cuenta · Pruebas
+04:09:01.532 vstest.console|30320|Armar paquete · Pruebas
+04:09:03.005 powershell|13044|? Auditoría del documento EventAura
+04:09:03.117 vstest.console|30320|Mi cuenta · Pruebas
+04:09:03.230 vstest.console|30320|Pago · Pruebas
+04:09:04.810 powershell|13044|? Auditoría del documento EventAura
+04:09:04.926 vstest.console|30320|Compra confirmada · Pruebas
+04:09:06.375 powershell|13044|? Auditoría del documento EventAura
+04:09:06.482 vstest.console|30320|Verificar correo · Pruebas
+04:09:08.101 powershell|13044|? Auditoría del documento EventAura
+04:09:08.208 vstest.console|30320|Administración de plataforma · Pruebas
+04:09:08.327 vstest.console|30320|Reportes globales · Pruebas
+04:09:10.734 powershell|13044|? Auditoría del documento EventAura
+04:09:10.854 vstest.console|30320|Administración de plataforma · Pruebas
+04:09:12.331 powershell|13044|? Auditoría del documento EventAura
+04:09:13.010 vstest.console|30320|Mis locales · Pruebas
+04:09:13.464 vstest.console|30320|Organizador · Pruebas
+04:09:13.579 powershell|13044|? Auditoría del documento EventAura
+04:09:14.129 vstest.console|30320|Organizador · Pruebas
+04:09:14.242 vstest.console|30320|Control de ingreso · Pruebas
+04:09:14.682 powershell|13044|? Auditoría del documento EventAura
+04:09:14.805 vstest.console|30320|Mi suscripción · Pruebas
+04:09:15.268 powershell|13044|? Auditoría del documento EventAura
+04:09:15.375 vstest.console|30320|Mi suscripción · Pruebas
+04:09:16.077 vstest.console|30320|Bienvenida · Pruebas
+04:09:16.540 vstest.console|30320|Iniciar sesión · Pruebas
+04:09:16.780 powershell|13044|? Auditoría del documento EventAura
+04:09:16.894 vstest.console|30320|Mis entradas · Pruebas
+04:09:23.424 powershell|13044|? Auditoría del documento EventAura
+04:09:23.540 vstest.console|30320|Mis entradas · Pruebas
+04:09:24.016 vstest.console|30320|Pago (prueba)
+04:09:25.238 powershell|13044|? Auditoría del documento EventAura
+04:09:27.596 vstest.console|30320|Mis entradas · Pruebas
+04:09:31.150 powershell|13044|? Auditoría del documento EventAura
+04:09:31.262 vstest.console|30320|Mis entradas · Pruebas
+04:09:31.823 vstest.console|30320|Recuperar contraseña · Pruebas
+04:09:41.691 powershell|13044|? Auditoría del documento EventAura
+04:09:42.256 vstest.console|30320|Eventos en revisión · Pruebas
+04:09:43.056 powershell|13044|? Auditoría del documento EventAura
+04:09:43.624 vstest.console|30320|Eventos en revisión · Pruebas
+04:09:45.061 powershell|13044|? Auditoría del documento EventAura
+04:09:45.609 vstest.console|30320|Eventos en revisión · Pruebas
+04:09:46.077 powershell|13044|? Auditoría del documento EventAura
+04:09:46.191 vstest.console|30320|Reportes · Pruebas
+04:09:46.640 powershell|13044|? Auditoría del documento EventAura
+04:09:46.762 vstest.console|30320|Verificar correo · Pruebas
+04:09:47.229 vstest.console|30320|Recuperar contraseña · Pruebas
+04:09:47.670 powershell|13044|? Auditoría del documento EventAura
+04:09:52.889 vstest.console|30320|Administrar evento · Pruebas
+04:09:53.460 vstest.console|30320|Agregar sector · Pruebas
+04:09:53.576 vstest.console|30320|Administrar evento · Pruebas
+04:09:53.690 powershell|13044|? Auditoría del documento EventAura
+04:09:53.803 vstest.console|30320|Registrar evento · Pruebas
+04:09:54.485 powershell|13044|? Auditoría del documento EventAura
+04:09:54.598 vstest.console|30320|Agregar sector · Pruebas
+04:09:55.065 vstest.console|30320|Administrar evento · Pruebas
+04:09:55.178 vstest.console|30320|Auditoría · Pruebas
+04:09:56.197 vstest.console|30320|Bienvenida · Pruebas
+04:09:56.774 powershell|13044|? Auditoría del documento EventAura
+04:09:56.885 vstest.console|30320|Cambiar contraseña · Pruebas
+04:09:57.238 vstest.console|30320|Iniciar sesión · Pruebas
+04:09:57.356 powershell|13044|? Auditoría del documento EventAura
+04:09:57.476 vstest.console|30320|Armar paquete · Pruebas
+04:09:57.941 vstest.console|30320|Eventos disponibles · Pruebas
+04:09:58.053 powershell|13044|? Auditoría del documento EventAura
+04:09:58.170 vstest.console|30320|Compra confirmada · Pruebas
+04:09:58.524 vstest.console|30320|Control de ingreso · Pruebas
+04:09:58.975 vstest.console|30320|Crear cuenta · Pruebas
+04:09:59.443 vstest.console|30320|Iniciar sesión · Pruebas
+04:09:59.555 powershell|13044|? Auditoría del documento EventAura
+04:09:59.672 vstest.console|30320|Eventos disponibles · Pruebas
+04:10:01.512 Idle|0|
+04:10:01.634 vstest.console|30320|Eventos del local · Pruebas
+04:10:02.199 vstest.console|30320|Mis locales · Pruebas
+04:10:02.317 vstest.console|30320|Mis entradas · Pruebas
+04:10:02.648 vstest.console|30320|Mi cuenta · Pruebas
+04:10:02.765 vstest.console|30320|Iniciar sesión · Pruebas
+04:10:03.206 powershell|13044|? Auditoría del documento EventAura
+04:10:03.323 vstest.console|30320|Listas de espera · Pruebas
+04:10:03.440 powershell|13044|? Auditoría del documento EventAura
+04:10:03.685 vstest.console|30320|Administración de plataforma · Pruebas
+04:10:04.127 vstest.console|30320|Iniciar sesión · Pruebas
+04:10:04.244 vstest.console|30320|Mi cuenta · Pruebas
+04:10:04.357 powershell|13044|? Auditoría del documento EventAura
+04:10:04.472 vstest.console|30320|Organizador · Pruebas
+04:10:04.587 vstest.console|30320|Mis locales · Pruebas
+04:10:05.042 vstest.console|30320|Eventos del local · Pruebas
+04:10:05.168 vstest.console|30320|Mis locales · Pruebas
+04:10:05.282 powershell|13044|? Auditoría del documento EventAura
+04:10:05.396 vstest.console|30320|Pago seguro · Pruebas
+04:10:05.730 vstest.console|30320|Registrar local · Pruebas
+04:10:06.073 vstest.console|30320|Reportes · Pruebas
+04:10:07.900 vstest.console|30320|Administración de plataforma · Pruebas
+04:10:08.017 vstest.console|30320|Eventos en revisión · Pruebas
+04:10:08.457 vstest.console|30320|Solicitudes de Organizador · Pruebas
+04:10:08.684 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:10:09.383 vstest.console|30320|Mi suscripción · Pruebas
+04:10:09.819 vstest.console|30320|Mi cuenta · Pruebas
+04:10:09.927 powershell|13044|? Auditoría del documento EventAura
+04:10:15.386 vstest.console|32784|Reportes · Pruebas
+04:10:15.507 powershell|13044|? Auditoría del documento EventAura
+04:10:15.965 vstest.console|30320|Bienvenida · Pruebas
+04:10:16.545 vstest.console|30320|Crear cuenta · Pruebas
+04:10:18.126 vstest.console|30320|Iniciar sesión · Pruebas
+04:10:18.352 vstest.console|30320|Recuperar contraseña · Pruebas
+04:10:19.691 powershell|13044|? Auditoría del documento EventAura
+04:10:19.811 vstest.console|30320|Mis entradas · Pruebas
+04:10:21.088 powershell|13044|? Auditoría del documento EventAura
+04:10:21.188 vstest.console|30320|Mis entradas · Pruebas
+04:10:22.109 powershell|13044|? Auditoría del documento EventAura
+04:10:22.777 vstest.console|30320|Compra confirmada · Pruebas
+04:10:23.239 powershell|13044|? Auditoría del documento EventAura
+04:10:23.797 vstest.console|30320|Compra confirmada · Pruebas
+04:10:24.506 vstest.console|30320|
+04:10:25.412 powershell|13044|? Auditoría del documento EventAura
+04:10:25.959 vstest.console|30320|Control de ingreso · Pruebas
+04:10:26.531 powershell|13044|? Auditoría del documento EventAura
+04:10:26.648 vstest.console|30320|Eventos del local · Pruebas
+04:10:27.098 powershell|13044|? Auditoría del documento EventAura
+04:10:27.205 vstest.console|30320|Control de ingreso · Pruebas
+04:10:28.118 vstest.console|30320|Eventos en revisión · Pruebas
+04:10:28.666 powershell|13044|? Auditoría del documento EventAura
+04:10:28.781 vstest.console|30320|Pago seguro · Pruebas
+04:10:29.369 vstest.console|30320|Mis locales · Pruebas
+04:10:29.926 powershell|13044|? Auditoría del documento EventAura
+04:10:30.040 vstest.console|30320|Mis entradas · Pruebas
+04:10:30.508 powershell|13044|? Auditoría del documento EventAura
+04:10:30.624 vstest.console|30320|Armar paquete · Pruebas
+04:10:31.189 vstest.console|30320|Eventos disponibles · Pruebas
+04:10:31.310 vstest.console|30320|Control de ingreso · Pruebas
+04:10:35.380 powershell|13044|? Auditoría del documento EventAura
+04:10:35.939 vstest.console|30320|Mi cuenta · Pruebas
+04:10:36.058 vstest.console|30320|Eventos disponibles · Pruebas
+04:10:36.176 vstest.console|30320|Armar paquete · Pruebas
+04:10:37.099 vstest.console|30320|Pago · Pruebas
+04:10:39.294 vstest.console|30320|Eventos disponibles · Pruebas
+04:10:39.415 powershell|13044|? Auditoría del documento EventAura
+04:10:39.522 vstest.console|30320|Crear cuenta · Pruebas
+04:10:39.971 powershell|13044|? Auditoría del documento EventAura
+04:10:40.078 vstest.console|30320|Crear cuenta · Pruebas
+04:10:40.549 powershell|13044|? Auditoría del documento EventAura
+04:10:41.917 vstest.console|27732|
+04:10:42.679 vstest.console|27732|Mi cuenta · Pruebas
+04:10:42.790 powershell|13044|? Auditoría del documento EventAura
+04:10:45.038 vstest.console|30268|Eventos disponibles · Pruebas
+04:10:45.150 powershell|13044|? Auditoría del documento EventAura
+04:10:52.236 vstest.console|30320|Crear cuenta · Pruebas
+04:10:59.057 powershell|13044|? Auditoría del documento EventAura
+04:10:59.169 vstest.console|30320|Mi cuenta · Pruebas
+04:10:59.284 vstest.console|30320|Eventos disponibles · Pruebas
+04:10:59.982 vstest.console|30320|Ficha del evento · Pruebas
+04:11:00.321 vstest.console|30320|Armar paquete · Pruebas
+04:11:00.427 vstest.console|30320|Mis entradas · Pruebas
+04:11:00.535 vstest.console|30320|Cambiar contraseña · Pruebas
+04:11:00.653 powershell|13044|? Auditoría del documento EventAura
+04:11:01.206 vstest.console|30320|Registrar evento · Pruebas
+04:11:02.020 vstest.console|30320|Armar paquete · Pruebas
+04:11:02.483 powershell|13044|? Auditoría del documento EventAura
+04:11:02.598 vstest.console|30320|Mi cuenta · Pruebas
+04:11:02.706 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:03.599 powershell|13044|? Auditoría del documento EventAura
+04:11:03.715 vstest.console|30320|Pago seguro · Pruebas
+04:11:09.990 powershell|13044|? Auditoría del documento EventAura
+04:11:10.642 vstest.console|30320|Administrar evento · Pruebas
+04:11:11.429 powershell|13044|? Auditoría del documento EventAura
+04:11:11.542 vstest.console|30320|Mis entradas · Pruebas
+04:11:12.015 powershell|13044|? Auditoría del documento EventAura
+04:11:12.137 vstest.console|30320|Mi cuenta · Pruebas
+04:11:12.260 vstest.console|30320|Armar paquete · Pruebas
+04:11:13.363 powershell|13044|? Auditoría del documento EventAura
+04:11:13.583 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:14.954 powershell|13044|? Auditoría del documento EventAura
+04:11:15.178 vstest.console|30320|Mi cuenta · Pruebas
+04:11:15.289 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:16.112 powershell|13044|? Auditoría del documento EventAura
+04:11:16.693 vstest.console|30320|Registrar evento · Pruebas
+04:11:18.283 powershell|13044|? Auditoría del documento EventAura
+04:11:18.955 vstest.console|30320|Registrar evento · Pruebas
+04:11:20.685 powershell|13044|? Auditoría del documento EventAura
+04:11:21.246 vstest.console|30320|Eventos del local · Pruebas
+04:11:21.365 vstest.console|30320|Registrar evento · Pruebas
+04:11:23.188 powershell|13044|? Auditoría del documento EventAura
+04:11:23.772 vstest.console|30320|Eventos del local · Pruebas
+04:11:23.885 vstest.console|30320|Registrar evento · Pruebas
+04:11:25.504 powershell|13044|? Auditoría del documento EventAura
+04:11:26.069 vstest.console|30320|Eventos del local · Pruebas
+04:11:26.189 vstest.console|30320|Registrar evento · Pruebas
+04:11:28.022 powershell|13044|? Auditoría del documento EventAura
+04:11:28.572 vstest.console|30320|Eventos del local · Pruebas
+04:11:28.678 vstest.console|30320|Registrar evento · Pruebas
+04:11:30.381 vstest.console|30320|Eventos del local · Pruebas
+04:11:30.486 powershell|13044|? Auditoría del documento EventAura
+04:11:31.055 vstest.console|30320|Registrar evento · Pruebas
+04:11:33.013 powershell|13044|? Auditoría del documento EventAura
+04:11:33.591 vstest.console|30320|Eventos del local · Pruebas
+04:11:33.714 vstest.console|30320|Registrar evento · Pruebas
+04:11:35.542 vstest.console|30320|Eventos del local · Pruebas
+04:11:35.659 powershell|13044|? Auditoría del documento EventAura
+04:11:36.229 vstest.console|30320|Eventos del local · Pruebas
+04:11:36.337 vstest.console|30320|Registrar evento · Pruebas
+04:11:38.170 vstest.console|30320|Eventos del local · Pruebas
+04:11:38.289 powershell|13044|? Auditoría del documento EventAura
+04:11:38.861 vstest.console|30320|Administrar evento · Pruebas
+04:11:40.114 powershell|13044|? Auditoría del documento EventAura
+04:11:40.222 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:40.664 powershell|13044|? Auditoría del documento EventAura
+04:11:41.337 vstest.console|30320|Administrar evento · Pruebas
+04:11:42.385 powershell|13044|? Auditoría del documento EventAura
+04:11:42.502 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:43.075 powershell|13044|? Auditoría del documento EventAura
+04:11:43.191 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:43.775 vstest.console|30320|Ficha del evento · Pruebas
+04:11:44.100 vstest.console|30320|Bienvenida · Pruebas
+04:11:44.570 powershell|13044|? Auditoría del documento EventAura
+04:11:44.684 vstest.console|30320|EventAura
+04:11:44.801 vstest.console|30320|WindowsFormsParkingWindow
+04:11:44.908 powershell|13044|? Auditoría del documento EventAura
+04:11:45.023 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:45.605 vstest.console|30320|Ficha del evento · Pruebas
+04:11:46.209 powershell|13044|? Auditoría del documento EventAura
+04:11:46.328 vstest.console|30320|Armar paquete · Pruebas
+04:11:49.167 powershell|13044|? Auditoría del documento EventAura
+04:11:49.281 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:49.965 vstest.console|30320|Ficha del evento · Pruebas
+04:11:50.973 powershell|13044|? Auditoría del documento EventAura
+04:11:51.775 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:52.918 powershell|13044|? Auditoría del documento EventAura
+04:11:53.935 vstest.console|30320|Eventos disponibles · Pruebas
+04:11:55.299 powershell|13044|? Auditoría del documento EventAura
+04:11:55.969 vstest.console|30320|Administrar evento · Pruebas
+04:11:56.776 vstest.console|30320|Elegí una portada
+04:11:56.993 vstest.console|30320|Administrar evento · Pruebas
+04:12:02.584 powershell|13044|? Auditoría del documento EventAura
+04:12:03.236 vstest.console|30320|Administrar evento · Pruebas
+04:12:03.818 powershell|13044|? Auditoría del documento EventAura
+04:12:04.364 vstest.console|30320|Agregar sector · Pruebas
+04:12:04.937 vstest.console|30320|Pruebas · Pruebas
+04:12:05.510 vstest.console|30320|WindowsFormsParkingWindow
+04:12:05.627 vstest.console|30320|Pruebas · Pruebas
+04:12:05.852 vstest.console|30320|WindowsFormsParkingWindow
+04:12:05.958 vstest.console|30320|Pruebas · Pruebas
+04:12:06.189 powershell|13044|? Auditoría del documento EventAura
+04:12:06.302 vstest.console|30320|Reportes · Pruebas
+04:12:07.672 powershell|13044|? Auditoría del documento EventAura
+04:12:07.791 vstest.console|30320|Auditoría · Pruebas
+04:12:08.797 powershell|13044|? Auditoría del documento EventAura
+04:12:08.913 vstest.console|30320|Auditoría · Pruebas
+04:12:09.802 vstest.console|30320|Bienvenida · Pruebas
+04:12:10.490 vstest.console|30320|Iniciar sesión · Pruebas
+04:12:11.187 vstest.console|30320|Mi cuenta · Pruebas
+04:12:11.304 vstest.console|30320|Eventos disponibles · Pruebas
+04:12:13.158 powershell|13044|? Auditoría del documento EventAura
+04:12:13.279 vstest.console|30320|Bienvenida · Pruebas
+04:12:13.738 vstest.console|30320|Iniciar sesión · Pruebas
+04:12:14.648 vstest.console|30320|Eventos disponibles · Pruebas
+04:12:16.323 powershell|13044|? Auditoría del documento EventAura
+04:12:16.915 vstest.console|30320|Registrar local · Pruebas
+04:12:17.138 powershell|13044|? Auditoría del documento EventAura
+04:12:18.285 vstest.console|30320|Administración de plataforma · Pruebas
+04:12:18.618 powershell|13044|? Auditoría del documento EventAura
+04:12:18.720 vstest.console|30320|Mi cuenta · Pruebas
+04:12:18.840 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:12:19.404 powershell|13044|? Auditoría del documento EventAura
+04:12:19.520 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:12:25.969 vstest.console|30320|Elegí la documentación
+04:12:26.316 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:12:27.115 powershell|13044|? Auditoría del documento EventAura
+04:12:27.682 vstest.console|30320|Agregar sector · Pruebas
+04:12:29.376 powershell|13044|? Auditoría del documento EventAura
+04:12:30.038 vstest.console|30320|Reportes · Pruebas
+04:12:30.375 powershell|13044|? Auditoría del documento EventAura
+04:12:30.947 vstest.console|30320|Iniciar sesión · Pruebas
+04:12:34.210 vstest.console|30320|Mi cuenta · Pruebas
+04:12:41.795 powershell|13044|? Auditoría del documento EventAura
+04:12:42.480 vstest.console|30320|Iniciar sesión · Pruebas
+04:12:45.563 vstest.console|30320|Mi cuenta · Pruebas
+04:12:53.161 vstest.console|30320|Eventos disponibles · Pruebas
+04:12:53.281 powershell|13044|? Auditoría del documento EventAura
+04:12:53.965 vstest.console|30320|Administrar evento · Pruebas
+04:12:55.322 powershell|13044|? Auditoría del documento EventAura
+04:12:55.994 vstest.console|30320|Mis locales · Pruebas
+04:12:56.539 vstest.console|30320|Eventos del local · Pruebas
+04:12:56.866 vstest.console|30320|Registrar evento · Pruebas
+04:12:58.584 vstest.console|30320|Eventos del local · Pruebas
+04:12:58.819 vstest.console|30320|Organizador · Pruebas
+04:12:58.934 powershell|13044|? Auditoría del documento EventAura
+04:12:59.476 vstest.console|30320|Agregar sector · Pruebas
+04:13:02.476 powershell|13044|? Auditoría del documento EventAura
+04:13:03.048 vstest.console|30320|Registrar evento · Pruebas
+04:13:06.538 vstest.console|30320|Eventos del local · Pruebas
+04:13:06.870 powershell|13044|? Auditoría del documento EventAura
+04:13:07.426 vstest.console|30320|Registrar evento · Pruebas
+04:13:10.328 powershell|13044|? Auditoría del documento EventAura
+04:13:10.441 vstest.console|30320|Registrar evento · Pruebas
+04:13:10.781 vstest.console|30320|Eventos del local · Pruebas
+04:13:10.897 powershell|13044|? Auditoría del documento EventAura
+04:13:11.485 vstest.console|30320|Administrar evento · Pruebas
+04:13:12.741 powershell|13044|? Auditoría del documento EventAura
+04:13:13.291 vstest.console|30320|Eventos del local · Pruebas
+04:13:13.405 vstest.console|30320|Administrar evento · Pruebas
+04:13:14.990 powershell|13044|? Auditoría del documento EventAura
+04:13:15.101 vstest.console|30320|Iniciar sesión · Pruebas
+04:13:15.698 powershell|13044|? Auditoría del documento EventAura
+04:13:15.803 vstest.console|30320|Crear cuenta · Pruebas
+04:13:16.612 powershell|13044|? Auditoría del documento EventAura
+04:13:16.728 vstest.console|30320|Recuperar contraseña · Pruebas
+04:13:17.418 powershell|13044|? Auditoría del documento EventAura
+04:13:17.533 vstest.console|30320|Armar paquete · Pruebas
+04:13:17.763 vstest.console|30320|Crear cuenta · Pruebas
+04:13:17.882 vstest.console|30320|Eventos disponibles · Pruebas
+04:13:18.579 powershell|13044|? Auditoría del documento EventAura
+04:13:18.702 vstest.console|30320|Eventos disponibles · Pruebas
+04:13:19.267 vstest.console|30320|Volver al listado · Pruebas
+04:13:19.393 vstest.console|30320|Armar paquete · Pruebas
+04:13:19.504 powershell|13044|? Auditoría del documento EventAura
+04:13:19.738 vstest.console|30320|Armar paquete · Pruebas
+04:13:19.864 powershell|13044|? Auditoría del documento EventAura
+04:13:19.984 vstest.console|30320|Crear cuenta · Pruebas
+04:13:21.337 vstest.console|30320|Eventos del local · Pruebas
+04:13:21.442 powershell|13044|? Auditoría del documento EventAura
+04:13:21.556 vstest.console|30320|Eventos del local · Pruebas
+04:13:21.661 vstest.console|30320|Suspender evento · Pruebas
+04:13:21.774 powershell|13044|? Auditoría del documento EventAura
+04:13:21.992 Idle|0|
+04:13:22.108 powershell|13044|? Auditoría del documento EventAura
+04:13:22.334 vstest.console|30320|Armar paquete · Pruebas
+04:13:22.568 powershell|13044|? Auditoría del documento EventAura
+04:13:22.685 vstest.console|30320|Armar paquete · Pruebas
+04:13:22.910 powershell|13044|? Auditoría del documento EventAura
+04:13:23.032 vstest.console|30320|Armar paquete · Pruebas
+04:13:23.266 vstest.console|30320|Pago seguro · Pruebas
+04:13:23.503 powershell|13044|? Auditoría del documento EventAura
+04:13:23.734 vstest.console|30320|Seguro de entrada · Pruebas
+04:13:23.859 vstest.console|30320|Armar paquete · Pruebas
+04:13:23.986 vstest.console|30320|Crear cuenta · Pruebas
+04:13:25.118 vstest.console|30320|Mi cuenta · Pruebas
+04:13:25.228 powershell|13044|? Auditoría del documento EventAura
+04:13:25.573 vstest.console|30320|Cerrar la compra · Pruebas
+04:13:25.680 vstest.console|30320|Armar paquete · Pruebas
+04:13:26.045 powershell|13044|? Auditoría del documento EventAura
+04:13:26.276 vstest.console|30320|Armar paquete · Pruebas
+04:13:26.399 powershell|13044|? Auditoría del documento EventAura
+04:13:27.101 vstest.console|30320|Cambiar contraseña · Pruebas
+04:13:27.444 powershell|13044|? Auditoría del documento EventAura
+04:13:27.576 vstest.console|30320|Armar paquete · Pruebas
+04:13:27.697 powershell|13044|? Auditoría del documento EventAura
+04:13:27.925 vstest.console|30320|Armar paquete · Pruebas
+04:13:28.491 powershell|13044|? Auditoría del documento EventAura
+04:13:28.609 vstest.console|30320|Iniciar sesión · Pruebas
+04:13:29.270 powershell|13044|? Auditoría del documento EventAura
+04:13:34.606 vstest.console|30320|Iniciar sesión · Pruebas
+04:13:35.734 powershell|13044|? Auditoría del documento EventAura
+04:13:36.293 vstest.console|30320|Iniciar sesión · Pruebas
+04:13:37.444 powershell|13044|? Auditoría del documento EventAura
+04:13:38.123 vstest.console|30320|Iniciar sesión · Pruebas
+04:13:39.148 powershell|13044|? Auditoría del documento EventAura
+04:13:49.675 vstest.console|30320|Cambiar contraseña · Pruebas
+04:13:50.136 powershell|13044|? Auditoría del documento EventAura
+04:13:53.331 vstest.console|30320|Crear cuenta · Pruebas
+04:13:54.382 vstest.console|30320|EventAura · Verificar correo · Pruebas
+04:13:54.494 powershell|13044|? Auditoría del documento EventAura
+04:13:56.094 vstest.console|30320|Verificar correo · Pruebas
+04:13:56.684 powershell|13044|? Auditoría del documento EventAura
+04:14:01.092 vstest.console|30320|Recuperar contraseña · Pruebas
+04:14:03.684 powershell|13044|? Auditoría del documento EventAura
+04:14:03.792 vstest.console|30320|Recuperar contraseña · Pruebas
+04:14:06.370 Idle|0|
+04:14:06.474 powershell|13044|? Auditoría del documento EventAura
+04:14:10.155 vstest.console|30320|Crear cuenta · Pruebas
+04:14:11.186 powershell|13044|? Auditoría del documento EventAura
+04:14:11.305 vstest.console|30320|Crear cuenta · Pruebas
+04:14:12.303 powershell|13044|? Auditoría del documento EventAura
+04:14:12.411 vstest.console|30320|Crear cuenta · Pruebas
+04:14:13.414 powershell|13044|? Auditoría del documento EventAura
+04:14:14.064 vstest.console|30320|Auditoría · Pruebas
+04:14:14.299 powershell|13044|? Auditoría del documento EventAura
+04:14:15.319 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:14:15.885 vstest.console|30320|Solicitudes de Organizador · Pruebas
+04:14:16.006 vstest.console|30320|Solicitar perfil de Organizador · Pruebas
+04:14:16.480 powershell|13044|? Auditoría del documento EventAura
+04:14:17.945 vstest.console|30320|Armar paquete · Pruebas
+04:14:19.296 powershell|13044|? Auditoría del documento EventAura
+04:14:19.400 vstest.console|30320|Armar paquete · Pruebas
+04:14:20.344 powershell|13044|? Auditoría del documento EventAura
+04:14:20.455 vstest.console|30320|Mi cuenta · Pruebas
+04:14:20.576 vstest.console|30320|Pago · Pruebas
+04:14:21.171 vstest.console|30320|Compra confirmada · Pruebas
+04:14:21.513 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:21.631 powershell|13044|? Auditoría del documento EventAura
+04:14:21.746 vstest.console|30320|Mi cuenta · Pruebas
+04:14:21.866 vstest.console|30320|Armar paquete · Pruebas
+04:14:22.332 vstest.console|30320|Pago · Pruebas
+04:14:22.449 vstest.console|30320|Armar paquete · Pruebas
+04:14:22.554 powershell|13044|? Auditoría del documento EventAura
+04:14:22.661 vstest.console|30320|Mi cuenta · Pruebas
+04:14:22.777 vstest.console|30320|Armar paquete · Pruebas
+04:14:23.221 vstest.console|30320|Pago · Pruebas
+04:14:23.458 vstest.console|30320|Mi cuenta · Pruebas
+04:14:23.567 powershell|13044|? Auditoría del documento EventAura
+04:14:23.689 vstest.console|30320|Mi cuenta · Pruebas
+04:14:23.814 vstest.console|30320|Armar paquete · Pruebas
+04:14:24.255 vstest.console|30320|Pago · Pruebas
+04:14:24.479 vstest.console|30320|Armar paquete · Pruebas
+04:14:25.182 vstest.console|30320|Mi cuenta · Pruebas
+04:14:25.299 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:25.761 vstest.console|30320|Ficha del evento · Pruebas
+04:14:26.240 vstest.console|30320|Armar paquete · Pruebas
+04:14:26.469 powershell|13044|? Auditoría del documento EventAura
+04:14:26.594 vstest.console|30320|
+04:14:27.392 vstest.console|30320|Mi cuenta · Pruebas
+04:14:27.509 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:27.847 vstest.console|30320|Mis entradas · Pruebas
+04:14:27.959 vstest.console|30320|Mi suscripción · Pruebas
+04:14:28.069 powershell|13044|? Auditoría del documento EventAura
+04:14:28.185 vstest.console|30320|Iniciar sesión · Pruebas
+04:14:28.651 vstest.console|30320|Crear cuenta · Pruebas
+04:14:28.980 powershell|13044|? Auditoría del documento EventAura
+04:14:29.990 vstest.console|30320|Recuperar contraseña · Pruebas
+04:14:30.229 powershell|13044|? Auditoría del documento EventAura
+04:14:30.336 vstest.console|30320|Mi suscripción · Pruebas
+04:14:30.782 vstest.console|30320|Mi cuenta · Pruebas
+04:14:30.903 vstest.console|30320|Mi suscripción · Pruebas
+04:14:31.017 powershell|13044|? Auditoría del documento EventAura
+04:14:31.140 vstest.console|30320|Verificar correo · Pruebas
+04:14:31.599 powershell|13044|? Auditoría del documento EventAura
+04:14:31.720 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:32.409 vstest.console|30320|Ficha del evento · Pruebas
+04:14:32.864 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:32.978 powershell|13044|? Auditoría del documento EventAura
+04:14:45.835 vstest.console|30320|Recuperar contraseña · Pruebas
+04:14:46.274 powershell|13044|? Auditoría del documento EventAura
+04:14:46.382 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:46.949 vstest.console|30320|Ficha del evento · Pruebas
+04:14:47.171 powershell|13044|? Auditoría del documento EventAura
+04:14:47.287 vstest.console|30320|Mi cuenta · Pruebas
+04:14:47.396 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:47.833 vstest.console|30320|Ficha del evento · Pruebas
+04:14:47.953 vstest.console|30320|Armar paquete · Pruebas
+04:14:48.191 powershell|13044|? Auditoría del documento EventAura
+04:14:48.303 vstest.console|30320|Mi cuenta · Pruebas
+04:14:48.415 powershell|13044|? Auditoría del documento EventAura
+04:14:48.873 vstest.console|30320|Crear administrador · Pruebas
+04:14:49.430 vstest.console|30320|Administración de plataforma · Pruebas
+04:14:49.546 vstest.console|30320|Mi cuenta · Pruebas
+04:14:49.662 vstest.console|30320|Cambiar contraseña · Pruebas
+04:14:50.137 vstest.console|30320|Mi suscripción · Pruebas
+04:14:50.251 powershell|13044|? Auditoría del documento EventAura
+04:14:50.367 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:50.825 powershell|13044|? Auditoría del documento EventAura
+04:14:50.932 vstest.console|30320|Mi cuenta · Pruebas
+04:14:51.041 vstest.console|30320|Eventos disponibles · Pruebas
+04:14:51.142 powershell|13044|? Auditoría del documento EventAura
