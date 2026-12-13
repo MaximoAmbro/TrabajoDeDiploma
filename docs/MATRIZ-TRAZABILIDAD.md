@@ -18,7 +18,7 @@
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 5: RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 364 |
+| Casos en el catálogo | 366 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz
@@ -58,7 +58,7 @@
 | RN-31 | Toda operación de pago se registra con su estado resultante. | CP-32, CP-33 | PruebasCompra | — | 2 casos |
 | RN-32 | Un pago rechazado libera de inmediato el cupo reservado por RN-15. | CP-33, CP-406, CP-464 | PruebasCompra, PruebasInteraccionPantallas, PruebasT45Detalles | — | 3 casos |
 | RN-33 | Todos los importes se expresan en pesos argentinos. | — | — | — | **SIN CASO** |
-| RN-34 | El administrador de plataforma accede a la administración global y a los reportes globales; los organizador… | CP-35, CP-126, CP-143, CP-144, CP-146, CP-162, CP-165, CP-182, CP-184, CP-187, CP-190, CP-193, CP-503 | PruebasAutorizacionOrganizador, PruebasGuardasMutacion, PruebasRechazoIngreso, PruebasReportes, PruebasResguardo, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 13 casos |
+| RN-34 | El administrador de plataforma accede a la administración global y a los reportes globales; los organizador… | CP-35, CP-126, CP-143, CP-144, CP-146, CP-162, CP-165, CP-182, CP-184, CP-187, CP-190, CP-193, CP-503, CP-515 | PruebasAutorizacionOrganizador, PruebasGuardasMutacion, PruebasRechazoIngreso, PruebasReportes, PruebasResguardo, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 14 casos |
 | RN-35 | La lista de espera se ordena primero por los clientes que se inscribieron con suscripción activa y después… | CP-83, CP-84, CP-117, CP-125, CP-374, CP-443 | PruebasGrupoAListasYMenus, PruebasListaEsperaCliente, PruebasPrioridadTemporal | — | 6 casos |
 | RN-36 | Un cliente se inscribe una sola vez en la lista de espera de un mismo evento. | CP-37, CP-407 | PruebasReportes, PruebasT45Detalles | — | 2 casos |
 | RN-37 | La suscripción no otorga descuento porcentual y no se acumula con el descuento por nivel | CP-10, CP-79, CP-80 | PruebasFidelizacion, PruebasGrupoASuscripcion | — | 3 casos |

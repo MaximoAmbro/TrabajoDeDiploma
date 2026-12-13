@@ -930,6 +930,83 @@ namespace Pruebas
             });
         }
 
+        // CP-514 — RF-16, RNF-03, T-218: la pantalla de Auditoría a 1200×790, al mínimo y maximizada: los filtros no se
+        // pisan ni se cortan, la tabla no se desborda a lo ancho (con un antes → después largo), el estado vacío lo explica
+        // y un período invertido muestra un aviso claro en castellano, sin error técnico.
+        [TestMethod("CP-514: Auditoría se ve entera a 1200×790, al mínimo y maximizada, con estado vacío y período inválido")]
+        public void CP514_AuditoriaEnTresTamanos()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.Organizador();
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 50);
+                Fake.ComoOrganizador(organizador);
+                GestorEventos.Instance.CambiarPreventa(evento.Id, DateTime.Now.AddDays(5));
+                GestorEventos.Instance.Suspender(evento.Id);
+                Fake.ComoAdministrador();
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    var filtros = new Control[] { InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "desdeAuditoria"),
+                        InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "hastaAuditoria"), InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria"),
+                        InterfazGrupoA.ControlDe<ComboBox>(ventana, "filtroAccion"), InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria") };
+                    foreach (var tamano in new[] { "1200x790", "minimo", "maximizado" })
+                    {
+                        ventana.WindowState = tamano == "maximizado" ? FormWindowState.Maximized : FormWindowState.Normal;
+                        if (tamano == "1200x790") ventana.ClientSize = new Size(1200, 790);
+                        if (tamano == "minimo") ventana.Size = ventana.MinimumSize;
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        CapturarSiSeSolicito(ventana, "t218-auditoria-" + tamano);
+                        var problemas = new List<string>();
+                        foreach (var c in filtros)
+                        {
+                            if (!c.Visible || c.Right > ventana.ClientSize.Width || c.Width < 80) problemas.Add(c.Name + " " + c.Bounds);
+                            foreach (var otro in filtros.Where(o => o != c && o.Bounds.IntersectsWith(c.Bounds))) problemas.Add(c.Name + " pisa " + otro.Name);
+                        }
+                        foreach (var rotulo in Descendientes(ventana).OfType<Label>().Where(l => l.Visible && l.Parent == ventana && !string.IsNullOrEmpty(l.Text)))
+                            if (TextRenderer.MeasureText(rotulo.Text, rotulo.Font).Width > rotulo.Width + 1 && !rotulo.AutoSize) problemas.Add("rótulo cortado: " + rotulo.Text);
+                        string desborde = Ejecutar(panel, "(() => { const t = document.querySelector('#app table'); return t ? (t.scrollWidth > document.documentElement.clientWidth + 1 ? 'ancho ' + t.scrollWidth + ' > ' + document.documentElement.clientWidth : '') : 'sin tabla'; })()").Trim('"');
+                        if (desborde != "") problemas.Add("tabla: " + desborde);
+                        // El correo solo puede partirse después de la «@» (el dominio va entero) y la fecha y hora va en un renglón.
+                        string cortes = Ejecutar(panel, @"(() => { const lineas = (nodo, desde, hasta) => { const r = document.createRange();
+                            r.setStart(nodo, desde); r.setEnd(nodo, hasta); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; };
+                            const mal = [];
+                            document.querySelectorAll('#app .celda-detalle').forEach(s => { const texto = s.textContent, arroba = texto.indexOf('@');
+                              const nodos = [...s.childNodes].filter(n => n.nodeType === 3); const dominio = nodos[nodos.length - 1];
+                              if (lineas(dominio, 0, dominio.length) > 1 || (nodos.length === 1 && lineas(nodos[0], 0, arroba + 1) > 1)) mal.push('correo partido: ' + texto); });
+                            document.querySelectorAll('#app tbody tr td:first-child').forEach(td => { if (lineas(td.firstChild, 0, td.firstChild.length) > 1) mal.push('fecha en dos renglones: ' + td.textContent); });
+                            return [...new Set(mal)].join('; '); })()").Trim('"');
+                        if (cortes != "") problemas.Add(cortes);
+                        StringAssert.Contains(VerificarTextoRenderizado(panel), "Estado: Suspendido", "Se ve el antes → después.");
+                        Assert.AreEqual("", string.Join("; ", problemas), "A " + tamano + " (" + ventana.ClientSize + ").");
+                    }
+                    ventana.WindowState = FormWindowState.Normal;
+                    ventana.ClientSize = new Size(1200, 790);
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    campo.Text = "nadie-con-este-correo-cp514";
+                    InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria").PerformClick();
+                    Esperar(() => VerificarTextoRenderizado(panel).Contains("No hay movimientos con estos filtros"), "Sin resultados se ve el estado vacío.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioMail LIKE '%nadie-con-este-correo-cp514%'"), "SQL: no hay filas para ese filtro.");
+                    StringAssert.Contains(VerificarTextoRenderizado(panel), "Probá", "El estado vacío dice qué hacer.");
+                    campo.Text = "";
+                    InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "desdeAuditoria").Value = DateTime.Today;
+                    InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "hastaAuditoria").Value = DateTime.Today.AddDays(-3);
+                    var aviso = new DialogoEsperado { Titulo = "Auditoría", Texto = "posterior", Respuesta = DialogResult.OK };
+                    string visto = null;
+                    try
+                    {
+                        InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria").PerformClick();
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        visto = string.Join(" | ", Descendientes(ventana).Where(c => c.Visible && c.Name == "avisoSistema").Select(c => c.Text));
+                    }
+                    catch (Exception ex) { Assert.Fail("Un período invertido no debe terminar en un error no controlado: " + ex.GetType().Name); }
+                    StringAssert.Contains(visto ?? "", "«Hasta» no puede ser anterior a «Desde»", "Aviso claro del período invertido.");
+                }
+            });
+        }
+
         private sealed class EnviadorQueFalla : IEnviadorCodigos
         {
             public void Enviar(string correo, string proposito, string codigo, DateTime venceEl) =>

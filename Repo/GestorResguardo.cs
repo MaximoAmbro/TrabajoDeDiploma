@@ -43,7 +43,7 @@ namespace Negocio
             GestorSesion.Instance.RequerirAdministrador();
             if (retener < 1) throw new ArgumentException("Hay que conservar al menos un resguardo.");
             if (string.IsNullOrWhiteSpace(carpeta) || !Directory.Exists(carpeta))
-                throw new ReglaNegocioException("RES-01", "La carpeta de resguardos no existe. Prepárala con tools\\Resguardo.ps1 -Accion Preparar.");
+                throw new ReglaNegocioException("RES-01", "La carpeta de resguardos no existe. Preparala con tools\\Resguardo.ps1 -Accion Preparar.");
             string nombre = RepositorioResguardo.Instance.NombreBase();
             string archivo = Path.Combine(Path.GetFullPath(carpeta), nombre + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff", CultureInfo.InvariantCulture) + ".bak");
             try

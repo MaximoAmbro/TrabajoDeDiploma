@@ -130,13 +130,19 @@ function dibujarAuditoria(m) {
   const head = document.createElement("thead"); const hr = document.createElement("tr");
   ["Fecha y hora", "Usuario", "Acción", "Qué se modificó", "Antes → después", "Resultado"].forEach(x => hr.append(nodo("th", "", x))); head.append(hr); tabla.append(head);
   const body = document.createElement("tbody"); (m.filas || []).forEach(f => { const tr = document.createElement("tr");
-    tr.append(nodo("td", "", f.fecha || "—"));
+    tr.append(nodo("td", "celda-fecha", f.fecha || "—"));
     const quien = nodo("td", "", f.nombre || f.correo || "—");   // T-218: la persona por su nombre y, debajo, su correo
-    if (f.nombre && f.correo) quien.append(nodo("span", "secundario celda-detalle", f.correo));
+    if (f.nombre && f.correo) {
+      // Si no entra, el correo se parte solo después de la «@»: el dominio queda entero.
+      const correo = nodo("span", "secundario celda-detalle"); const arroba = f.correo.indexOf("@");
+      if (arroba > 0) correo.append(document.createTextNode(f.correo.slice(0, arroba + 1)), document.createElement("wbr"), document.createTextNode(f.correo.slice(arroba + 1)));
+      else correo.textContent = f.correo;
+      quien.append(correo);
+    }
     tr.append(quien);
     [f.accion, f.entidad, f.cambio, f.resultado].forEach(x => tr.append(nodo("td", "", x || "—"))); body.append(tr); }); tabla.append(body);
   if (!m.filas || !m.filas.length) {
-    const vacio = estadoVacio("No hay movimientos con estos filtros.", null, null);
+    const vacio = estadoVacio("No hay movimientos con estos filtros. Probá con otro usuario o acción, o ampliá el período.", null, null);
     vacio.tabIndex = 0;
     s.append(vacio);
   } else {

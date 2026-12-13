@@ -214,5 +214,18 @@ namespace Pruebas
             Assert.IsFalse(demo.Texto.Contains("solo trabaja con bases terminadas en _Pruebas"), "Con -Demostracion la guarda la deja pasar: " + demo.Texto);
             Assert.AreEqual(0, BasesConNombre(ajena) + BasesConNombre(demostracion), "SQL: no se creó ninguna base.");
         }
+    
+        // CP-515 — RNF-04, RN-34, T-219: si falta la carpeta de resguardos, el Administrador recibe un mensaje claro, con voseo,
+        // que dice cómo prepararla, y no se crea ninguna carpeta.
+        [TestMethod("CP-515: Sin carpeta de resguardos, el mensaje dice cómo prepararla")]
+        public void CP515_SinCarpetaMensajeClaro()
+        {
+            Fake.ComoAdministrador();
+            string faltante = Path.Combine(carpeta, "no-existe-cp515");
+            Assert.IsFalse(Directory.Exists(faltante));
+            var ex = Assert.ThrowsException<ReglaNegocioException>(() => GestorResguardo.Instance.Respaldar(faltante, 7));
+            Assert.AreEqual("La carpeta de resguardos no existe. Preparala con tools\\Resguardo.ps1 -Accion Preparar.", ex.Message);
+            Assert.IsFalse(Directory.Exists(faltante), "No se crea la carpeta por su cuenta.");
+        }
     }
 }

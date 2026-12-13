@@ -67,6 +67,12 @@ namespace Visual
 
         private void Cargar()
         {
+            // Período invertido: aviso claro en castellano, sin llegar al error de Negocio.
+            if (hasta.Value.Date < desde.Value.Date)
+            {
+                Avisos.Informativo(this, "«Hasta» no puede ser anterior a «Desde». Elegí otro período.");
+                return;
+            }
             var filas = GestorAuditoria.Instance.Consultar(desde.Value.Date, hasta.Value.Date.AddDays(1),
                 accion.SelectedIndex <= 0 ? null : Convert.ToString(accion.SelectedItem), usuario.Text);
             foreach (var fila in filas)
