@@ -16,7 +16,7 @@
 2. Elegí el evento pendiente.
 3. **Aprobar y publicar** lo deja en el catálogo. **Rechazar y devolver** exige un motivo (hasta 500 caracteres) y lo devuelve a Borrador.
 
-![Revisión de eventos](../../../capturas/final/revision.png)
+![Revisión de eventos](../../img/revision-eventos.png)
 
 ## Si algo sale mal
 

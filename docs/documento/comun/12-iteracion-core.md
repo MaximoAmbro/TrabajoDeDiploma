@@ -87,7 +87,7 @@ Tabla: Guion del armador de paquetes
 | 11 | Volver a eventos (`volver`) | Vuelve al catálogo sin reservar | — |
 
 
-![Resumen del paquete antes de pagar](../../capturas/final/armador-resumen.png)
+![Oferta del seguro antes de pagar](../../capturas/final/armador-seguro.png)
 
 ![Aviso de tope de entradas por evento](../../capturas/final/n7-tope.png)
 

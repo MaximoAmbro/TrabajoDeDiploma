@@ -99,6 +99,6 @@ Tabla: Pantallas del sistema por requerimiento
 
 ![Eventos de un local, vista del organizador (captura 35)](../../capturas/final/eventos-local.png)
 
-![Revisión del primer evento de un organizador (captura 48)](../../capturas/final/revision.png)
+![Revisión del primer evento de un organizador (captura 48)](../img/revision-eventos.png)
 
 ![Registro de auditoría, vista del administrador, con datos de prueba](../../verificaciones/t221/despues-1200x790.png)

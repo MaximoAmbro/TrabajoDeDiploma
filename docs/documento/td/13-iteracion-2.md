@@ -84,7 +84,7 @@ Tabla: Guion de la publicación y la revisión
 | 7 | Revisión de eventos: motivo y Rechazar y devolver | Devuelve a Borrador con el motivo | RN-54 |
 
 
-![Revisión de eventos pendientes](../../capturas/final/revision.png)
+![Revisión de eventos pendientes](../img/revision-eventos.png)
 
 ![Rechazo con motivo](../../capturas/final/revision-motivo.png)
 

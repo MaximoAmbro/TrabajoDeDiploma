@@ -44,6 +44,7 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 | # | Qué | Por qué |
 |---|---|---|
 | C-2 | Las capturas de `docs/capturas/final/` son de `muestra-6`; de las pantallas nuevas de `muestra-7` solo hay la de Auditoría, con datos de prueba | El documento lo declara. `registro.txt` de las capturas quedó con el commit anterior |
+| C-5 | `docs/capturas/final/revision.png` (commit `cf0d939`) muestra «Crear administrador», no la revisión de eventos | El documento usa la toma anterior, copiada en `docs/documento/img/` |
 | C-4 | La matriz `docs/MATRIZ-TRAZABILIDAD.md` dice 513 de `muestra-5` | El documento usa 565 sobre `muestra-7` |
 
 X-1 y X-2 quedaron resueltas en `muestra-7`: Decorator (`EnviadorConRegistro`), auditoría con valores anterior y nuevo y resguardo.
