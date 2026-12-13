@@ -25,6 +25,10 @@ Hay índices por fecha y acción (`IX_Auditoria_Fecha_Accion`) y por usuario (`I
 
 **Acciones que se registran hoy:** inicio y cierre de sesión, envío de correo, cambio de contraseña, código de recuperación emitido, restablecimiento rechazado, creación de administrador, compra iniciada, compra confirmada, devolución, control de ingreso y la gestión de eventos (crear, sector, categoría, portada, preventa, publicar o enviar a revisión, aprobar y rechazar el primer evento, suspender, eliminar), y el resguardo y la verificación de la base.
 
+La secuencia muestra cómo queda registrado un cambio, con la suspensión de un evento como ejemplo:
+
+![Secuencia: registro de un cambio en la auditoría](../../../diagramas/secuencia-auditoria-registro.png)
+
 ## Consulta de la bitácora
 
 `frmAuditoria` pide un período (desde y hasta), una acción y, si se quiere, una parte del correo o del nombre de la persona. `GestorAuditoria.Consultar` exige el rol Administrador (`GestorSesion.RequerirAdministradorParaAuditoria`), devuelve hasta 500 registros, el más nuevo primero, con el nombre de la persona y del evento, y muestra la columna «Antes → después». Los motivos y errores se presentan en castellano.

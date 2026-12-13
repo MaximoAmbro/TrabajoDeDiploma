@@ -1,6 +1,6 @@
 # Anexo I — Verificación del documento
 
-Este anexo vuelve a correr, sobre **este documento**, los 16 errores frecuentes de diagramas y las 10 comprobaciones de coherencia. Se corrieron el 11/12/2026 contra el código de la rama de entrega y `BaseDatos/01-esquema.sql`, por lectura: ni la batería ni la aplicación. Las comprobaciones que dependen de la imagen final del PDF quedan marcadas hasta la lectura página por página.
+Este anexo vuelve a correr, sobre **este documento**, los 16 errores frecuentes de diagramas y las 10 comprobaciones de coherencia. Se corrieron el 11/12/2026 contra el código de la rama de entrega y `BaseDatos/01-esquema.sql`, por lectura: ni la batería ni la aplicación. El 13/12 se volvieron a correr las comprobaciones automáticas sobre el código de `muestra-7` y se releyó el PDF página por página; las comprobaciones que dependen de la imagen final quedan cubiertas por esa lectura.
 
 ## Los 16 errores frecuentes
 
@@ -23,7 +23,7 @@ Tabla: Los 16 errores frecuentes sobre este documento
 | 13 | Estados distintos entre listas | Pasa para la entrada | Cuatro estados idénticos en diagrama, clase, enum `EstadoEntrada` y `CK_Entradas_Estado`; las transiciones están en la tabla de 12.1 |
 | 14 | Objetivos que son funciones o no medibles | Pasa | OE-1 a OE-6 con indicador, umbral y plazo |
 | 15 | Patrón nombrado sin estructura en el diagrama | Pasa | Singleton, Strategy y Decorator con estereotipo y diagrama |
-| 16 | Figuras ilegibles a 100 % | Pasa | Todas las figuras salen a 8,0 pt o más según `Renderizar.py` (todas a 8,5 pt o más; las secuencias 1 y 3 se rehicieron a 10,6 y 9,1 pt); se revisó el PDF página por página el 12/12 |
+| 16 | Figuras ilegibles a 100 % | Pasa | Todas las figuras salen a 8,0 pt o más según `Renderizar.py` (todas a 8,5 pt o más; las secuencias 1 y 3 se rehicieron a 10,6 y 9,1 pt); se revisó el PDF página por página el 13/12 |
 
 
 ## Las 10 comprobaciones de coherencia
@@ -46,4 +46,4 @@ Tabla: Las 10 comprobaciones de coherencia sobre este documento
 
 ## Comprobaciones automáticas
 
-Un script de lectura recorre todos los capítulos y anexos y comprueba tres cosas: que cada figura exista, que cada RN citada esté en `docs/02-reglas-negocio.md` y cada CP en `docs/04-casos-prueba.md`, y que cada identificador entre comillas inversas (clase, método, tabla, restricción) aparezca en el código o en el script de la base. Resultado el 11/12: 0 hallazgos. Una segunda comprobación recorre los nombres de método de las secuencias y de los diagramas de clases 4 y 7: 0 faltantes.
+Un script de lectura recorre todos los capítulos y anexos y comprueba tres cosas: que cada figura exista, que cada RN citada esté en `docs/02-reglas-negocio.md` y cada CP en `docs/04-casos-prueba.md`, y que cada identificador entre comillas inversas (clase, método, tabla, restricción) aparezca en el código o en el script de la base. Resultado el 13/12: 0 hallazgos (los identificadores de commits no cuentan como nombres de código). Una segunda comprobación recorre los nombres de método de las secuencias y de los diagramas de clases 4 y 7: 0 faltantes.

@@ -44,6 +44,22 @@ Tabla: Estrategias existentes
 
 **Evidencia.** `GestorReportes.Exportar` llama `exp.Exportar(r, datos, ruta)` sin conocer la clase concreta; `ExportadorPDF` vive en `Visual` porque iText solo se referencia ahí y Negocio no depende de una librería de presentación.
 
+**Código del patrón.** La interfaz (`Repo/IExportador.cs`) y el contexto (`Repo/GestorReportes.cs`):
+
+```
+public interface IExportador
+{
+    string Exportar(Reporte r, DataTable datos, string ruta);
+}
+
+public string Exportar(Reporte r, IExportador exp, string ruta)
+{
+    if (exp == null) throw new ArgumentNullException(nameof(exp));
+    DataTable datos = Ejecutar(r);
+    return exp.Exportar(r, datos, ruta);
+}
+```
+
 ![Strategy de exportación de reportes](../../../diagramas/clases-8b-patron-strategy.png)
 
 ![Strategy de envío de códigos](../../../diagramas/clases-8d-patron-strategy-cuenta.png)
@@ -62,10 +78,10 @@ Los 17 repositorios de `Datos/` encapsulan el SQL de cada entidad y heredan de `
 
 ## Candidato descartado: PanelWeb
 
-La consigna de la guía pide patrones de los tres tipos y el código tiene los tres: Singleton, Strategy y Decorator. Hubo además un candidato que **no se declara como patrón**:
+Los Requerimientos del Proyecto 2023 piden al menos tres patrones GoF, uno de cada tipo, y el código tiene los tres: Singleton, Strategy y Decorator. Hubo además un candidato que **no se declara como patrón**:
 
 `PanelWeb` envuelve a `PanelWebMotor` (el control WebView2), expone los mismos métodos principales (`Cargar`, `Actualizar`, `CapturarAsync`), lo crea recién al cargar y vuelve al formulario original si falla. Se parece a un Proxy virtual o a una Fachada, pero no cumple el patrón con rigor: no hay una interfaz común declarada entre los dos, la clase envuelta es una sola y `PanelWeb` llega al motor por reflexión (`Type.GetType`, `GetMethod().Invoke`). Declararlo como patrón sería afirmar más de lo que el código muestra.
 
-La guía de Ingeniería de Software pide al menos un patrón implementado, y hay tres.
+Los anexos de cada materia piden detallar un patrón implementado; se detallan los tres.
 
 Hubo una versión anterior del documento (Parcial 2 del 27/10) que declaraba un Composite de permisos y un Strategy de fidelización sobre clases que no existen en el código. Esta versión no los repite: la hoja de seguimiento registra la corrección.

@@ -29,7 +29,7 @@ Tabla: Requerimientos funcionales
 | RF-13 | Suscripciones | C | Contratar un plan mensual o anual | No admite dos suscripciones activas. Da beneficios en especie (seguro sin cargo, preventa y prioridad en la lista de espera), sin descuento porcentual |
 | RF-14 | Verificación del correo | C | Confirmar el correo con un código de un solo uso | No permite comprar sin el correo verificado. El código vence, admite intentos limitados y no sirve dos veces |
 | RF-15 | Recuperación de la contraseña | V | Restablecer la contraseña con un código enviado al correo | Responde lo mismo exista o no la cuenta. Valida la contraseña nueva como el registro y audita cada intento |
-| RF-16 | Registro de auditoría | A | Consultar las operaciones registradas | Filtra por período y por acción. Ningún otro perfil accede al registro |
+| RF-16 | Registro de auditoría | A | Consultar las operaciones registradas | Filtra por período, acción y usuario. Ningún otro perfil accede al registro |
 | RF-17 | Protección de la sesión y de la contraseña | Todos | Cerrar la sesión inactiva y exigir contraseñas fuertes | Avisa antes de cerrar y cierra al vencer el plazo. Rechaza una contraseña debajo del puntaje mínimo y muestra la fortaleza mientras se escribe |
 | RF-18 | Mapa de sectores | C | Elegir el sector en un mapa con precio y disponibilidad | Elegir en el mapa agrega al paquete igual que la tabla. Un sector agotado no se puede elegir |
 | RF-19 | Portadas de los eventos | O | Cargar una imagen de portada por evento | Rechaza lo que no es imagen o supera el tamaño máximo. Un evento sin portada muestra una generada |

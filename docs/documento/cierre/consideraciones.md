@@ -5,7 +5,7 @@
 - El documento corresponde a la entrega de Ingeniería de Software y desarrolla una iteración completa: el armado personalizado de paquetes (RF-05). La segunda iteración, la publicación de eventos con revisión del primer evento, pertenece a la entrega de Trabajo de Diploma.
 - Todo nombre de clase, método, tabla, estado y regla de este documento sale del código y del script de la base entregados. Donde el documento anterior (versión 2.4) decía otra cosa, se corrigió el documento.
 - Las reglas de negocio no se copian: se incluyen desde `docs/02-reglas-negocio.md`, para que el documento y el repositorio no se contradigan.
-- Las cifras de la batería corresponden a la etiqueta `muestra-7` (13/12). Las capturas son de `muestra-6`, salvo la de auditoría, tomada con los cambios de `muestra-7`.
+- Las cifras de la batería corresponden a la etiqueta `muestra-7` (13/12). Las capturas son de `muestra-5` y `muestra-6`, salvo la de auditoría, tomada con los cambios de `muestra-7`.
 
 ## Aclaraciones: lo simulado, lo real y los límites
 
@@ -24,4 +24,4 @@ Tabla: Aclaraciones
 
 ## Fuera de alcance
 
-Pasarela de pago real, envío del ticket y de avisos por correo, SMS reales, recomendaciones personalizadas (RF-09), cobro automático de suscripciones, gestión de reclamos del seguro, grupos y permisos configurables, aplicación móvil, integración con sistemas externos y logística de hospedaje y traslado. El detalle está en el capítulo 3.
+Lo que queda fuera y su motivo están en la tabla de exclusiones del capítulo 3.

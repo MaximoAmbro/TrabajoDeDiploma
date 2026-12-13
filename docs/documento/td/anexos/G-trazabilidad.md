@@ -5,7 +5,7 @@ Tabla: Trazabilidad de la iteración 2
 | Requerimiento | Caso de uso | Diagramas | Archivos | Pruebas |
 |---|---|---|---|---|
 | RF-21 Publicación y revisión del primer evento | Publicar evento; Revisar el primer evento | Actividad, estados, robustez, secuencias, clases 5, DER 4 | `Repo/GestorEventos.cs`, `Datos/RepositorioEventos.cs`, `Visual/Propietario/frmRevisarEventos.cs` | CA-12 a CA-17: CP-198, CP-199, CP-204, CP-205, CP-471 |
-| RF-16 Registro de auditoría | Consultar el registro de auditoría | Clases de auditoría, DER 4 | `Repo/GestorAuditoria.cs`, `Datos/RepositorioAuditoria.cs`, `Visual/Propietario/frmAuditoria.cs` | CP-163, CP-175, CP-206, CP-385, CP-396, CP-499 a CP-502, CP-508 (anexo A) |
+| RF-16 Registro de auditoría | Consultar el registro de auditoría | Clases de auditoría, DER 4 | `Repo/GestorAuditoria.cs`, `Datos/RepositorioAuditoria.cs`, `Visual/Propietario/frmAuditoria.cs` | CP-163, CP-175, CP-206, CP-385, CP-396, CP-499 a CP-502, CP-508, CP-509, CP-514, CP-516 (anexo A) |
 | Resguardo y restauración (anexo B) | Operación por script, sin pantalla | — | `Repo/GestorResguardo.cs`, `Datos/RepositorioResguardo.cs`, `tools/Resguardo.ps1` | CP-503 a CP-507, CP-513, CP-515 |
 | Patrón Decorator (anexo C) | Envío de códigos | Decorator | `Repo/EnviadorConRegistro.cs`, `Repo/IEnviadorCodigos.cs` | CP-498, CP-512 |
 

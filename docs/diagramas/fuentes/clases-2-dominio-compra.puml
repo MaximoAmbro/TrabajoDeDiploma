@@ -7,10 +7,10 @@ hide empty members
 ' Fuente: Entidade/*.cs. Usuario, Evento y Servicio están completas en la vista 1, y Entrada
 ' en la vista 3. Las propiedades IdX no se repiten como atributo (regla R1).
 
-class Usuario <<ver vista 1>>
-class Evento <<ver vista 1>>
-class Servicio <<ver vista 1>>
-class Entrada <<ver vista 3>>
+class Usuario <<referencia>>
+class Evento <<referencia>>
+class Servicio <<referencia>>
+class Entrada <<referencia>>
 class Paquete <<en memoria>> {
   + ConSeguro : bool
 }

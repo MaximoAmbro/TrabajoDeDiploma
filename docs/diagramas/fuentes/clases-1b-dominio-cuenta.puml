@@ -9,8 +9,8 @@ hide empty members
 ' Fuente: Entidade/*.cs. Las propiedades IdX que implementan una asociación no se repiten
 ' como atributo: la asociación ya las representa (regla R1).
 
-class Usuario <<ver vista 1>>
-class Evento <<ver vista 1>>
+class Usuario <<referencia>>
+class Evento <<referencia>>
 class Suscripcion {
   + Id : int
   + Plan : string

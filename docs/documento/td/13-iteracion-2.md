@@ -90,6 +90,8 @@ Tabla: Guion de la publicación y la revisión
 
 ## Análisis de requisitos: modelo de casos de uso
 
+En los diagramas, «Consultar mis locales» es parte de CU-10 y «Exportar reporte a PDF» extiende CU-08 (catálogo del capítulo 10).
+
 ![Casos de uso del Organizador](../../diagramas/casos-uso-organizador.png)
 
 ![Casos de uso del Administrador](../../diagramas/casos-uso-administrador.png)

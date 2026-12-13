@@ -8,6 +8,26 @@
 
 **Motivo.** Sumar la responsabilidad sin modificar los enviadores ni a quienes los usan: `GestorCodigosCorreo` sigue viendo solo la interfaz.
 
+**Código del patrón.** `Repo/EnviadorConRegistro.cs` (se omiten los comentarios y el cálculo del canal):
+
+```
+public sealed class EnviadorConRegistro : IEnviadorCodigos
+{
+    public IEnviadorCodigos Envuelto { get; }
+
+    public void Enviar(string correo, string proposito, string codigo, DateTime venceEl)
+    {
+        try { Envuelto.Enviar(correo, proposito, codigo, venceEl); }
+        catch (Exception ex)
+        {
+            Registrar(correo, GestorAuditoria.ResultadoEnvio(proposito, canal, (ex.InnerException ?? ex).GetType().Name));
+            throw;
+        }
+        Registrar(correo, GestorAuditoria.ResultadoEnvio(proposito, canal, null));
+    }
+}
+```
+
 **Evidencia.** CP-498 (envío correcto, con el servidor caído y simulado) y CP-512 (lo que se ve en pantalla).
 
 ![Decorator: envío de códigos con registro](../../../diagramas/clases-8e-patron-decorator.png)

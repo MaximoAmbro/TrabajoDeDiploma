@@ -26,6 +26,8 @@ si (cantidad > 0 && cantidad + tope.Activas > tope.Maximo) // nodos 2 y 3
 fin                                                      // nodo 5
 ```
 
+![Grafo de flujo de ValidarTopeEntradasParaEvento](../../../diagramas/prueba-grafo-tope.png)
+
 La condición tiene dos predicados simples, así que la complejidad ciclomática es V(G) = 2 + 1 = 3: tres caminos independientes.
 
 Tabla: Caminos básicos de ValidarTopeEntradasParaEvento
@@ -37,7 +39,7 @@ Tabla: Caminos básicos de ValidarTopeEntradasParaEvento
 | 3 | ambos verdaderos | 4 activas, cantidad 3 | lanza RN-55 con «hasta 6 … ya tenés 4» |
 
 
-El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. El camino 1 lo cubre CP-50 (cero entradas) y el camino 2, cualquier compra dentro del tope, por ejemplo CP-11.
+Los tres caminos se ejecutan dentro de la batería: 565 de 565 sobre `muestra-7`, sin correcciones pendientes en este método. El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. El camino 1 lo cubre CP-50 (cero entradas) y el camino 2, cualquier compra dentro del tope, por ejemplo CP-11.
 
 ## Prueba de unidad: caja negra
 

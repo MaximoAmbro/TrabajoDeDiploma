@@ -4,6 +4,18 @@
 
 Un usuario tiene un único perfil excluyente: Cliente, Organizador o Administrador de plataforma (RN-05). Las reglas de acceso se aplican en la capa de negocio y no solo en el menú: la gestión de locales, eventos y control de ingreso exige perfil Organizador (RN-48); un Organizador solo ve y modifica lo de sus propios locales (RN-49); las operaciones sobre datos privados de una cuenta solo las hace su dueño (RN-41); el Administrador accede a la administración y a los reportes globales (RN-34).
 
+Los Requerimientos del Proyecto 2023 piden además un módulo con usuarios, grupos y permisos configurables. Ese módulo está cubierto solo en parte:
+
+Tabla: Requisitos de seguridad de los Requerimientos 2023 y su estado
+
+| Requisito | Estado | Dónde |
+|---|---|---|
+| Iniciar y cerrar sesión | Cumplido | RF-02, RF-17; ambos quedan en Auditoría |
+| Cambiar y recuperar la clave | Cumplido | RF-15, RF-17 |
+| Agregar usuarios | Parcial | Registro propio (RF-01) y alta de administradores (RF-22) |
+| Modificar, eliminar y resetear usuarios | No implementado | — |
+| Grupos y permisos configurables | No implementado: hay tres perfiles fijos con permisos definidos en la capa de negocio | RN-05, RN-34, RN-48, RN-49 |
+
 ## Contraseñas, bloqueo y códigos
 
 Tabla: Mecanismos de seguridad de cuentas

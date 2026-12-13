@@ -36,7 +36,7 @@ Reporte e Instructivo, más la verificación del propio documento y la trazabili
 **Lo que se declara (sección de aclaraciones):**
 - el pago y los mensajes de texto son simulados;
 - el correo se usa solo para los códigos de un solo uso;
-- la auditoría no registra el cierre de sesión ni los valores anteriores de cada cambio;
+- la auditoría no filtra por entidad ni se exporta a PDF;
 - los perfiles son fijos, sin grupos ni permisos configurables;
 - el caso de negocio y las minutas son simulados.
 

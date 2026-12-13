@@ -1,0 +1,24 @@
+@startuml secuencia-auditoria-registro
+!include _estilo.iuml
+hide footbox
+autonumber "<b>0."
+skinparam maxMessageSize 55
+' Fuente: Repo/GestorEventos.cs (Suspender), Repo/GestorAuditoria.cs, Datos/RepositorioAuditoria.cs.
+
+control "Gestor\nEventos" as GE
+control "Gestor\nAuditoria" as GA
+control "Gestor\nSesion" as GS
+participant "Repositorio\nAuditoria" as RA
+database "SQL Server" as BD
+
+GE -> GE : guarda el estado anterior\ny suspende el evento
+GE -> GA : RegistrarCambio(accion, "Evento",\nid, anterior, nuevo)
+GA -> GS : UsuarioActual
+GS --> GA : id y correo
+GA -> RA : Registrar(...)
+RA -> BD : INSERT dbo.Auditoria
+note over BD, RA
+TR_Auditoria_SoloAltas
+rechaza UPDATE y DELETE
+end note
+@enduml

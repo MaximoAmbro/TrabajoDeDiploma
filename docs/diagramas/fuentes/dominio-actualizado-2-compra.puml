@@ -6,10 +6,10 @@ hide empty members
 ' Modelo de dominio actualizado, vista 2 de 2: la compra. Cliente, Evento, Sector y Servicio
 ' complementario tienen sus atributos en la vista 1, junto con las enumeraciones de estado. Sin identificadores ni claves foráneas.
 
-class Cliente <<ver vista 1>>
-class Evento <<ver vista 1>>
-class Sector <<ver vista 1>>
-class "Servicio complementario" as Servicio <<ver vista 1>>
+class Cliente <<referencia>>
+class Evento <<referencia>>
+class Sector <<referencia>>
+class "Servicio complementario" as Servicio <<referencia>>
 class Paquete {
   conSeguro : bool
 }

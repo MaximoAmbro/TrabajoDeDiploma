@@ -7,9 +7,9 @@ hide empty members
 ' auditoría y las enumeraciones del dominio (con los mismos valores que los CHECK de la base). Usuario, Cliente y Administrador están completos en la vista 1: acá solo su nombre.
 ' Sin identificadores ni claves foráneas: las asociaciones los representan.
 
-class Usuario <<ver vista 1>>
-class Cliente <<ver vista 1>>
-class Administrador <<ver vista 1>>
+class Usuario <<referencia>>
+class Cliente <<referencia>>
+class Administrador <<referencia>>
 enum EstadoEvento {
   Borrador
   EnRevision

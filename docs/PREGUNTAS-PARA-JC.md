@@ -43,7 +43,7 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 
 | # | Qué | Por qué |
 |---|---|---|
-| C-2 | Las capturas de `docs/capturas/final/` son de `muestra-6`; de las pantallas nuevas de `muestra-7` solo hay la de Auditoría, con datos de prueba | El documento lo declara. `registro.txt` de las capturas quedó con el commit anterior |
+| C-2 | Las capturas de `docs/capturas/final/` son de `muestra-5` y `muestra-6` (detalle en `LISTA-FINAL-PARA-JC.md`); de las pantallas nuevas de `muestra-7` solo hay la de Auditoría, con datos de prueba | El documento lo declara. `registro.txt` de las capturas quedó con el commit anterior |
 | C-5 | `docs/capturas/final/revision.png` (commit `cf0d939`) muestra «Crear administrador», no la revisión de eventos | El documento usa la toma anterior, copiada en `docs/documento/img/` |
 | C-4 | La matriz `docs/MATRIZ-TRAZABILIDAD.md` dice 513 de `muestra-5` | El documento usa 565 sobre `muestra-7` |
 
@@ -59,6 +59,7 @@ Además, en la portada y el encabezado (`armar.py`, `DATOS`): comisión, turno, 
 | `cierre/conclusiones.md:7` | DATO JC: confirmar el valor hora y las horas reales de cada integrante |
 | `cierre/consideraciones.md:22` | DATO JC: cómo se declara el uso de asistentes de IA en la construcción y en la documentación |
 | `cierre/seguimiento.md:3` | DATO JC: nombres y legajos de cada integrante |
+| `is/anexos/C-metricas.md` | DATO JC: confirmar los factores del entorno |
 | `cierre/seguimiento.md:28` | DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante |
 | `comun/01-identificacion.md:40` | DATO JC: período del análisis |
 | `comun/05-cronograma.md:13` | DATO JC: fechas |

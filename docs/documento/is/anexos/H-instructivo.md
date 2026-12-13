@@ -2,7 +2,7 @@
 
 Para quién: un cliente con la cuenta creada y el correo verificado. Duración esperada: menos de 5 minutos (objetivo OE-1).
 
-Las figuras se tomaron sobre `muestra-6`; en `muestra-7` el recorrido de compra es el mismo (la base de demostración trae 52 eventos).
+Las figuras se tomaron sobre `muestra-5` y `muestra-6`; en `muestra-7` el recorrido de compra es el mismo (la base de demostración trae 52 eventos).
 
 ## Antes de empezar
 

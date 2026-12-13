@@ -8,11 +8,11 @@ hide empty members
 ' Entradas.Estado y que el diagrama de estados (regla R13). Seguro 0..1 por entrada: índice
 ' único UX_Seguros_ID_Entrada (BaseDatos/07-indice-unico-seguros.sql, RN-28).
 
-class Usuario <<ver vista 1>>
-class Cliente <<ver vista 1>>
-class Evento <<ver vista 1>>
-class Sector <<ver vista 1>>
-class Compra <<ver vista 2>>
+class Usuario <<referencia>>
+class Cliente <<referencia>>
+class Evento <<referencia>>
+class Sector <<referencia>>
+class Compra <<referencia>>
 class Entrada {
   + Id : int
   + Precio : decimal

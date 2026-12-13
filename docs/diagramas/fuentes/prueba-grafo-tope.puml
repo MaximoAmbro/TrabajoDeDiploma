@@ -1,0 +1,18 @@
+@startuml prueba-grafo-tope
+!include _estilo.iuml
+hide empty description
+' Grafo de flujo de GestorCompras.ValidarTopeEntradasParaEvento (Repo/GestorCompras.cs).
+state "1: leer el tope\ny las activas" as N1
+state "2: cantidad > 0" as N2
+state "3: suma > máximo" as N3
+state "4: lanzar RN-55" as N4
+state "5: fin" as N5
+[*] --> N1
+N1 --> N2
+N2 --> N3 : verdadero
+N2 --> N5 : falso
+N3 --> N4 : verdadero
+N3 --> N5 : falso
+N4 --> N5
+N5 --> [*]
+@enduml

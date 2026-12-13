@@ -2,6 +2,17 @@
 
 El sistema resguarda y restaura su base con `GestorResguardo` (solo el Administrador), `RepositorioResguardo` (único lugar con `BACKUP` y `RESTORE`) y el script `tools\Resguardo.ps1`, que es la forma de operarlo: no hay una pantalla dentro de la aplicación.
 
+## Tipos de resguardo
+
+Tabla: Tipos de resguardo de SQL Server, ventajas y desventajas
+
+| Tipo | Ventajas | Desventajas | Decisión |
+|---|---|---|---|
+| Completo | Un solo archivo restaura todo; el instructivo tiene un paso | Ocupa más y tarda más que los otros; entre dos resguardos se puede perder lo cargado | Se usa: la base de la demostración es chica y la restauración simple pesa más |
+| Diferencial | Guarda solo lo cambiado desde el último completo; es más rápido y liviano | Para restaurar hacen falta el completo y el último diferencial | No se usa; convendría si la base creciera y el completo diario tardara demasiado |
+| Registro de transacciones | Permite volver a un momento exacto y perder muy poco | Exige modelo de recuperación completo, resguardos frecuentes y restaurar toda la cadena en orden | No se usa; sería el primer agregado en producción con ventas reales |
+| Copia de archivos (en frío) | No necesita sentencias de SQL | Exige detener el servicio y no verifica el contenido | Descartada |
+
 ## Política de resguardo
 
 Tabla: Política de resguardo
@@ -18,13 +29,16 @@ Tabla: Política de resguardo
 
 Es un resguardo completo: no hay diferenciales ni copias del registro de transacciones, así que se puede perder lo cargado desde el último resguardo.
 
-## Instructivo
+## Instructivo de resguardo
 
 1. Preparar la carpeta, una sola vez: `tools\Resguardo.ps1 -Accion Preparar`.
 2. Resguardar: `-Accion Respaldar -Base BddEventAura -Produccion`. Informa el archivo, las tablas, las filas y la verificación.
 3. Verificar (semanal): `-Accion Verificar -Base BddEventAura -Produccion -Archivo <archivo>.bak`. Si una tabla no coincide, la nombra y termina con código 1: ese archivo no sirve.
-4. Restaurar: cerrar EventAura, resguardar la base actual y correr `-Accion Restaurar … -Archivo <archivo>.bak -Reemplazar`. Sin `-Reemplazar` no pisa una base existente.
-5. Comprobar: abrir la aplicación, entrar como Administrador y revisar el registro de auditoría.
+
+## Instructivo de restauración
+
+1. Restaurar: cerrar EventAura, resguardar la base actual y correr `-Accion Restaurar … -Archivo <archivo>.bak -Reemplazar`. Sin `-Reemplazar` no pisa una base existente.
+2. Comprobar: abrir la aplicación, entrar como Administrador y revisar el registro de auditoría.
 
 El script solo trabaja con bases terminadas en `_Pruebas`, salvo que se indique `-Demostracion` o `-Produccion`: un error de tipeo no respalda ni reemplaza la base equivocada.
 

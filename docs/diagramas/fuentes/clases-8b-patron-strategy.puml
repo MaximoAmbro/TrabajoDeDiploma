@@ -19,7 +19,7 @@ class ExportadorPDF <<ConcreteStrategy>> {
   + Exportar(Reporte, DataTable, string) : string
 }
 class frmReportes <<Visual>>
-class Reporte <<ver vista 8c>>
+class Reporte <<referencia>>
 
 frmReportes ..> GestorReportes : Exportar(r,\nnew ExportadorPDF(), ruta)
 GestorReportes ..> IExportador : Exportar
