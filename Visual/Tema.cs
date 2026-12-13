@@ -284,6 +284,18 @@ namespace Visual
             Control contenedor = campo.Parent;
             if (contenedor == null || marcosDeCampos.TryGetValue(campo, out _)) return;
             marcosDeCampos.Add(campo, new object());
+            // T-223: el marco se pinta sobre el contenedor; cuando el campo se mueve, cambia de tamaño o se oculta, se borra
+            // el marco anterior (si no, al achicar la ventana queda una caja vacía donde estaba el campo).
+            var anterior = Rectangle.Inflate(campo.Bounds, 1, 1);
+            EventHandler renovar = (s, e) =>
+            {
+                contenedor.Invalidate(anterior);
+                anterior = Rectangle.Inflate(campo.Bounds, 1, 1);
+                contenedor.Invalidate(anterior);
+            };
+            campo.LocationChanged += renovar;
+            campo.SizeChanged += renovar;
+            campo.VisibleChanged += renovar;
             contenedor.Paint += (s, e) =>
             {
                 if (!campo.Visible) return;
