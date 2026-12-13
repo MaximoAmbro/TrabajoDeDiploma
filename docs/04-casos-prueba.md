@@ -503,6 +503,7 @@ sección 0).
 | CP-508 | PruebasInteraccionPantallas | Pantalla de Auditoría: clic real en «Usuario», parte de un correo con teclas reales y Enter | La tabla muestra tantas filas como SQL, encabezado «Antes → después», la persona por su nombre con el correo debajo, el evento por su nombre y «Estado: Publicado → Estado: Suspendido» | RF-16 | RN-45 | 13/12 |
 | CP-509 | PruebasAuditoriaCambios | Un cliente devuelve 1 de sus 2 entradas aseguradas | Auditoría: «2 entradas confirmadas» → «1 entrada devuelta · reembolso $ …»; SQL: queda una confirmada | RF-16 | RN-29, RN-45 | 13/12 |
 | CP-510 | PruebasInteraccionPantallas | Mis entradas con vista web: clic real en una entrada asegurada, **Devolver** y **Confirmar devolución** | Ningún control nativo del respaldo queda visible sobre la vista web; SQL: la entrada queda Reembolsada | RF-08 | RN-29 | 13/12 |
+| CP-511 | PruebasInteraccionPantallas | Armador dentro del menú del cliente, área de 1200×790 y maximizado; 2 entradas con clic real; 4 servicios habilitados en SQL | Ninguna tarjeta de servicio llega al panel «Tu paquete»; se ven los 4 servicios de SQL; maximizado siguen en dos columnas | RF-04 | RNF-03 | 13/12 |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

@@ -4290,6 +4290,60 @@ namespace Pruebas
             });
         }
 
+        // CP-511 — RF-04, RNF-03, T-217 (B3): en el armador, dentro del menú del cliente a 1200×790 y maximizado, ninguna
+        // tarjeta de servicio queda debajo del panel «Tu paquete» (se cortaba el borde derecho de «Merchandising» y «VIP»).
+        [TestMethod("CP-511: En el armador, las tarjetas de servicio no quedan debajo de «Tu paquete»")]
+        public void CP511_ServiciosNoQuedanDebajoDelResumen()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(25000m, 100);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Plata);
+                Fake.ComoCliente(cliente);
+                Fake.ServicioHabilitado(evento, "Hospedaje", 45000m);
+                Fake.ServicioHabilitado(evento, "Traslado", 12000m);
+                Fake.ServicioHabilitado(evento, "Merchandising", 18000m);
+                Fake.ServicioHabilitado(evento, "VIP", 80000m);
+                int servicios = Fake.Escalar<int>("SELECT COUNT(*) FROM ServiciosEvento se JOIN Servicios s ON s.ID = se.ID_Servicio WHERE se.ID_Evento = @E AND s.Activo = 1", "@E", evento.Id);
+                Assert.AreEqual(4, servicios, "SQL: el evento ofrece cuatro servicios, dos por columna.");
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    menu.StartPosition = FormStartPosition.Manual;
+                    menu.Location = Point.Empty;
+                    menu.ClientSize = new Size(1200, 790);
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(new Visual.frmEventosCliente { IDUsuario = cliente.Id });
+                    menu.NavegarDesdePantalla(new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id });
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(menu, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "No cargó el armador.");
+                    ActivarVentana(menu);
+                    ClicWebReal(web, ".mas");
+                    ClicWebReal(web, ".mas");
+                    Esperar(() => Ejecutar(web, "document.querySelector('.cantidad input, .cantidad output, .cantidad span')?.value ?? document.querySelector('.cantidad').textContent").Contains("2"),
+                        "Con dos clics en «+» quedan 2 entradas, como en el guion.");
+                    Ejecutar(web, "document.querySelector('#servicios').scrollIntoView({block:'center'})");
+                    foreach (var estado in new[] { FormWindowState.Normal, FormWindowState.Maximized })
+                    {
+                        menu.WindowState = estado;
+                        if (estado == FormWindowState.Normal) menu.ClientSize = new Size(1200, 790);
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        Esperar(() => Ejecutar(web, "document.querySelectorAll('#servicios .interruptor').length") == servicios.ToString(),
+                            "El armador muestra los " + servicios + " servicios de SQL.");
+                        string pisadas = Ejecutar(web,
+                            "(()=>{const r=document.querySelector('.resumen').getBoundingClientRect();" +
+                            "if(getComputedStyle(document.querySelector('.resumen')).position==='static'&&r.top>=document.querySelector('#servicios').getBoundingClientRect().bottom)return '';" +
+                            "return [...document.querySelectorAll('#servicios .interruptor')].filter(t=>{const b=t.getBoundingClientRect();return b.right>r.left-1;})" +
+                            ".map(t=>t.querySelector('.n6,.etiqueta,span')?.textContent.trim()+' '+Math.round(t.getBoundingClientRect().right)+'>'+Math.round(r.left)).join('; ')})()").Trim('"');
+                        CapturarSiSeSolicito(menu, "t217-servicios-" + estado);
+                        if (estado == FormWindowState.Maximized)
+                            Assert.AreEqual("2", Ejecutar(web, "getComputedStyle(document.querySelector('#servicios')).gridTemplateColumns.split(' ').length.toString()").Trim('"'),
+                                "Maximizado, los servicios siguen en dos columnas, como antes.");
+                        Assert.AreEqual("", pisadas, "A " + menu.ClientSize + " (" + estado + "), ninguna tarjeta de servicio debe llegar al panel «Tu paquete».");
+                    }
+                }
+            });
+        }
+
         private static bool EsAncestroDe(Control posibleAncestro, Control c)
         {
             for (Control p = c.Parent; p != null; p = p.Parent) if (p == posibleAncestro) return true;

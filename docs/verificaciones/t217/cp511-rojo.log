@@ -1,0 +1,32 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-511: En el armador, las tarjetas de servicio no quedan debajo de «Tu paquete» [2 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <Merchandisingtest Merchandising 5 552>529; VIPtest VIP 6 552>529>. A {Width=1200, Height=790} (Normal), ninguna tarjeta de servicio debe llegar al panel «Tu paquete».
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP511_ServiciosNoQuedanDebajoDelResumen>b__124_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 4338
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP511_ServiciosNoQuedanDebajoDelResumen() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 4298
+
+  Mensajes de salida estándar:
+ frmMenuCliente: DPI Windows=96, DPI WinForms=96
+ frmMenuCliente: resumenCompraWeb preparado=True inicializado=True visible=True bounds={X=0,Y=0,Width=896,Height=614}
+ frmMenuCliente: contenido WebView2 capturado.
+
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 3,2348 Segundos
