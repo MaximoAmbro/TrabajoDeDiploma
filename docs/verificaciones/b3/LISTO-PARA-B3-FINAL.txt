@@ -1,0 +1,36 @@
+LISTO PARA B3 — rama JC-final (desde muestra-7 = c7b5a89), 13/12/2026
+
+Código verificado: 0ff68df. Después solo hay documentación, capturas y el script de capturas (tools/Pantallas/Pasos.ps1).
+Baterías: 570/570 y 570/570 en clon limpio C:\EA\vb12 a 0ff68df (19:19-19:28 y 19:28-19:37), pantalla libre,
+candado tomado. Logs: docs/verificaciones/final/vb12-bateria1.log y vb12-bateria2.log (565 de muestra-7 + 5 nuevas).
+Rojo → verde: docs/verificaciones/final/rojo.log (los 5 casos nuevos fallan sin los arreglos), rojo517.log (el ícono
+vacío: «0 píxeles de ícono»), verde.log (13/13 con los vecinos CP-401, CP-508, CP-512, CP-514, CP-420, CP-421).
+
+Cambios desde muestra-7 y cómo verlos:
+1. T-224 (75fe0ce) Crear administrador: los dos botones de mostrar contraseña muestran un ojo (antes, cuadros vacíos);
+   el ojo se tacha al mostrar. Rótulo «Confirmar contraseña». Ver: Administrador → Crear administrador, normal y
+   maximizado; clic en cada ojo. Prueba: CP-517 (captura real de pantalla y clic real).
+2. T-223 (e116b65) Reportes (Organizador) y Reportes globales (Administrador): al achicar la ventana al mínimo ya no
+   quedan cajas vacías junto a «Hasta» y «Categoría» (eran marcos de campo pintados en el lugar viejo). Ver: maximizar
+   y después llevar la ventana al mínimo. Prueba: CP-519 (rojo: 178 píxeles de marcos sueltos).
+3. T-225 (f835714) Auditoría: en «Antes → después» el «$» no se separa del importe (espacio que no corta; se aplica al
+   mostrar, también en registros viejos; lo guardado en SQL no cambia). Ver: Cliente devuelve una entrada;
+   Administrador → Auditoría, acción «Devolución», a 1200×790. Prueba: CP-518 (devolución real y SQL, tres tamaños).
+4. T-226 (912ab56) Barrido: «Nueva contraseña» y «Confirmar contraseña» en los rótulos nativos de Cambiar/Recuperar
+   contraseña (pantalla de respaldo de la vista web). Prueba: CP-520.
+5. T-227 (0ff68df, 6c8cebb) Capturas: el script abría las opciones del Administrador por altura fija y revision.png
+   mostraba Crear administrador. Ahora las abre por su nombre. Las 50 capturas al 100 % se tomaron desde 0ff68df con
+   una base de demostración recién rearmada; se reemplazaron las 20 que cambiaron en algún píxel:
+   - por muestra-7 (T-217, T-218, T-215): armador, armador-paquete, armador-resumen, armador-seguro, auditoria, devuelta,
+     mis-entradas;
+   - por JC-final: crear-administrador, revision (pantalla correcta), revision-motivo, solicitudes;
+   - solo fechas, horas, cuenta regresiva o QR del día: agregar-evento, alta-codigo, alta-datos, catalogo, eventos-local,
+     ficha, ingreso-repetido, listas-espera (4 px menos de borde), ticket-pdf.
+   Las otras 30 son idénticas píxel a píxel a las de muestra-6/7. Registro: docs/capturas/final/registro.txt.
+   No se rehicieron las de 150 % (armador-150, resumen-150): necesitan cambiar la escala de Windows.
+
+Documentación: TICKETS (T-223 a T-227), catálogo CP-517 a CP-520, matriz regenerada, CAMBIOS-PARA-DOCUMENTACION.
+Sin cambios de reglas de negocio ni de esquema. Guion y guía sin cambios.
+Barrido del autor (hojas de B3 a muestra-7): nada más seguro de arreglar; anotado sin tocar: «Capacidad 3000» sin
+separador de miles en Mis locales y «Nombre evento» en Agregar evento (lo usan scripts y pruebas).
+No se tocaron main, JC, JC-pulido, los tags ni D:\proyectos\EA-docs. App.config siguen en skip-worktree.
