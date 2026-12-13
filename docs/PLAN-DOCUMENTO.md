@@ -613,3 +613,17 @@ Se releyeron las hojas de página de IS completas y las de TD propias; las pági
   hojas apaisadas (matriz de riesgos, registro de interesados).
 - Cuidado: una tabla demasiado ancha hace que Edge achique todo el documento. Comprobar con un histograma que el texto
   siga a 11 pt y las tablas a 9 pt.
+
+## Si `muestra-7` se etiqueta después: qué cambiar
+
+Sin la etiqueta, el documento presenta lo siguiente como diseño propuesto, no implementado. Al etiquetarse:
+
+| Archivo (`docs/documento/`) | Cambio |
+|---|---|
+| `td/anexos/A-auditoria.md` | Los 4 pendientes (cierre de sesión, control de cambios, filtro por usuario y entidad, exportación a PDF): texto definitivo y captura, solo lo verificado |
+| `td/anexos/B-resguardo.md` | Aviso inicial y pendiente de la prueba: clases reales, procedimiento, casos y capturas |
+| `comun/decorator.md`, `is/anexos/F-patrones.md` (F.5, F.6), `td/anexos/C-patrones.md` | Decorator: de «diseñado» a implementado, con evidencia |
+| `td/anexos/F-verificacion.md`, `td/anexos/G-trazabilidad.md` | Archivos y casos de auditoría, resguardo y Decorator |
+| `td/00-consigna.md`, `td/01-resumen.md`, `td/consideraciones.md`, `cierre/consideraciones.md`, conclusiones | Retirar «PENDIENTE CÓDIGO» y declarar las limitaciones que sigan (T-210, T-216) |
+| Cifras (resumen, objetivos, cronograma, aceptación, métricas, pruebas, trazabilidad, seguimiento) | 546 pasa a la cifra verificada (prevista 560), con commit y etiqueta |
+| Capturas | `docs/capturas/final/` |
