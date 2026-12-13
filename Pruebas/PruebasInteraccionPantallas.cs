@@ -890,6 +890,10 @@ namespace Pruebas
                 var evento = Fake.EventoPublicadoPara(organizador, 1000m, 50);
                 Fake.ComoOrganizador(organizador);
                 GestorEventos.Instance.Suspender(evento.Id);
+                var otro = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var compraOtro = Fake.CompraConfirmada(otro, Fake.EventoPublicado(1000m, 50), 1, true);
+                Fake.ComoCliente(otro);
+                GestorCompras.Instance.Reembolsar(GestorCompras.Instance.EntradasDe(compraOtro));
                 Fake.ComoAdministrador();
                 string parte = organizador.Mail.Substring(0, organizador.Mail.IndexOf('@'));
                 int enSql = Fake.Escalar<int>(
@@ -910,6 +914,13 @@ namespace Pruebas
                     EnviarTeclaReal(0x0D);
                     Esperar(() => Ejecutar(panel, "document.querySelectorAll('#app tbody tr').length").Trim('"') == enSql.ToString(),
                         "La tabla tiene que mostrar las " + enSql + " filas de SQL.");
+                    Assert.AreEqual("0", Ejecutar(panel, "[...document.querySelectorAll('#app tbody tr')].filter(r => !r.cells[1].textContent.toLowerCase().includes(" +
+                        Newtonsoft.Json.JsonConvert.SerializeObject(parte.ToLowerInvariant()) + ")).length").Trim('"'),
+                        "Cada fila tiene que ser de ese usuario (su correo contiene lo escrito).");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioID = @O AND UsuarioMail LIKE '%' + @P + '%'", "@O", otro.Id, "@P", parte),
+                        "El otro usuario no comparte la parte del correo escrita.");
+                    Assert.IsTrue(Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioID = @O AND Fecha >= @D", "@O", otro.Id, "@D", DateTime.Today.AddDays(-30).ToUniversalTime()) > 0,
+                        "SQL: hay movimientos de otro usuario que el filtro tiene que descartar.");
                     string encabezados = Ejecutar(panel, "[...document.querySelectorAll('#app thead th')].map(t => t.textContent).join('|')").Trim('"');
                     Assert.AreEqual("Fecha y hora|Usuario|Acción|Qué se modificó|Antes → después|Resultado", encabezados);
                     string fila = Ejecutar(panel, "(() => { const f = [...document.querySelectorAll('#app tbody tr')].find(r => r.cells[3].textContent.includes(" +
