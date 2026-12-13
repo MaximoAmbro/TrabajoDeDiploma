@@ -1,6 +1,6 @@
 # Anexo B — Resguardo y restauración
 
-[[PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es diseño; ningún ticket lo cubre todavía y la terminal de código decide si se implementa]]
+[[PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es diseño. Es un diseño propuesto, no implementado]]
 
 ## Política de resguardo
 
