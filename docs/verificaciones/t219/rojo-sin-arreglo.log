@@ -1,0 +1,47 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-503: El Administrador hace un resguardo verificado que registra las filas de cada tabla [336 ms]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException> pero no se lanzó ninguna excepción. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP503_ResguardoVerificado() en <repo>\Pruebas\PruebasResguardo.cs:línea 74
+
+  Con error CP-504: Restaurar un resguardo devuelve las filas del momento en que se hizo [810 ms]
+  Mensaje de error:
+   Error de Assert.IsTrue. [dbo].[Auditoria]: 2 en el resguardo, 3 restauradas
+[dbo].[Cliente]: 3 en el resguardo, 4 restauradas
+[dbo].[Usuario]: 5 en el resguardo, 6 restauradas
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP504_RestaurarDevuelveElMomentoDelResguardo() en <repo>\Pruebas\PruebasResguardo.cs:línea 103
+
+  Con error CP-505: Un resguardo dañado se rechaza con un aviso claro y sin dejar copias [400 ms]
+  Mensaje de error:
+   Error de Assert.ThrowsException. Tipo de excepción esperada:<Negocio.ReglaNegocioException>. Tipo de excepción actual: <Microsoft.Data.SqlClient.SqlException>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP505_ResguardoDanadoSeRechaza() en <repo>\Pruebas\PruebasResguardo.cs:línea 146
+
+  Con error CP-506: La retención conserva solo los resguardos más nuevos [992 ms]
+  Mensaje de error:
+   Error de CollectionAssert.AreEqual. Quedan los dos últimos.(Número diferente de elementos.)
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP506_RetencionConservaLosMasNuevos() en <repo>\Pruebas\PruebasResguardo.cs:línea 160
+
+  Con error CP-507: El script de resguardo respalda, verifica y detecta diferencias de filas [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <0>. Si falta una fila, la verificación falla.
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP507_ScriptRespaldaYVerifica() en <repo>\Pruebas\PruebasResguardo.cs:línea 184
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 5
+     Incorrecto: 5
+ Tiempo total: 5,4561 Segundos

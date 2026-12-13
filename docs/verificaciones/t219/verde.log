@@ -1,0 +1,14 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-503: El Administrador hace un resguardo verificado que registra las filas de cada tabla [436 ms]
+  Correctas CP-504: Restaurar un resguardo devuelve las filas del momento en que se hizo [1 s]
+  Correctas CP-505: Un resguardo dañado se rechaza con un aviso claro y sin dejar copias [476 ms]
+  Correctas CP-506: La retención conserva solo los resguardos más nuevos [983 ms]
+  Correctas CP-507: El script de resguardo respalda, verifica y detecta diferencias de filas [1 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 5
+     Correcto: 5
+ Tiempo total: 6,6417 Segundos
