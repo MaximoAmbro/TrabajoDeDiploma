@@ -1,0 +1,40 @@
+@startuml clases-8e-patron-decorator
+!include _estilo.iuml
+skinparam nodesep 30
+skinparam ranksep 45
+hide empty members
+' Diagrama de clases, vista 8e: patrón Decorator (estructural) para el envío de códigos (T-209).
+' Fuente: Repo/IEnviadorCodigos.cs, Repo/EnviadorConRegistro.cs, Repo/GestorCodigosCorreo.cs,
+' Visual/EnviadorSmtp.cs, Visual/Program.cs (elige SMTP o simulado).
+
+interface IEnviadorCodigos <<Component>> {
+  + Enviar(correo, propósito,\n    código, venceEl) : void
+}
+class EnviadorSmtp <<ConcreteComponent>>
+class EnviadorSimulado <<ConcreteComponent>>
+class EnviadorConRegistro <<Decorator>> {
+  + Envuelto : IEnviadorCodigos
+  + Enviar(...) : void
+}
+class SeleccionEnviadorCodigos <<static>> {
+  + Actual : IEnviadorCodigos
+  + Para(string) : IEnviadorCodigos
+}
+class GestorCodigosCorreo <<Singleton, Client>>
+class GestorAuditoria <<Singleton>>
+
+IEnviadorCodigos <|.. EnviadorSmtp
+IEnviadorCodigos <|.. EnviadorSimulado
+IEnviadorCodigos <|.. EnviadorConRegistro
+EnviadorConRegistro o--> "1" IEnviadorCodigos : envuelve
+EnviadorConRegistro ..> GestorAuditoria : Registrar
+SeleccionEnviadorCodigos ..> EnviadorConRegistro : crea
+GestorCodigosCorreo ..> SeleccionEnviadorCodigos : Para(propósito)
+
+note bottom of EnviadorConRegistro
+  Misma interfaz que lo que envuelve.
+  Registra cada intento en Auditoría,
+  sin código ni contraseña, y relanza
+  el error.
+end note
+@enduml
