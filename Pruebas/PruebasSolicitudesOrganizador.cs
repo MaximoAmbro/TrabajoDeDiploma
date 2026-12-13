@@ -263,7 +263,7 @@ namespace Pruebas
                     Assert.IsFalse(TextosVisibles(form).Any(t => t.Contains(mensaje.Codigo)),
                         "El código no debe aparecer en el formulario que lo solicita.");
                     Assert.IsFalse(typeof(Visual.frmInicio).Assembly.GetTypes().Any(t => t.Name == "frmBandejaSimulada"));
-                    string codigoAuditable = "Código emitido: " + GestorCodigosCorreo.PropositoTelefonoOrganizador;
+                    string codigoAuditable = "Código emitido: " + GestorAuditoria.PropositoLegible(GestorCodigosCorreo.PropositoTelefonoOrganizador);
                     Assert.IsTrue(Datos.RepositorioAuditoria.Instance.Consultar(DateTime.Today.AddDays(-1), DateTime.Today.AddDays(1), codigoAuditable)
                         .Any(r => r.UsuarioId == solicitante.Id && r.Resultado == "Correcto"));
                 }

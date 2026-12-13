@@ -59,7 +59,7 @@ namespace Negocio
             }
             catch (Exception ex) when (!(ex is ReglaNegocioException))
             {
-                GestorAuditoria.Instance.Registrar("Resguardo de la base", "Base", null, "Falló: " + ex.GetType().Name);
+                GestorAuditoria.Instance.Registrar("Resguardo de la base", "Base", null, "Falló: " + GestorAuditoria.ErrorLegible(ex.GetType().Name));
                 throw;
             }
         }

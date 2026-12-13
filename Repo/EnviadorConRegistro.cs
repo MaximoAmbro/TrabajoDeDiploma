@@ -6,7 +6,7 @@ namespace Negocio
     // simulado) con la misma interfaz y le agrega el registro en Auditoría de cada intento de envío,
     // salga bien o mal. El enviador envuelto no se entera: quien llama sigue viendo un IEnviadorCodigos.
     // Nunca se registra el código ni la contraseña del SMTP: solo el destinatario, el propósito, el
-    // canal y, si falla, el tipo de error. Un fallo se registra y se vuelve a lanzar sin cambiarlo.
+    // canal y, si falla, el error dicho en castellano (T-220). Un fallo se registra y se vuelve a lanzar sin cambiarlo.
     public sealed class EnviadorConRegistro : IEnviadorCodigos
     {
         public const string Accion = "Envío de correo";
@@ -27,10 +27,10 @@ namespace Negocio
             }
             catch (Exception ex)
             {
-                Registrar(correo, $"Falló: {proposito} ({canal}, {(ex.InnerException ?? ex).GetType().Name})");
+                Registrar(correo, GestorAuditoria.ResultadoEnvio(proposito, canal, (ex.InnerException ?? ex).GetType().Name));
                 throw;
             }
-            Registrar(correo, $"Enviado: {proposito} ({canal})");
+            Registrar(correo, GestorAuditoria.ResultadoEnvio(proposito, canal, null));
         }
 
         private static void Registrar(string correo, string resultado)

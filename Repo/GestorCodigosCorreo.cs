@@ -138,7 +138,7 @@ namespace Negocio
                 correo, MaximoEmisionesPorHora,
                 () => SeleccionEnviadorCodigos.Para(proposito).Enviar(correo, proposito, codigo, DateTime.UtcNow.AddMinutes(minutos)));
             if (!emitido) return;
-            GestorAuditoria.Instance.Registrar("Código emitido: " + proposito, "Usuario", idUsuario,
+            GestorAuditoria.Instance.Registrar("Código emitido: " + GestorAuditoria.PropositoLegible(proposito), "Usuario", idUsuario,
                 "Correcto", idUsuario, correo);
         }
 

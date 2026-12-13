@@ -104,7 +104,7 @@ namespace Pruebas
                     Assert.IsTrue(RepositorioUsuarios.Instance.CorreoVerificado(RepositorioUsuarios.Instance.ObtenerPorMail(correo).Id));
                     Assert.IsTrue(ControlDe<Label>(form, "estadoVerificacion").Text.Contains("Ya podés iniciar sesión y comprar"));
                     int usuarioId = RepositorioUsuarios.Instance.ObtenerPorMail(correo).Id;
-                    Assert.IsTrue(RepositorioAuditoria.Instance.Consultar(DateTime.Today.AddDays(-1), DateTime.Today.AddDays(1), "Código emitido: Verificacion")
+                    Assert.IsTrue(RepositorioAuditoria.Instance.Consultar(DateTime.Today.AddDays(-1), DateTime.Today.AddDays(1), "Código emitido: Verificación de correo")
                         .Any(r => r.UsuarioId == usuarioId && r.Resultado == "Correcto"));
                 }
             });

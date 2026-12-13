@@ -219,18 +219,18 @@ namespace Pruebas
                 codigo = Regex.Match(servidor.Datos.Replace("=\r\n", string.Empty), @"C=C3=B3digo: ([0-9]{6})=0D=0A").Groups[1].Value;
                 Assert.AreEqual(6, codigo.Length, "El correo trae el código.");
             }
-            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Enviado: Verificacion (correo real)"),
+            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Enviado: Verificación de correo (correo real)"),
                 "SQL: el envío correcto queda registrado una vez, con destinatario y propósito.");
 
             ConfigurarSmtp(PuertoSinServidor());
             Assert.ThrowsException<EnvioCorreoException>(() => GestorCodigosCorreo.Instance.EnviarVerificacion(cliente.Id, cliente.Mail),
                 "El Decorator no se traga el error: la pantalla sigue avisando.");
-            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Falló: Verificacion (correo real, EnvioCorreoException)"),
+            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "No se pudo enviar: Verificación de correo (correo real · servidor de correo sin respuesta)"),
                 "SQL: el envío fallido también queda registrado.");
 
             SeleccionEnviadorCodigos.Actual = new EnviadorSimulado();
             GestorCodigosCorreo.Instance.SolicitarRecuperacion(cliente.Mail);
-            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Enviado: Recuperacion (simulado)"),
+            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Enviado: Recuperación de contraseña (simulado)"),
                 "SQL: con el emisor simulado, el Decorator registra igual.");
 
             Assert.AreEqual(0, Fake.Escalar<int>(

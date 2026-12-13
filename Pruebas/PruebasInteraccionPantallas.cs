@@ -878,6 +878,64 @@ namespace Pruebas
             });
         }
 
+        // CP-512 — RF-16, T-220 (B3): la pantalla de Auditoría nunca muestra nombres internos. Envíos reales por el Decorator
+        // (bien y con el servidor caído), códigos emitidos y registros con el formato viejo, ya guardados: la tabla los muestra
+        // en castellano, con tildes, y un barrido de Acción y Resultado no encuentra palabras pegadas ni nombres de clases.
+        [TestMethod("CP-512: Auditoría muestra envíos y códigos con nombres legibles, sin nombres internos")]
+        public void CP512_AuditoriaSinNombresInternos()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                long desde = Fake.Escalar<long>("SELECT COALESCE(MAX(ID), 0) FROM Auditoria");
+                new EnviadorConRegistro(new EnviadorSimulado()).Enviar(cliente.Mail, "Recuperacion", "123456", DateTime.UtcNow.AddMinutes(10));
+                try { new EnviadorConRegistro(new EnviadorQueFalla()).Enviar(cliente.Mail, "Verificacion", "123456", DateTime.UtcNow.AddMinutes(10)); }
+                catch (EnvioCorreoException) { }
+                GestorCodigosCorreo.Instance.SolicitarRecuperacion(cliente.Mail);
+                foreach (var viejo in new[] { new[] { "Envío de correo", "Falló: Recuperacion (correo real, EnvioCorreoException)" },
+                                              new[] { "Código emitido: TelefonoOrg", "Correcto" },
+                                              new[] { "Resguardo de la base", "Falló: SqlException" } })
+                    Fake.Ejecutar("INSERT INTO Auditoria (UsuarioID, UsuarioMail, Accion, Entidad, Fecha, Resultado) VALUES (@U, @M, @A, 'Correo', SYSUTCDATETIME(), @R)",
+                        "@U", cliente.Id, "@M", cliente.Mail, "@A", viejo[0], "@R", viejo[1]);
+                int enSql = Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE ID > @D AND UsuarioMail = @M", "@D", desde, "@M", cliente.Mail);
+                Assert.IsTrue(enSql >= 6, "SQL: hay envíos, códigos y registros viejos del cliente.");
+                Fake.ComoAdministrador();
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    ActivarVentana(ventana);
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
+                    Esperar(() => campo.Focused, "El clic deja el foco en el filtro de usuario.");
+                    foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('#app tbody tr').length").Trim('"') ==
+                        Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioMail = @M AND Fecha >= @F", "@M", cliente.Mail, "@F", DateTime.Today.AddDays(-30).ToUniversalTime()).ToString(),
+                        "La tabla muestra las filas de SQL de ese cliente.");
+                    string texto = Newtonsoft.Json.JsonConvert.DeserializeObject<string>(Ejecutar(panel,
+                        "[...document.querySelectorAll('#app tbody tr')].map(r => r.cells[2].textContent + ' | ' + r.cells[5].textContent).join('\\n')"));
+                    CapturarSiSeSolicito(ventana, "t220-auditoria");
+                    foreach (string esperado in new[] { "Enviado: Recuperación de contraseña (simulado)",
+                        "No se pudo enviar: Verificación de correo (correo real · servidor de correo sin respuesta)",
+                        "No se pudo enviar: Recuperación de contraseña (correo real · servidor de correo sin respuesta)",
+                        "Código emitido: Recuperación de contraseña", "Código emitido: Código por SMS", "Falló: error de la base de datos" })
+                        StringAssert.Contains(texto, esperado, "La pantalla debe decir «" + esperado + "».");
+                    var internos = System.Text.RegularExpressions.Regex.Matches(texto,
+                        @"\b\w*[a-z][A-Z]\w*\b|\b\w*Exception\b|\b(Recuperacion|Verificacion|TelefonoOrg|SinCuenta)\b");
+                    Assert.AreEqual("", string.Join(", ", internos.Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value).Distinct()),
+                        "Acción y Resultado no muestran nombres internos:\n" + texto);
+                }
+            });
+        }
+
+        private sealed class EnviadorQueFalla : IEnviadorCodigos
+        {
+            public void Enviar(string correo, string proposito, string codigo, DateTime venceEl) =>
+                throw new EnvioCorreoException();
+        }
+
         // CP-508 — RF-16, RN-45, T-218: en la pantalla de Auditoría, el administrador escribe parte de un correo con el
         // teclado y Enter; la tabla muestra solo esa persona, por su nombre, con el evento por su nombre y el
         // «antes → después», y la cantidad coincide con SQL.
