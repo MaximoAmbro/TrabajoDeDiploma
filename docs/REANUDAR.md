@@ -2,11 +2,13 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 13/12 08:05 — **`JC-mejoras` publicada para la B3**: 560/560 ×2 en `C:\EA\vb10`; T-209, T-215, T-217, T-218, T-219 hechos. Ver `docs/verificaciones/b3/LISTO-PARA-B3-MEJORAS.txt`. Sin hacer: B4/T-210 y lo pedido en T-216.
+
 ## 13/12 mañana — rama `JC-mejoras` (desde `86fd3f7`, candidato `8a1e0e1`). `JC-pulido` congelada. Nada de esto está verificado por la B3.
 
 - Apagón del 12/12: HEAD, el índice y la referencia de `JC-mejoras` quedaron con bytes nulos; se rehicieron (nada se perdió: la rama no tenía commits). Los `App.config` volvieron a skip-worktree.
 - **Hecho por el autor, con prueba roja→verde:** T-209 Decorator (CP-498), T-218 auditoría en datos y negocio (CP-499 a CP-502, CP-509), T-219 resguardo y restauración (CP-503 a CP-507), diagramas 8e, 6b y ER 4.
-- **Escrito pero sin probar en pantalla:** T-218 pantalla de Auditoría (`655fa4b`, CP-508). Si no pasa antes del cierre, se revierte ese commit.
+- T-218 pantalla de Auditoría: CP-508 probado en pantalla (rojo sin el filtro, verde con él).
 - Mientras la B3 usaba el escritorio, las pruebas no gráficas del autor corrieron contra una base propia, `BddEventAura_Mejoras_Pruebas`, para no pisar `BddEventAura_Pruebas`. **Una vez, a las ~06:10, se corrieron por error clases con pruebas de pantalla (CP-175 y vecinas de `PruebasSeguridadCuenta` / `PruebasGrupoAPropietario`, menos de un minuto)**: si la batería de la B3 de esa hora falló por primer plano, puede ser por esto.
 - Falta: B4 (pulido visual, T-210) y las dos baterías de `JC-mejoras`, que esperan a `docs/verificaciones/b3/B3-TERMINO.txt`.
 

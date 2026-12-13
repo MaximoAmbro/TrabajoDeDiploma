@@ -1,0 +1,22 @@
+LISTO PARA B3 — rama JC-mejoras (13/12/2026, 08:05)
+
+Commit: el último de origin/JC-mejoras (código probado = 043874e; después solo este archivo, logs y REANUDAR).
+Base: 86fd3f7 (JC-pulido publicado) + merge de cf0d939 (B3, muestra-6). JC-pulido y main sin tocar.
+Baterías: clon limpio C:\EA\vb10, base BddEventAura_Pruebas, escritorio libre:
+  batería 1 560/560 (terminó 07:52), batería 2 560/560 (08:01). Logs: docs/verificaciones/mejoras/.
+  546 de muestra-6 + 14 casos nuevos (CP-498 a CP-511).
+
+Tickets (cada uno con prueba roja sin el cambio y verde con él; evidencia en docs/verificaciones/tNNN/):
+  T-209 Decorator EnviadorConRegistro (CP-498). Ver: Auditoría, acción «Envío de correo» tras recuperar contraseña.
+        Diagrama de clases 8e.
+  T-218 Auditoría: cierre de sesión, valor anterior y nuevo, filtro por usuario (CP-499 a CP-502, CP-508, CP-509).
+        Ver: Administrador → Auditoría → escribir parte de un correo + Enter; columna «Antes → después»
+        (suspender un evento, cambiar categoría o preventa, devolver una entrada). Migración BaseDatos/18 (idempotente).
+  T-219 Resguardo y restauración (CP-503 a CP-507). Ver: docs/RESGUARDO-Y-RESTAURACION.md y
+        tools\Resguardo.ps1 -Accion Preparar|Respaldar|Verificar|Restaurar (solo contra una base *_Pruebas).
+  T-215 (B3) Mis entradas: tras «Confirmar devolución» ya no asoma la grilla nativa (CP-510).
+  T-217 (B3) Armador a 1200×790: los servicios no quedan debajo de «Tu paquete»; maximizado, dos columnas (CP-511).
+  T-216 (B3) sin cambio de código: causa probable anotada en TICKETS (corridas gráficas del autor durante tus
+        baterías 1 y 2). Lo pedido (que CP-148 cierre sus ventanas si falla) sigue abierto.
+
+No hecho: T-210 y el resto del pulido visual de los cuatro perfiles (B4), por falta de prueba completa.
