@@ -37,6 +37,7 @@ function Nativo($i, $t) {
   Traer; $e = @((Raiz).FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.ClassName -match '\.EDIT\.' -and -not $_.Current.IsOffscreen } | Sort-Object { $_.Current.BoundingRectangle.Y }, { $_.Current.BoundingRectangle.X })
   Clic $e[$i]; Start-Sleep -Milliseconds 200; Tecla '^a'; Texto $t
 }
+# Las opciones del Administrador se tocan por su nombre (el lateral se compactó y las alturas fijas caían en otra opción).
 function Lateral($y, $seg = 4) { Traer; $r = (Raiz).Current.BoundingRectangle; [Guarda]::Clic([int]$r.X + 110, [int]$r.Y + $y); Start-Sleep $seg }
 function Arrancar($base, $mail, $clave, $ancho, $alto) {
   & "$carga\Abrir.ps1" -Base $base | Out-Host
@@ -101,10 +102,10 @@ $Pasos = @{
   42 = { Cerrar-Secundaria; Lateral 339 }
   43 = { Cerrar-Secundaria; Lateral 411; Boton 'Generar' 4 }
   46 = { Lateral 139; Lateral 227 }
-  47 = { Cerrar-Secundaria; Lateral 339 }
-  48 = { Cerrar-Secundaria; Lateral 379 }
+  47 = { Cerrar-Secundaria; Boton 'Solicitudes de organizador' 4 }
+  48 = { Cerrar-Secundaria; Boton 'Eventos en revisión' 4 }
   49 = { Boton 'Rechazar y devolver' 2 }
-  50 = { Cerrar-Secundaria; Lateral 267; Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'I'; Tecla '{ENTER}'; Boton 'Buscar' 3 }
+  50 = { Cerrar-Secundaria; Boton 'Registro de auditoría' 4; Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'I'; Tecla '{ENTER}'; Boton 'Buscar' 3 }
 }
 # El buscador del catálogo web no expone un nombre accesible: se toca por su lugar en la ventana (1200 × 760).
 function En-Ventana($x, $y, $seg = 1) { Traer; $r = (Raiz).Current.BoundingRectangle; [Guarda]::Clic([int]$r.X + $x, [int]$r.Y + $y); Start-Sleep $seg }
