@@ -198,6 +198,46 @@ namespace Pruebas
         }
 
         // Servidor SMTP mínimo para una sola conexión: anuncia AUTH, acepta todo y guarda el diálogo y el mensaje.
+        // CP-498 — RNF-02, T-209: cada intento de envío de un código queda en Auditoría (Decorator EnviadorConRegistro),
+        // con el destinatario y el propósito, sin el código ni la contraseña; el fallo también queda y el error llega igual.
+        [TestMethod("CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña")]
+        public void CP498_EnvioDeCodigoQuedaEnAuditoria()
+        {
+            var cliente = ClienteSinVerificar();
+            long desde = Fake.Escalar<long>("SELECT ISNULL(MAX(ID), 0) FROM Auditoria");
+            const string sqlEnvios = "SELECT COUNT(*) FROM Auditoria WHERE ID > @D AND Accion = @A AND UsuarioMail = @M AND Resultado = @R";
+            string codigo;
+            using (var servidor = new ServidorSmtpFalso())
+            {
+                ConfigurarSmtp(servidor.Puerto);
+                Assert.IsInstanceOfType(SeleccionEnviadorCodigos.Para("Verificacion"), typeof(EnviadorConRegistro),
+                    "El enviador que usa Negocio es el Decorator.");
+                Assert.IsInstanceOfType(((EnviadorConRegistro)SeleccionEnviadorCodigos.Para("Verificacion")).Envuelto, typeof(Visual.EnviadorSmtp),
+                    "El Decorator envuelve al enviador SMTP real.");
+                GestorCodigosCorreo.Instance.EnviarVerificacion(cliente.Id, cliente.Mail);
+                servidor.Esperar();
+                codigo = Regex.Match(servidor.Datos.Replace("=\r\n", string.Empty), @"C=C3=B3digo: ([0-9]{6})=0D=0A").Groups[1].Value;
+                Assert.AreEqual(6, codigo.Length, "El correo trae el código.");
+            }
+            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Enviado: Verificacion (correo real)"),
+                "SQL: el envío correcto queda registrado una vez, con destinatario y propósito.");
+
+            ConfigurarSmtp(PuertoSinServidor());
+            Assert.ThrowsException<EnvioCorreoException>(() => GestorCodigosCorreo.Instance.EnviarVerificacion(cliente.Id, cliente.Mail),
+                "El Decorator no se traga el error: la pantalla sigue avisando.");
+            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Falló: Verificacion (correo real, EnvioCorreoException)"),
+                "SQL: el envío fallido también queda registrado.");
+
+            SeleccionEnviadorCodigos.Actual = new EnviadorSimulado();
+            GestorCodigosCorreo.Instance.SolicitarRecuperacion(cliente.Mail);
+            Assert.AreEqual(1, Fake.Escalar<int>(sqlEnvios, "@D", desde, "@A", EnviadorConRegistro.Accion, "@M", cliente.Mail, "@R", "Enviado: Recuperacion (simulado)"),
+                "SQL: con el emisor simulado, el Decorator registra igual.");
+
+            Assert.AreEqual(0, Fake.Escalar<int>(
+                "SELECT COUNT(*) FROM Auditoria WHERE Resultado LIKE '%' + @C + '%' OR Accion LIKE '%' + @C + '%' OR Resultado LIKE '%' + @K + '%'",
+                "@C", codigo, "@K", ClaveDePrueba), "Auditoría nunca guarda el código ni la contraseña del SMTP.");
+        }
+
         internal sealed class ServidorSmtpFalso : IDisposable
         {
             private readonly TcpListener escucha = new TcpListener(IPAddress.Loopback, 0);

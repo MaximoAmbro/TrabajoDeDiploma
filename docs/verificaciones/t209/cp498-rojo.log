@@ -1,0 +1,21 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña [74 ms]
+  Mensaje de error:
+   Error de Assert.IsInstanceOfType. El enviador que usa Negocio es el Decorator. Tipo esperado:<Negocio.EnviadorConRegistro>. Tipo real:<Visual.EnviadorSmtp>.
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP498_EnvioDeCodigoQuedaEnAuditoria() en <repo>\Pruebas\PruebasCorreoSmtp.cs:línea 213
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 0,8023 Segundos
