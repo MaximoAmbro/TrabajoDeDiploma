@@ -1,24 +1,24 @@
-# Guía para probar EventAura (`muestra-5`)
+# Guía para probar EventAura (`muestra-6`)
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-5`:** la versión **definitiva** para probar, presentar y tomar las capturas. El código es el de
-`67145db` (07/12): **513 de 513** pruebas en dos corridas seguidas, desde un clon limpio (08/12). Trae la cartelera de
-demostración con fotos, filtros y búsqueda sin tildes, el mapa de sectores, el QR en Mis entradas, el tope de capacidad
+**Qué es `muestra-6`:** la versión **definitiva** para probar, presentar y tomar las capturas. El código es el de
+`8a1e0e1` (12/12): **546 de 546** pruebas en dos corridas seguidas, desde un clon limpio (13/12). Trae la cartelera de
+demostración de **52 eventos** con fotos, filtros y búsqueda sin tildes, el mapa de sectores, el QR en Mis entradas, el tope de capacidad
 con «quedan N» al agregar un sector y RPT-05 con todo el historial. **No tiene defectos P1 ni P2 conocidos.** Lo que ya
-se sabe está en `docs/NOTAS-MUESTRA-5.md` y en el punto 5: **no hace falta reportarlo**.
+se sabe está en `docs/verificaciones/b3/LEEME.md`, `docs/NOTAS-MUESTRA-5.md` y en el punto 5: **no hace falta reportarlo**.
 
 ## 1. Clonar en una carpeta corta
 
 ```powershell
-git clone -b muestra-5 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-6 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git describe --tags             # tiene que decir muestra-5
+git describe --tags             # tiene que decir muestra-6
 ```
 
-- Git avisa «refs/tags/muestra-5 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
+- Git avisa «refs/tags/muestra-6 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 

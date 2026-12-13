@@ -1,0 +1,24 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+Se ha detectado un total de 527 pruebas, pero algunas no coinciden con los criterios de selección especificados (RetornoCompra). Use valores correctos y vuelva a intentarlo.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-148: Cerrar la confirmación vuelve al listado sin mostrar un armado vacío [2 m]
+  Mensaje de error:
+   Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+  Seguimiento de la pila:
+     en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr9\Pruebas\InterfazGrupoA.cs:línea 123
+   en Pruebas.CapturasUltimasUI.RetornoCompra(String salida) en C:\EA\vr9\Pruebas\CapturasUltimasUI.cs:línea 14
+   en Pruebas.PruebasFinCompra.CP148_Retorno() en C:\EA\vr9\Pruebas\CapturasUltimasUI.cs:línea 125
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En línea: 1 Carácter: 1235
++ ...  -First 1); & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:R ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 2,1006 Minutos

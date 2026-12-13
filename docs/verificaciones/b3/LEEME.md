@@ -1,15 +1,21 @@
-# Sesión B3 (verificación independiente) sobre `c8c86d0`, 12/12/2026, 03:50 a 04:45
+# Sesión B3 (verificación independiente): `muestra-6` sobre `8a1e0e1`, 13/12/2026
 
-**Veredicto: no se etiqueta `muestra-6`.** Falta el requisito de dos baterías al 100 %. Ver T-213 y T-214 en `docs/TICKETS.md`.
+**Veredicto: `muestra-6` creado sobre `8a1e0e1`.** Publicados el tag y `JC-pulido`; `JC` avanzó por fast-forward a
+`8a1e0e1`; `main` sin tocar. Antecedente: el 12/12 la B3 no etiquetó `c8c86d0` (T-213 y T-214).
 
 | Paso | Resultado |
 |---|---|
-| Diff `muestra-5..c8c86d0` | Coincide con TICKETS y CAMBIOS. T-202, T-203 y T-204 son cambios de arnés que no aflojan la exigencia. CP-203 y la fila de CP-426 cambiaron por la decisión de JC (T-201). No se borraron otras aserciones. No hay secretos, correos reales ni nombres de equipo nuevos en lo versionado (el `DESKTOP-…` de los App.config ya estaba en `muestra-5`) |
-| Baterías (`bateria1-4.log`) | 544/545 cuatro veces: falla solo CP-148, «Primer plano ajeno» (T-213). Disco C: 60,4 GB → 59,5 GB y estable después (T-212 funciona) |
-| Rojos (`rojo1.log`, `rojo2.log`, `cp357-rojo2.log`) | Fallan sin su arreglo: CP-475 a CP-478, CP-480 a CP-483, CP-485, CP-488, CP-491 a CP-496, y CP-357 con el orden de Tab roto (el primer intento no corrió porque la CSP bloquea scripts en línea; con un .js externo, falla con «Tab repitió un elemento del documento»). Pasan sin su arreglo: CP-484 (es un caso positivo; también pasaba antes de T-200), CP-487 (restricción única previa) y CP-486 (con T-205 presente la unicidad la garantiza la misma restricción; sin T-201 y sin T-205 también pasa) |
-| Pantalla, entrada real y SQL | Compra de Paula (Brisa Norte, VIP, Plata 5 %): pedido 661, $ 65.550, igual en SQL; «Compra confirmada» al frente; Enter con el foco en «Volver a eventos» no abre el Explorador (T-211). T-205 con SMTP falso: caído → aviso claro, app viva, cuenta sin código; reintento → una sola cuenta, código por correo, verificada; alta repetida con la cuenta verificada → «Ya existe una cuenta con ese correo.», sin correo ni código nuevo |
-| `ComprobarDemostracion` (vía lanzador) | «Problemas: ninguno»; 52 eventos futuros, 6 ciudades, 60 portadas. Las 42 fotos tienen crédito en `CREDITOS-IMAGENES.md` |
+| Diff `c8c86d0..8a1e0e1` | T-213: CP-148 paga con teclas y clic reales y suma SQL (Confirmada, un pago); no se quitó ninguna aserción. Con el pago roto a propósito (todo pago rechazado) CP-148 falla (`vr9-cp148-rojo.log`). T-214: la semilla no cambia; textos con 52 y CP-497 fija las cifras del guion |
+| Cifras del guion, recalculadas con SQL | 52 publicados futuros, 8 categorías, «jazz» 1, «Brisa» 1, Paula Plata 5 %, tope 6, Paula sin entradas de Brisa; 2 × 25.000 × 0,95 = 47.500 + 15 % (7.125) + Hotel 45.000 + Traslado 12.000 = **$ 111.625** |
+| Baterías (clon limpio `C:\EA\vb9`) | B1 544/546 (CP-484 y CP-458: un aviso de OneDrive tomó el frente 205 veces; pospuesto). B2 535/546 (T-216: CP-148 colgado con su propio Pago al frente, arrastró 10 casos). **B3 546/546 y B4 546/546, seguidas.** Disco C estable (81,9 → 80,4 GB) |
+| Guion completo en pantalla, entrada real + SQL | Paula: Plata 5 %, «52 eventos», filtro, «Brisa» → 1, «jazz» → 1, Campo ×2 + Hospedaje + Traslado = $ 111.625 (pedido 661 en SQL), Compra confirmada al frente, «ya tenés 2», «Llegaste al máximo de 4». Organizador: Brisa 2 vendidas, ingreso válido, «ya ingresó», «otro evento» (SQL: FechaIngreso). Administrador: panel, T-206 (aprobar sin control nativo ni «E»; SQL Publicado), T-207 (auditoría en castellano), RPT-01 y PDF |
+| Fuera del guion | Devolución (SQL: reembolso $ 11.000; ver T-215). Oro 7,5 % y tope 6 ($ 159.562,50 cuadra). Cuenta nueva con SMTP falso: alta, reenvío (2.º código), verificada, Inicio Bronce, Mis entradas vacío, suscripción mensual (SQL), recuperación de punta a punta y entrada con la clave nueva; con el servidor caído, aviso claro y sin código nuevo. T-182 con reserva 1 min y sesión 2 min: vuelve sola a la ficha a T0+59 s y cierra a T0+2:00 (`t182-ventanas.txt`). Solicitud de organizador aprobada (SQL: Organizador y local nuevo) |
+| `ComprobarDemostracion` | «Problemas: ninguno» en cada rearmado |
 
-**Sin verificar en esta sesión** (quedan para la próxima B): T-206, T-207, T-182 con temporizadores cortos,
-recuperación de contraseña de punta a punta y reenvío con SMTP, devolución por pantalla, Cliente Oro, barrido de tildes,
-los cuatro perfiles con cuenta nueva y el guion completo.
+**Hallazgos (todos P3, ninguno en la ruta del guion):** T-215 (caracteres sueltos tras una devolución), T-216 (CP-148
+intermitente en batería), T-217 (tarjeta de servicio bajo el panel «Tu paquete»).
+
+**No verificado en esta sesión:** el barrido de tildes de todas las ventanas a tamaño mínimo (lo cubren en parte
+CP-357 y `PruebasTextosLegibles`) y la solicitud de organizador escrita desde cero (pide el SMS simulado).
+
+**Capturas desde el tag** (`docs/capturas/final/`): las 48 automáticas de `tools/Pantallas/Tomar.ps1 -Auto` más la 49 y la 50 tomadas a mano (la herramienta no encuentra por UI Automation el botón web «Rechazar y devolver»); la 42 con la cuenta de Hernán Vidal (Clásico Rosarino, 4 inscriptos). Las 51 y 52 son al 150 %: las corre JC con `docs/PROCEDIMIENTO-150.md`.
