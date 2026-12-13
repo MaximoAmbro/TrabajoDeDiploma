@@ -1,0 +1,4 @@
+﻿ancla viva=False frente=? Verificación independiente de EventAura
+tras 1 : frente=? Verificación independiente de EventAura
+tras 2 : frente=? Verificación independiente de EventAura
+tras 3 : frente=? Verificación independiente de EventAura

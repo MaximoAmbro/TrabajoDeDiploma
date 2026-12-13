@@ -1,0 +1,8 @@
+﻿T-214, ensayo del guion (parte de Paula) en la aplicación real, 12/12, base rearmada con IniciarDemostracion.ps1 -Simulado (semilla de c8c86d0 + T-214).
+- Inicio: «Plata · 5,0 % de descuento» (g214-inicio.png).
+- Eventos disponibles: «52 eventos»; «Brisa»: «1 evento», Brisa Norte en Rosario.
+- Armador: 2 × Campo, Hospedaje y Traslado: «Total $ 111.625,00» (g214-total.png).
+- Pago 4111…1111: Compra confirmada, Pedido EA-000661 (g214-confirmada.png). SQL: compra 661 Confirmada, NivelAplicado Plata, 2 entradas, 1 pago, 2 servicios.
+- 4:15: de nuevo Campo; «+» se apaga en 4: «Podés comprar hasta 6 entradas por evento; ya tenés 2.» y «Llegaste al máximo de 4» (g214-tope-arriba.png).
+- Cifras fijadas por CP-497 contra una base armada con la semilla (rojo con la semilla anterior: 34 en vez de 52).
+- Organizador y administrador: sin cambios de semilla que los afecten; códigos EA-HOY-1-02/04 y «Ciclo de cantautoras del río» en revisión comprobados por CP-497. No se recorrieron en pantalla en esta pasada.

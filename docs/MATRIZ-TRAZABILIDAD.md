@@ -18,7 +18,7 @@
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 347 |
+| Casos en el catálogo | 348 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz
@@ -36,14 +36,14 @@
 | RN-09 | Un evento con fecha pasada no se crea, no se publica y no admite ventas ni inscripciones en lista de espera. | CP-30, CP-199, CP-204, CP-383, CP-384, CP-427, CP-431, CP-438, CP-460 | PruebasCompra, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasPublicacionEventos | T-139 | 9 casos |
 | RN-10 | Un evento está agotado cuando todos sus sectores alcanzaron su capacidad; ahí se habilita la lista de espera. | CP-13, CP-24, CP-37, CP-407, CP-472, CP-473, CP-480 | PruebasInteraccionPantallas, PruebasInterfaz, PruebasReportes, PruebasT45Detalles | T-185, T-186 | 7 casos |
 | RN-11 | Un evento con entradas vendidas no se elimina: se suspende o se reprograma. | CP-21 | PruebasInterfaz | — | un caso |
-| RN-12 | Máximo 6 entradas por operación y por evento, sumando todos los sectores elegidos. | CP-31, CP-417, CP-447 | PruebasCompra, PruebasInteraccionPantallas | T-152 | 3 casos |
+| RN-12 | Máximo 6 entradas por operación y por evento, sumando todos los sectores elegidos. | CP-31, CP-417, CP-447, CP-497 | PruebasCompra, PruebasGuionDemostracion, PruebasInteraccionPantallas | T-152 | 4 casos |
 | RN-13 | Un paquete debe contener al menos una entrada; los servicios no se venden sueltos. | CP-31 | PruebasCompra | — | un caso |
 | RN-14 | Un servicio complementario solo se incorpora si el evento lo tiene habilitado. | CP-24, CP-57 | PruebasInterfaz, PruebasRechazosNegocio | — | 2 casos |
 | RN-15 | Al iniciar el pago las entradas quedan reservadas 10 minutos; vencido el plazo el cupo se libera. | CP-34, CP-43, CP-406, CP-429 | PruebasCompra, PruebasInteraccionPantallas, PruebasT45Detalles | — | 4 casos |
 | RN-16 | El precio se congela al iniciar la compra | CP-07, CP-416 | PruebasCompra, PruebasFidelizacion | — | 2 casos |
 | RN-17 | Una compra se confirma solo si la pasarela devuelve estado aprobado. | CP-32, CP-33 | PruebasCompra | — | 2 casos |
 | RN-18 | Cada entrada vendida genera un QR único e irrepetible, válido para un único ingreso. | CP-32, CP-65, CP-99, CP-100, CP-101, CP-102, CP-103, CP-104, CP-110, CP-111, CP-123, CP-131, CP-132, CP-133 y 7 más | PruebasCompra, PruebasGuardasMutacion, PruebasIngresos, PruebasIntegridadEntradas, PruebasInteraccionPantallas, PruebasInterfaz, PruebasK7K8, PruebasReembolsoConIngreso | — | 21 casos |
-| RN-19 | El nivel se determina por compras confirmadas en ventana móvil de 12 meses: Bronce 0–2, Plata 3–6, Oro 7+. | CP-01, CP-02, CP-03, CP-04, CP-06 | PruebasFidelizacion | — | 5 casos |
+| RN-19 | El nivel se determina por compras confirmadas en ventana móvil de 12 meses: Bronce 0–2, Plata 3–6, Oro 7+. | CP-01, CP-02, CP-03, CP-04, CP-06, CP-497 | PruebasFidelizacion, PruebasGuionDemostracion | — | 6 casos |
 | RN-20 | Descuento por nivel: Bronce 0 %, Plata 5 %, Oro 7,5 %. | CP-01, CP-02, CP-03, CP-04, CP-11, CP-115 | PruebasFidelizacion, PruebasRevisionSeguridad | — | 6 casos |
 | RN-21 | El descuento se aplica solo sobre el valor de las entradas | CP-05, CP-11 | PruebasFidelizacion | — | 2 casos |
 | RN-22 | El nivel se recalcula al confirmarse cada compra y rige desde la operación siguiente. | CP-08, CP-416 | PruebasCompra, PruebasFidelizacion | — | 2 casos |

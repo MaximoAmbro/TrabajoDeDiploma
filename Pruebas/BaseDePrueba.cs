@@ -91,6 +91,16 @@ namespace Pruebas
             PrepararBase(cadena, nombre, true);
         }
 
+        // T-214: una base aparte, armada con la semilla de demostración, para fijar las cifras que
+        // Máximo dice en voz alta. No toca BddEventAura_Pruebas ni la base de la demostración.
+        public static string PrepararBaseGuion()
+        {
+            ConfigurarErroresDePrueba();
+            var cadena = new SqlConnectionStringBuilder(CadenaDePrueba()) { InitialCatalog = "BddEventAura_Guion_Demostracion" };
+            PrepararBase(cadena.ConnectionString, cadena.InitialCatalog, true);
+            return cadena.ConnectionString;
+        }
+
         private static void PrepararBase(string cadena, string nombre, bool demostracion)
         {
             RecrearBase(cadena, nombre);

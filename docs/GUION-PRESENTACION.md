@@ -22,7 +22,7 @@ del aula sin Visual Studio ni SQL Server no puede compilar ni armar la base.
 | # | Qué hacés | Qué tiene que pasar |
 |---|---|---|
 | 1 | Cerrá todo lo que no sea EventAura. Desactivá las notificaciones de Windows (Asistente de concentración) | Nada aparece encima de la demostración |
-| 2 | En la carpeta del clon: `powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor '<tu instancia>'` | Imprime «Problemas: ninguno», 34 eventos en el catálogo y la tabla de cuentas, y abre la aplicación |
+| 2 | En la carpeta del clon: `powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor '<tu instancia>'` | Imprime «Problemas: ninguno», 52 eventos en el catálogo y la tabla de cuentas, y abre la aplicación |
 | 3 | Mirá la barra de título | Termina en **«· Demostración»**. Si dice «· Trabajo», cerrala y repetí el paso 2 |
 | 4 | Hacé el recorrido de la sección 3 **una vez completo**, de punta a punta | Todo responde. Anotá cualquier sorpresa |
 | 5 | Cerrá la aplicación y **repetí el paso 2** | La base vuelve a estar limpia, sin la compra del ensayo |
@@ -107,7 +107,7 @@ cambiar**: las vistas web tardan menos de un segundo, pero si tocás durante la 
 |---|---|---|
 | 0:00 | **Iniciar sesión**, escribí la cuenta de Paula, Enter | «Paula es una clienta Plata.» |
 | 0:30 | **Inicio:** señalá el nivel y el descuento | «El nivel sale de sus compras de los últimos 12 meses: Plata tiene 5 % sobre las entradas.» |
-| 1:00 | **Eventos disponibles.** Mostrá un filtro de categoría; después escribí `Brisa`, **Buscar**, **Ver entradas** en «Brisa Norte en Rosario» | «Solo aparecen los eventos publicados y futuros: 34, en ocho categorías.» |
+| 1:00 | **Eventos disponibles.** Mostrá un filtro de categoría; después escribí `Brisa`, **Buscar**, **Ver entradas** en «Brisa Norte en Rosario» | «Solo aparecen los eventos publicados y futuros: 52, en ocho categorías.» |
 | 1:45 | **Ficha:** tocá la zona **Campo** del mapa; **Armar paquete** | «El mapa es orientativo: muestra cada sector y cuántas entradas quedan.» |
 | 2:15 | Campo ya viene con **1**: tocá **+** para tener **2**. Bajá a **Servicios y seguro** y activá **Hospedaje** y **Traslado**. El total queda en **$ 111.625** | «El total cambia a la vista. El descuento es solo sobre las entradas; el cargo por servicio, 15 % de las entradas.» |
 | 3:00 | **Continuar al pago**, **Seguir sin seguro**. Tarjeta de prueba, **Pagar** | «Las entradas quedan reservadas 10 minutos. No guardamos la tarjeta: solo los últimos 4 dígitos y un token.» |

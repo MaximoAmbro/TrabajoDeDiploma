@@ -48,7 +48,7 @@ por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, co
    aplicación. Tiene que ser **el mismo día**: los dos eventos con el ingreso abierto empiezan media hora
    y hora y media antes de armarla, y el ingreso cierra 12 horas después del inicio.
 2. No abras `Visual\bin\Debug\Visual.exe` con doble clic ni desde Visual Studio (T-38): esa copia apunta a
-   tu base de trabajo y no a la de demostración. Con tu cuenta verías 2 eventos y no 34.
+   tu base de trabajo y no a la de demostración. Con tu cuenta verías 2 eventos y no 52.
 
 **Tres cosas de `muestra-1` que conviene saber antes de empezar:**
 - **Cada vista web tarda unos 2 segundos.** Mientras tanto se ve una versión vieja de la pantalla y, en
@@ -62,7 +62,7 @@ por separado el 26 y el 27/11 (secciones 3, 5, 6 y 7); el recorrido completo, co
 |---|---|---|---|
 | 0:00 | — | **Bienvenida**, **Iniciar sesión** | «Una sola aplicación para tres perfiles. Lo de la izquierda es lo que la diferencia: entrada más todo lo que va alrededor, en una compra.» |
 | 0:30 | `plata@eventaura.com` / `Cliente123` (Paula, Plata) | **Inicio:** las tarjetas de fidelidad, próximas entradas y lista de espera | «Paula es Plata: tiene 5 % de descuento por sus compras del último año. El nivel se recalcula solo.» |
-| 1:00 | Paula | **Eventos disponibles**, buscá `jazz`, **Ver entradas** («Noches de jazz en el puerto») | «El catálogo muestra solo eventos publicados y futuros: 34, en ocho categorías y seis ciudades. Este tiene pocas entradas: el mapa lo marca.» |
+| 1:00 | Paula | **Eventos disponibles**, buscá `jazz`, **Ver entradas** («Noches de jazz en el puerto») | «El catálogo muestra solo eventos publicados y futuros: 52, en ocho categorías y seis ciudades. Este tiene pocas entradas: el mapa lo marca.» |
 | 1:45 | Paula | Elegí el sector, **Armar paquete**, sumá una entrada y un servicio si el evento lo ofrece | «El total se arma a la vista. El descuento es solo sobre las entradas; el cargo por servicio es el 15 % del subtotal con descuento.» |
 | 3:00 | Paula | **Continuar al pago**, **Seguir sin seguro** (si el botón queda abajo, desplazá: T-53). En **Pago seguro**: `Paula Plata`, `4111 1111 1111 1111`, `12/29`, `123`, **Pagar** | «El pago es simulado: se guarda un token, nunca el número.» |
 | 4:00 | Paula | **Compra confirmada** con el pedido `EA-…`; **Aceptar**. Después **Mis entradas** | «Cada entrada tiene su QR en un PDF, en Documentos. El código es el que se valida en la puerta.» |
@@ -272,7 +272,7 @@ Esos tres casos los cubren las pruebas automáticas de la batería.
 
 ## 3. Comprar de punta a punta
 
-1. **Abrir Brisa Norte.** Iniciá sesión como Paula (`plata@eventaura.com` / `Cliente123`) y, en el menú lateral, pulsá **Eventos disponibles**. Con la semilla de demostración hay 34 eventos futuros: escribí `Brisa` en el buscador y pulsá **Buscar**. En la tarjeta **Brisa Norte en Rosario**, pulsá **Ver entradas**. **Vas a ver** la ficha con su portada, la fecha (60 días después de armar la base) a las 21:00, el local («Galpón 17 · Estévez Boero 600, Rosario») y el mapa con el escenario sobre las zonas de los sectores.
+1. **Abrir Brisa Norte.** Iniciá sesión como Paula (`plata@eventaura.com` / `Cliente123`) y, en el menú lateral, pulsá **Eventos disponibles**. Con la semilla de demostración hay 52 eventos futuros: escribí `Brisa` en el buscador y pulsá **Buscar**. En la tarjeta **Brisa Norte en Rosario**, pulsá **Ver entradas**. **Vas a ver** la ficha con su portada, la fecha (60 días después de armar la base) a las 21:00, el local («Galpón 17 · Estévez Boero 600, Rosario») y el mapa con el escenario sobre las zonas de los sectores.
 2. **Armar el paquete.** Pulsá la zona **Campo** y después **Armar paquete**. **Vas a ver** el indicador `2 Armá`, «Tu nivel: Plata · 5,0 % de descuento» y la grilla con VIP, Platea y Campo. En la columna **Cantidad (escribí aquí)** de la fila **Campo** escribí `2` y pulsá Enter. Elegir la zona en el mapa no carga la cantidad: hay que escribirla. Pulsá **Ver servicios** y marcá **Hospedaje · $ 45.000**, **Traslado · $ 12.000** y **Seguro de entrada (devolución hasta 48 h antes)**. Dejá **Merchandising** y **VIP** sin marcar.
 3. **Comprobar el resumen.** Con la base de la sección 1, el desglose es:
 

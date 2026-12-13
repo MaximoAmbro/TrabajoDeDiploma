@@ -289,7 +289,7 @@ sección 0).
 | CP-145 | PruebasGuardasMutacion | Insertar dos entradas con el mismo código QR | El índice único de la base rechaza la segunda y la reversión deja intacta la primera | RF-07 | RN-18 | Mutación |
 | CP-146 | PruebasRechazoIngreso | Registrar el ingreso de una entrada como cliente y sin sesión (2 variantes) | El rechazo es un resultado, no una excepción: motivo «no autorizado», regla RN-34 y el mensaje «Esta operación es solo para el Administrador». La entrada sigue confirmada y sin ingreso, el contador da 0 y la sesión no cambia | RF-07 | RN-34 | M-22 |
 | CP-147 | PruebasSeguroUnico | Insertar en la base un segundo seguro para una entrada que ya tiene uno, y uno para otra entrada (2 variantes) | El índice único de la base rechaza el segundo seguro de la misma entrada; la otra entrada admite el suyo. La reversión deja todo como estaba | RF-06 | RN-28 | Índice de seguros |
-| CP-148 | CapturasUltimasUI | Comprar, pagar y cerrar la pantalla de confirmación (interfaz) | Vuelve al listado de eventos, sin mostrar un armado vacío, y la sesión sigue siendo del cliente | RF-06 | — | U-09 |
+| CP-148 | CapturasUltimasUI | Comprar, pagar con teclas y clic reales en la vista web (T-213) y cerrar la pantalla de confirmación (interfaz) | Vuelve al listado de eventos, sin mostrar un armado vacío, y la sesión sigue siendo del cliente; SQL: compra Confirmada y un solo pago | RF-06 | — | U-09 |
 | CP-149 | — | Número no usado: se saltó al numerar los casos y no se reasigna | — | — | — | — |
 | CP-150 | PruebasMapaSectores | Mapa con Campo ($100, con cupo) y VIP ($200, agotado); clic en cada zona | Las zonas se ordenan por precio; el clic en VIP, agotado, no elige nada, y el de Campo lo elige | RF-18 | — | Mapa de sectores |
 | CP-151 | PruebasMapaSectores | Cliente en la compra de un evento con un sector; clic en la zona del mapa (interfaz) | La grilla de sectores pasa a 1 entrada y el resumen dice «1 x Campo»: el mapa arma por el mismo gestor | RF-04, RF-18 | RN-08 | Mapa de sectores |
@@ -489,6 +489,7 @@ sección 0).
 | CP-494 | PruebasTextosLegibles | Auditoría con rechazos de ingreso guardados con el nombre interno | Se leen «Rechazado: ya utilizada», «otro evento», «fuera de horario» y «no confirmada»; ningún nombre interno pegado (T-207) | RF-12 | — | 11/12 |
 | CP-495 | PruebasInteraccionPantallas | Compra confirmada con «Abrir carpeta» a la vista, al frente | El foco inicial queda en «Volver a eventos»: Enter no abre el Explorador | RF-07 | — | 11/12 |
 | CP-496 | PruebasArnes | Carpeta con un perfil `WebView2-Pruebas-<PID>` de un proceso terminado, uno de un proceso vivo y otra carpeta ajena | Se borra solo el del proceso terminado | RNF-01 | — | 11/12 |
+| CP-497 | PruebasGuionDemostracion | Base aparte armada con la semilla de demostración | Sostiene cada cifra del guion: 52 eventos en 8 categorías, «jazz» y «Brisa» con un resultado, Paula Plata (5 %, 4 compras, ninguna de Brisa Norte), tope 6, total $ 111.625, evento en revisión y códigos del control de ingreso | RF-04, RF-05 | RN-12, RN-19 | 12/12 |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

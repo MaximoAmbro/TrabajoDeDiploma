@@ -51,7 +51,7 @@ powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1 -Servidor
 
 > **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
 > **Mirá la barra de título:** tiene que terminar en «· Demostración». Si dice «· Trabajo», o si ves 2 eventos y no
-> 34, abriste tu base de trabajo y no la de demostración: cerrá esa ventana y usá la orden de arriba.
+> 52, abriste tu base de trabajo y no la de demostración: cerrá esa ventana y usá la orden de arriba.
 
 ### Correo de verificación: real o simulado
 
