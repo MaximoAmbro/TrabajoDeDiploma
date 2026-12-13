@@ -1,0 +1,26 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-510: Devolver en Mis entradas no deja asomar la grilla nativa del respaldo [2 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <lblAyuda {X=24,Y=452,Width=852,Height=48}, btnDevolver {X=828,Y=508,Width=240,Height=36}, dgvEntradas {X=32,Y=304,Width=1036,Height=132}, lblDetalle {X=24,Y=276,Width=852,Height=24}, dgvCompras {X=32,Y=140,Width=1036,Height=120}>. Después de devolver, ningún control nativo del respaldo debe verse junto a la vista web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP510_DevolverNoDejaAsomarElRespaldo>b__123_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 4288
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP510_DevolverNoDejaAsomarElRespaldo() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 4255
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 3,0419 Segundos

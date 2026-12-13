@@ -4246,6 +4246,50 @@ namespace Pruebas
             });
         }
 
+        // CP-510 — RF-08, RN-29, T-215 (B3): después de «Confirmar devolución» en la vista web de Mis entradas, ningún
+        // control nativo del respaldo vuelve a verse (asomaban una «E» y un «(» recortados en el margen izquierdo).
+        // SQL: la entrada queda Reembolsada.
+        [TestMethod("CP-510: Devolver en Mis entradas no deja asomar la grilla nativa del respaldo")]
+        public void CP510_DevolverNoDejaAsomarElRespaldo()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var evento = Fake.EventoPublicado(25000m, 100);
+                var pedido = Fake.CompraConfirmada(cliente, evento, 2, true);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe abrir su vista web.");
+                    Func<string> asomados = () => string.Join(", ", Descendientes(historial)
+                        .Where(c => c.Visible && c != panel && c.Parent == historial && c.Name != "avisoSistema" && c.Bounds.IntersectsWith(panel.Bounds))
+                        .Select(c => c.Name + " " + c.Bounds));
+                    Assert.AreEqual("", asomados(), "Antes de devolver, el respaldo nativo no se ve.");
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe estar en primer plano.");
+                    ClicWebReal(panel, ".entrada-ticket input:not(:checked):not(:disabled)");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#devolver-entradas').disabled") == "true", "Devolver debe habilitarse.");
+                    var dialogo = new DialogoEsperado
+                    {
+                        Titulo = "Devolver entradas", Texto = "¿Devolver 1 entrada?",
+                        Predeterminado = DialogResult.No, Respuesta = DialogResult.Yes
+                    };
+                    DialogosPrueba.Comprobar(() =>
+                    {
+                        ClicWebReal(panel, "#devolver-entradas");
+                        Esperar(() => dialogo.TextoObservado != null, "Debe abrir la confirmación de devolución.");
+                    }, dialogo);
+                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Entradas WHERE ID_Compra=@Id AND Estado='Reembolsada'", "@Id", pedido.Id) == 1,
+                        "SQL: la entrada elegida queda Reembolsada.");
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                    CapturarSiSeSolicito(historial, "t215-despues-de-devolver");
+                    Assert.AreEqual("", asomados(), "Después de devolver, ningún control nativo del respaldo debe verse junto a la vista web.");
+                }
+            });
+        }
+
         private static bool EsAncestroDe(Control posibleAncestro, Control c)
         {
             for (Control p = c.Parent; p != null; p = p.Parent) if (p == posibleAncestro) return true;
