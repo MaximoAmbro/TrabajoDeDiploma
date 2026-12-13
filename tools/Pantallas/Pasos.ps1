@@ -102,7 +102,8 @@ $Pasos = @{
   42 = { Cerrar-Secundaria; Lateral 339 }
   43 = { Cerrar-Secundaria; Lateral 411; Boton 'Generar' 4 }
   46 = { Lateral 139; Lateral 227 }
-  47 = { Cerrar-Secundaria; Boton 'Solicitudes de organizador' 4 }
+  # Crear administrador oculta el panel mientras está abierto (una sola ventana): se cierra por su título.
+  47 = { if ((Raiz).Current.Name -like 'Crear administrador*') { (Raiz).GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 3 }; Boton 'Solicitudes de organizador' 4 }
   48 = { Cerrar-Secundaria; Boton 'Eventos en revisión' 4 }
   49 = { Boton 'Rechazar y devolver' 2 }
   50 = { Cerrar-Secundaria; Boton 'Registro de auditoría' 4; Traer; Clic @((Raiz).FindAll($TS::Descendants, (New-Object $UPC ($UAE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox))))[0]; Start-Sleep 1; Tecla 'I'; Tecla '{ENTER}'; Boton 'Buscar' 3 }
