@@ -109,6 +109,26 @@ namespace Pruebas
                 "Un «%» se busca literal: no trae todos los registros.");
         }
 
+        // CP-509 — RF-16, RN-29, RN-45, T-218: la devolución guarda cuántas entradas estaban confirmadas y cuántas se
+        // devolvieron, con el reembolso; coincide con lo que quedó en la base.
+        [TestMethod("CP-509: La devolución guarda en Auditoría las entradas y el reembolso, antes y después")]
+        public void CP509_DevolucionGuardaAnteriorYNuevo()
+        {
+            var cliente = Fake.Cliente(NivelFidelidad.Bronce);
+            var evento = Fake.EventoPublicado(1000m, 50);
+            var compra = Fake.CompraConfirmada(cliente, evento, 2, true);
+            Fake.ComoCliente(cliente);
+            long desde = UltimoId();
+            var entradas = GestorCompras.Instance.EntradasDe(compra);
+            decimal monto = GestorCompras.Instance.Reembolsar(entradas.Take(1).ToList());
+            string valores = Fake.Escalar<string>(
+                "SELECT CONCAT(ValorAnterior, ' -> ', ValorNuevo) FROM Auditoria WHERE ID > @D AND Accion = 'Devolución' AND EntidadID = @C AND UsuarioID = @U",
+                "@D", desde, "@C", compra.Id, "@U", cliente.Id);
+            Assert.AreEqual("2 entradas confirmadas -> 1 entrada devuelta · reembolso $ " + monto.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("es-AR")), valores);
+            Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Entradas WHERE ID_Compra = @C AND Estado = 'Confirmada'", "@C", compra.Id),
+                "SQL: queda una entrada confirmada, como dice el después.");
+        }
+
         // CP-502 — RF-16, RNF-05, T-218: la migración 18 se puede correr de nuevo sobre una base que ya la tiene, sin errores ni cambios.
         [TestMethod("CP-502: La migración de valores de Auditoría es idempotente")]
         public void CP502_MigracionIdempotente()

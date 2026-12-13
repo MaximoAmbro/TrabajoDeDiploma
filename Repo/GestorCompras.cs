@@ -365,7 +365,12 @@ namespace Negocio
                 throw new InvalidOperationException(
                     "La compra cambió mientras se procesaba la devolución. Volvé a abrir el historial.");
             }
-            GestorAuditoria.Instance.Registrar("Devolución", "Compra", compra.Id, "Correcto");
+            // T-218: antes y después de la devolución, en castellano.
+            var ar = System.Globalization.CultureInfo.GetCultureInfo("es-AR");
+            GestorAuditoria.Instance.RegistrarCambio("Devolución", "Compra", compra.Id,
+                todas.Count(e => e.Estado == EstadoEntrada.Confirmada) + " entradas confirmadas",
+                elegidas.Count + (elegidas.Count == 1 ? " entrada devuelta" : " entradas devueltas") + " · reembolso $ " + monto.ToString("N2", ar) +
+                    (completa ? " · compra reembolsada completa" : ""));
             return monto;
         }
 

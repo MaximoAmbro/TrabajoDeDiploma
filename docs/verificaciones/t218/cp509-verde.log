@@ -1,0 +1,17 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+Se ha detectado un total de 539 pruebas, pero algunas no coinciden con los criterios de selección especificados (CP101_). Use valores correctos y vuelva a intentarlo.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-499: El cierre de sesión queda en Auditoría con quién salió [67 ms]
+  Correctas CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo [35 ms]
+  Correctas CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [29 ms]
+  Correctas CP-509: La devolución guarda en Auditoría las entradas y el reembolso, antes y después [606 ms]
+  Correctas CP-502: La migración de valores de Auditoría es idempotente [20 ms]
+  Correctas CP-101: La entrada reembolsada no ingresa [31 ms]
+  Correctas CP-59: Devolución rechazada sin seguro o fuera del plazo [26 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 7
+     Correcto: 7
+ Tiempo total: 1,6080 Segundos
