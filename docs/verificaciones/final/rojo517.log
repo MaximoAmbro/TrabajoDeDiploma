@@ -1,0 +1,26 @@
+﻿Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-517: Crear administrador muestra el ├¡cono de los ojos de contrase├▒a en todos los tama├▒os [711 ms]
+  Mensaje de error:
+   Error de Assert.IsTrue. Normal: el ojo de TxtPassword se ve vac├¡o (0 p├¡xeles de ├¡cono).
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP517_OjosDeAdministradorConIcono>b__33_0() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 907
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP517_OjosDeAdministradorConIcono() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 887
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal> 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 1,4981 Segundos

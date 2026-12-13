@@ -878,6 +878,84 @@ namespace Pruebas
             });
         }
 
+        // CP-517 — RF-11, RNF-03, T-224 (B3): en Crear administrador, los dos botones de mostrar contraseña dibujan su ícono en
+        // pantalla (antes el relleno del tema dejaba el cuadro vacío), a 1100×720 y maximizado; el clic real alterna el ícono y
+        // el campo, y el segundo rótulo dice «Confirmar contraseña», sin mayúscula en el medio.
+        [TestMethod("CP-517: Crear administrador muestra el ícono de los ojos de contraseña en todos los tamaños")]
+        public void CP517_OjosDeAdministradorConIcono()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                using (var form = new Visual.frmCrearUsuario(true))
+                {
+                    InterfazGrupoA.Mostrar(form);
+                    Assert.AreEqual("Confirmar contraseña", InterfazGrupoA.ControlDe<Label>(form, "label4").Text);
+                    foreach (var estado in new[] { FormWindowState.Normal, FormWindowState.Maximized })
+                    {
+                        form.WindowState = estado;
+                        Application.DoEvents();
+                        InterfazGrupoA.TraerAlFrente(form);
+                        foreach (string nombre in new[] { "TxtPassword", "TxtConfirmpassword" })
+                        {
+                            var ojo = InterfazGrupoA.ControlDe<Button>(form, nombre + "Ojo");
+                            var campo = InterfazGrupoA.ControlDe<TextBox>(form, nombre);
+                            Assert.IsTrue(form.ClientRectangle.Contains(form.RectangleToClient(ojo.RectangleToScreen(ojo.ClientRectangle))),
+                                estado + ": el ojo de " + nombre + " debe quedar entero dentro de la ventana.");
+                            Assert.IsTrue(ojo.Left >= campo.Right, estado + ": el ojo no debe tapar el campo.");
+                            int antes = PixelesDeIcono(form, ojo);
+                            Assert.IsTrue(antes >= 12, estado + ": el ojo de " + nombre + " se ve vacío (" + antes + " píxeles de ícono).");
+                            bool oculto = campo.UseSystemPasswordChar;
+                            ClicReal(ojo.PointToScreen(new Point(ojo.Width / 2, ojo.Height / 2)));
+                            Esperar(() => campo.UseSystemPasswordChar != oculto, "El clic real en el ojo debe alternar el campo.");
+                            Assert.IsTrue(PixelesDeIcono(form, ojo) >= 12, estado + ": el ojo pulsado de " + nombre + " se ve vacío.");
+                            ClicReal(ojo.PointToScreen(new Point(ojo.Width / 2, ojo.Height / 2)));
+                            Esperar(() => campo.UseSystemPasswordChar == oculto, "El segundo clic debe volver a ocultar.");
+                        }
+                    }
+                    CapturarSiSeSolicito(form, "cp517-crear-administrador");
+                }
+            });
+        }
+
+        // CP-520 — RNF-03, T-226 (barrido): los rótulos nativos de Crear cuenta / Crear administrador y de Cambiar o recuperar
+        // contraseña van en mayúscula solo al principio («Confirmar contraseña», «Nueva contraseña»), como el resto de la aplicación.
+        [TestMethod("CP-520: Los rótulos de contraseña van con mayúscula solo al principio")]
+        public void CP520_RotulosDeContrasenaEnMinuscula()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.ComoAdministrador();
+                var malos = new List<string>();
+                foreach (Func<Form> crear in new Func<Form>[] { () => new Visual.frmCrearUsuario(true), () => new Visual.frmCambiarContraseña(),
+                                                                () => new Visual.frmCambiarContraseña(true) })
+                    using (var form = crear())
+                        foreach (var rotulo in Descendientes(form).OfType<Label>())
+                            if (System.Text.RegularExpressions.Regex.IsMatch(rotulo.Text ?? "", @"^\p{Lu}\p{Ll}+ (\p{Lu}\p{Ll}+)$") &&
+                                rotulo.Text.EndsWith("Contraseña")) malos.Add(form.GetType().Name + ": «" + rotulo.Text + "»");
+                Assert.AreEqual("", string.Join("; ", malos));
+            });
+        }
+
+        // Píxeles oscuros dentro del botón (sin el borde de 2 px), tomados de la pantalla real.
+        private static int PixelesDeIcono(Form form, Control ojo)
+        {
+            form.Refresh();
+            Application.DoEvents();
+            DwmFlush();
+            var interior = ojo.RectangleToScreen(ojo.ClientRectangle);
+            interior.Inflate(-3, -3);
+            using (var imagen = new Bitmap(interior.Width, interior.Height))
+            {
+                using (var g = Graphics.FromImage(imagen)) g.CopyFromScreen(interior.Location, Point.Empty, imagen.Size);
+                int oscuros = 0;
+                for (int y = 0; y < imagen.Height; y++)
+                    for (int x = 0; x < imagen.Width; x++)
+                        if (imagen.GetPixel(x, y).GetBrightness() < 0.6f) oscuros++;
+                return oscuros;
+            }
+        }
+
         // CP-512 — RF-16, T-220 (B3): la pantalla de Auditoría nunca muestra nombres internos. Envíos reales por el Decorator
         // (bien y con el servidor caído), códigos emitidos y registros con el formato viejo, ya guardados: la tabla los muestra
         // en castellano, con tildes, y un barrido de Acción y Resultado no encuentra palabras pegadas ni nombres de clases.
@@ -1003,6 +1081,117 @@ namespace Pruebas
                     }
                     catch (Exception ex) { Assert.Fail("Un período invertido no debe terminar en un error no controlado: " + ex.GetType().Name); }
                     StringAssert.Contains(visto ?? "", "«Hasta» no puede ser anterior a «Desde»", "Aviso claro del período invertido.");
+                }
+            });
+        }
+
+        // CP-518 — RF-16, RN-29, T-225 (B3): en Auditoría, el «antes → después» de una devolución real nunca separa el «$» de su
+        // importe: en lo que se ve en pantalla el «$» va pegado al número por un espacio que no corta, y a 1200×790, al mínimo
+        // y maximizada el «$» y el importe quedan en el mismo renglón. El importe es el reembolso que guardó SQL.
+        [TestMethod("CP-518: Auditoría no separa el «$» del importe en el antes → después")]
+        public void CP518_AuditoriaPesosSinCorte()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var compra = Fake.CompraConfirmada(cliente, Fake.EventoPublicado(11000m, 50), 1, true);
+                Fake.ComoCliente(cliente);
+                decimal monto = GestorCompras.Instance.Reembolsar(GestorCompras.Instance.EntradasDe(compra));
+                string guardado = Fake.Escalar<string>("SELECT TOP 1 ValorNuevo FROM Auditoria WHERE Accion = 'Devolución' AND EntidadID = @C ORDER BY ID DESC", "@C", compra.Id);
+                string importe = monto.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("es-AR"));
+                StringAssert.Contains(guardado, importe, "SQL guarda el reembolso de la devolución.");
+                Fake.ComoAdministrador();
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    campo.Text = cliente.Mail;
+                    InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria").PerformClick();
+                    Esperar(() => VerificarTextoRenderizado(panel).Contains(importe), "Se ve el reembolso " + importe + ".");
+                    foreach (var tamano in new[] { "1200x790", "minimo", "maximizado" })
+                    {
+                        ventana.WindowState = tamano == "maximizado" ? FormWindowState.Maximized : FormWindowState.Normal;
+                        if (tamano == "1200x790") ventana.ClientSize = new Size(1200, 790);
+                        if (tamano == "minimo") ventana.Size = ventana.MinimumSize;
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        CapturarSiSeSolicito(ventana, "t225-auditoria-" + tamano);
+                        string cortes = Ejecutar(panel, @"(() => { const mal = []; const w = document.createTreeWalker(document.querySelector('#app'), NodeFilter.SHOW_TEXT);
+                            for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.textContent; let i = t.indexOf('$');
+                              while (i >= 0) { const m = /^\$[\s\u00a0]*[\d.,]+/.exec(t.substring(i));
+                                if (m) { if (/^\$ /.test(m[0])) mal.push('espacio que corta: ' + m[0]);
+                                  const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + m[0].length);
+                                  if (new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1) mal.push('en dos renglones: ' + m[0]); }
+                                i = t.indexOf('$', i + 1); } }
+                            return [...new Set(mal)].join('; '); })()").Trim('"');
+                        Assert.AreEqual("", cortes, "A " + tamano + " (" + ventana.ClientSize + ").");
+                    }
+                }
+            });
+        }
+
+        // CP-519 — RF-10, RNF-03, T-223 (B3): Reportes (Organizador) y Reportes globales (Administrador) se achican de
+        // maximizado al mínimo; en la pantalla real no queda ningún marco de campo pintado fuera de un control (antes asomaba
+        // una caja vacía junto a «Categoría» y otra pegada a «Hasta»), y los selectores entran enteros en la ventana.
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "CP-519: Reportes al mínimo no deja marcos sueltos junto a Hasta y Categoría")]
+        [DataRow(true, DisplayName = "CP-519: Reportes globales al mínimo no deja marcos sueltos junto a Hasta y Categoría")]
+        public void CP519_ReportesAlMinimoSinMarcosSueltos(bool global)
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Form ventana;
+                if (global)
+                {
+                    Fake.ComoAdministrador();
+                    ventana = new Visual.frmMenuAdministrador();
+                }
+                else
+                {
+                    Fake.ComoOrganizador(Fake.Organizador());
+                    ventana = new Visual.frmReportes();
+                }
+                using (ventana)
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    if (global)
+                    {
+                        ActivarVentana(ventana);
+                        var item = InterfazGrupoA.ControlDe<Button>(ventana, "btnReportesGlobales");
+                        ClicReal(item.PointToScreen(new Point(item.Width / 2, item.Height / 2)));
+                    }
+                    Esperar(() => Descendientes(ventana).OfType<Visual.frmReportes>().Any(r => r.Visible) || ventana is Visual.frmReportes, "No se abrió Reportes.");
+                    var reportes = ventana as Visual.frmReportes ?? Descendientes(ventana).OfType<Visual.frmReportes>().Single(r => r.Visible);
+                    var panel = Descendientes(reportes).OfType<Visual.Web.PanelWeb>().Single();
+                    Esperar(() => panel.Preparado, "No cargó el reporte.");
+                    ventana.WindowState = FormWindowState.Maximized;
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                    ventana.WindowState = FormWindowState.Normal;
+                    ventana.Size = ventana.MinimumSize;
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                    InterfazGrupoA.TraerAlFrente(ventana);
+                    DwmFlush();
+                    CapturarSiSeSolicito(ventana, "t223-reportes-" + (global ? "globales" : "organizador") + "-minimo");
+                    var hasta = InterfazGrupoA.ControlDe<DateTimePicker>(reportes, "dtpHasta");
+                    var generar = InterfazGrupoA.ControlDe<Button>(reportes, "btnGenerar");
+                    Assert.IsTrue(hasta.Right <= reportes.ClientSize.Width && hasta.Width >= 120, "«Hasta» entra entero: " + hasta.Bounds + " en " + reportes.ClientSize);
+                    var controles = Descendientes(reportes).Where(c => c.Visible && c.Parent == reportes).Select(c => Rectangle.Inflate(c.Bounds, 3, 3)).ToList();
+                    var franja = Rectangle.FromLTRB(0, InterfazGrupoA.ControlDe<ComboBox>(reportes, "cmbReporte").Top - 3, reportes.ClientSize.Width, generar.Bottom + 3);
+                    var sueltos = new List<Point>();
+                    using (var imagen = new Bitmap(franja.Width, franja.Height))
+                    {
+                        using (var g = Graphics.FromImage(imagen)) g.CopyFromScreen(reportes.PointToScreen(franja.Location), Point.Empty, imagen.Size);
+                        int borde = Visual.Tema.BordeControl.ToArgb();
+                        for (int y = 0; y < imagen.Height; y++)
+                            for (int x = 0; x < imagen.Width; x++)
+                            {
+                                var punto = new Point(franja.Left + x, franja.Top + y);
+                                if (imagen.GetPixel(x, y).ToArgb() == borde && !controles.Any(r => r.Contains(punto))) sueltos.Add(punto);
+                            }
+                    }
+                    Assert.AreEqual(0, sueltos.Count, "Marcos de campo sueltos en " + reportes.ClientSize + ", por ejemplo en " +
+                        string.Join(", ", sueltos.Take(5)) + ".");
                 }
             });
         }
