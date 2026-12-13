@@ -1,25 +1,30 @@
-# Guía para probar EventAura (`muestra-6`)
-> **Para la demostración del 15/12 se usa `muestra-6`.** `muestra-7` no se creó (13/12): ver `docs/verificaciones/b3/B3-MEJORAS.md`.
+# Guía para probar EventAura (`muestra-8`)
+> **Para presentar el 15/12 se usa `muestra-8`** (13/12, código `0ff68df`: 570/570 ×2 en clon limpio, verificación independiente B3). `muestra-7` y `muestra-6` quedan publicadas como respaldo.
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-6`:** la versión **definitiva** para probar, presentar y tomar las capturas. El código es el de
-`8a1e0e1` (12/12): **546 de 546** pruebas en dos corridas seguidas, desde un clon limpio (13/12). Trae la cartelera de
-demostración de **52 eventos** con fotos, filtros y búsqueda sin tildes, el mapa de sectores, el QR en Mis entradas, el tope de capacidad
-con «quedan N» al agregar un sector y RPT-05 con todo el historial. **No tiene defectos P1 ni P2 conocidos.** Lo que ya
-se sabe está en `docs/verificaciones/b3/LEEME.md`, `docs/NOTAS-MUESTRA-5.md` y en el punto 5: **no hace falta reportarlo**.
+**Qué es `muestra-8`:** la versión **definitiva** para probar, presentar y tomar las capturas. Es `muestra-7` más los
+arreglos T-223 a T-226 (ojos de Crear administrador, Reportes al mínimo, «$» unido al importe en Auditoría, rótulos de
+contraseña): **570 de 570** pruebas en dos corridas seguidas, desde un clon limpio (13/12). Trae la cartelera de **52
+eventos**, Auditoría con nombres y antes → después, y el resguardo verificado. **No tiene defectos P1 ni P2 conocidos.**
+Lo que ya se sabe está en `docs/verificaciones/b3/B3-MEJORAS.md` y en el punto 5: **no hace falta reportarlo**.
+
+**Antes de empezar (una sola vez):** Git; Visual Studio 2022 (o Build Tools) con «Desarrollo de escritorio de .NET», que
+trae .NET Framework 4.8; SQL Server Express con autenticación de Windows; WebView2 (viene con Windows 11 y con Edge).
+La primera compilación necesita internet para bajar los paquetes y muestra dos advertencias amarillas `NU1903`/`NU1902`
+sobre un paquete de criptografía: son esperables y no frenan nada. Detalle de requisitos: `README.md`.
 
 ## 1. Clonar en una carpeta corta
 
 ```powershell
-git clone -b muestra-6 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-8 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git describe --tags             # tiene que decir muestra-6
+git describe --tags             # tiene que decir muestra-8
 ```
 
-- Git avisa «refs/tags/muestra-6 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
+- Git avisa «refs/tags/muestra-8 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 
@@ -102,7 +107,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 | Min. | Pantalla | Qué hacés | Qué mirar |
 |---|---|---|---|
-| 0:00 | Bienvenida y acceso | **Iniciar sesión** y, **sin hacer clic**, escribí la cuenta de Paula; Enter | Lo que escribís aparece en «Mail». Entra sin pantalla negra. La contraseña no se ve; el ojo la muestra |
+| 0:00 | Bienvenida y acceso | **Iniciar sesión** y, **sin hacer clic**, escribí `plata@eventaura.com`; después **hacé clic en Contraseña** (con Tab se pasa antes por «¿La olvidaste?»), `Cliente123` y Enter | Lo que escribís aparece en «Mail». Entra sin pantalla negra. La contraseña no se ve; el ojo la muestra |
 | 0:45 | Inicio | Leé las tarjetas | «Plata», 5 % de descuento, próximas entradas, lista de espera. Nada cortado |
 | 1:15 | Eventos disponibles | Buscá `jazz`, **Ver entradas** | 52 eventos sin filtro, cada uno con su foto; con `jazz`, uno, con pocas entradas. «Ver entradas» se ve entero |
 | 1:45 | Ficha del evento | Elegí el sector, **Armar paquete** | El mapa marca el sector elegido y cuántas quedan |
@@ -132,10 +137,9 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 | 9:15 | Registro de auditoría | Buscá la aprobación recién hecha | Está, con el correo y la hora de la PC |
 | 9:40 | Reportes globales | RPT-01, **Generar**, **Exportar PDF** | Gráfico y tabla; el PDF queda en `Documentos\A1.Reportes EVENTAURA` |
 
-### 4 bis. Tramo opcional «Auditoría y Resguardo» (1 a 2 minutos, solo con `JC-mejoras`)
+### 4 bis. Tramo opcional «Auditoría y Resguardo» (1 a 2 minutos, desde `muestra-7`)
 
-No forma parte del recorrido de `muestra-6`: se agrega al final, después de 9:40, si sobra tiempo y la versión es la de
-`JC-mejoras`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
+Se agrega al final, después de 9:40, si sobra tiempo. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
 `powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Preparar` (crea `C:\EventAura-Resguardos`).
 Si tu SQL Server no es `.\SQLEXPRESS`, agregá `-Servidor '<instancia>'` a cada orden.
 
@@ -158,8 +162,6 @@ La lista completa, con prioridad, está en `docs/NOTAS-MUESTRA-5.md`. Todas son 
 | Los formularios marcan un error por vez | T-166 |
 | La sesión inactiva tarda más de 15 minutos en cerrarse si la pantalla cambió sola (por ejemplo, al vencer una reserva) | T-182 |
 | Reportes: con un solo evento con cupo, la lectura de RPT-05 dice «1 de los 1 eventos no están agotados» | T-185 |
-| Reportes globales achicado al mínimo: se cortan «Hasta» y la casilla de RN-10 | T-186 |
-| Auditoría con nombres internos («TelefonoOrg») | T-172 |
 | «Mi cuenta» y el panel del Organizador no se agrandan ni se maximizan | T-133 |
 | Solicitar ser Organizador: rótulos y campos un poco desalineados | T-135 |
 | Al abrir algunas pantallas, el foco queda en el título y no en el primer campo: hacé clic en el campo | T-136 |
@@ -167,7 +169,6 @@ La lista completa, con prioridad, está en `docs/NOTAS-MUESTRA-5.md`. Todas son 
 | Ficha: barra horizontal al elegir un sector; restos de dibujo después de un aviso | T-116 |
 | Pago: la vista no ocupa todo el ancho | T-87 |
 | Armador: el desglose esconde el cargo en una barra propia | T-88 |
-| Crear administrador: los dos ojos salen como un cuadro vacío | T-84 |
 | Listas de espera (Organizador) sigue en Windows Forms, con el mismo tema | T-71 |
 | Las animaciones no se ven si Windows las tiene apagadas | Configuración de Windows |
 
