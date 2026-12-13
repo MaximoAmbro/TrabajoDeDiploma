@@ -1,74 +1,32 @@
 # Anexo B — Resguardo y restauración
 
-[[PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es un diseño propuesto, no implementado]]
+El sistema resguarda y restaura su base con `GestorResguardo` (solo el Administrador), `RepositorioResguardo` (único lugar con `BACKUP` y `RESTORE`) y el script `tools\Resguardo.ps1`, que es la forma de operarlo: no hay una pantalla dentro de la aplicación.
 
 ## Política de resguardo
 
 Tabla: Política de resguardo
 
-| Aspecto | Definición |
+| Aspecto | Decisión |
 |---|---|
-| Qué se resguarda | La base de datos de EventAura (SQL Server): compras, entradas, pagos (solo últimos 4 dígitos y token), eventos, cuentas y auditoría |
-| Qué no se resguarda | Contraseñas en claro (no existen: se guardan con PBKDF2) y números de tarjeta (no se almacenan) |
-| Responsable | El Administrador de plataforma, con el soporte del responsable técnico del equipo [[DATO JC: nombre del rol responsable]] |
-| Frecuencia | Completo cada día fuera del horario de operación; diferencial cada 6 horas durante el evento de mayor venta; copia previa antes de cada cambio de esquema |
-| Retención | 7 copias diarias y 4 semanales [[DATO JC: confirmar la retención]] |
-| Soporte | Disco externo y una segunda copia en un servicio de almacenamiento distinto del equipo de producción |
-| Verificación | Cada copia se verifica con `RESTORE VERIFYONLY ... WITH CHECKSUM`, y una vez por semana se restaura en una base de prueba |
+| Qué | La base completa (`BACKUP DATABASE … WITH CHECKSUM, COPY_ONLY`): usuarios, eventos, compras, pagos (solo token y últimos 4 dígitos, RN-30), entradas, auditoría y parámetros. Junto a cada `.bak`, un registro `.filas.txt` con las filas de cada tabla. Los tickets PDF no se resguardan: se vuelven a generar desde la base |
+| Cuándo | A diario al cierre de las ventas, y antes de aplicar un script de `BaseDatos/` o de cambiar de versión |
+| Dónde | `C:\EventAura-Resguardos` en el servidor de base de datos y, una vez por semana, copia a un disco externo u otro equipo |
+| Retención | Los 7 resguardos más nuevos de cada base; las copias externas, 4 semanas |
+| Verificación | `RESTORE VERIFYONLY … WITH CHECKSUM` al terminar cada uno; una vez por semana se restaura de verdad en una base aparte y se comparan las filas tabla por tabla |
+| Quién | El Administrador de la plataforma. Cada resguardo y cada verificación quedan en Auditoría |
+| Restauración | Con la aplicación cerrada en todos los puestos y con un resguardo previo de la base como está |
 
+Es un resguardo completo: no hay diferenciales ni copias del registro de transacciones, así que se puede perder lo cargado desde el último resguardo.
 
-## Tipos de resguardo
+## Instructivo
 
-Tabla: Tipos de resguardo con ventajas y desventajas
+1. Preparar la carpeta, una sola vez: `tools\Resguardo.ps1 -Accion Preparar`.
+2. Resguardar: `-Accion Respaldar -Base BddEventAura -Produccion`. Informa el archivo, las tablas, las filas y la verificación.
+3. Verificar (semanal): `-Accion Verificar -Base BddEventAura -Produccion -Archivo <archivo>.bak`. Si una tabla no coincide, la nombra y termina con código 1: ese archivo no sirve.
+4. Restaurar: cerrar EventAura, resguardar la base actual y correr `-Accion Restaurar … -Archivo <archivo>.bak -Reemplazar`. Sin `-Reemplazar` no pisa una base existente.
+5. Comprobar: abrir la aplicación, entrar como Administrador y revisar el registro de auditoría.
 
-| Tipo | Qué copia | Ventajas | Desventajas |
-|---|---|---|---|
-| Completo (`BACKUP DATABASE`) | Toda la base | Restauración simple y rápida de un solo archivo | Más espacio y más tiempo |
-| Diferencial (`WITH DIFFERENTIAL`) | Lo cambiado desde el último completo | Rápido y chico | Necesita el completo base |
-| Del registro de transacciones (`BACKUP LOG`) | Las transacciones desde la última copia | Permite volver a un instante exacto | Exige el modelo de recuperación completo y administrar la cadena |
-
-
-## Catálogo de resguardos (diseño)
-
-La Carpeta modelo (T07) pide gestionar el catálogo además de los archivos. Cada copia deja un renglón, que se guarda fuera de la base resguardada para que sobreviva a su pérdida.
-
-Tabla: Campos del catálogo de resguardos
-
-| Campo | Contenido |
-|---|---|
-| Fecha y hora | Momento de la copia, en UTC |
-| Tipo | Completo, diferencial o de registro |
-| Archivo y tamaño | Nombre del archivo y bytes |
-| Suma de verificación | Resultado de `RESTORE VERIFYONLY ... WITH CHECKSUM` |
-| Responsable | Quién la pidió, o «programada» |
-| Base de referencia | Completo del que depende un diferencial |
-
-El nombre del archivo lleva base, tipo y fecha (`EventAura_completo_AAAAMMDD_HHmm.bak`). Solo el Administrador opera el resguardo, y cada operación queda en la auditoría (anexo A).
-
-## Objetivos de recuperación (diseño)
-
-Tabla: Objetivos de recuperación
-
-| Indicador | Objetivo | Cómo se logra |
-|---|---|---|
-| Pérdida máxima de datos (RPO) | 6 horas en día de venta alta, 24 horas el resto | Frecuencia de copias de la política |
-| Tiempo máximo de recuperación (RTO) | 2 horas | Instructivo de restauración ensayado una vez por semana |
-
-## Instructivo de resguardo (diseño)
-
-1. Verificar que no haya una restauración en curso.
-2. Ejecutar el resguardo completo de la base hacia la carpeta de resguardos, con suma de verificación.
-3. Ejecutar la verificación de la copia.
-4. Anotar fecha, archivo, tamaño y resultado en el registro de resguardos.
-5. Copiar el archivo al segundo soporte.
-
-## Instructivo de restauración (diseño)
-
-1. Avisar y cerrar la aplicación para que no haya conexiones.
-2. Restaurar el último completo sin recuperar; aplicar el último diferencial si lo hay y, si hay copias del registro, hasta el instante pedido.
-3. Ejecutar el verificador de esquema (`VerificadorEsquema`) y las consultas de integridad (`tools/ComprobarDemostracion.sql` como referencia de control).
-4. Abrir la aplicación con una cuenta de prueba y comprobar una compra de lectura.
-5. Registrar la restauración y su motivo.
+El script solo trabaja con bases terminadas en `_Pruebas`, salvo que se indique `-Demostracion` o `-Produccion`: un error de tipeo no respalda ni reemplaza la base equivocada.
 
 ## Errores previstos
 
@@ -76,11 +34,21 @@ Tabla: Errores de resguardo y restauración
 
 | Situación | Respuesta |
 |---|---|
-| La copia no pasa la verificación | No se borra la anterior; se repite y se registra el fallo |
-| Falta espacio en el soporte | Se avisa al Administrador y no se trunca una copia vigente |
-| El completo base de un diferencial no está | Se restaura el último completo disponible y se informa la pérdida |
-| La restauración se interrumpe | La base queda en estado de restauración y se repite desde el completo |
+| La carpeta de resguardos no existe | No se crea sola: se avisa que hay que prepararla (RES-01) |
+| Falta el archivo o su registro de filas | No se intenta restaurar (RES-02) |
+| El `.bak` está dañado | «El archivo de resguardo está dañado o incompleto: no sirve para restaurar.», queda en Auditoría y no deja una copia a medias (RES-03) |
+| Las filas restauradas no coinciden | Se informa la tabla y la diferencia |
 
-## Prueba de la política
+## Cómo se probó
 
-Se probará restaurando una copia en una base de prueba y comparando recuentos de tablas contra la original. [[PENDIENTE CÓDIGO: la prueba y el procedimiento automatizado no existen todavía]]
+Tabla: Casos de prueba del resguardo
+
+| Caso | Qué comprueba |
+|---|---|
+| CP-503 | El Administrador hace un resguardo verificado y queda en Auditoría; un cliente no puede (RN-34) |
+| CP-504 | Restaurado en otra base, no está el cliente creado después del resguardo; sin `-Reemplazar` no pisa |
+| CP-505 | Un `.bak` dañado se rechaza sin dejar copia a medias |
+| CP-506 | La retención conserva los más nuevos y no toca los de otra base |
+| CP-507 | El script informa la tabla que no coincide y sale con código 1 |
+| CP-513 | El script rechaza bases que no son de prueba sin el modificador |
+| CP-515 | Carpeta inexistente: mensaje claro y nada creado |

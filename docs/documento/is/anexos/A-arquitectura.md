@@ -11,8 +11,8 @@ Tabla: Capas del sistema
 | Capa | Proyecto (carpeta) | Responsabilidad | Regla de dependencia |
 |---|---|---|---|
 | Visual | `Visual` (`Visual/`), .NET Framework 4.8 | Formularios WinForms y 17 vistas web alojadas en WebView2 | Solo habla con Negocio; nunca abre una conexión ni escribe SQL |
-| Negocio | `Repositorio` (`Repo/`), namespace `Negocio`, netstandard2.0 | 17 gestores con las reglas de negocio; devuelve resultados o lanza excepciones de dominio | No muestra mensajes ni referencia WinForms |
-| Datos | `Datos`, netstandard2.0 | 16 repositorios y `Conexion`; único lugar con `SqlCommand` y texto SQL, siempre con parámetros | Solo lo llama Negocio |
+| Negocio | `Repositorio` (`Repo/`), namespace `Negocio`, netstandard2.0 | 18 gestores con las reglas de negocio; devuelve resultados o lanza excepciones de dominio | No muestra mensajes ni referencia WinForms |
+| Datos | `Datos`, netstandard2.0 | 17 repositorios y `Conexion`; único lugar con `SqlCommand` y texto SQL, siempre con parámetros | Solo lo llama Negocio |
 | Entidades | `Entidades` (`Entidade/`), netstandard2.0 | Objetos simples y enumeraciones; sin lógica | No referencia a nadie |
 
 
@@ -35,7 +35,7 @@ Tabla: Decisiones de arquitectura
 | Decisión | Motivo | Consecuencia |
 |---|---|---|
 | Cuatro capas con dependencia en un solo sentido | Poder probar las reglas sin interfaz | La batería ejecuta Negocio y Datos contra una base propia |
-| Un gestor Singleton por área | Estado compartido de sesión y de caché de parámetros | 36 clases con `Instance` (anexo F) |
+| Un gestor Singleton por área | Estado compartido de sesión y de caché de parámetros | 38 clases con `Instance` (anexo F) |
 | Vistas web con respaldo WinForms | Aspecto moderno sin perder la pantalla original | Dos implementaciones de cada pantalla migrada |
 | Reglas numéricas en `Parametros` | Cambiar una regla sin recompilar | Un parámetro, el tope de 5 códigos por hora, sigue fijo en el código (T-141) |
 

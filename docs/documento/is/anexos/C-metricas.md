@@ -18,4 +18,4 @@ Tabla: Origen de las métricas
 | Mutación | prueba dirigida del 16/11 | `docs/INFORME-MUTACION-SEGURIDAD.md` |
 
 
-Cifras finales (`muestra-6`, 13/12): 546 de 546 en dos corridas seguidas sobre un clon limpio de `8a1e0e1`, etiquetado `muestra-6` tras la verificación independiente del 13/12.
+Cifras finales (`muestra-7`, 13/12): 565 de 565 en dos corridas seguidas sobre un clon limpio de `c7b5a89`, etiquetado `muestra-7` tras la verificación independiente del 13/12.

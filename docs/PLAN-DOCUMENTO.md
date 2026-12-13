@@ -614,16 +614,10 @@ Se releyeron las hojas de página de IS completas y las de TD propias; las pági
 - Cuidado: una tabla demasiado ancha hace que Edge achique todo el documento. Comprobar con un histograma que el texto
   siga a 11 pt y las tablas a 9 pt.
 
-## Si `muestra-7` se etiqueta después: qué cambiar
+## 13/12, fase 3: `muestra-7` incorporada
 
-Sin la etiqueta, el documento presenta lo siguiente como diseño propuesto, no implementado. Al etiquetarse:
-
-| Archivo (`docs/documento/`) | Cambio |
-|---|---|
-| `td/anexos/A-auditoria.md` | Los 4 pendientes (cierre de sesión, control de cambios, filtro por usuario y entidad, exportación a PDF): texto definitivo y captura, solo lo verificado |
-| `td/anexos/B-resguardo.md` | Aviso inicial y pendiente de la prueba: clases reales, procedimiento, casos y capturas |
-| `comun/decorator.md`, `is/anexos/F-patrones.md` (F.5, F.6), `td/anexos/C-patrones.md` | Decorator: de «diseñado» a implementado, con evidencia |
-| `td/anexos/F-verificacion.md`, `td/anexos/G-trazabilidad.md` | Archivos y casos de auditoría, resguardo y Decorator |
-| `td/00-consigna.md`, `td/01-resumen.md`, `td/consideraciones.md`, `cierre/consideraciones.md`, conclusiones | Retirar «PENDIENTE CÓDIGO» y declarar las limitaciones que sigan (T-210, T-216) |
-| Cifras (resumen, objetivos, cronograma, aceptación, métricas, pruebas, trazabilidad, seguimiento) | 546 pasa a la cifra verificada (prevista 560), con commit y etiqueta |
-| Capturas | `docs/capturas/final/` |
+- Fusionada (`c7b5a89`, 565/565 dos veces). Auditoría, Resguardo y Decorator pasaron a texto definitivo, con sus límites
+  declarados. No queda ningún «PENDIENTE CÓDIGO».
+- Defectos abiertos del documento: hojas parcialmente en blanco antes de diagramas de hoja entera y de hojas apaisadas;
+  las capturas son de `muestra-6` (salvo la de Auditoría, con datos de prueba).
+- Falta, depende de JC: los datos de `docs/PREGUNTAS-PARA-JC.md`.

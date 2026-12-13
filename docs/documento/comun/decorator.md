@@ -1,11 +1,13 @@
-## Decorator (estructural): diseñado, pendiente de código
-
-[[PENDIENTE CÓDIGO: `EnviadorConRegistro`, ticket T-209. Las clases de esta sección marcadas como nuevas no existen todavía en la versión documentada]]
+## Decorator (estructural)
 
 **Tipo.** GoF, estructural.
 
-**Problema.** El envío de un código por correo o SMS puede fallar, y hoy cada canal se ocupa solo de enviar. Agregar el registro del envío dentro de `EnviadorSimulado` y de `EnviadorSmtp` repetiría el mismo código en dos clases de proyectos distintos.
+**Problema.** El envío de un código por correo o SMS puede fallar, y cada canal se ocupa solo de enviar. Agregar el registro del envío dentro de `EnviadorSimulado` y de `EnviadorSmtp` repetiría el mismo código en dos clases de proyectos distintos.
 
-**Dónde se aplicaría.** La interfaz existente `IEnviadorCodigos` (`Repo/IEnviadorCodigos.cs`), con `Enviar(correo, proposito, codigo, venceEl)`, es el componente. Los componentes concretos son los dos enviadores actuales. `EnviadorConRegistro` (nueva) implementa la misma interfaz, guarda una referencia a otro `IEnviadorCodigos`, delega el envío y registra el resultado sin guardar el código. `SeleccionEnviadorCodigos.Actual` recibiría el enviador envuelto.
+**Dónde se aplica.** La interfaz `IEnviadorCodigos` (`Repo/IEnviadorCodigos.cs`), con `Enviar(correo, proposito, codigo, venceEl)`, es el componente; `EnviadorSmtp` y `EnviadorSimulado` son los componentes concretos. `EnviadorConRegistro` (`Repo/EnviadorConRegistro.cs`) implementa la misma interfaz, guarda una referencia a otro `IEnviadorCodigos`, delega el envío y registra el intento en Auditoría, salga bien o mal, sin guardar el código ni la contraseña. `SeleccionEnviadorCodigos.Para(proposito)` entrega siempre el enviador envuelto; si el envío falla, el error se registra y se vuelve a lanzar, y si no se puede escribir la auditoría, el envío sigue.
 
-**Motivo.** Sumar la responsabilidad sin modificar los enviadores ni a quienes los usan: los gestores siguen viendo solo la interfaz.
+**Motivo.** Sumar la responsabilidad sin modificar los enviadores ni a quienes los usan: `GestorCodigosCorreo` sigue viendo solo la interfaz.
+
+**Evidencia.** CP-498 (envío correcto, con el servidor caído y simulado) y CP-512 (lo que se ve en pantalla).
+
+![Decorator: envío de códigos con registro](../../../diagramas/clases-8e-patron-decorator.png)

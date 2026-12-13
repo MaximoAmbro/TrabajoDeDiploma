@@ -8,7 +8,7 @@ Se documentan solo los patrones que existen en el código. Cada uno tiene cuatro
 
 **Problema.** Los gestores guardan estado compartido (la sesión, los parámetros cargados) y los repositorios comparten la configuración de conexión. Si cada pantalla creara su propio gestor, la sesión iniciada en una no existiría en otra.
 
-**Dónde se aplica.** 36 clases tienen constructor privado y propiedad estática `Instance`: los 19 gestores y servicios de `Repo/` (por ejemplo `GestorCompras`, `GestorSesion`, `PasarelaSimulada`, `GeneradorQR`) y `Conexion` con los 16 repositorios de `Datos/`.
+**Dónde se aplica.** 38 clases tienen constructor privado y propiedad estática `Instance`: los 20 gestores y servicios de `Repo/` (por ejemplo `GestorCompras`, `GestorSesion`, `PasarelaSimulada`, `GeneradorQR`) y `Conexion` con los 17 repositorios de `Datos/`.
 
 **Motivo.** Es el estilo que pide la cátedra para gestores y repositorios, y es el que ya usaba el proyecto original.
 
@@ -50,7 +50,7 @@ Tabla: Estrategias existentes
 
 ## Repository (de acceso a datos; no es un patrón GoF)
 
-Los 16 repositorios de `Datos/` encapsulan el SQL de cada entidad y heredan de `RepositorioBase` (apertura de conexión, parámetros y lecturas tipadas). Los gestores no ven una conexión.
+Los 17 repositorios de `Datos/` encapsulan el SQL de cada entidad y heredan de `RepositorioBase` (apertura de conexión, parámetros y lecturas tipadas). Los gestores no ven una conexión.
 
 ## Jerarquía de reportes
 
@@ -60,12 +60,12 @@ Los 16 repositorios de `Datos/` encapsulan el SQL de cada entidad y heredan de `
 
 @@incluir comun/decorator.md :: ## Decorator :: :: 0
 
-## Patrón estructural en el código actual
+## Candidato descartado: PanelWeb
 
-La consigna de la guía pide patrones de los tres tipos. En el código hay uno creacional (Singleton) y uno de comportamiento (Strategy). **No se declara implementado ningún patrón estructural**, y se explica el candidato descartado:
+La consigna de la guía pide patrones de los tres tipos y el código tiene los tres: Singleton, Strategy y Decorator. Hubo además un candidato que **no se declara como patrón**:
 
 `PanelWeb` envuelve a `PanelWebMotor` (el control WebView2), expone los mismos métodos principales (`Cargar`, `Actualizar`, `CapturarAsync`), lo crea recién al cargar y vuelve al formulario original si falla. Se parece a un Proxy virtual o a una Fachada, pero no cumple el patrón con rigor: no hay una interfaz común declarada entre los dos, la clase envuelta es una sola y `PanelWeb` llega al motor por reflexión (`Type.GetType`, `GetMethod().Invoke`). Declararlo como patrón sería afirmar más de lo que el código muestra.
 
-La guía de Ingeniería de Software pide al menos un patrón implementado, y hay dos.
+La guía de Ingeniería de Software pide al menos un patrón implementado, y hay tres.
 
 Hubo una versión anterior del documento (Parcial 2 del 27/10) que declaraba un Composite de permisos y un Strategy de fidelización sobre clases que no existen en el código. Esta versión no los repite: la hoja de seguimiento registra la corrección.

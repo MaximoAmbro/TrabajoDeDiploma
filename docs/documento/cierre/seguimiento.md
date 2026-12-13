@@ -22,6 +22,7 @@ Tabla: Hoja de seguimiento
 | 10/12/2026 | Integrante 1 | **Corrección del documento:** se reescribe la documentación desde una fuente única. El tope de 6 entradas por evento (RN-55) entra en la secuencia de reserva y la descripción de eventos en el DER | `3998053`, `586c2a2` |
 | 11/12/2026 | Integrante 1 | **Corrección de patrones:** el Parcial 2 del 27/10 declaraba un Composite de permisos y un Strategy de fidelización sobre clases que no existen en el código. Esta versión documenta solo los patrones que existen (Singleton y Strategy de exportación, de envío de códigos y de verificación de identidad). No se afirma si el Parcial 2 llegó a entregarse | anexo F |
 | 13/12/2026 | Integrante 1 | Etiqueta `muestra-6`; batería de 546, dos corridas seguidas | `8a1e0e1` |
+| 13/12/2026 | Integrante 1 | Auditoría con valores anterior y nuevo, resguardo y restauración, patrón Decorator; etiqueta `muestra-7`, batería de 565 | `c7b5a89` |
 
 
 [[DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante]]

@@ -49,7 +49,7 @@ decisiones reales del equipo, con fecha cierta, están en la tabla de decisiones
 | Objetivo | Definir cómo se protegen las cuentas y cómo se reconstruye lo ocurrido |
 | Temas | Cuentas con correos ajenos; contraseñas olvidadas; sesiones abiertas en equipos compartidos; reclamos sobre quién hizo qué |
 | Acuerdos | Verificar el correo antes de comprar (RF-14, RN-43). Recuperar la contraseña con un código de un solo uso (RF-15, RN-44). Registro de auditoría consultable solo por el administrador (RF-16, RN-45). Cierre por inactividad y fortaleza mínima de la contraseña (RF-17, RN-46, RN-47) |
-| Pendientes | Auditoría del cierre de sesión y de los valores anteriores de cada cambio (quedó fuera: aclaración A-4) |
+| Pendientes | Auditoría del cierre de sesión y de los valores anteriores de cada cambio (se implementaron el 13/12) |
 
 ### Decisiones del equipo con fecha cierta
 
@@ -66,10 +66,10 @@ Tabla: Decisiones del equipo registradas en el repositorio
 ## Prototipos de interfaz gráfica
 
 Los prototipos de la versión 2.4 eran bocetos de un sitio web. Hoy se reemplazan por las **pantallas de la aplicación
-construida**, capturadas sobre la versión verificada `muestra-5`. La tabla vincula cada pantalla con los requerimientos
+construida**, capturadas sobre la versión verificada `muestra-6`. La tabla vincula cada pantalla con los requerimientos
 que satisface. El guion detallado del core (las pantallas numeradas paso a paso) está en la iteración.
 
-Las capturas se tomaron sobre `muestra-5` (08/12); la versión entregada es `muestra-6`, cuya base de demostración tiene 52 eventos.
+Las capturas son de `muestra-6`, cuya base de demostración tiene 52 eventos; la de auditoría muestra la pantalla de `muestra-7`, la versión entregada.
 
 Tabla: Pantallas del sistema por requerimiento
 
@@ -101,4 +101,4 @@ Tabla: Pantallas del sistema por requerimiento
 
 ![Revisión del primer evento de un organizador (captura 48)](../../capturas/final/revision.png)
 
-![Registro de auditoría, vista del administrador (captura 50)](../../capturas/final/auditoria.png)
+![Registro de auditoría, vista del administrador, con datos de prueba](../../verificaciones/t221/despues-1200x790.png)

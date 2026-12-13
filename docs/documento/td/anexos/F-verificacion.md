@@ -10,7 +10,7 @@ Tabla: Verificación de la iteración 2
 | Transiciones del diagrama contra el código | Sí | `Publicar`, `AprobarPrimerEvento`, `RechazarPrimerEvento`, `Suspender` |
 | Métodos de las secuencias en el código | Sí | Comprobación automática: 0 nombres sin código |
 | Objetivos medibles | Sí | OE-3 y los criterios CA-12 a CA-17 |
-| Lo no implementado se marca | Sí | Anexos A y B con la marca «PENDIENTE CÓDIGO» |
+| Lo no implementado se marca | Sí | Límites de auditoría y resguardo declarados en los anexos A y B |
 
 
 Lectura del PDF de Diploma página por página el 13/12/2026: los defectos de paginado, epígrafes y marcadores que se encontraron se corrigieron en la fuente.

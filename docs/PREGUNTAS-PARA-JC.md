@@ -43,27 +43,22 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 
 | # | Qué | Por qué |
 |---|---|---|
-| C-1 (resuelta: RN-43 ya corregida en la rama JC, `docs/CAMBIOS-PARA-DOCUMENTACION.md`) | `docs/02-reglas-negocio.md`, RN-43: dice «la entrega usa la bandeja simulada del sistema». Desde T-199 (`647da99`) puede ser correo real | El documento incluye las reglas desde ese archivo (fuente única). Hasta que se corrija, la aclaración A-2 lo explica |
-| C-2 | Las capturas de `docs/capturas/final/` son de `muestra-5`; no hay capturas nuevas de `muestra-6` | El documento lo declara. Si se rehacen, se reemplazan |
-| C-3 (resuelta) | Cifras de `muestra-6`: 546/546 dos veces sobre `8a1e0e1` | Ya están en el texto |
-| C-4 | Tras el apagón, `git fetch` falla: la referencia local `JC-mejoras`, `origin/JC-pulido` y el estado del árbol principal quedaron dañados | La documentación no los reparó; `JC-docs` está íntegra |
+| C-2 | Las capturas de `docs/capturas/final/` son de `muestra-6`; de las pantallas nuevas de `muestra-7` solo hay la de Auditoría, con datos de prueba | El documento lo declara. `registro.txt` de las capturas quedó con el commit anterior |
+| C-4 | La matriz `docs/MATRIZ-TRAZABILIDAD.md` dice 513 de `muestra-5` | El documento usa 565 sobre `muestra-7` |
 
+X-1 y X-2 quedaron resueltas en `muestra-7`: Decorator (`EnviadorConRegistro`), auditoría con valores anterior y nuevo y resguardo.
 
-## D. Patrón estructural: propuesta mínima (lote 3, 11/12)
+## E. Marcadores visibles en el documento (generado el 13/12, sobre `muestra-7`)
 
-`PanelWeb` se evaluó con criterio estricto y **no se documenta como patrón**: envuelve un solo `PanelWebMotor`, lo alcanza por reflexión y no comparte una interfaz declarada. El anexo F declara que no hay patrón estructural. Si la cátedra exige uno, el cambio mínimo y real, **solo después de etiquetar `muestra-6` y en una rama aparte**, a cargo de la terminal de código: extraer una interfaz `IVistaWeb` (Cargar, Actualizar, CapturarAsync, eventos) que implementen `PanelWebMotor` y `PanelWeb`, de modo que `PanelWeb` sea un Proxy virtual explícito del motor, sin reflexión. Se agrega una prueba que falle sin el cambio. Sin ese cambio, la declaración honesta del anexo F alcanza para Ingeniería de Software (un patrón implementado, y hay dos).
-
-
-## E. Marcadores visibles en el documento (generado el 13/12)
+Además, en la portada y el encabezado (`armar.py`, `DATOS`): comisión, turno, año, legajos y fecha de entrega (D-1 a D-5).
 
 | Archivo:línea | Marcador |
 |---|---|
-| `README.md:34` | DATO JC: … |
 | `cierre/bibliografia.md:14` | DATO JC: fecha de consulta de cada fuente en línea, si la cátedra la pide |
 | `cierre/conclusiones.md:7` | DATO JC: confirmar el valor hora y las horas reales de cada integrante |
 | `cierre/consideraciones.md:22` | DATO JC: cómo se declara el uso de asistentes de IA en la construcción y en la documentación |
 | `cierre/seguimiento.md:3` | DATO JC: nombres y legajos de cada integrante |
-| `cierre/seguimiento.md:26` | DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante |
+| `cierre/seguimiento.md:28` | DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante |
 | `comun/01-identificacion.md:40` | DATO JC: período del análisis |
 | `comun/05-cronograma.md:13` | DATO JC: fechas |
 | `comun/05-cronograma.md:14` | DATO JC: fecha |
@@ -75,17 +70,4 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 | `comun/09-minutas-prototipos.md:25` | DATO JC: fecha |
 | `comun/09-minutas-prototipos.md:30` | DATO JC: devolución del Parcial 1 |
 | `comun/11-iteraciones.md:11` | DATO JC: fechas |
-| `comun/decorator.md:3` | PENDIENTE CÓDIGO: `EnviadorConRegistro`, ticket T-209. Las clases de esta sección marcadas como nuevas no existen todavía en la versión documentada |
 | `is/anexos/I-verificacion.md:44` | DATO JC: devolución del Parcial 1 |
-| `td/anexos/A-auditoria.md:48` | PENDIENTE CÓDIGO: registro del cierre de sesión |
-| `td/anexos/A-auditoria.md:49` | PENDIENTE CÓDIGO: control de cambios |
-| `td/anexos/A-auditoria.md:50` | PENDIENTE CÓDIGO: filtro por usuario y entidad |
-| `td/anexos/A-auditoria.md:51` | PENDIENTE CÓDIGO: exportación a PDF |
-| `td/anexos/B-resguardo.md:3` | PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es diseño; ningún ticket lo cubre todavía y la terminal de código decide si se implementa |
-| `td/anexos/B-resguardo.md:13` | DATO JC: nombre del rol responsable |
-| `td/anexos/B-resguardo.md:15` | DATO JC: confirmar la retención |
-| `td/anexos/B-resguardo.md:86` | PENDIENTE CÓDIGO: la prueba y el procedimiento automatizado no existen todavía |
-| `td/anexos/G-trazabilidad.md:9` | PENDIENTE CÓDIGO: sin archivos |
-| `td/anexos/G-trazabilidad.md:9` | PENDIENTE CÓDIGO: sin casos |
-| `td/anexos/G-trazabilidad.md:10` | PENDIENTE CÓDIGO: EnviadorConRegistro no existe |
-| `td/anexos/G-trazabilidad.md:10` | PENDIENTE CÓDIGO: sin casos |

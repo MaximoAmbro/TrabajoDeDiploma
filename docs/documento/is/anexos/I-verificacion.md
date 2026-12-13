@@ -22,7 +22,7 @@ Tabla: Los 16 errores frecuentes sobre este documento
 | 12 | El sistema como actor o carril | Pasa | La actividad tiene carriles de Organizador y Cliente |
 | 13 | Estados distintos entre listas | Pasa para la entrada | Cuatro estados idénticos en diagrama, clase, enum `EstadoEntrada` y `CK_Entradas_Estado`; las transiciones están en la tabla de 12.1 |
 | 14 | Objetivos que son funciones o no medibles | Pasa | OE-1 a OE-6 con indicador, umbral y plazo |
-| 15 | Patrón nombrado sin estructura en el diagrama | Pasa | Singleton y Strategy con estereotipo y diagrama; Decorator se declara como diseño pendiente de código |
+| 15 | Patrón nombrado sin estructura en el diagrama | Pasa | Singleton, Strategy y Decorator con estereotipo y diagrama |
 | 16 | Figuras ilegibles a 100 % | Pasa | Todas las figuras salen a 8,0 pt o más según `Renderizar.py` (todas a 8,5 pt o más; las secuencias 1 y 3 se rehicieron a 10,6 y 9,1 pt); se revisó el PDF página por página el 12/12 |
 
 

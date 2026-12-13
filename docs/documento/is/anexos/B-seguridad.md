@@ -13,7 +13,7 @@ Tabla: Mecanismos de seguridad de cuentas
 | Contraseña | Mínimo 8 caracteres con una letra y un dígito; se guarda con PBKDF2-HMAC-SHA256, 310.000 iteraciones y sal por cuenta | RN-02 |
 | Bloqueo | Al quinto intento fallido la cuenta se bloquea 15 minutos, con un mensaje único que no revela si la cuenta existe | RN-04 |
 | Códigos de correo | De 6 dígitos, de un solo uso, guardados como hash, con vencimiento y un máximo de intentos | RN-44 |
-| Auditoría | Inicio de sesión, cambio de contraseña, compras, devoluciones, ingresos y gestión de eventos quedan registrados | RN-45 |
+| Auditoría | Inicio y cierre de sesión, envío de códigos, cambio de contraseña, compras, devoluciones, ingresos y gestión de eventos quedan registrados | RN-45 |
 
 
 ## Qué cambió después de la auditoría del 01/12
