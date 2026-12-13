@@ -1,4 +1,5 @@
 # Guía para probar EventAura (`muestra-6`)
+> **Para la demostración del 15/12 se usa `muestra-6`.** `muestra-7` no se creó (13/12): ver `docs/verificaciones/b3/B3-MEJORAS.md`.
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los

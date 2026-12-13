@@ -2,6 +2,11 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 13/12 08:40 — B3 sobre `JC-mejoras`: **sin `muestra-7`. Para la demostración se usa `muestra-6`.**
+
+- 560/560 ×2 y los 7 rojos de las mejoras correctos; en pantalla, todo bien salvo **T-220** (P2): «Recuperacion» sin tilde y «EnvioCorreoException» en Auditoría.
+- Detalle: `docs/verificaciones/b3/B3-MEJORAS.md`. Al cerrar T-220, avisar con un LISTO nuevo para que la B3 repita.
+
 ## 13/12 08:05 — **`JC-mejoras` publicada para la B3**: 560/560 ×2 en `C:\EA\vb10`; T-209, T-215, T-217, T-218, T-219 hechos. Ver `docs/verificaciones/b3/LISTO-PARA-B3-MEJORAS.txt`. Sin hacer: B4/T-210 y lo pedido en T-216.
 
 ## 13/12 mañana — rama `JC-mejoras` (desde `86fd3f7`, candidato `8a1e0e1`). `JC-pulido` congelada. Nada de esto está verificado por la B3.

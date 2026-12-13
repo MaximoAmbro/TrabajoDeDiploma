@@ -12,6 +12,8 @@ compila si hace falta, abre la aplicación apuntada a esa base e imprime las cue
 **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
 
 **Para probar la aplicación en 10 minutos, por perfil:** [docs/GUIA-PRUEBA-MAXIMO.md](docs/GUIA-PRUEBA-MAXIMO.md).
+> **Para la demostración del 15/12 se usa `muestra-6`.** `muestra-7` no se creó (13/12): ver `docs/verificaciones/b3/B3-MEJORAS.md`.
+
 **Versión vigente:** `muestra-6` (13/12/2026, código `8a1e0e1`), la que se usa en la demostración. Verificación
 independiente y defectos conocidos: [docs/verificaciones/b3/LEEME.md](docs/verificaciones/b3/LEEME.md); lo anterior,
 [docs/NOTAS-MUESTRA-5.md](docs/NOTAS-MUESTRA-5.md).
