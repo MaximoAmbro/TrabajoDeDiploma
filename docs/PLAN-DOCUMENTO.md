@@ -581,3 +581,11 @@ Quedan cambios en la fuente (letra de tablas apaisadas) que se ven en la próxim
 | Anexos de TD: Auditoría, Resguardo, Decorator y trazabilidad | Completados como diseño; lo no implementado está marcado |
 
 Pendiente: `muestra-6` (no existe), rama `JC-mejoras` (no existe) y la carpeta de referencia indicada (no está en el equipo).
+
+## 13/12: fase 2 (`muestra-6`)
+
+- `muestra-6` apareció y B3 la verificó (546/546 dos veces, guion de punta a punta). Cifras, objetivos, cronograma, métricas, resumen y conclusiones actualizados en ambos documentos.
+- Referencias a anexos en el Trabajo de Diploma corregidas; catálogo de casos de uso y trazabilidad de los 22 requerimientos agregados.
+- Los PDF en `docs/documento/salida` son anteriores a estos cambios hasta la próxima generación.
+
+**Lo que falta:** `muestra-7` (auditoría, resguardo y Decorator, de la terminal de código); capturas nuevas de `muestra-6`; primera página del PDF de reportes; datos de JC (sección A de `PREGUNTAS-PARA-JC.md`). La carpeta de referencia indicada no está en el equipo, así que no se contrastó contra ella.
