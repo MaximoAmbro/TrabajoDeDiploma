@@ -1,0 +1,39 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-513: Resguardo.ps1 rechaza por defecto una base que no termina en _Pruebas [10 s]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Excepción al llamar a "Open" con los argumentos "0": "Cannot open database "BddEventAura_SinGuardaCp513" requested by 
+the login. The login failed.
+Login failed for user '<equipo>\<usuario>'."
+En <repo>\tools\Resguardo.ps1: 31 Carácter: 5
++     $c.Open(); $c
++     ~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : SqlException
+ 
+' no contiene la cadena 'Por seguridad, este script solo trabaja con bases terminadas en _Pruebas'. El rechazo lo explica la guarda, antes de tocar nada: Excepción al llamar a "Open" con los argumentos "0": "Cannot open database "BddEventAura_SinGuardaCp513" requested by 
+the login. The login failed.
+Login failed for user '<equipo>\<usuario>'."
+En <repo>\tools\Resguardo.ps1: 31 Carácter: 5
++     $c.Open(); $c
++     ~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : SqlException
+ 
+.
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP513_ScriptExigeBaseDePruebas() en <repo>\Pruebas\PruebasResguardo.cs:línea 207
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 11,5479 Segundos

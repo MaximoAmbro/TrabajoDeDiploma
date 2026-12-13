@@ -185,5 +185,34 @@ namespace Pruebas
             StringAssert.Contains(mal.Texto, "[dbo].[Usuario]");
             Assert.AreEqual(0, BasesConNombre(baseDePrueba + "_Verificacion"), "SQL: la copia se borra también cuando hay diferencias.");
         }
+    
+        // CP-513 — RNF-04, T-219 (observación de la B3): el script solo trabaja con bases *_Pruebas si no se pide otra cosa de
+        // forma explícita. Los nombres usados no existen, así que la prueba nunca toca una base real ni la de demostración.
+        [TestMethod("CP-513: Resguardo.ps1 rechaza por defecto una base que no termina en _Pruebas")]
+        public void CP513_ScriptExigeBaseDePruebas()
+        {
+            const string ajena = "BddEventAura_SinGuardaCp513";
+            const string demostracion = "BddEventAura_Cp513_Demostracion";
+            Assert.AreEqual(0, BasesConNombre(ajena) + BasesConNombre(demostracion), "SQL: las bases de la prueba no existen.");
+            string inexistente = Path.Combine(carpeta, "no-existe.bak");
+            foreach (var intento in new[] {
+                new { Accion = "Respaldar", Args = new[] { "-Base", ajena, "-Carpeta", carpeta } },
+                new { Accion = "Verificar", Args = new[] { "-Base", ajena, "-Archivo", inexistente } },
+                new { Accion = "Restaurar", Args = new[] { "-Base", ajena, "-Archivo", inexistente, "-Reemplazar" } },
+                new { Accion = "Respaldar", Args = new[] { "-Base", demostracion, "-Carpeta", carpeta } },
+                new { Accion = "Restaurar", Args = new[] { "-Base", ajena, "-Archivo", inexistente, "-Reemplazar", "-Demostracion" } } })
+            {
+                var r = Script(intento.Accion, intento.Args);
+                Assert.AreEqual(1, r.Salida, intento.Accion + " " + string.Join(" ", intento.Args) + ": " + r.Texto);
+                StringAssert.Contains(r.Texto, "Por seguridad, este script solo trabaja con bases terminadas en _Pruebas",
+                    "El rechazo lo explica la guarda, antes de tocar nada: " + r.Texto);
+            }
+            Assert.AreEqual(0, Directory.GetFiles(carpeta, "*.bak").Length, "No se escribió ningún resguardo.");
+            // Con el parámetro explícito, la base de demostración pasa la guarda (y falla después solo porque no existe).
+            var demo = Script("Respaldar", "-Base", demostracion, "-Carpeta", carpeta, "-Demostracion");
+            Assert.AreEqual(1, demo.Salida);
+            Assert.IsFalse(demo.Texto.Contains("solo trabaja con bases terminadas en _Pruebas"), "Con -Demostracion la guarda la deja pasar: " + demo.Texto);
+            Assert.AreEqual(0, BasesConNombre(ajena) + BasesConNombre(demostracion), "SQL: no se creó ninguna base.");
+        }
     }
 }

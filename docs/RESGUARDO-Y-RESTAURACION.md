@@ -15,6 +15,12 @@ script `tools\Resguardo.ps1`. Lo prueban CP-503 a CP-507 sobre la base de prueba
 | **Quién** | El Administrador de la plataforma. Cada resguardo y cada verificación quedan en Auditoría con el nombre del archivo y las filas. |
 | **Restauración** | Solo con la aplicación cerrada en todos los puestos. Antes, un resguardo de la base como está (por si hay que volver atrás). |
 
+
+**Guarda del script.** Por defecto `tools\Resguardo.ps1` solo trabaja con bases terminadas en `_Pruebas` y rechaza
+cualquier otra antes de conectarse. Para la base de demostración (`BddEventAura_Demostracion`) hay que agregar
+`-Demostracion`; para la base real de la aplicación, `-Produccion`. Así, un error de tipeo no respalda ni reemplaza la
+base equivocada. Lo prueba CP-513.
+
 ## 2. Instructivo paso a paso
 
 Todo se corre desde la carpeta del repositorio, en PowerShell. `-Servidor` es la instancia de SQL Server
@@ -31,7 +37,7 @@ ese permiso, SQL Server no puede escribir el `.bak`). Imprime «Carpeta lista».
 ### 2.2 Hacer un resguardo
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura
+powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura -Produccion
 ```
 Resultado esperado: `Resguardo: C:\EventAura-Resguardos\BddEventAura_aaaaMMdd_HHmmss_fff.bak (N tablas, M filas). Verificado con CHECKSUM.`
 Si había más de 7, imprime también `Retención: borrado …` por cada uno que se fue.
@@ -39,7 +45,7 @@ Si había más de 7, imprime también `Retención: borrado …` por cada uno que
 ### 2.3 Verificar un resguardo (semanal)
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Verificar -Base BddEventAura -Archivo C:\EventAura-Resguardos\<archivo>.bak
+powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Verificar -Base BddEventAura -Produccion -Archivo C:\EventAura-Resguardos\<archivo>.bak
 ```
 Resultado esperado: `Verificación: correcta (N tablas, M filas iguales al resguardo).` Si alguna tabla no
 coincide, lista cuál y cuántas filas faltan o sobran, dice `CON DIFERENCIAS` y termina con código 1: ese
@@ -51,7 +57,7 @@ archivo no sirve; hay que usar el anterior y avisar.
 2. Hacé un resguardo de la base como está (paso 2.2).
 3. Restaurá el archivo elegido:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Restaurar -Base BddEventAura -Archivo C:\EventAura-Resguardos\<archivo>.bak -Reemplazar
+   powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Restaurar -Base BddEventAura -Produccion -Archivo C:\EventAura-Resguardos\<archivo>.bak -Reemplazar
    ```
    Sin `-Reemplazar`, el script se niega a pisar una base que existe. Desconecta a quien quede conectado,
    restaura con `CHECKSUM`, deja la base multiusuario y compara las filas con el registro.

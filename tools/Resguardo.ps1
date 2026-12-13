@@ -5,7 +5,9 @@
     [string]$Carpeta = 'C:\EventAura-Resguardos',
     [string]$Archivo = '',
     [int]$Retener = 7,
-    [switch]$Reemplazar
+    [switch]$Reemplazar,
+    [switch]$Demostracion,
+    [switch]$Produccion
 )
 # Resguardo y restauración de la base de EventAura (T-219). Política e instructivo paso a paso:
 # docs/RESGUARDO-Y-RESTAURACION.md. Usa SqlClient, no sqlcmd.
@@ -23,6 +25,11 @@
 #   tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura
 #   tools\Resguardo.ps1 -Accion Verificar -Base BddEventAura -Archivo C:\EventAura-Resguardos\BddEventAura_....bak
 #   tools\Resguardo.ps1 -Accion Restaurar -Base BddEventAura -Archivo C:\EventAura-Resguardos\BddEventAura_....bak -Reemplazar
+# Guarda (B3, 13/12): por defecto solo trabaja con bases terminadas en _Pruebas. Para la base de demostración
+# (*_Demostracion) hace falta -Demostracion; para la base real de la aplicación, -Produccion. Así un error de tipeo
+# no respalda ni reemplaza la base equivocada.
+#   tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura_Demostracion -Demostracion
+#   tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura -Produccion
 # Termina con código 1 si algo falla o si las filas no coinciden.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -36,6 +43,12 @@ function Comando($c, $sql, $parametros = @{}) {
     $k
 }
 function Exigir-Nombre($n) { if ($n -notmatch '^[A-Za-z0-9_]{1,100}$') { throw "Nombre de base no válido: «$n»." } }
+function Exigir-BasePermitida($n) {
+    if ($n -match '_Pruebas$') { return }
+    if ($Demostracion -and $n -match '_Demostracion$') { return }
+    if ($Produccion -and $n -notmatch '_(Pruebas|Demostracion|Verificacion)$') { return }
+    throw "Por seguridad, este script solo trabaja con bases terminadas en _Pruebas. Para «$n» agregá -Demostracion (base *_Demostracion) o -Produccion (base real), según corresponda."
+}
 function Contar-Filas($catalogo) {
     $c = Conectar $catalogo
     try {
@@ -97,7 +110,7 @@ switch ($Accion) {
         "Carpeta lista: $Carpeta (permiso para $cuenta)."
     }
     'Respaldar' {
-        if (-not $Base) { throw 'Indicá la base con -Base.' }; Exigir-Nombre $Base
+        if (-not $Base) { throw 'Indicá la base con -Base.' }; Exigir-Nombre $Base; Exigir-BasePermitida $Base
         if ($Retener -lt 1) { throw 'Hay que conservar al menos un resguardo.' }
         if (-not (Test-Path -LiteralPath $Carpeta)) { throw "La carpeta $Carpeta no existe: corré antes -Accion Preparar." }
         $Archivo = Join-Path (Resolve-Path -LiteralPath $Carpeta) ("{0}_{1}.bak" -f $Base, (Get-Date -Format 'yyyyMMdd_HHmmss_fff'))
@@ -114,7 +127,7 @@ switch ($Accion) {
         "Resguardo: $Archivo ($($filas.Count) tablas, $(($filas.Values | Measure-Object -Sum).Sum) filas). Verificado con CHECKSUM."
     }
     'Verificar' {
-        if (-not $Base -or -not $Archivo) { throw 'Indicá -Base y -Archivo.' }
+        if (-not $Base -or -not $Archivo) { throw 'Indicá -Base y -Archivo.' }; Exigir-Nombre $Base; Exigir-BasePermitida $Base
         $copia = "${Base}_Verificacion"; Exigir-Nombre $copia
         $esperadas = Leer-Filas "$Archivo.filas.txt"
         try {
@@ -127,7 +140,7 @@ switch ($Accion) {
         "Verificación: correcta ($($esperadas.Count) tablas, $(($esperadas.Values | Measure-Object -Sum).Sum) filas iguales al resguardo)."
     }
     'Restaurar' {
-        if (-not $Base -or -not $Archivo) { throw 'Indicá -Base y -Archivo.' }
+        if (-not $Base -or -not $Archivo) { throw 'Indicá -Base y -Archivo.' }; Exigir-Nombre $Base; Exigir-BasePermitida $Base
         $esperadas = Leer-Filas "$Archivo.filas.txt"
         Restaurar-En $Base $Reemplazar.IsPresent
         $dif = Comparar $esperadas (Contar-Filas $Base)
