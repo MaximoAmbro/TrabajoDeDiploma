@@ -306,9 +306,12 @@ CREATE TABLE Auditoria (
     Entidad VARCHAR(80) NULL,
     EntidadID INT NULL,
     Fecha DATETIME2(0) NOT NULL CONSTRAINT DF_Auditoria_Fecha DEFAULT SYSUTCDATETIME(),
-    Resultado VARCHAR(200) NOT NULL
+    Resultado VARCHAR(200) NOT NULL,
+    ValorAnterior NVARCHAR(400) NULL,   -- 18-auditoria-valores.sql
+    ValorNuevo NVARCHAR(400) NULL
 );
 CREATE INDEX IX_Auditoria_Fecha_Accion ON Auditoria(Fecha DESC, Accion);
+CREATE INDEX IX_Auditoria_UsuarioMail ON Auditoria(UsuarioMail, Fecha DESC);
 GO
 -- RN-45: la auditoría solo admite altas. Ni la aplicación ni la cuenta de conexión la editan o la borran.
 CREATE TRIGGER dbo.TR_Auditoria_SoloAltas ON dbo.Auditoria INSTEAD OF UPDATE, DELETE AS

@@ -128,14 +128,14 @@ namespace Visual
             {
                 lblDetalle.Text = "Todavía no tenés compras.";
                 dgvEntradas.Rows.Clear();
-                dgvCompras.Visible = dgvEntradas.Visible = lblDetalle.Visible = lblAyuda.Visible = btnDevolver.Visible = false;
-                estadoSinCompras.Visible = true;
+                // T-215: la visibilidad del respaldo nativo la decide ActualizarVistaHistorial, que mira si la vista web está
+                // activa. Antes se mostraba acá en cada recarga (por ejemplo, después de devolver) y asomaba junto a la vista web.
+                ActualizarVistaHistorial();
                 ActualizarBotonDevolver();
                 ActualizarModeloHistorialWeb();
                 return;
             }
-            estadoSinCompras.Visible = false;
-            dgvCompras.Visible = dgvEntradas.Visible = lblDetalle.Visible = lblAyuda.Visible = btnDevolver.Visible = true;
+            ActualizarVistaHistorial();
             DataGridViewRow elegida = dgvCompras.Rows.Cast<DataGridViewRow>()
                 .FirstOrDefault(f => ((Compra)f.Tag).Id == idCompraElegida) ?? dgvCompras.Rows[0];
             elegida.Selected = true;

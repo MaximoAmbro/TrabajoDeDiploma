@@ -1,0 +1,26 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-514: Auditoría se ve entera a 1200×790, al mínimo y maximizada, con estado vacío y período inválido [2 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <correo partido: organizador@eventaura.com; fecha en dos renglones: 13/12/2026 13:44>. A minimo ({Width=984, Height=641}).
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP514_AuditoriaEnTresTamanos>b__34_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 983
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP514_AuditoriaEnTresTamanos() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 939
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 3,4103 Segundos

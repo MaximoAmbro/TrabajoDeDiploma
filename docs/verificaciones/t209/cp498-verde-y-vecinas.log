@@ -1,0 +1,32 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+Se ha detectado un total de 528 pruebas, pero algunas no coinciden con los criterios de selección especificados (PruebasCodigosCorreo, PruebasAuditoria). Use valores correctos y vuelva a intentarlo.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL [100 ms]
+  Correctas CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite [4 s]
+  Correctas CP-488: Recuperar un correo sin cuenta envía un aviso real sin código [1 s]
+  Correctas CP-491: Alta con el envío caído y reintento exitoso: una sola cuenta, verificada [4 s]
+  Correctas CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada [1 s]
+  Correctas CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña [3 s]
+  Correctas CP-207: El archivo de correo simulado es MIME y contiene el código en el cuerpo [6 ms]
+  Correctas CP-208: El emisor se selecciona según las cinco variables SMTP [< 1 ms]
+  Correctas CP-167: Una cuenta sin verificar no inicia una compra [28 ms]
+  Correctas CP-168: El alta guarda el código fuera de la aplicación y verifica el correo [1 s]
+  Correctas CP-367: Cuenta que sale del alta puede reenviar un codigo vencido sin cerrar sesion [2 s]
+  Correctas CP-169: Un código de recuperación vencido se rechaza sin cambiar la contraseña [1 s]
+  Correctas CP-170: La recuperación activa cambia la contraseña con el hash del sistema [2 s]
+  Correctas CP-171: SMTP no envía si faltan variables de entorno [< 1 ms]
+  Correctas CP-172: Registro y cambio muestran y exigen la fortaleza mínima [113 ms]
+  Correctas CP-173: La recuperación no muestra el código y permite restablecer desde la pantalla [2 s]
+  Correctas CP-200: Recuperación no enumera correos y la respuesta tarda lo mismo [2 s]
+  Correctas CP-201: Un nuevo código invalida el anterior y solo se usa una vez [3 s]
+  Correctas CP-203: El alta repetida avisa que el correo ya tiene cuenta y no la modifica [2 s]
+  Correctas CP-489: El alta nueva dice que el código se envió, sin «Si la cuenta existe» [1 s]
+  Correctas CP-174: La sesión avisa y vence por inactividad, y la auditoría queda consultable solo por administración [554 ms]
+  Correctas CP-175: El administrador abre el registro de auditoría desde su pantalla [133 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 22
+     Correcto: 22
+ Tiempo total: 35,4482 Segundos

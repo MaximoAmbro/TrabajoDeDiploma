@@ -1,24 +1,25 @@
-# Guía para probar EventAura (`muestra-5`)
+# Guía para probar EventAura (`muestra-6`)
+> **Para la demostración del 15/12 se usa `muestra-6`.** `muestra-7` no se creó (13/12): ver `docs/verificaciones/b3/B3-MEJORAS.md`.
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar y compilar se ejecutaron el 01/12/2026 desde GitHub, en una carpeta nueva: clonar 9 s, compilar 4 s más (con los
 paquetes ya descargados; la primera vez tarda más) y armar la base 1 s.
 
-**Qué es `muestra-5`:** la versión **definitiva** para probar, presentar y tomar las capturas. El código es el de
-`67145db` (07/12): **513 de 513** pruebas en dos corridas seguidas, desde un clon limpio (08/12). Trae la cartelera de
-demostración con fotos, filtros y búsqueda sin tildes, el mapa de sectores, el QR en Mis entradas, el tope de capacidad
+**Qué es `muestra-6`:** la versión **definitiva** para probar, presentar y tomar las capturas. El código es el de
+`8a1e0e1` (12/12): **546 de 546** pruebas en dos corridas seguidas, desde un clon limpio (13/12). Trae la cartelera de
+demostración de **52 eventos** con fotos, filtros y búsqueda sin tildes, el mapa de sectores, el QR en Mis entradas, el tope de capacidad
 con «quedan N» al agregar un sector y RPT-05 con todo el historial. **No tiene defectos P1 ni P2 conocidos.** Lo que ya
-se sabe está en `docs/NOTAS-MUESTRA-5.md` y en el punto 5: **no hace falta reportarlo**.
+se sabe está en `docs/verificaciones/b3/LEEME.md`, `docs/NOTAS-MUESTRA-5.md` y en el punto 5: **no hace falta reportarlo**.
 
 ## 1. Clonar en una carpeta corta
 
 ```powershell
-git clone -b muestra-5 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-6 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git describe --tags             # tiene que decir muestra-5
+git describe --tags             # tiene que decir muestra-6
 ```
 
-- Git avisa «refs/tags/muestra-5 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
+- Git avisa «refs/tags/muestra-6 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 
@@ -130,6 +131,23 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 | 8:45 | Solicitudes de organizador | Elegí una y leé los datos | Responsable, CUIT, local, CBU y la imagen adjunta |
 | 9:15 | Registro de auditoría | Buscá la aprobación recién hecha | Está, con el correo y la hora de la PC |
 | 9:40 | Reportes globales | RPT-01, **Generar**, **Exportar PDF** | Gráfico y tabla; el PDF queda en `Documentos\A1.Reportes EVENTAURA` |
+
+### 4 bis. Tramo opcional «Auditoría y Resguardo» (1 a 2 minutos, solo con `JC-mejoras`)
+
+No forma parte del recorrido de `muestra-6`: se agrega al final, después de 9:40, si sobra tiempo y la versión es la de
+`JC-mejoras`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
+`powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Preparar` (crea `C:\EventAura-Resguardos`).
+Si tu SQL Server no es `.\SQLEXPRESS`, agregá `-Servidor '<instancia>'` a cada orden.
+
+| Min. | Qué hacés | Qué decís | Contraste con SQL (CP-516 y CP-514) |
+|---|---|---|---|
+| +0:00 | **Registro de auditoría**: en **Acción** elegí «Gestión de eventos: aprobar primer evento», **Buscar** | Una fila: **Ana Administradora**, con su correo debajo; «Evento: Ciclo de cantautoras del río»; «Estado: En revisión → Estado: Publicado». «Cada cambio guarda quién, cuándo, qué se modificó y cómo estaba antes y después.» | `SELECT ValorAnterior, ValorNuevo FROM Auditoria WHERE Accion = 'Gestión de eventos: aprobar primer evento'`: **1** fila, «Estado: En revisión» y «Estado: Publicado». La semilla arranca con **0** movimientos: todo lo que se ve lo hizo la demostración |
+| +0:30 | **Acción: Todas**; en **Usuario** escribí `plata` y Enter | Aparece **Paula Plata** por su nombre: su inicio de sesión, su compra y su cierre de sesión. «Se puede buscar por persona, por correo o por nombre.» | `SELECT COUNT(*) FROM Auditoria WHERE UsuarioMail LIKE '%plata%'` da las mismas filas que la tabla |
+| +1:00 | En la terminal: `powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura_Demostracion -Demostracion` | Sale «Resguardo: … (**20 tablas**, … filas). Verificado con CHECKSUM.» «El resguardo se comprueba al hacerlo y guarda cuántas filas tiene cada tabla.» Sin `-Demostracion`, el script se niega: si no se le pide otra cosa, solo trabaja con bases de prueba | `SELECT COUNT(*) FROM sys.tables` en la base de demostración: **20**. Con la base recién rearmada, el ensayo del 13/12 dio **20 tablas y 4536 filas** |
+| +1:30 | `... -Accion Verificar -Base BddEventAura_Demostracion -Demostracion -Archivo <el .bak que imprimió el paso anterior>` | «Verificación: correcta (20 tablas, … filas iguales al resguardo).» «Lo restaura en una copia aparte, compara tabla por tabla y borra la copia: la base de la demostración no se toca.» | La copia `BddEventAura_Demostracion_Verificacion` no queda: `SELECT COUNT(*) FROM sys.databases WHERE name = 'BddEventAura_Demostracion_Verificacion'` da **0** |
+
+Política e instructivo completos: `docs/RESGUARDO-Y-RESTAURACION.md`. **No** corras `-Accion Restaurar` en vivo:
+reemplaza la base y desconecta a la aplicación.
 
 ## 5. Ya anotado: no hace falta reportarlo
 

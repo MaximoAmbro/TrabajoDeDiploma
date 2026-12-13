@@ -2,6 +2,36 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 13/12 tarde — `JC-mejoras` para `muestra-7` (autor, después de la B3 sobre `8eb91f7`)
+
+- Hecho con rojo → verde: T-220 nombres legibles en Auditoría (CP-512), T-216 CP-148 cierra sus ventanas si falla
+  (falla forzada), guarda de `tools\Resguardo.ps1` (CP-513), T-221 revisión de Auditoría en tres tamaños (CP-514, CP-515),
+  T-222 tramo opcional «Auditoría y Resguardo» en el guion y la guía (CP-516).
+- Las baterías esperan el escritorio: a las 13:47 otra sesión tomó `ESCRITORIO.lock` («DOC», capturas en `C:\EA\vbar`).
+  Si a las 15:20 sigue tomado, no se publica nada como listo para la B3.
+
+## 13/12 08:40 — B3 sobre `JC-mejoras`: **sin `muestra-7`. Para la demostración se usa `muestra-6`.**
+
+- 560/560 ×2 y los 7 rojos de las mejoras correctos; en pantalla, todo bien salvo **T-220** (P2): «Recuperacion» sin tilde y «EnvioCorreoException» en Auditoría.
+- Detalle: `docs/verificaciones/b3/B3-MEJORAS.md`. Al cerrar T-220, avisar con un LISTO nuevo para que la B3 repita.
+
+## 13/12 08:05 — **`JC-mejoras` publicada para la B3**: 560/560 ×2 en `C:\EA\vb10`; T-209, T-215, T-217, T-218, T-219 hechos. Ver `docs/verificaciones/b3/LISTO-PARA-B3-MEJORAS.txt`. Sin hacer: B4/T-210 y lo pedido en T-216.
+
+## 13/12 mañana — rama `JC-mejoras` (desde `86fd3f7`, candidato `8a1e0e1`). `JC-pulido` congelada. Nada de esto está verificado por la B3.
+
+- Apagón del 12/12: HEAD, el índice y la referencia de `JC-mejoras` quedaron con bytes nulos; se rehicieron (nada se perdió: la rama no tenía commits). Los `App.config` volvieron a skip-worktree.
+- **Hecho por el autor, con prueba roja→verde:** T-209 Decorator (CP-498), T-218 auditoría en datos y negocio (CP-499 a CP-502, CP-509), T-219 resguardo y restauración (CP-503 a CP-507), diagramas 8e, 6b y ER 4.
+- T-218 pantalla de Auditoría: CP-508 probado en pantalla (rojo sin el filtro, verde con él).
+- Mientras la B3 usaba el escritorio, las pruebas no gráficas del autor corrieron contra una base propia, `BddEventAura_Mejoras_Pruebas`, para no pisar `BddEventAura_Pruebas`. **Una vez, a las ~06:10, se corrieron por error clases con pruebas de pantalla (CP-175 y vecinas de `PruebasSeguridadCuenta` / `PruebasGrupoAPropietario`, menos de un minuto)**: si la batería de la B3 de esa hora falló por primer plano, puede ser por esto.
+- Falta: B4 (pulido visual, T-210) y las dos baterías de `JC-mejoras`, que esperan a `docs/verificaciones/b3/B3-TERMINO.txt`.
+
+## 13/12 mañana — **`muestra-6` creado** sobre `8a1e0e1` por la Sesión B3. Es la versión de la demostración.
+
+- Baterías en clon limpio `C:\EA\vb9`: **546/546 y 546/546** seguidas. Guion completo en pantalla con SQL. Detalle: `docs/verificaciones/b3/LEEME.md`.
+- Publicados `muestra-6` y `JC-pulido`; `JC` = `8a1e0e1` (fast-forward); `main` sin tocar.
+- Abiertos solo P3: T-215, T-216, T-217. La pantalla queda libre para el autor (`docs/verificaciones/b3/B3-TERMINO.txt`).
+- Lo que sigue: mejoras en `JC-mejoras`; la B3 las verifica cuando exista `docs/verificaciones/b3/LISTO-PARA-B3-MEJORAS.txt`.
+
 ## 12/12 mediodía — T-213 y T-214 cerrados por el autor. `JC-pulido` CONGELADA en `8a1e0e1` (código). **Ahora corresponde la B3.**
 
 - Baterías del autor sobre `8a1e0e1` en `C:\EA\vb6`: **546/546 y 546/546** seguidas. Detalle y lista de cambios: `docs/verificaciones/b3/LISTO-PARA-B3.txt`.

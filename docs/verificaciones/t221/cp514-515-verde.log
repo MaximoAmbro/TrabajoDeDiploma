@@ -1,0 +1,30 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+Se ha detectado un total de 545 pruebas, pero algunas no coinciden con los criterios de selección especificados (PruebasAuditoriaCambios). Use valores correctos y vuelva a intentarlo.
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-499: El cierre de sesión queda en Auditoría con quién salió [65 ms]
+  Correctas CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo [140 ms]
+  Correctas CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [28 ms]
+  Correctas CP-509: La devolución guarda en Auditoría las entradas y el reembolso, antes y después [590 ms]
+  Correctas CP-502: La migración de valores de Auditoría es idempotente [19 ms]
+  Correctas CP-396: Auditoría muestra un título con la jerarquía del sistema [589 ms]
+  Correctas CP-512: Auditoría muestra envíos y códigos con nombres legibles, sin nombres internos [1 s]
+  Correctas CP-514: Auditoría se ve entera a 1200×790, al mínimo y maximizada, con estado vacío y período inválido [3 s]
+  Correctas CP-508: Auditoría filtra por usuario con teclado real y muestra antes y después [694 ms]
+  Correctas CP-420: Tab entra al gráfico en Reportes [1 s]
+  Correctas CP-420: Tab entra a la tabla de Auditoría [1 s]
+  Correctas CP-420: Tab entra al estado vacío de Auditoría [1 s]
+  Correctas CP-503: El Administrador hace un resguardo verificado que registra las filas de cada tabla [1 s]
+  Correctas CP-504: Restaurar un resguardo devuelve las filas del momento en que se hizo [1 s]
+  Correctas CP-505: Un resguardo dañado se rechaza con un aviso claro y sin dejar copias [571 ms]
+  Correctas CP-506: La retención conserva solo los resguardos más nuevos [1 s]
+  Correctas CP-507: El script de resguardo respalda, verifica y detecta diferencias de filas [2 s]
+  Correctas CP-513: Resguardo.ps1 rechaza por defecto una base que no termina en _Pruebas [11 s]
+  Correctas CP-515: Sin carpeta de resguardos, el mensaje dice cómo prepararla [6 ms]
+  Correctas CP-175: El administrador abre el registro de auditoría desde su pantalla [143 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 20
+     Correcto: 20
+ Tiempo total: 31,9878 Segundos

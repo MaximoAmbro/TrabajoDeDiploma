@@ -1,0 +1,27 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [101 ms]
+  Mensaje de error:
+   Error de Assert.IsTrue. Solo vuelven registros de ese usuario (por correo o nombre, sin distinguir mayúsculas).
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP501_ConsultaFiltraPorUsuarioFechaYAccion() en C:\EA\vr7\Pruebas\PruebasAuditoriaCambios.cs:línea 92
+
+  Con error CP-507: El script de resguardo respalda, verifica y detecta diferencias de filas [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <0>. Si falta una fila, la verificación falla.
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP507_ScriptRespaldaYVerifica() en C:\EA\vr7\Pruebas\PruebasResguardo.cs:línea 184
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En línea: 1 Carácter: 1671
++ ... ).FullName; & $vs "$r\Pruebas\bin\Debug\net48\Pruebas.dll" /Tests:CP5 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 2
+     Incorrecto: 2
+ Tiempo total: 2,6357 Segundos

@@ -118,6 +118,7 @@ namespace Pruebas
             EjecutarScript(cadena, Path.Combine(carpeta, "15-motivo-rechazo-evento.sql"));
             EjecutarScript(cadena, Path.Combine(carpeta, "16-fk-local-propietario.sql"));
             EjecutarScript(cadena, Path.Combine(carpeta, "17-descripcion-eventos.sql"));
+            EjecutarScript(cadena, Path.Combine(carpeta, "18-auditoria-valores.sql"));
 
             if (demostracion)
                 EjecutarScript(cadena, Path.Combine(carpeta, "semilla-demostracion.sql"));
@@ -228,7 +229,7 @@ namespace Pruebas
             }
         }
 
-        private static void EjecutarScript(string cadena, string ruta)
+        internal static void EjecutarScript(string cadena, string ruta)
         {
             string texto = File.ReadAllText(ruta);
             using (var conexion = new SqlConnection(cadena))

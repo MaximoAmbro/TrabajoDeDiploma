@@ -878,6 +878,197 @@ namespace Pruebas
             });
         }
 
+        // CP-512 — RF-16, T-220 (B3): la pantalla de Auditoría nunca muestra nombres internos. Envíos reales por el Decorator
+        // (bien y con el servidor caído), códigos emitidos y registros con el formato viejo, ya guardados: la tabla los muestra
+        // en castellano, con tildes, y un barrido de Acción y Resultado no encuentra palabras pegadas ni nombres de clases.
+        [TestMethod("CP-512: Auditoría muestra envíos y códigos con nombres legibles, sin nombres internos")]
+        public void CP512_AuditoriaSinNombresInternos()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                long desde = Fake.Escalar<long>("SELECT COALESCE(MAX(ID), 0) FROM Auditoria");
+                new EnviadorConRegistro(new EnviadorSimulado()).Enviar(cliente.Mail, "Recuperacion", "123456", DateTime.UtcNow.AddMinutes(10));
+                try { new EnviadorConRegistro(new EnviadorQueFalla()).Enviar(cliente.Mail, "Verificacion", "123456", DateTime.UtcNow.AddMinutes(10)); }
+                catch (EnvioCorreoException) { }
+                GestorCodigosCorreo.Instance.SolicitarRecuperacion(cliente.Mail);
+                foreach (var viejo in new[] { new[] { "Envío de correo", "Falló: Recuperacion (correo real, EnvioCorreoException)" },
+                                              new[] { "Código emitido: TelefonoOrg", "Correcto" },
+                                              new[] { "Resguardo de la base", "Falló: SqlException" } })
+                    Fake.Ejecutar("INSERT INTO Auditoria (UsuarioID, UsuarioMail, Accion, Entidad, Fecha, Resultado) VALUES (@U, @M, @A, 'Correo', SYSUTCDATETIME(), @R)",
+                        "@U", cliente.Id, "@M", cliente.Mail, "@A", viejo[0], "@R", viejo[1]);
+                int enSql = Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE ID > @D AND UsuarioMail = @M", "@D", desde, "@M", cliente.Mail);
+                Assert.IsTrue(enSql >= 6, "SQL: hay envíos, códigos y registros viejos del cliente.");
+                Fake.ComoAdministrador();
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    ActivarVentana(ventana);
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
+                    Esperar(() => campo.Focused, "El clic deja el foco en el filtro de usuario.");
+                    foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('#app tbody tr').length").Trim('"') ==
+                        Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioMail = @M AND Fecha >= @F", "@M", cliente.Mail, "@F", DateTime.Today.AddDays(-30).ToUniversalTime()).ToString(),
+                        "La tabla muestra las filas de SQL de ese cliente.");
+                    string texto = Newtonsoft.Json.JsonConvert.DeserializeObject<string>(Ejecutar(panel,
+                        "[...document.querySelectorAll('#app tbody tr')].map(r => r.cells[2].textContent + ' | ' + r.cells[5].textContent).join('\\n')"));
+                    CapturarSiSeSolicito(ventana, "t220-auditoria");
+                    foreach (string esperado in new[] { "Enviado: Recuperación de contraseña (simulado)",
+                        "No se pudo enviar: Verificación de correo (correo real · servidor de correo sin respuesta)",
+                        "No se pudo enviar: Recuperación de contraseña (correo real · servidor de correo sin respuesta)",
+                        "Código emitido: Recuperación de contraseña", "Código emitido: Código por SMS", "Falló: error de la base de datos" })
+                        StringAssert.Contains(texto, esperado, "La pantalla debe decir «" + esperado + "».");
+                    var internos = System.Text.RegularExpressions.Regex.Matches(texto,
+                        @"\b\w*[a-z][A-Z]\w*\b|\b\w*Exception\b|\b(Recuperacion|Verificacion|TelefonoOrg|SinCuenta)\b");
+                    Assert.AreEqual("", string.Join(", ", internos.Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value).Distinct()),
+                        "Acción y Resultado no muestran nombres internos:\n" + texto);
+                }
+            });
+        }
+
+        // CP-514 — RF-16, RNF-03, T-218: la pantalla de Auditoría a 1200×790, al mínimo y maximizada: los filtros no se
+        // pisan ni se cortan, la tabla no se desborda a lo ancho (con un antes → después largo), el estado vacío lo explica
+        // y un período invertido muestra un aviso claro en castellano, sin error técnico.
+        [TestMethod("CP-514: Auditoría se ve entera a 1200×790, al mínimo y maximizada, con estado vacío y período inválido")]
+        public void CP514_AuditoriaEnTresTamanos()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.Organizador();
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 50);
+                Fake.ComoOrganizador(organizador);
+                GestorEventos.Instance.CambiarPreventa(evento.Id, DateTime.Now.AddDays(5));
+                GestorEventos.Instance.Suspender(evento.Id);
+                Fake.ComoAdministrador();
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    var filtros = new Control[] { InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "desdeAuditoria"),
+                        InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "hastaAuditoria"), InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria"),
+                        InterfazGrupoA.ControlDe<ComboBox>(ventana, "filtroAccion"), InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria") };
+                    foreach (var tamano in new[] { "1200x790", "minimo", "maximizado" })
+                    {
+                        ventana.WindowState = tamano == "maximizado" ? FormWindowState.Maximized : FormWindowState.Normal;
+                        if (tamano == "1200x790") ventana.ClientSize = new Size(1200, 790);
+                        if (tamano == "minimo") ventana.Size = ventana.MinimumSize;
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        CapturarSiSeSolicito(ventana, "t218-auditoria-" + tamano);
+                        var problemas = new List<string>();
+                        foreach (var c in filtros)
+                        {
+                            if (!c.Visible || c.Right > ventana.ClientSize.Width || c.Width < 80) problemas.Add(c.Name + " " + c.Bounds);
+                            foreach (var otro in filtros.Where(o => o != c && o.Bounds.IntersectsWith(c.Bounds))) problemas.Add(c.Name + " pisa " + otro.Name);
+                        }
+                        foreach (var rotulo in Descendientes(ventana).OfType<Label>().Where(l => l.Visible && l.Parent == ventana && !string.IsNullOrEmpty(l.Text)))
+                            if (TextRenderer.MeasureText(rotulo.Text, rotulo.Font).Width > rotulo.Width + 1 && !rotulo.AutoSize) problemas.Add("rótulo cortado: " + rotulo.Text);
+                        string desborde = Ejecutar(panel, "(() => { const t = document.querySelector('#app table'); return t ? (t.scrollWidth > document.documentElement.clientWidth + 1 ? 'ancho ' + t.scrollWidth + ' > ' + document.documentElement.clientWidth : '') : 'sin tabla'; })()").Trim('"');
+                        if (desborde != "") problemas.Add("tabla: " + desborde);
+                        // El correo solo puede partirse después de la «@» (el dominio va entero) y la fecha y hora va en un renglón.
+                        string cortes = Ejecutar(panel, @"(() => { const lineas = (nodo, desde, hasta) => { const r = document.createRange();
+                            r.setStart(nodo, desde); r.setEnd(nodo, hasta); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; };
+                            const mal = [];
+                            document.querySelectorAll('#app .celda-detalle').forEach(s => { const texto = s.textContent, arroba = texto.indexOf('@');
+                              const nodos = [...s.childNodes].filter(n => n.nodeType === 3); const dominio = nodos[nodos.length - 1];
+                              if (lineas(dominio, 0, dominio.length) > 1 || (nodos.length === 1 && lineas(nodos[0], 0, arroba + 1) > 1)) mal.push('correo partido: ' + texto); });
+                            document.querySelectorAll('#app tbody tr td:first-child').forEach(td => { if (lineas(td.firstChild, 0, td.firstChild.length) > 1) mal.push('fecha en dos renglones: ' + td.textContent); });
+                            return [...new Set(mal)].join('; '); })()").Trim('"');
+                        if (cortes != "") problemas.Add(cortes);
+                        StringAssert.Contains(VerificarTextoRenderizado(panel), "Estado: Suspendido", "Se ve el antes → después.");
+                        Assert.AreEqual("", string.Join("; ", problemas), "A " + tamano + " (" + ventana.ClientSize + ").");
+                    }
+                    ventana.WindowState = FormWindowState.Normal;
+                    ventana.ClientSize = new Size(1200, 790);
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    campo.Text = "nadie-con-este-correo-cp514";
+                    InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria").PerformClick();
+                    Esperar(() => VerificarTextoRenderizado(panel).Contains("No hay movimientos con estos filtros"), "Sin resultados se ve el estado vacío.");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioMail LIKE '%nadie-con-este-correo-cp514%'"), "SQL: no hay filas para ese filtro.");
+                    StringAssert.Contains(VerificarTextoRenderizado(panel), "Probá", "El estado vacío dice qué hacer.");
+                    campo.Text = "";
+                    InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "desdeAuditoria").Value = DateTime.Today;
+                    InterfazGrupoA.ControlDe<DateTimePicker>(ventana, "hastaAuditoria").Value = DateTime.Today.AddDays(-3);
+                    var aviso = new DialogoEsperado { Titulo = "Auditoría", Texto = "posterior", Respuesta = DialogResult.OK };
+                    string visto = null;
+                    try
+                    {
+                        InterfazGrupoA.ControlDe<Button>(ventana, "buscarAuditoria").PerformClick();
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        visto = string.Join(" | ", Descendientes(ventana).Where(c => c.Visible && c.Name == "avisoSistema").Select(c => c.Text));
+                    }
+                    catch (Exception ex) { Assert.Fail("Un período invertido no debe terminar en un error no controlado: " + ex.GetType().Name); }
+                    StringAssert.Contains(visto ?? "", "«Hasta» no puede ser anterior a «Desde»", "Aviso claro del período invertido.");
+                }
+            });
+        }
+
+        private sealed class EnviadorQueFalla : IEnviadorCodigos
+        {
+            public void Enviar(string correo, string proposito, string codigo, DateTime venceEl) =>
+                throw new EnvioCorreoException();
+        }
+
+        // CP-508 — RF-16, RN-45, T-218: en la pantalla de Auditoría, el administrador escribe parte de un correo con el
+        // teclado y Enter; la tabla muestra solo esa persona, por su nombre, con el evento por su nombre y el
+        // «antes → después», y la cantidad coincide con SQL.
+        [TestMethod("CP-508: Auditoría filtra por usuario con teclado real y muestra antes y después")]
+        public void CP508_AuditoriaFiltraPorUsuarioYMuestraCambio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.Organizador();
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 50);
+                Fake.ComoOrganizador(organizador);
+                GestorEventos.Instance.Suspender(evento.Id);
+                var otro = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var compraOtro = Fake.CompraConfirmada(otro, Fake.EventoPublicado(1000m, 50), 1, true);
+                Fake.ComoCliente(otro);
+                GestorCompras.Instance.Reembolsar(GestorCompras.Instance.EntradasDe(compraOtro));
+                Fake.ComoAdministrador();
+                string parte = organizador.Mail.Substring(0, organizador.Mail.IndexOf('@'));
+                int enSql = Fake.Escalar<int>(
+                    "SELECT COUNT(*) FROM (SELECT TOP (500) a.ID FROM Auditoria a LEFT JOIN Usuario u ON u.ID = a.UsuarioID " +
+                    "WHERE a.Fecha >= @D AND (a.UsuarioMail LIKE '%' + @P + '%' OR CONCAT(u.Nombre, ' ', u.Apellido) LIKE '%' + @P + '%')) x",
+                    "@D", DateTime.Today.AddDays(-30).ToUniversalTime(), "@P", parte);
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    ActivarVentana(ventana);
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    Assert.IsTrue(campo.Visible && campo.Width > 80, "El filtro de usuario se ve.");
+                    ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
+                    Esperar(() => campo.Focused, "El clic tiene que dejar el foco en el filtro de usuario.");
+                    foreach (char c in parte.ToUpperInvariant()) EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('#app tbody tr').length").Trim('"') == enSql.ToString(),
+                        "La tabla tiene que mostrar las " + enSql + " filas de SQL.");
+                    Assert.AreEqual("0", Ejecutar(panel, "[...document.querySelectorAll('#app tbody tr')].filter(r => !r.cells[1].textContent.toLowerCase().includes(" +
+                        Newtonsoft.Json.JsonConvert.SerializeObject(parte.ToLowerInvariant()) + ")).length").Trim('"'),
+                        "Cada fila tiene que ser de ese usuario (su correo contiene lo escrito).");
+                    Assert.AreEqual(0, Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioID = @O AND UsuarioMail LIKE '%' + @P + '%'", "@O", otro.Id, "@P", parte),
+                        "El otro usuario no comparte la parte del correo escrita.");
+                    Assert.IsTrue(Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE UsuarioID = @O AND Fecha >= @D", "@O", otro.Id, "@D", DateTime.Today.AddDays(-30).ToUniversalTime()) > 0,
+                        "SQL: hay movimientos de otro usuario que el filtro tiene que descartar.");
+                    string encabezados = Ejecutar(panel, "[...document.querySelectorAll('#app thead th')].map(t => t.textContent).join('|')").Trim('"');
+                    Assert.AreEqual("Fecha y hora|Usuario|Acción|Qué se modificó|Antes → después|Resultado", encabezados);
+                    string fila = Ejecutar(panel, "(() => { const f = [...document.querySelectorAll('#app tbody tr')].find(r => r.cells[3].textContent.includes(" +
+                        Newtonsoft.Json.JsonConvert.SerializeObject(evento.Nombre) + ") && r.cells[2].textContent === 'Gestión de eventos: suspender'); " +
+                        "return f ? [...f.cells].map(c => c.innerText.replace(/\\n/g, ' / ')).join('|') : ''; })()").Trim('"');
+                    string nombre = Fake.Escalar<string>("SELECT CONCAT(Nombre, ' ', Apellido) FROM Usuario WHERE ID = @U", "@U", organizador.Id);
+                    StringAssert.Contains(fila, nombre + " / " + organizador.Mail, "La persona por su nombre y, debajo, su correo.");
+                    StringAssert.Contains(fila, "Evento: " + evento.Nombre, "El evento por su nombre.");
+                    StringAssert.Contains(fila, "Estado: Publicado → Estado: Suspendido", "El antes y el después.");
+                }
+            });
+        }
+
         internal static void Esperar(Func<bool> condicion, string mensaje)
         {
             var reloj = Stopwatch.StartNew();
@@ -4186,6 +4377,104 @@ namespace Pruebas
                     for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
                     CapturarSiSeSolicito(form, "t206-despues-de-aprobar");
                     Assert.AreEqual("", asomados(), "Después de aprobar, ningún control nativo del respaldo debe verse junto a la vista web.");
+                }
+            });
+        }
+
+        // CP-510 — RF-08, RN-29, T-215 (B3): después de «Confirmar devolución» en la vista web de Mis entradas, ningún
+        // control nativo del respaldo vuelve a verse (asomaban una «E» y un «(» recortados en el margen izquierdo).
+        // SQL: la entrada queda Reembolsada.
+        [TestMethod("CP-510: Devolver en Mis entradas no deja asomar la grilla nativa del respaldo")]
+        public void CP510_DevolverNoDejaAsomarElRespaldo()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                Fake.ComoCliente(cliente);
+                var evento = Fake.EventoPublicado(25000m, 100);
+                var pedido = Fake.CompraConfirmada(cliente, evento, 2, true);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe abrir su vista web.");
+                    Func<string> asomados = () => string.Join(", ", Descendientes(historial)
+                        .Where(c => c.Visible && c != panel && c.Parent == historial && c.Name != "avisoSistema" && c.Bounds.IntersectsWith(panel.Bounds))
+                        .Select(c => c.Name + " " + c.Bounds));
+                    Assert.AreEqual("", asomados(), "Antes de devolver, el respaldo nativo no se ve.");
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe estar en primer plano.");
+                    ClicWebReal(panel, ".entrada-ticket input:not(:checked):not(:disabled)");
+                    Esperar(() => Ejecutar(panel, "!document.querySelector('#devolver-entradas').disabled") == "true", "Devolver debe habilitarse.");
+                    var dialogo = new DialogoEsperado
+                    {
+                        Titulo = "Devolver entradas", Texto = "¿Devolver 1 entrada?",
+                        Predeterminado = DialogResult.No, Respuesta = DialogResult.Yes
+                    };
+                    DialogosPrueba.Comprobar(() =>
+                    {
+                        ClicWebReal(panel, "#devolver-entradas");
+                        Esperar(() => dialogo.TextoObservado != null, "Debe abrir la confirmación de devolución.");
+                    }, dialogo);
+                    Esperar(() => Fake.Escalar<int>("SELECT COUNT(*) FROM Entradas WHERE ID_Compra=@Id AND Estado='Reembolsada'", "@Id", pedido.Id) == 1,
+                        "SQL: la entrada elegida queda Reembolsada.");
+                    for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                    CapturarSiSeSolicito(historial, "t215-despues-de-devolver");
+                    Assert.AreEqual("", asomados(), "Después de devolver, ningún control nativo del respaldo debe verse junto a la vista web.");
+                }
+            });
+        }
+
+        // CP-511 — RF-04, RNF-03, T-217 (B3): en el armador, dentro del menú del cliente a 1200×790 y maximizado, ninguna
+        // tarjeta de servicio queda debajo del panel «Tu paquete» (se cortaba el borde derecho de «Merchandising» y «VIP»).
+        [TestMethod("CP-511: En el armador, las tarjetas de servicio no quedan debajo de «Tu paquete»")]
+        public void CP511_ServiciosNoQuedanDebajoDelResumen()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var evento = Fake.EventoPublicado(25000m, 100);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Plata);
+                Fake.ComoCliente(cliente);
+                Fake.ServicioHabilitado(evento, "Hospedaje", 45000m);
+                Fake.ServicioHabilitado(evento, "Traslado", 12000m);
+                Fake.ServicioHabilitado(evento, "Merchandising", 18000m);
+                Fake.ServicioHabilitado(evento, "VIP", 80000m);
+                int servicios = Fake.Escalar<int>("SELECT COUNT(*) FROM ServiciosEvento se JOIN Servicios s ON s.ID = se.ID_Servicio WHERE se.ID_Evento = @E AND s.Activo = 1", "@E", evento.Id);
+                Assert.AreEqual(4, servicios, "SQL: el evento ofrece cuatro servicios, dos por columna.");
+                using (var menu = new Visual.frmMenuCliente { IDUsuario = cliente.Id })
+                {
+                    menu.StartPosition = FormStartPosition.Manual;
+                    menu.Location = Point.Empty;
+                    menu.ClientSize = new Size(1200, 790);
+                    InterfazGrupoA.Mostrar(menu);
+                    menu.AbrirDesdeMenu(new Visual.frmEventosCliente { IDUsuario = cliente.Id });
+                    menu.NavegarDesdePantalla(new Visual.FrmCompraCliente { IDUsuario = cliente.Id, IDEvento = evento.Id });
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(menu, "resumenCompraWeb");
+                    Esperar(() => web.Visible && web.Preparado, "No cargó el armador.");
+                    ActivarVentana(menu);
+                    ClicWebReal(web, ".mas");
+                    ClicWebReal(web, ".mas");
+                    Esperar(() => Ejecutar(web, "document.querySelector('.cantidad input, .cantidad output, .cantidad span')?.value ?? document.querySelector('.cantidad').textContent").Contains("2"),
+                        "Con dos clics en «+» quedan 2 entradas, como en el guion.");
+                    Ejecutar(web, "document.querySelector('#servicios').scrollIntoView({block:'center'})");
+                    foreach (var estado in new[] { FormWindowState.Normal, FormWindowState.Maximized })
+                    {
+                        menu.WindowState = estado;
+                        if (estado == FormWindowState.Normal) menu.ClientSize = new Size(1200, 790);
+                        for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
+                        Esperar(() => Ejecutar(web, "document.querySelectorAll('#servicios .interruptor').length") == servicios.ToString(),
+                            "El armador muestra los " + servicios + " servicios de SQL.");
+                        string pisadas = Ejecutar(web,
+                            "(()=>{const r=document.querySelector('.resumen').getBoundingClientRect();" +
+                            "if(getComputedStyle(document.querySelector('.resumen')).position==='static'&&r.top>=document.querySelector('#servicios').getBoundingClientRect().bottom)return '';" +
+                            "return [...document.querySelectorAll('#servicios .interruptor')].filter(t=>{const b=t.getBoundingClientRect();return b.right>r.left-1;})" +
+                            ".map(t=>t.querySelector('.n6,.etiqueta,span')?.textContent.trim()+' '+Math.round(t.getBoundingClientRect().right)+'>'+Math.round(r.left)).join('; ')})()").Trim('"');
+                        CapturarSiSeSolicito(menu, "t217-servicios-" + estado);
+                        if (estado == FormWindowState.Maximized)
+                            Assert.AreEqual("2", Ejecutar(web, "getComputedStyle(document.querySelector('#servicios')).gridTemplateColumns.split(' ').length.toString()").Trim('"'),
+                                "Maximizado, los servicios siguen en dos columnas, como antes.");
+                        Assert.AreEqual("", pisadas, "A " + menu.ClientSize + " (" + estado + "), ninguna tarjeta de servicio debe llegar al panel «Tu paquete».");
+                    }
                 }
             });
         }

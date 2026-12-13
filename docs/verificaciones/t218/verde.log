@@ -1,0 +1,20 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-499: El cierre de sesión queda en Auditoría con quién salió [69 ms]
+  Correctas CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo [39 ms]
+  Correctas CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [30 ms]
+  Correctas CP-502: La migración de valores de Auditoría es idempotente [20 ms]
+  Correctas CP-476: El código de verificación sale por SMTP real y confirma la cuenta en SQL [52 ms]
+  Correctas CP-477: Sin servidor SMTP el envío avisa claro y no consume el código ni el límite [4 s]
+  Correctas CP-488: Recuperar un correo sin cuenta envía un aviso real sin código [1 s]
+  Correctas CP-491: Alta con el envío caído y reintento exitoso: una sola cuenta, verificada [4 s]
+  Correctas CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada [1 s]
+  Correctas CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña [3 s]
+  Correctas CP-197: El registro de diagnóstico incluye cada migración numerada [4 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 11
+     Correcto: 11
+ Tiempo total: 15,2918 Segundos

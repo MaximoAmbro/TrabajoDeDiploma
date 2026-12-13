@@ -150,6 +150,23 @@ Aparece Clásico Rosarino, agotado, con sus inscriptos en lista de espera.
 agregá un sector; al entrar un cliente anotado, Inicio muestra «Hay lugares disponibles en Clásico Rosarino…» hasta
 que toca **Cerrar aviso**. Hacelo **después** de mostrar RPT-05: con cupo nuevo, Clásico deja de figurar como agotado.
 
+### Tramo opcional «Auditoría y Resguardo» (1 a 2 minutos, solo con `JC-mejoras`)
+
+No forma parte del guion de `muestra-6`: se agrega al final, después de 9:15, si sobra tiempo y la versión es la de
+`JC-mejoras`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
+`powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Preparar` (crea `C:\EventAura-Resguardos`).
+Si tu SQL Server no es `.\SQLEXPRESS`, agregá `-Servidor '<instancia>'` a cada orden.
+
+| Min. | Qué hacés | Qué decís | Contraste con SQL (CP-516 y CP-514) |
+|---|---|---|---|
+| +0:00 | **Registro de auditoría**: en **Acción** elegí «Gestión de eventos: aprobar primer evento», **Buscar** | Una fila: **Ana Administradora**, con su correo debajo; «Evento: Ciclo de cantautoras del río»; «Estado: En revisión → Estado: Publicado». «Cada cambio guarda quién, cuándo, qué se modificó y cómo estaba antes y después.» | `SELECT ValorAnterior, ValorNuevo FROM Auditoria WHERE Accion = 'Gestión de eventos: aprobar primer evento'`: **1** fila, «Estado: En revisión» y «Estado: Publicado». La semilla arranca con **0** movimientos: todo lo que se ve lo hizo la demostración |
+| +0:30 | **Acción: Todas**; en **Usuario** escribí `plata` y Enter | Aparece **Paula Plata** por su nombre: su inicio de sesión, su compra y su cierre de sesión. «Se puede buscar por persona, por correo o por nombre.» | `SELECT COUNT(*) FROM Auditoria WHERE UsuarioMail LIKE '%plata%'` da las mismas filas que la tabla |
+| +1:00 | En la terminal: `powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Respaldar -Base BddEventAura_Demostracion -Demostracion` | Sale «Resguardo: … (**20 tablas**, … filas). Verificado con CHECKSUM.» «El resguardo se comprueba al hacerlo y guarda cuántas filas tiene cada tabla.» Sin `-Demostracion`, el script se niega: si no se le pide otra cosa, solo trabaja con bases de prueba | `SELECT COUNT(*) FROM sys.tables` en la base de demostración: **20**. Con la base recién rearmada, el ensayo del 13/12 dio **20 tablas y 4536 filas** |
+| +1:30 | `... -Accion Verificar -Base BddEventAura_Demostracion -Demostracion -Archivo <el .bak que imprimió el paso anterior>` | «Verificación: correcta (20 tablas, … filas iguales al resguardo).» «Lo restaura en una copia aparte, compara tabla por tabla y borra la copia: la base de la demostración no se toca.» | La copia `BddEventAura_Demostracion_Verificacion` no queda: `SELECT COUNT(*) FROM sys.databases WHERE name = 'BddEventAura_Demostracion_Verificacion'` da **0** |
+
+Política e instructivo completos: `docs/RESGUARDO-Y-RESTAURACION.md`. **No** corras `-Accion Restaurar` en vivo:
+reemplaza la base y desconecta a la aplicación.
+
 ## 4. Qué no tocar
 
 Son defectos conocidos o trampas de la demostración. No los muestres sin querer; si el jurado los encuentra, decí que

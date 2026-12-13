@@ -62,7 +62,9 @@
 .sector.agotado .cantidad { display: none; }
 
 /* ---------- Servicios y seguro: interruptores ---------- */
-.servicios { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4); }
+/* T-217: dos columnas (como máximo) solo si cada tarjeta entra entera (rótulo, precio e interruptor); si no, una. Con «1fr 1fr»
+   la tarjeta no bajaba de su ancho mínimo y a 1200×790 se metía debajo de «Tu paquete». */
+.servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(272px, calc((100% - var(--e4)) / 2)), 1fr)); gap: var(--e4); }
 .interruptor { position: relative; display: grid; grid-template-columns: 1fr auto 32px; align-items: center; column-gap: var(--e4);
     padding: var(--e4); cursor: pointer; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-tarjeta);
     transition: border-color var(--transicion), box-shadow var(--transicion), background-color var(--transicion); }

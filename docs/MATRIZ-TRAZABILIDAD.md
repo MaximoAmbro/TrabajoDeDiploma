@@ -17,8 +17,8 @@
 | Reglas vigentes | 53 (más 2 dadas de baja: RN-27, RN-42) |
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
-| Con un solo caso | 6: RN-11, RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 348 |
+| Con un solo caso | 5: RN-13, RN-23, RN-24, RN-26, RN-47 |
+| Casos en el catálogo | 367 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz
@@ -30,12 +30,12 @@
 | RN-03 | Toda cuenta nueva se crea con nivel Bronce y sin suscripción activa. | CP-26, CP-45 | PruebasCuentas | — | 2 casos |
 | RN-04 | Tras 5 intentos fallidos consecutivos la cuenta se bloquea por 15 minutos. | CP-28, CP-68, CP-95, CP-96, CP-114, CP-124, CP-130, CP-422 | PruebasCuentas, PruebasGrupoALogin, PruebasGuardasMutacion, PruebasK7K8, PruebasRevisionSeguridad, PruebasSeguridad | T-122 | 8 casos |
 | RN-05 | Un usuario tiene un único perfil excluyente: Cliente, Organizador o Administrador de plataforma | CP-44, CP-55, CP-66, CP-154, CP-155, CP-166, CP-183 | PruebasAutorizacionOrganizador, PruebasGrupoALogin, PruebasIdentidadAura, PruebasInterfaz, PruebasRechazosNegocio, PruebasVistasVisibles | T-164 | 7 casos |
-| RN-06 | Un evento publicado tiene siempre al menos un sector con capacidad mayor que cero | CP-56, CP-73, CP-74, CP-75, CP-82, CP-205 | PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasPublicacionEventos, PruebasRechazosNegocio | — | 6 casos |
+| RN-06 | Un evento publicado tiene siempre al menos un sector con capacidad mayor que cero | CP-56, CP-73, CP-74, CP-75, CP-82, CP-205, CP-500 | PruebasAuditoriaCambios, PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasPublicacionEventos, PruebasRechazosNegocio | — | 7 casos |
 | RN-07 | La capacidad total de un evento es la suma de las capacidades de sus sectores. | — | — | — | **SIN CASO** |
 | RN-08 | Las entradas vendidas de un sector nunca superan su capacidad. | CP-31, CP-151, CP-181, CP-446 | PruebasCompra, PruebasIntegridadEntradas, PruebasInteraccionPantallas, PruebasMapaSectores | T-152 | 4 casos |
 | RN-09 | Un evento con fecha pasada no se crea, no se publica y no admite ventas ni inscripciones en lista de espera. | CP-30, CP-199, CP-204, CP-383, CP-384, CP-427, CP-431, CP-438, CP-460 | PruebasCompra, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasPublicacionEventos | T-139 | 9 casos |
 | RN-10 | Un evento está agotado cuando todos sus sectores alcanzaron su capacidad; ahí se habilita la lista de espera. | CP-13, CP-24, CP-37, CP-407, CP-472, CP-473, CP-480 | PruebasInteraccionPantallas, PruebasInterfaz, PruebasReportes, PruebasT45Detalles | T-185, T-186 | 7 casos |
-| RN-11 | Un evento con entradas vendidas no se elimina: se suspende o se reprograma. | CP-21 | PruebasInterfaz | — | un caso |
+| RN-11 | Un evento con entradas vendidas no se elimina: se suspende o se reprograma. | CP-21, CP-500 | PruebasAuditoriaCambios, PruebasInterfaz | — | 2 casos |
 | RN-12 | Máximo 6 entradas por operación y por evento, sumando todos los sectores elegidos. | CP-31, CP-417, CP-447, CP-497 | PruebasCompra, PruebasGuionDemostracion, PruebasInteraccionPantallas | T-152 | 4 casos |
 | RN-13 | Un paquete debe contener al menos una entrada; los servicios no se venden sueltos. | CP-31 | PruebasCompra | — | un caso |
 | RN-14 | Un servicio complementario solo se incorpora si el evento lo tiene habilitado. | CP-24, CP-57 | PruebasInterfaz, PruebasRechazosNegocio | — | 2 casos |
@@ -53,23 +53,23 @@
 | RN-26 | La suscripción no se renueva automáticamente. | CP-121 | PruebasReglasD5 | — | un caso |
 | RN-27 | DADA DE BAJA | — | — | — | dada de baja |
 | RN-28 | El seguro se contrata solo durante la compra; no admite incorporación posterior. | CP-122, CP-147 | PruebasReglasD5, PruebasSeguroUnico | — | 2 casos |
-| RN-29 | El seguro habilita devolución hasta 48 horas antes del evento | CP-59, CP-101, CP-111, CP-133, CP-365 | PruebasGuardasMutacion, PruebasIngresos, PruebasInteraccionPantallas, PruebasRechazosNegocio, PruebasReembolsoConIngreso | — | 5 casos |
+| RN-29 | El seguro habilita devolución hasta 48 horas antes del evento | CP-59, CP-101, CP-111, CP-133, CP-365, CP-509, CP-510 | PruebasAuditoriaCambios, PruebasGuardasMutacion, PruebasIngresos, PruebasInteraccionPantallas, PruebasRechazosNegocio, PruebasReembolsoConIngreso | — | 7 casos |
 | RN-30 | No se almacena el número completo de tarjeta: solo los últimos 4 dígitos y el token. | CP-32, CP-369 | PruebasCompra, PruebasInteraccionPantallas | — | 2 casos |
 | RN-31 | Toda operación de pago se registra con su estado resultante. | CP-32, CP-33 | PruebasCompra | — | 2 casos |
 | RN-32 | Un pago rechazado libera de inmediato el cupo reservado por RN-15. | CP-33, CP-406, CP-464 | PruebasCompra, PruebasInteraccionPantallas, PruebasT45Detalles | — | 3 casos |
 | RN-33 | Todos los importes se expresan en pesos argentinos. | — | — | — | **SIN CASO** |
-| RN-34 | El administrador de plataforma accede a la administración global y a los reportes globales; los organizador… | CP-35, CP-126, CP-143, CP-144, CP-146, CP-162, CP-165, CP-182, CP-184, CP-187, CP-190, CP-193 | PruebasAutorizacionOrganizador, PruebasGuardasMutacion, PruebasRechazoIngreso, PruebasReportes, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 12 casos |
+| RN-34 | El administrador de plataforma accede a la administración global y a los reportes globales; los organizador… | CP-35, CP-126, CP-143, CP-144, CP-146, CP-162, CP-165, CP-182, CP-184, CP-187, CP-190, CP-193, CP-503, CP-515 | PruebasAutorizacionOrganizador, PruebasGuardasMutacion, PruebasRechazoIngreso, PruebasReportes, PruebasResguardo, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 14 casos |
 | RN-35 | La lista de espera se ordena primero por los clientes que se inscribieron con suscripción activa y después… | CP-83, CP-84, CP-117, CP-125, CP-374, CP-443 | PruebasGrupoAListasYMenus, PruebasListaEsperaCliente, PruebasPrioridadTemporal | — | 6 casos |
 | RN-36 | Un cliente se inscribe una sola vez en la lista de espera de un mismo evento. | CP-37, CP-407 | PruebasReportes, PruebasT45Detalles | — | 2 casos |
 | RN-37 | La suscripción no otorga descuento porcentual y no se acumula con el descuento por nivel | CP-10, CP-79, CP-80 | PruebasFidelizacion, PruebasGrupoASuscripcion | — | 3 casos |
 | RN-38 | La suma de las capacidades de los sectores de un evento no puede superar la capacidad del local donde se re… | CP-60, CP-75, CP-414, CP-415, CP-432, CP-439, CP-465 | PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasRechazosNegocio | — | 7 casos |
-| RN-39 | Preventa | CP-61, CP-69, CP-81, CP-82, CP-437 | PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasRechazosNegocio | — | 5 casos |
+| RN-39 | Preventa | CP-61, CP-69, CP-81, CP-82, CP-437, CP-500 | PruebasAuditoriaCambios, PruebasGrupoAPreventa, PruebasGrupoAPropietario, PruebasInteraccionPantallas, PruebasRechazosNegocio | — | 6 casos |
 | RN-40 | Para cambiar una contraseña se debe comprobar la contraseña actual | CP-95, CP-97, CP-98, CP-124 | PruebasK7K8, PruebasSeguridad | — | 4 casos |
 | RN-41 | Las operaciones sobre datos privados de una cuenta solo pueden devolverlos o modificarlos para el usuario a… | CP-91, CP-92, CP-94, CP-113, CP-117, CP-118, CP-127, CP-128, CP-129, CP-137, CP-138, CP-139, CP-140, CP-161 | PruebasGuardasMutacion, PruebasListaEsperaCliente, PruebasRevisionSeguridad, PruebasSeguridad, PruebasVistasVisibles | — | 14 casos |
 | RN-42 | DADA DE BAJA | — | — | — | dada de baja |
 | RN-43 | Una cuenta de Cliente debe verificar el correo antes de iniciar una compra | CP-167, CP-168, CP-207, CP-208, CP-356, CP-364, CP-367, CP-368, CP-376, CP-489, CP-491 | PruebasCorreoSmtp, PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasT45Detalles, PruebasVistasVisibles | T-205 | 11 casos |
 | RN-44 | Los códigos de verificación de correo, recuperación de contraseña y confirmación telefónica son de un solo… | CP-169, CP-170, CP-171, CP-173, CP-176, CP-200, CP-201, CP-202, CP-207, CP-208, CP-356, CP-367, CP-423, CP-426 y 5 más | PruebasCorreoSmtp, PruebasInteraccionPantallas, PruebasSeguridad, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 19 casos |
-| RN-45 | Las operaciones de inicio de sesión, cambio de contraseña, compras, devoluciones, control de ingreso y gest… | CP-174, CP-175, CP-189, CP-196, CP-206, CP-424, CP-425 | PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 7 casos |
+| RN-45 | Las operaciones de inicio de sesión, cambio de contraseña, compras, devoluciones, control de ingreso y gest… | CP-174, CP-175, CP-189, CP-196, CP-206, CP-424, CP-425, CP-498, CP-499, CP-500, CP-501, CP-508, CP-509, CP-516 | PruebasAuditoriaCambios, PruebasCorreoSmtp, PruebasInteraccionPantallas, PruebasSeguridadCuenta, PruebasSolicitudesOrganizador, PruebasVistasVisibles | — | 14 casos |
 | RN-46 | Una sesión sin actividad se cierra al cumplirse `SESION_INACTIVIDAD_MIN` | CP-174, CP-413, CP-474, CP-475 | PruebasInteraccionPantallas, PruebasSeguridadCuenta | T-126 | 4 casos |
 | RN-47 | Una contraseña nueva debe cumplir la longitud y composición mínima de RN-02 y alcanzar el puntaje configura… | CP-172 | PruebasSeguridadCuenta | — | un caso |
 | RN-48 | La gestión de locales, eventos y control de ingreso requiere perfil Organizador. | CP-93, CP-94, CP-99, CP-123, CP-141, CP-142, CP-184, CP-198 | PruebasGuardasMutacion, PruebasIngresos, PruebasK7K8, PruebasPublicacionEventos, PruebasSeguridad, PruebasSolicitudesOrganizador | — | 8 casos |

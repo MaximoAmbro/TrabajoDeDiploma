@@ -1,0 +1,578 @@
+06:14:28.656 explorer|12236|Program Manager
+06:14:28.784 vstest.console|11772|Agregar sector · Pruebas
+06:14:29.125 explorer|12236|Program Manager
+06:14:29.238 vstest.console|11772|Registrar evento · Pruebas
+06:14:29.689 vstest.console|11772|Eventos del local · Pruebas
+06:14:30.033 explorer|12236|Program Manager
+06:14:30.162 vstest.console|11772|Registrar evento · Pruebas
+06:14:30.517 explorer|12236|Program Manager
+06:14:30.631 vstest.console|11772|Registrar evento · Pruebas
+06:14:31.114 explorer|12236|Program Manager
+06:14:31.695 vstest.console|11772|Administrar evento · Pruebas
+06:14:32.133 vstest.console|11772|Agregar sector · Pruebas
+06:14:32.463 explorer|12236|Program Manager
+06:14:33.122 vstest.console|2348|Pago seguro · Pruebas
+06:14:33.231 vstest.console|11772|Administrar evento · Pruebas
+06:14:33.347 vstest.console|2348|Pago seguro · Pruebas
+06:14:34.136 vstest.console|11772|Administrar evento · Pruebas
+06:14:34.356 vstest.console|2348|Pago seguro · Pruebas
+06:14:34.464 vstest.console|11772|Agregar sector · Pruebas
+06:14:34.899 vstest.console|2348|Pago seguro · Pruebas
+06:14:35.008 vstest.console|11772|Administrar evento · Pruebas
+06:14:35.449 vstest.console|2348|Pago seguro · Pruebas
+06:14:35.558 vstest.console|11772|Crear cuenta · Pruebas
+06:14:36.540 vstest.console|11772|EventAura · Verificar correo · Pruebas
+06:14:36.650 vstest.console|2348|Pago seguro · Pruebas
+06:14:38.289 vstest.console|11772|Verificar correo · Pruebas
+06:14:38.945 vstest.console|11772|Mi cuenta · Pruebas
+06:14:39.053 vstest.console|2348|Pago seguro · Pruebas
+06:14:43.217 vstest.console|11772|Cambiar contraseña · Pruebas
+06:14:43.329 vstest.console|11772|Recuperar contraseña · Pruebas
+06:14:46.038 vstest.console|2348|Pago seguro · Pruebas
+06:14:46.149 vstest.console|11772|Recuperar contraseña · Pruebas
+06:14:48.744 vstest.console|2348|Pago seguro · Pruebas
+06:14:52.360 vstest.console|11772|Crear cuenta · Pruebas
+06:14:55.561 vstest.console|2348|Pago seguro · Pruebas
+06:14:56.217 vstest.console|11772|Auditoría · Pruebas
+06:14:56.438 vstest.console|2348|Pago seguro · Pruebas
+06:16:42.044 Visual|17744|Bienvenida · Trabajo
+06:16:46.920 vstest.console|2348|Pago seguro · Pruebas
+06:16:47.137 vstest.console|2348|Iniciar sesión · Pruebas
+06:16:47.798 vstest.console|2348|Pago seguro · Pruebas
+06:17:07.556 vstest.console|2348|
+06:17:07.664 vstest.console|2348|Iniciar sesión · Pruebas
+06:17:07.776 vstest.console|2348|Pago seguro · Pruebas
+06:17:08.322 vstest.console|2348|Eventos disponibles · Pruebas
+06:17:08.432 vstest.console|2348|Armar paquete · Pruebas
+06:17:08.543 vstest.console|2348|Pago seguro · Pruebas
+06:17:08.655 vstest.console|2348|Compra confirmada · Pruebas
+06:17:08.762 vstest.console|2348|Eventos disponibles · Pruebas
+06:17:08.873 vstest.console|2348|Pago seguro · Pruebas
+06:17:10.369 vstest.console|2348|Iniciar sesión · Pruebas
+06:17:11.192 vstest.console|2348|Pago seguro · Pruebas
+06:17:14.542 vstest.console|2348|Iniciar sesión · Pruebas
+06:17:15.747 vstest.console|2348|Pago seguro · Pruebas
+06:17:15.857 vstest.console|2348|Eventos disponibles · Pruebas
+06:17:16.092 vstest.console|2348|Pago seguro · Pruebas
+06:17:16.199 vstest.console|2348|Eventos disponibles · Pruebas
+06:17:16.317 vstest.console|2348|Pago seguro · Pruebas
+06:17:16.435 vstest.console|2348|Eventos disponibles · Pruebas
+06:17:16.542 vstest.console|2348|Pago seguro · Pruebas
+06:17:16.761 vstest.console|2348|Registrar evento · Pruebas
+06:17:17.201 vstest.console|2348|Eventos del local · Pruebas
+06:17:17.528 vstest.console|2348|Administrar evento · Pruebas
+06:17:17.857 vstest.console|2348|Agregar sector · Pruebas
+06:17:18.076 vstest.console|2348|Pago seguro · Pruebas
+06:17:18.183 vstest.console|2348|Registrar evento · Pruebas
+06:17:18.619 vstest.console|2348|Pago seguro · Pruebas
+06:17:18.729 vstest.console|2348|Administrar evento · Pruebas
+06:17:19.166 vstest.console|2348|Pago seguro · Pruebas
+06:17:19.276 vstest.console|2348|Administrar evento · Pruebas
+06:17:20.263 vstest.console|2348|Pago seguro · Pruebas
+06:17:20.482 vstest.console|2348|Administrar evento · Pruebas
+06:17:20.919 vstest.console|2348|Pago seguro · Pruebas
+06:17:21.029 vstest.console|2348|Mis locales · Pruebas
+06:17:21.483 vstest.console|2348|Eventos del local · Pruebas
+06:17:22.027 vstest.console|2348|Registrar evento · Pruebas
+06:17:22.138 vstest.console|2348|Eventos del local · Pruebas
+06:17:22.358 vstest.console|2348|Mis locales · Pruebas
+06:17:22.465 vstest.console|2348|Auditoría · Pruebas
+06:17:23.009 vstest.console|2348|Pago seguro · Pruebas
+06:17:23.230 vstest.console|2348|Crear administrador · Pruebas
+06:17:23.340 vstest.console|2348|Pago seguro · Pruebas
+06:17:23.451 vstest.console|2348|Reportes globales · Pruebas
+06:17:23.793 vstest.console|2348|Pago seguro · Pruebas
+06:17:23.901 vstest.console|2348|Auditoría · Pruebas
+06:17:24.012 vstest.console|2348|Eventos en revisión · Pruebas
+06:17:24.122 vstest.console|2348|Registrar evento · Pruebas
+06:17:24.668 vstest.console|2348|Pago seguro · Pruebas
+06:17:24.775 vstest.console|2348|Registrar evento · Pruebas
+06:17:25.324 vstest.console|2348|Registrar local · Pruebas
+06:17:25.543 vstest.console|2348|Pago seguro · Pruebas
+06:17:25.764 vstest.console|2348|Mis locales · Pruebas
+06:17:25.874 vstest.console|2348|Pago seguro · Pruebas
+06:17:25.986 vstest.console|2348|Agregar sector · Pruebas
+06:17:26.472 vstest.console|2348|Pago seguro · Pruebas
+06:17:26.602 vstest.console|2348|Agregar sector · Pruebas
+06:17:26.959 vstest.console|2348|Pago seguro · Pruebas
+06:17:27.084 vstest.console|2348|Agregar sector · Pruebas
+06:17:27.540 vstest.console|2348|Registrar evento · Pruebas
+06:17:28.114 vstest.console|2348|Eventos del local · Pruebas
+06:17:28.364 vstest.console|2348|Pago seguro · Pruebas
+06:17:28.489 vstest.console|2348|Registrar evento · Pruebas
+06:17:29.115 vstest.console|2348|Pago seguro · Pruebas
+06:17:29.226 vstest.console|2348|Registrar evento · Pruebas
+06:17:29.665 vstest.console|2348|Pago seguro · Pruebas
+06:17:30.323 vstest.console|2348|Administrar evento · Pruebas
+06:17:30.763 vstest.console|2348|Agregar sector · Pruebas
+06:17:30.979 vstest.console|2348|Eventos del local · Pruebas
+06:17:31.091 vstest.console|2348|Pago seguro · Pruebas
+06:17:31.639 vstest.console|2348|Administrar evento · Pruebas
+06:17:32.183 vstest.console|2348|Agregar sector · Pruebas
+06:17:32.514 vstest.console|2348|Administrar evento · Pruebas
+06:17:32.732 vstest.console|2348|Agregar sector · Pruebas
+06:17:33.390 vstest.console|2348|Administrar evento · Pruebas
+06:17:33.939 vstest.console|2348|Pago seguro · Pruebas
+06:17:34.175 vstest.console|2348|Reportes · Pruebas
+06:17:34.303 vstest.console|2348|Pago seguro · Pruebas
+06:17:34.756 vstest.console|2348|Reportes · Pruebas
+06:17:34.880 vstest.console|2348|Pago seguro · Pruebas
+06:17:35.006 vstest.console|2348|Reportes · Pruebas
+06:17:35.226 vstest.console|2348|Pago seguro · Pruebas
+06:17:35.338 vstest.console|2348|Reportes · Pruebas
+06:17:35.449 vstest.console|2348|Pago seguro · Pruebas
+06:17:35.557 vstest.console|2348|Reportes · Pruebas
+06:17:35.776 vstest.console|2348|Pago seguro · Pruebas
+06:17:35.887 vstest.console|2348|Reportes · Pruebas
+06:17:35.997 vstest.console|2348|Pago seguro · Pruebas
+06:17:36.108 vstest.console|2348|Reportes · Pruebas
+06:17:36.325 vstest.console|2348|Pago seguro · Pruebas
+06:17:36.435 vstest.console|2348|Reportes · Pruebas
+06:17:36.547 vstest.console|2348|Pago seguro · Pruebas
+06:17:36.654 vstest.console|2348|Reportes · Pruebas
+06:17:38.688 vstest.console|2348|Pago seguro · Pruebas
+06:17:38.795 vstest.console|2348|Reportes · Pruebas
+06:17:38.923 vstest.console|2348|Pago seguro · Pruebas
+06:17:39.048 vstest.console|2348|Reportes · Pruebas
+06:17:39.174 vstest.console|2348|Pago seguro · Pruebas
+06:17:39.301 vstest.console|2348|Reportes · Pruebas
+06:17:39.929 vstest.console|2348|Pago seguro · Pruebas
+06:17:40.039 vstest.console|2348|Reportes · Pruebas
+06:17:40.152 vstest.console|2348|Pago seguro · Pruebas
+06:17:40.259 vstest.console|2348|Reportes · Pruebas
+06:17:40.588 vstest.console|2348|Mi suscripción · Pruebas
+06:17:41.028 vstest.console|2348|Pago seguro · Pruebas
+06:17:41.136 vstest.console|2348|Mi suscripción · Pruebas
+06:17:42.227 vstest.console|2348|Pago seguro · Pruebas
+06:17:42.339 vstest.console|2348|Mi suscripción · Pruebas
+06:17:42.995 vstest.console|2348|Pago seguro · Pruebas
+06:19:49.216 vstest.console|2348|Iniciar sesión · Pruebas
+06:19:49.878 vstest.console|2348|Solicitudes de Organizador · Pruebas
+06:19:50.003 vstest.console|2348|Pago seguro · Pruebas
+06:19:50.583 vstest.console|2348|Mis locales · Pruebas
+06:19:51.380 vstest.console|2348|Pago seguro · Pruebas
+06:19:52.052 vstest.console|2348|Eventos del local · Pruebas
+06:19:52.819 vstest.console|2348|Pago seguro · Pruebas
+06:20:00.657 vstest.console|2348|Armar paquete · Pruebas
+06:20:03.658 vstest.console|2348|Pago seguro · Pruebas
+06:20:04.463 vstest.console|2348|Reportes globales · Pruebas
+06:20:04.574 vstest.console|2348|Pago seguro · Pruebas
+06:20:04.682 vstest.console|2348|Administración de plataforma · Pruebas
+06:20:04.793 vstest.console|2348|Reportes globales · Pruebas
+06:20:05.013 vstest.console|2348|Pago seguro · Pruebas
+06:20:05.125 vstest.console|2348|Crear administrador · Pruebas
+06:20:05.893 vstest.console|2348|Administración de plataforma · Pruebas
+06:20:06.018 vstest.console|2348|Mi cuenta · Pruebas
+06:20:06.144 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:20:06.645 vstest.console|2348|Pago seguro · Pruebas
+06:20:06.770 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:20:07.366 vstest.console|2348|Pago seguro · Pruebas
+06:20:07.484 vstest.console|2348|Mi cuenta · Pruebas
+06:20:07.595 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:20:08.191 vstest.console|2348|Pago seguro · Pruebas
+06:20:08.861 vstest.console|2348|Control de ingreso · Pruebas
+06:20:09.860 vstest.console|2348|Pago seguro · Pruebas
+06:20:09.968 vstest.console|2348|Crear cuenta · Pruebas
+06:20:11.507 vstest.console|2348|Pago seguro · Pruebas
+06:20:11.617 vstest.console|2348|Crear cuenta · Pruebas
+06:20:13.143 vstest.console|2348|EventAura · Verificar correo · Pruebas
+06:20:44.362 vstest.console|2348|Pago seguro · Pruebas
+06:20:44.488 vstest.console|2348|Mi suscripción · Pruebas
+06:20:45.860 vstest.console|2348|Mi cuenta · Pruebas
+06:20:45.970 vstest.console|2348|Pago seguro · Pruebas
+06:20:46.096 vstest.console|2348|Mis entradas · Pruebas
+06:20:47.632 vstest.console|2348|Pago seguro · Pruebas
+06:20:47.741 vstest.console|2348|Cambiar contraseña · Pruebas
+06:20:49.440 vstest.console|2348|Mi cuenta · Pruebas
+06:20:49.690 vstest.console|2348|Eventos disponibles · Pruebas
+06:20:51.904 vstest.console|2348|Pago seguro · Pruebas
+06:20:52.012 vstest.console|2348|Mi cuenta · Pruebas
+06:20:52.126 vstest.console|2348|Ficha del evento · Pruebas
+06:20:53.675 vstest.console|2348|Pago seguro · Pruebas
+06:20:53.799 vstest.console|2348|Mi cuenta · Pruebas
+06:20:53.929 vstest.console|2348|Armar paquete · Pruebas
+06:20:55.586 vstest.console|2348|Pago seguro · Pruebas
+06:20:55.698 vstest.console|2348|Pago · Pruebas
+06:20:57.229 vstest.console|2348|Pago seguro · Pruebas
+06:20:57.339 vstest.console|2348|Mi cuenta · Pruebas
+06:20:57.448 vstest.console|2348|Compra confirmada · Pruebas
+06:20:58.898 vstest.console|2348|Pago seguro · Pruebas
+06:20:59.008 vstest.console|2348|Verificar correo · Pruebas
+06:21:00.677 vstest.console|2348|Pago seguro · Pruebas
+06:21:00.801 vstest.console|2348|Administración de plataforma · Pruebas
+06:21:00.914 vstest.console|2348|Reportes globales · Pruebas
+06:21:03.360 vstest.console|2348|Pago seguro · Pruebas
+06:21:03.492 vstest.console|2348|Administración de plataforma · Pruebas
+06:21:05.122 vstest.console|2348|Pago seguro · Pruebas
+06:21:05.778 vstest.console|2348|Mis locales · Pruebas
+06:21:06.325 vstest.console|2348|Pago seguro · Pruebas
+06:21:06.985 vstest.console|2348|Control de ingreso · Pruebas
+06:21:07.532 vstest.console|2348|Pago seguro · Pruebas
+06:21:07.642 vstest.console|2348|Mi suscripción · Pruebas
+06:21:08.769 vstest.console|2348|Bienvenida · Pruebas
+06:21:09.141 vstest.console|2348|Pago seguro · Pruebas
+06:21:09.255 vstest.console|2348|Iniciar sesión · Pruebas
+06:21:09.365 vstest.console|2348|Pago seguro · Pruebas
+06:21:09.585 vstest.console|2348|Mis entradas · Pruebas
+06:21:17.004 vstest.console|2348|Pago (prueba)
+06:21:18.296 vstest.console|2348|Pago seguro · Pruebas
+06:21:20.810 vstest.console|2348|Mis entradas · Pruebas
+06:21:24.523 vstest.console|2348|Pago seguro · Pruebas
+06:21:24.634 vstest.console|2348|Mis entradas · Pruebas
+06:21:25.289 vstest.console|2348|Recuperar contraseña · Pruebas
+06:21:30.968 vstest.console|2348|Pago seguro · Pruebas
+06:21:31.080 vstest.console|2348|Recuperar contraseña · Pruebas
+06:21:35.089 vstest.console|2348|Pago seguro · Pruebas
+06:21:35.636 vstest.console|2348|Eventos en revisión · Pruebas
+06:21:36.406 vstest.console|2348|Pago seguro · Pruebas
+06:21:37.083 vstest.console|2348|Eventos en revisión · Pruebas
+06:21:38.378 vstest.console|2348|Pago seguro · Pruebas
+06:21:38.956 vstest.console|2348|Eventos en revisión · Pruebas
+06:21:39.444 vstest.console|2348|Pago seguro · Pruebas
+06:21:39.568 vstest.console|2348|Reportes · Pruebas
+06:21:40.008 vstest.console|2348|Pago seguro · Pruebas
+06:21:40.119 vstest.console|2348|Verificar correo · Pruebas
+06:21:40.556 vstest.console|2348|Recuperar contraseña · Pruebas
+06:21:41.011 vstest.console|2348|Pago seguro · Pruebas
+06:21:46.200 vstest.console|2348|Administrar evento · Pruebas
+06:21:46.638 vstest.console|2348|Agregar sector · Pruebas
+06:21:46.748 vstest.console|2348|Administrar evento · Pruebas
+06:21:46.859 vstest.console|2348|
+06:21:52.336 vstest.console|11188|Reportes · Pruebas
+06:21:52.555 vstest.console|2348|
+06:21:52.883 vstest.console|2348|Bienvenida · Pruebas
+06:21:53.431 vstest.console|2348|Crear cuenta · Pruebas
+06:21:55.074 vstest.console|2348|Iniciar sesión · Pruebas
+06:21:55.186 vstest.console|2348|Recuperar contraseña · Pruebas
+06:21:56.606 vstest.console|2348|
+06:21:56.715 vstest.console|2348|Mis entradas · Pruebas
+06:21:58.819 vstest.console|2348|
+06:21:59.369 vstest.console|2348|Compra confirmada · Pruebas
+06:21:59.915 vstest.console|2348|
+06:22:00.576 vstest.console|2348|Compra confirmada · Pruebas
+06:22:01.234 vstest.console|2348|
+06:22:02.755 vstest.console|2348|Control de ingreso · Pruebas
+06:22:03.305 vstest.console|2348|Eventos del local · Pruebas
+06:22:03.854 vstest.console|2348|Control de ingreso · Pruebas
+06:22:04.756 vstest.console|2348|Eventos en revisión · Pruebas
+06:22:05.196 vstest.console|2348|
+06:22:05.306 vstest.console|2348|Pago seguro · Pruebas
+06:22:05.858 vstest.console|2348|
+06:22:05.968 vstest.console|2348|Mis locales · Pruebas
+06:22:06.408 vstest.console|2348|Mis entradas · Pruebas
+06:22:06.910 vstest.console|2348|
+06:22:07.037 vstest.console|2348|Armar paquete · Pruebas
+06:22:07.643 vstest.console|2348|
+06:22:07.767 vstest.console|2348|Control de ingreso · Pruebas
+06:22:11.322 vstest.console|2348|
+06:22:11.985 vstest.console|2348|Mi cuenta · Pruebas
+06:22:12.094 vstest.console|2348|Armar paquete · Pruebas
+06:22:13.287 vstest.console|2348|Pago · Pruebas
+06:22:15.616 vstest.console|2348|
+06:22:15.724 vstest.console|2348|Crear cuenta · Pruebas
+06:22:16.182 vstest.console|2348|
+06:22:16.291 vstest.console|2348|Crear cuenta · Pruebas
+06:22:16.747 vstest.console|2348|
+06:22:18.129 vstest.console|22116|
+06:22:18.696 vstest.console|22116|Mi cuenta · Pruebas
+06:22:18.916 vstest.console|2348|
+06:22:19.907 vstest.console|12108|
+06:22:20.598 vstest.console|12108|Mi cuenta · Pruebas
+06:22:20.709 vstest.console|12108|Eventos disponibles · Pruebas
+06:22:21.045 vstest.console|2348|
+06:22:22.157 vstest.console|18476|
+06:22:22.880 vstest.console|18476|Mis entradas · Pruebas
+06:22:23.320 vstest.console|2348|
+06:22:24.422 vstest.console|3260|
+06:22:25.005 vstest.console|3260|Mi cuenta · Pruebas
+06:22:25.118 vstest.console|3260|Mi suscripción · Pruebas
+06:22:25.555 vstest.console|2348|
+06:22:26.675 vstest.console|17820|
+06:22:27.258 vstest.console|17820|Cambiar contraseña · Pruebas
+06:22:27.697 vstest.console|2348|
+06:22:27.810 vstest.console|2348|Crear administrador · Pruebas
+06:22:27.918 vstest.console|2348|Crear cuenta · Pruebas
+06:22:34.539 vstest.console|2348|
+06:22:34.647 vstest.console|2348|Eventos disponibles · Pruebas
+06:22:35.304 vstest.console|2348|Ficha del evento · Pruebas
+06:22:35.748 vstest.console|2348|Mis entradas · Pruebas
+06:22:35.857 vstest.console|2348|Cambiar contraseña · Pruebas
+06:22:35.967 vstest.console|2348|
+06:22:36.535 vstest.console|2348|Registrar evento · Pruebas
+06:22:37.212 vstest.console|2348|
+06:22:37.322 vstest.console|2348|Armar paquete · Pruebas
+06:22:37.544 vstest.console|2348|
+06:22:37.653 vstest.console|2348|Armar paquete · Pruebas
+06:22:37.875 vstest.console|2348|
+06:22:37.984 vstest.console|2348|Eventos disponibles · Pruebas
+06:22:38.832 vstest.console|2348|
+06:22:38.958 vstest.console|2348|Pago seguro · Pruebas
+06:22:45.598 vstest.console|2348|
+06:22:46.257 vstest.console|2348|Administrar evento · Pruebas
+06:22:46.944 vstest.console|2348|Mis entradas · Pruebas
+06:22:47.521 vstest.console|2348|
+06:22:47.630 vstest.console|2348|Mi cuenta · Pruebas
+06:22:47.741 vstest.console|2348|Armar paquete · Pruebas
+06:22:49.071 vstest.console|2348|
+06:22:49.183 vstest.console|2348|Mi cuenta · Pruebas
+06:22:49.293 vstest.console|2348|Eventos disponibles · Pruebas
+06:22:50.608 vstest.console|2348|
+06:22:50.828 vstest.console|2348|Mi cuenta · Pruebas
+06:22:50.939 vstest.console|2348|Eventos disponibles · Pruebas
+06:22:51.718 vstest.console|2348|
+06:22:52.264 vstest.console|2348|Eventos del local · Pruebas
+06:22:52.378 vstest.console|2348|Registrar evento · Pruebas
+06:22:54.025 vstest.console|2348|
+06:22:54.685 vstest.console|2348|Registrar evento · Pruebas
+06:22:56.341 vstest.console|2348|
+06:22:56.887 vstest.console|2348|Eventos del local · Pruebas
+06:22:56.997 vstest.console|2348|Registrar evento · Pruebas
+06:22:58.852 vstest.console|2348|
+06:22:59.401 vstest.console|2348|Eventos del local · Pruebas
+06:22:59.512 vstest.console|2348|Registrar evento · Pruebas
+06:23:01.148 vstest.console|2348|
+06:23:01.696 vstest.console|2348|Eventos del local · Pruebas
+06:23:01.809 vstest.console|2348|Registrar evento · Pruebas
+06:23:03.666 vstest.console|2348|
+06:23:04.217 vstest.console|2348|Eventos del local · Pruebas
+06:23:04.329 vstest.console|2348|Registrar evento · Pruebas
+06:23:06.206 vstest.console|2348|
+06:23:06.774 vstest.console|2348|Eventos del local · Pruebas
+06:23:06.886 vstest.console|2348|Registrar evento · Pruebas
+06:23:08.782 vstest.console|2348|
+06:23:09.381 vstest.console|2348|Registrar evento · Pruebas
+06:23:11.557 vstest.console|2348|
+06:23:12.221 vstest.console|2348|Registrar evento · Pruebas
+06:23:13.950 vstest.console|2348|
+06:23:14.499 vstest.console|2348|Administrar evento · Pruebas
+06:23:15.610 vstest.console|2348|
+06:23:15.719 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:16.264 vstest.console|2348|
+06:23:16.942 vstest.console|2348|Administrar evento · Pruebas
+06:23:17.786 vstest.console|2348|
+06:23:17.898 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:18.337 vstest.console|2348|
+06:23:18.447 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:19.103 vstest.console|2348|Ficha del evento · Pruebas
+06:23:19.325 vstest.console|2348|
+06:23:19.436 vstest.console|2348|Bienvenida · Pruebas
+06:23:19.874 vstest.console|2348|EventAura
+06:23:20.090 vstest.console|2348|
+06:23:20.199 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:20.962 vstest.console|2348|Ficha del evento · Pruebas
+06:23:21.618 vstest.console|2348|
+06:23:21.727 vstest.console|2348|Armar paquete · Pruebas
+06:23:24.429 vstest.console|2348|
+06:23:24.539 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:25.092 vstest.console|2348|Ficha del evento · Pruebas
+06:23:25.855 vstest.console|2348|
+06:23:26.515 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:27.873 vstest.console|2348|
+06:23:28.750 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:29.955 vstest.console|2348|
+06:23:30.552 vstest.console|2348|Administrar evento · Pruebas
+06:23:31.395 vstest.console|2348|Elegí una portada
+06:23:31.505 vstest.console|2348|Administrar evento · Pruebas
+06:23:37.272 vstest.console|2348|
+06:23:37.820 vstest.console|2348|Administrar evento · Pruebas
+06:23:38.258 vstest.console|2348|
+06:23:38.918 vstest.console|2348|Agregar sector · Pruebas
+06:23:39.357 vstest.console|2348|Pruebas · Pruebas
+06:23:40.099 vstest.console|2348|WindowsFormsParkingWindow
+06:23:40.222 vstest.console|2348|Pruebas · Pruebas
+06:23:40.460 vstest.console|2348|
+06:23:40.569 vstest.console|2348|Reportes · Pruebas
+06:23:41.775 vstest.console|2348|
+06:23:41.885 vstest.console|2348|Auditoría · Pruebas
+06:23:43.749 vstest.console|2348|
+06:23:43.858 vstest.console|2348|Bienvenida · Pruebas
+06:23:44.295 vstest.console|2348|Iniciar sesión · Pruebas
+06:23:45.097 vstest.console|2348|Mi cuenta · Pruebas
+06:23:45.223 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:46.876 vstest.console|2348|
+06:23:46.983 vstest.console|2348|Bienvenida · Pruebas
+06:23:47.439 vstest.console|2348|Iniciar sesión · Pruebas
+06:23:48.145 vstest.console|2348|Mi cuenta · Pruebas
+06:23:48.267 vstest.console|2348|Eventos disponibles · Pruebas
+06:23:49.918 vstest.console|2348|Iniciar sesión · Pruebas
+06:23:50.027 vstest.console|2348|
+06:23:50.578 vstest.console|2348|Registrar local · Pruebas
+06:23:50.687 vstest.console|2348|
+06:23:51.836 vstest.console|2348|Administración de plataforma · Pruebas
+06:23:52.161 vstest.console|2348|
+06:23:52.272 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:23:52.821 vstest.console|2348|
+06:23:52.929 vstest.console|2348|Mi cuenta · Pruebas
+06:23:53.039 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:23:59.187 vstest.console|2348|Elegí la documentación
+06:23:59.514 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:24:00.172 vstest.console|2348|
+06:24:00.721 vstest.console|2348|Agregar sector · Pruebas
+06:24:02.334 vstest.console|2348|
+06:24:02.997 vstest.console|2348|Reportes · Pruebas
+06:24:03.218 vstest.console|2348|
+06:24:03.892 vstest.console|2348|Iniciar sesión · Pruebas
+06:24:06.715 vstest.console|2348|Mi cuenta · Pruebas
+06:24:14.170 vstest.console|2348|
+06:24:14.824 vstest.console|2348|Iniciar sesión · Pruebas
+06:24:17.710 vstest.console|2348|Mi cuenta · Pruebas
+06:24:25.464 vstest.console|2348|
+06:24:26.014 vstest.console|2348|Administrar evento · Pruebas
+06:24:27.543 vstest.console|2348|
+06:24:28.096 vstest.console|2348|Mis locales · Pruebas
+06:24:28.599 vstest.console|2348|Eventos del local · Pruebas
+06:24:29.055 vstest.console|2348|Registrar evento · Pruebas
+06:24:30.784 vstest.console|2348|Eventos del local · Pruebas
+06:24:30.909 vstest.console|2348|Mis locales · Pruebas
+06:24:31.033 vstest.console|2348|
+06:24:31.661 vstest.console|2348|Agregar sector · Pruebas
+06:24:34.349 vstest.console|2348|
+06:24:34.900 vstest.console|2348|Eventos del local · Pruebas
+06:24:35.011 vstest.console|2348|Registrar evento · Pruebas
+06:24:38.310 vstest.console|2348|Eventos del local · Pruebas
+06:24:38.528 vstest.console|2348|
+06:24:39.077 vstest.console|2348|Eventos del local · Pruebas
+06:24:39.184 vstest.console|2348|Registrar evento · Pruebas
+06:24:41.720 vstest.console|2348|
+06:24:41.827 vstest.console|2348|Registrar evento · Pruebas
+06:24:42.156 vstest.console|2348|
+06:24:42.833 vstest.console|2348|Administrar evento · Pruebas
+06:24:43.965 vstest.console|2348|
+06:24:44.624 vstest.console|2348|Administrar evento · Pruebas
+06:24:46.271 vstest.console|2348|Iniciar sesión · Pruebas
+06:24:46.948 vstest.console|2348|Crear cuenta · Pruebas
+06:24:47.946 vstest.console|2348|Recuperar contraseña · Pruebas
+06:24:48.646 vstest.console|2348|
+06:24:48.759 vstest.console|2348|Armar paquete · Pruebas
+06:24:48.869 vstest.console|2348|
+06:24:48.983 vstest.console|2348|Crear cuenta · Pruebas
+06:24:49.090 vstest.console|2348|Eventos disponibles · Pruebas
+06:24:49.747 vstest.console|2348|
+06:24:49.983 vstest.console|2348|Eventos disponibles · Pruebas
+06:24:50.545 vstest.console|2348|
+06:24:50.657 vstest.console|2348|Volver al listado · Pruebas
+06:24:50.771 vstest.console|2348|
+06:24:51.119 vstest.console|2348|Crear cuenta · Pruebas
+06:24:52.418 vstest.console|2348|
+06:24:52.528 vstest.console|2348|Eventos del local · Pruebas
+06:24:52.638 vstest.console|2348|Eliminar evento · Pruebas
+06:24:52.747 vstest.console|2348|
+06:24:52.970 vstest.console|2348|Armar paquete · Pruebas
+06:24:53.096 vstest.console|2348|
+06:24:53.331 vstest.console|2348|Armar paquete · Pruebas
+06:24:54.083 vstest.console|2348|
+06:24:54.446 vstest.console|2348|Armar paquete · Pruebas
+06:24:54.663 vstest.console|2348|
+06:24:54.885 vstest.console|2348|Crear cuenta · Pruebas
+06:24:55.876 vstest.console|2348|
+06:24:56.256 vstest.console|2348|Armar paquete · Pruebas
+06:24:56.380 vstest.console|2348|Cerrar la compra · Pruebas
+06:24:56.506 vstest.console|2348|
+06:24:56.854 vstest.console|2348|Pago seguro · Pruebas
+06:24:56.963 vstest.console|2348|Armar paquete · Pruebas
+06:24:57.075 vstest.console|2348|
+06:24:57.958 vstest.console|2348|Cambiar contraseña · Pruebas
+06:24:58.080 vstest.console|2348|
+06:24:58.533 vstest.console|2348|Armar paquete · Pruebas
+06:24:59.034 vstest.console|2348|
+06:24:59.161 vstest.console|2348|Iniciar sesión · Pruebas
+06:24:59.838 vstest.console|2348|
+06:25:05.295 vstest.console|2348|Iniciar sesión · Pruebas
+06:25:05.951 vstest.console|2348|
+06:25:06.497 vstest.console|2348|Iniciar sesión · Pruebas
+06:25:07.066 vstest.console|2348|
+06:25:07.616 vstest.console|2348|Iniciar sesión · Pruebas
+06:25:08.168 vstest.console|2348|
+06:25:20.024 vstest.console|2348|Cambiar contraseña · Pruebas
+06:25:20.353 vstest.console|2348|
+06:25:23.592 vstest.console|2348|Crear cuenta · Pruebas
+06:25:24.596 vstest.console|2348|
+06:25:26.210 vstest.console|2348|Mi cuenta · Pruebas
+06:25:26.321 vstest.console|2348|Verificar correo · Pruebas
+06:25:26.911 vstest.console|2348|Mi cuenta · Pruebas
+06:25:27.034 vstest.console|2348|
+06:25:31.069 vstest.console|2348|Crear cuenta · Pruebas
+06:25:31.179 vstest.console|2348|Recuperar contraseña · Pruebas
+06:25:36.527 vstest.console|2348|
+06:25:40.063 vstest.console|2348|Crear cuenta · Pruebas
+06:25:43.387 vstest.console|2348|
+06:25:43.957 vstest.console|2348|Auditoría · Pruebas
+06:25:44.209 vstest.console|2348|
+06:25:45.088 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:25:45.528 vstest.console|2348|
+06:25:45.747 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:25:46.184 vstest.console|2348|
+06:25:46.293 vstest.console|2348|Solicitar perfil de Organizador · Pruebas
+06:25:46.404 vstest.console|2348|
+06:25:47.496 vstest.console|2348|Mi cuenta · Pruebas
+06:25:47.605 vstest.console|2348|Armar paquete · Pruebas
+06:25:48.834 vstest.console|2348|
+06:25:48.945 vstest.console|2348|Armar paquete · Pruebas
+06:25:49.824 vstest.console|2348|
+06:25:49.933 vstest.console|2348|Mi cuenta · Pruebas
+06:25:50.043 vstest.console|2348|Pago · Pruebas
+06:25:50.590 vstest.console|2348|Compra confirmada · Pruebas
+06:25:50.917 vstest.console|2348|Eventos disponibles · Pruebas
+06:25:51.027 vstest.console|2348|
+06:25:51.246 vstest.console|2348|Armar paquete · Pruebas
+06:25:51.687 vstest.console|2348|Pago · Pruebas
+06:25:51.906 vstest.console|2348|Armar paquete · Pruebas
+06:25:52.017 vstest.console|2348|
+06:25:52.127 vstest.console|2348|Mi cuenta · Pruebas
+06:25:52.254 vstest.console|2348|Armar paquete · Pruebas
+06:25:52.741 vstest.console|2348|Pago · Pruebas
+06:25:52.961 vstest.console|2348|
+06:25:53.068 vstest.console|2348|Mi cuenta · Pruebas
+06:25:53.179 vstest.console|2348|Armar paquete · Pruebas
+06:25:53.617 vstest.console|2348|Pago · Pruebas
+06:25:53.837 vstest.console|2348|Armar paquete · Pruebas
+06:25:54.496 vstest.console|2348|
+06:25:54.606 vstest.console|2348|Mi cuenta · Pruebas
+06:25:54.714 vstest.console|2348|Eventos disponibles · Pruebas
+06:25:55.155 vstest.console|2348|Ficha del evento · Pruebas
+06:25:55.591 vstest.console|2348|Armar paquete · Pruebas
+06:25:55.918 vstest.console|2348|
+06:25:56.683 vstest.console|2348|WindowsFormsParkingWindow
+06:25:56.794 vstest.console|2348|Mi cuenta · Pruebas
+06:25:56.903 vstest.console|2348|Eventos disponibles · Pruebas
+06:25:57.123 vstest.console|2348|Mis entradas · Pruebas
+06:25:57.233 vstest.console|2348|Mi suscripción · Pruebas
+06:25:57.452 vstest.console|2348|Iniciar sesión · Pruebas
+06:25:57.894 vstest.console|2348|
+06:25:58.020 vstest.console|2348|Crear cuenta · Pruebas
+06:25:58.269 vstest.console|2348|
+06:25:59.314 vstest.console|2348|Recuperar contraseña · Pruebas
+06:25:59.550 vstest.console|2348|
+06:25:59.675 vstest.console|2348|Mi suscripción · Pruebas
+06:26:00.052 vstest.console|2348|
+06:26:00.163 vstest.console|2348|Mi suscripción · Pruebas
+06:26:00.272 vstest.console|2348|
+06:26:00.383 vstest.console|2348|Verificar correo · Pruebas
+06:26:00.822 vstest.console|2348|
+06:26:00.931 vstest.console|2348|Mi cuenta · Pruebas
+06:26:01.041 vstest.console|2348|Eventos disponibles · Pruebas
+06:26:01.587 vstest.console|2348|Ficha del evento · Pruebas
+06:26:02.243 vstest.console|2348|
+06:26:15.074 vstest.console|2348|Recuperar contraseña · Pruebas
+06:26:15.624 vstest.console|2348|
+06:26:15.735 vstest.console|2348|Eventos disponibles · Pruebas
+06:26:16.169 vstest.console|2348|Ficha del evento · Pruebas
+06:26:16.389 vstest.console|2348|
+06:26:16.498 vstest.console|2348|Mi cuenta · Pruebas
+06:26:16.607 vstest.console|2348|Eventos disponibles · Pruebas
+06:26:17.046 vstest.console|2348|Ficha del evento · Pruebas
+06:26:17.156 vstest.console|2348|Armar paquete · Pruebas
+06:26:17.376 vstest.console|2348|
+06:26:17.502 vstest.console|2348|Ficha del evento · Pruebas
+06:26:17.627 vstest.console|2348|
+06:26:17.865 vstest.console|2348|Administración de plataforma · Pruebas
+06:26:17.988 vstest.console|2348|Crear administrador · Pruebas
+06:26:18.557 vstest.console|2348|
+06:26:18.665 vstest.console|2348|Cambiar contraseña · Pruebas
+06:26:19.106 vstest.console|2348|Mi suscripción · Pruebas
+06:26:19.215 vstest.console|2348|
+06:26:19.436 vstest.console|2348|Eventos disponibles · Pruebas
+06:26:19.876 vstest.console|2348|
+06:26:19.985 vstest.console|2348|Eventos disponibles · Pruebas
+06:26:20.095 vstest.console|2348|
+06:26:20.221 Idle|0|

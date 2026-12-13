@@ -55,13 +55,13 @@ namespace Negocio
                     // T-200: con correo real, la dirección sin cuenta recibe un aviso real (sin código). La pantalla responde
                     // igual que con una cuenta, así no revela cuáles existen.
                     if (PareceCorreo(destino))
-                        SeleccionEnviadorCodigos.Actual.Enviar(destino, PropositoRecuperacionSinCuenta, null, DateTime.UtcNow);
+                        SeleccionEnviadorCodigos.Para(PropositoRecuperacionSinCuenta).Enviar(destino, PropositoRecuperacionSinCuenta, null, DateTime.UtcNow);
                 }
                 else
                 {
                     // El archivo señuelo conserva la respuesta uniforme, pero no crea un código utilizable.
                     int minutos = GestorParametros.Instance.ObtenerEntero("CORREO_CODIGO_MIN");
-                    SeleccionEnviadorCodigos.Actual.Enviar(destino, "Recuperacion", NuevoCodigo(), DateTime.UtcNow.AddMinutes(minutos));
+                    SeleccionEnviadorCodigos.Para("Recuperacion").Enviar(destino, "Recuperacion", NuevoCodigo(), DateTime.UtcNow.AddMinutes(minutos));
                 }
                 GestorAuditoria.Instance.Registrar("Código de recuperación emitido", "Usuario", usuario?.Id,
                     usuario == null ? "Señuelo sin cuenta asociada" : "Correcto", usuario?.Id, destino);
@@ -138,7 +138,7 @@ namespace Negocio
                 correo, MaximoEmisionesPorHora,
                 () => SeleccionEnviadorCodigos.Para(proposito).Enviar(correo, proposito, codigo, DateTime.UtcNow.AddMinutes(minutos)));
             if (!emitido) return;
-            GestorAuditoria.Instance.Registrar("Código emitido: " + proposito, "Usuario", idUsuario,
+            GestorAuditoria.Instance.Registrar("Código emitido: " + GestorAuditoria.PropositoLegible(proposito), "Usuario", idUsuario,
                 "Correcto", idUsuario, correo);
         }
 

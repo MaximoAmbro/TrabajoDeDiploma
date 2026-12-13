@@ -48,6 +48,12 @@ tres condiciones:
 - Condición 3: pendiente; Máximo prueba desde `muestra-6`.
 - **`muestra-6` no está etiquetado:** lo etiqueta la Sesión B después de verificar en una sesión nueva.
 
+**Estado al 13/12, 07:30: `muestra-6` creado** sobre `8a1e0e1` por la Sesión B3 (verificación independiente).
+- Condición 1: cumplida. T-213 y T-214 cerrados y verificados; abiertos solo P3 (T-215 a T-217).
+- Condición 2: cumplida sobre `8a1e0e1`: 546/546 y 546/546, seguidas, en clon limpio `C:\EA\vb9` (13/12, 06:30 a 06:47).
+  Detalle: `docs/verificaciones/b3/LEEME.md`.
+- Condición 3: Máximo prueba desde `muestra-6`. La rama `JC` quedó en `8a1e0e1` (fast-forward); `main`, sin tocar.
+
 **Estado al 08/12, 01:00 (antecedente):**
 - Condición 1: **cumplida.** T-175 (P2) cerrado y verificado en pantalla sobre `67145db`, con T-176 a T-181 (P3) y
   T-183. Quedan abiertos solo P3, listados en `docs/NOTAS-MUESTRA-5.md`, entre ellos T-184 a T-186, nuevos.

@@ -151,9 +151,12 @@ namespace Negocio
 
         // El teléfono no es una dirección de correo. Hasta integrar un proveedor SMS,
         // ese propósito siempre usa el canal simulado aunque SMTP esté configurado.
+        // T-209: lo que sale de acá siempre va envuelto en EnviadorConRegistro (Decorator), así todo
+        // envío queda en Auditoría sin que el SMTP ni el simulado lo sepan. Actual queda sin envolver
+        // porque la interfaz pregunta por su tipo concreto (¿correo real o simulado?).
         public static IEnviadorCodigos Para(string proposito)
         {
-            return proposito == "TelefonoOrg" ? (IEnviadorCodigos)new EnviadorSimulado() : Actual;
+            return new EnviadorConRegistro(proposito == "TelefonoOrg" ? (IEnviadorCodigos)new EnviadorSimulado() : Actual);
         }
     }
 }

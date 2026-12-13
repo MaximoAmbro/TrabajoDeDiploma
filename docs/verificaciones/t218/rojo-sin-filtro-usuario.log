@@ -1,0 +1,21 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [106 ms]
+  Mensaje de error:
+   Error de Assert.IsTrue. Solo vuelven registros de ese usuario (por correo o nombre, sin distinguir mayúsculas).
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP501_ConsultaFiltraPorUsuarioFechaYAccion() en <repo>\Pruebas\PruebasAuditoriaCambios.cs:línea 92
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 0,8389 Segundos

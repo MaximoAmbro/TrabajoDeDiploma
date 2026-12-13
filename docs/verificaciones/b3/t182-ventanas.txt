@@ -1,0 +1,5 @@
+06:59:28.538 Visual|8056|Pago · Demostración
+07:00:23.786 Visual|8056|Ficha del evento · Demostración
+07:01:24.674 Visual|8056|Iniciar sesión · Demostración
+
+[exited with code 0]

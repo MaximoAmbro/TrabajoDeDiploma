@@ -1,0 +1,623 @@
+06:04:48.864 explorer|12236|
+06:05:10.423 vstest.console|27592|Armar paquete · Pruebas
+06:05:10.550 vstest.console|27592|Pago seguro · Pruebas
+06:05:11.270 vstest.console|27592|Armar paquete · Pruebas
+06:05:12.922 OneDrive|19884|Microsoft OneDrive
+06:05:24.394 Visual|12636|Bienvenida · Trabajo
+06:05:29.204 OneDrive|19884|Microsoft OneDrive
+06:05:29.860 vstest.console|27592|Iniciar sesión · Pruebas
+06:05:30.552 OneDrive|19884|Microsoft OneDrive
+06:05:51.223 vstest.console|27592|Pago seguro · Pruebas
+06:05:51.347 OneDrive|19884|Microsoft OneDrive
+06:05:51.473 vstest.console|27592|Eventos disponibles · Pruebas
+06:05:51.598 OneDrive|19884|Microsoft OneDrive
+06:05:51.845 vstest.console|27592|Eventos disponibles · Pruebas
+06:05:51.968 OneDrive|19884|Microsoft OneDrive
+06:05:53.314 vstest.console|27592|Mi cuenta · Pruebas
+06:05:53.439 vstest.console|27592|Iniciar sesión · Pruebas
+06:05:54.300 OneDrive|19884|Microsoft OneDrive
+06:05:57.653 vstest.console|27592|Iniciar sesión · Pruebas
+06:05:58.786 OneDrive|19884|Microsoft OneDrive
+06:05:58.898 vstest.console|27592|Eventos disponibles · Pruebas
+06:05:59.008 OneDrive|19884|Microsoft OneDrive
+06:05:59.337 vstest.console|27592|Eventos disponibles · Pruebas
+06:05:59.446 OneDrive|19884|Microsoft OneDrive
+06:05:59.557 vstest.console|27592|Eventos disponibles · Pruebas
+06:05:59.667 OneDrive|19884|Microsoft OneDrive
+06:05:59.781 vstest.console|27592|Registrar evento · Pruebas
+06:06:00.329 vstest.console|27592|Eventos del local · Pruebas
+06:06:00.658 vstest.console|27592|Administrar evento · Pruebas
+06:06:00.908 vstest.console|27592|Agregar sector · Pruebas
+06:06:01.162 vstest.console|27592|Registrar evento · Pruebas
+06:06:01.740 vstest.console|27592|Administrar evento · Pruebas
+06:06:03.430 OneDrive|19884|Microsoft OneDrive
+06:06:03.538 vstest.console|27592|Administrar evento · Pruebas
+06:06:04.086 vstest.console|27592|Mis locales · Pruebas
+06:06:04.522 OneDrive|19884|Microsoft OneDrive
+06:06:04.630 vstest.console|27592|Eventos del local · Pruebas
+06:06:05.255 vstest.console|27592|Administrar evento · Pruebas
+06:06:05.380 vstest.console|27592|Mis locales · Pruebas
+06:06:05.505 vstest.console|27592|Auditoría · Pruebas
+06:06:06.070 vstest.console|27592|Organizador · Pruebas
+06:06:06.179 vstest.console|27592|Administración de plataforma · Pruebas
+06:06:06.290 OneDrive|19884|Microsoft OneDrive
+06:06:06.401 vstest.console|27592|Reportes globales · Pruebas
+06:06:06.727 OneDrive|19884|Microsoft OneDrive
+06:06:06.835 vstest.console|27592|Auditoría · Pruebas
+06:06:06.944 OneDrive|19884|Microsoft OneDrive
+06:06:07.054 vstest.console|27592|Registrar evento · Pruebas
+06:06:07.613 OneDrive|19884|Microsoft OneDrive
+06:06:07.738 vstest.console|27592|Registrar evento · Pruebas
+06:06:08.237 vstest.console|27592|Registrar local · Pruebas
+06:06:08.360 vstest.console|27592|Organizador · Pruebas
+06:06:08.472 vstest.console|27592|Mis locales · Pruebas
+06:06:08.595 OneDrive|19884|Microsoft OneDrive
+06:06:08.831 vstest.console|27592|Agregar sector · Pruebas
+06:06:09.861 OneDrive|19884|Microsoft OneDrive
+06:06:09.986 vstest.console|27592|Agregar sector · Pruebas
+06:06:10.363 OneDrive|19884|Microsoft OneDrive
+06:06:10.489 vstest.console|27592|Registrar evento · Pruebas
+06:06:10.944 vstest.console|27592|Eventos del local · Pruebas
+06:06:11.177 OneDrive|19884|Microsoft OneDrive
+06:06:11.300 vstest.console|27592|Registrar evento · Pruebas
+06:06:11.773 OneDrive|19884|Microsoft OneDrive
+06:06:11.883 vstest.console|27592|Registrar evento · Pruebas
+06:06:12.323 OneDrive|19884|Microsoft OneDrive
+06:06:12.984 vstest.console|27592|Administrar evento · Pruebas
+06:06:13.473 vstest.console|27592|Agregar sector · Pruebas
+06:06:13.724 OneDrive|19884|Microsoft OneDrive
+06:06:14.307 vstest.console|27592|Administrar evento · Pruebas
+06:06:14.851 vstest.console|27592|Agregar sector · Pruebas
+06:06:15.071 vstest.console|27592|Administrar evento · Pruebas
+06:06:15.404 OneDrive|19884|Microsoft OneDrive
+06:06:15.513 vstest.console|27592|Agregar sector · Pruebas
+06:06:15.955 OneDrive|19884|Microsoft OneDrive
+06:06:16.081 vstest.console|27592|Administrar evento · Pruebas
+06:06:16.582 OneDrive|19884|Microsoft OneDrive
+06:06:16.708 vstest.console|27592|Reportes · Pruebas
+06:06:16.838 OneDrive|19884|Microsoft OneDrive
+06:06:17.275 vstest.console|27592|Reportes · Pruebas
+06:06:17.606 OneDrive|19884|Microsoft OneDrive
+06:06:17.717 vstest.console|27592|Reportes · Pruebas
+06:06:18.391 OneDrive|19884|Microsoft OneDrive
+06:06:18.518 vstest.console|27592|Reportes · Pruebas
+06:06:18.768 OneDrive|19884|Microsoft OneDrive
+06:06:18.895 vstest.console|27592|Reportes · Pruebas
+06:06:19.971 OneDrive|19884|Microsoft OneDrive
+06:06:20.097 vstest.console|27592|Reportes · Pruebas
+06:06:20.582 OneDrive|19884|Microsoft OneDrive
+06:06:20.710 vstest.console|27592|Reportes · Pruebas
+06:06:21.057 OneDrive|19884|Microsoft OneDrive
+06:06:21.182 vstest.console|27592|Reportes · Pruebas
+06:06:21.293 OneDrive|19884|Microsoft OneDrive
+06:06:21.418 vstest.console|27592|Reportes · Pruebas
+06:06:21.527 OneDrive|19884|Microsoft OneDrive
+06:06:21.635 vstest.console|27592|Reportes · Pruebas
+06:06:21.747 OneDrive|19884|Microsoft OneDrive
+06:06:21.857 vstest.console|27592|Reportes · Pruebas
+06:06:22.079 OneDrive|19884|Microsoft OneDrive
+06:06:22.202 vstest.console|27592|Mi suscripción · Pruebas
+06:06:23.297 OneDrive|19884|Microsoft OneDrive
+06:06:23.428 vstest.console|27592|Mi suscripción · Pruebas
+06:06:25.491 OneDrive|19884|Microsoft OneDrive
+06:06:25.602 vstest.console|27592|Armar paquete · Pruebas
+06:06:25.822 OneDrive|19884|Microsoft OneDrive
+06:06:26.368 vstest.console|27592|Pago seguro · Pruebas
+06:06:26.478 OneDrive|19884|Microsoft OneDrive
+06:06:31.970 vstest.console|27592|Iniciar sesión · Pruebas
+06:06:32.643 vstest.console|27592|Solicitudes de Organizador · Pruebas
+06:06:32.767 OneDrive|19884|Microsoft OneDrive
+06:06:33.349 vstest.console|27592|Mis locales · Pruebas
+06:06:34.116 OneDrive|19884|Microsoft OneDrive
+06:06:34.777 vstest.console|27592|Eventos del local · Pruebas
+06:06:35.656 OneDrive|19884|Microsoft OneDrive
+06:06:35.767 vstest.console|27592|Pago seguro · Pruebas
+06:06:39.510 OneDrive|19884|Microsoft OneDrive
+06:06:40.166 vstest.console|27592|Pago seguro · Pruebas
+06:06:42.996 OneDrive|19884|Microsoft OneDrive
+06:06:43.216 vstest.console|27592|Armar paquete · Pruebas
+06:06:46.064 OneDrive|19884|Microsoft OneDrive
+06:06:46.630 vstest.console|27592|Organizador · Pruebas
+06:06:46.740 OneDrive|19884|Microsoft OneDrive
+06:06:46.853 vstest.console|27592|Administración de plataforma · Pruebas
+06:06:46.963 vstest.console|27592|Reportes globales · Pruebas
+06:06:47.088 OneDrive|19884|Microsoft OneDrive
+06:06:47.201 vstest.console|27592|Reportes globales · Pruebas
+06:06:47.524 OneDrive|19884|Microsoft OneDrive
+06:06:47.642 vstest.console|27592|Crear administrador · Pruebas
+06:06:48.442 OneDrive|19884|Microsoft OneDrive
+06:06:48.566 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:06:49.163 OneDrive|19884|Microsoft OneDrive
+06:06:49.286 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:06:49.838 OneDrive|19884|Microsoft OneDrive
+06:06:49.948 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:06:50.495 vstest.console|27592|Mi cuenta · Pruebas
+06:06:50.606 OneDrive|19884|Microsoft OneDrive
+06:06:51.157 vstest.console|27592|Control de ingreso · Pruebas
+06:06:52.115 OneDrive|19884|Microsoft OneDrive
+06:06:52.223 vstest.console|27592|Crear cuenta · Pruebas
+06:06:53.784 OneDrive|19884|Microsoft OneDrive
+06:06:53.908 vstest.console|27592|Crear cuenta · Pruebas
+06:06:55.453 vstest.console|27592|EventAura · Verificar correo · Pruebas
+06:07:26.742 OneDrive|19884|Microsoft OneDrive
+06:07:26.866 vstest.console|27592|Mi suscripción · Pruebas
+06:07:28.391 OneDrive|19884|Microsoft OneDrive
+06:07:28.501 vstest.console|27592|Mis entradas · Pruebas
+06:07:29.981 vstest.console|27592|Mi cuenta · Pruebas
+06:07:30.200 vstest.console|27592|Cambiar contraseña · Pruebas
+06:07:31.739 vstest.console|27592|Mi cuenta · Pruebas
+06:07:31.963 vstest.console|27592|Eventos disponibles · Pruebas
+06:07:34.315 OneDrive|19884|Microsoft OneDrive
+06:07:34.440 vstest.console|27592|Eventos disponibles · Pruebas
+06:07:34.569 vstest.console|27592|Ficha del evento · Pruebas
+06:07:36.001 OneDrive|19884|Microsoft OneDrive
+06:07:36.110 vstest.console|27592|Armar paquete · Pruebas
+06:07:37.613 vstest.console|27592|Mi cuenta · Pruebas
+06:07:37.863 vstest.console|27592|Pago · Pruebas
+06:07:39.409 OneDrive|19884|Microsoft OneDrive
+06:07:39.532 vstest.console|27592|Compra confirmada · Pruebas
+06:07:41.048 OneDrive|19884|Microsoft OneDrive
+06:07:41.173 vstest.console|27592|Verificar correo · Pruebas
+06:07:42.756 vstest.console|27592|Mi cuenta · Pruebas
+06:07:42.865 OneDrive|19884|Microsoft OneDrive
+06:07:42.977 vstest.console|27592|Reportes globales · Pruebas
+06:07:45.526 OneDrive|19884|Microsoft OneDrive
+06:07:45.637 vstest.console|27592|Administración de plataforma · Pruebas
+06:07:47.167 OneDrive|19884|Microsoft OneDrive
+06:07:47.821 vstest.console|27592|Mis locales · Pruebas
+06:07:48.259 vstest.console|27592|Organizador · Pruebas
+06:07:48.369 OneDrive|19884|Microsoft OneDrive
+06:07:48.916 vstest.console|27592|Control de ingreso · Pruebas
+06:07:49.466 OneDrive|19884|Microsoft OneDrive
+06:07:49.575 vstest.console|27592|Mi suscripción · Pruebas
+06:07:50.671 vstest.console|27592|Bienvenida · Pruebas
+06:07:51.110 vstest.console|27592|Iniciar sesión · Pruebas
+06:07:51.219 OneDrive|19884|Microsoft OneDrive
+06:07:51.439 vstest.console|27592|Mis entradas · Pruebas
+06:07:58.318 vstest.console|12576|Crear cuenta · Pruebas
+06:07:58.437 vstest.console|27592|Mis entradas · Pruebas
+06:07:58.939 vstest.console|27592|Pago (prueba)
+06:08:00.210 OneDrive|19884|Microsoft OneDrive
+06:08:00.979 vstest.console|12576|Verificar correo · Pruebas
+06:08:01.750 OneDrive|19884|Microsoft OneDrive
+06:08:02.732 vstest.console|27592|Mis entradas · Pruebas
+06:08:06.052 vstest.console|12576|Recuperar contraseña · Pruebas
+06:08:06.423 vstest.console|27592|Mis entradas · Pruebas
+06:08:07.159 vstest.console|27592|Recuperar contraseña · Pruebas
+06:08:08.796 vstest.console|12576|Recuperar contraseña · Pruebas
+06:08:11.418 vstest.console|27592|Recuperar contraseña · Pruebas
+06:08:15.052 vstest.console|12576|Crear cuenta · Pruebas
+06:08:18.179 Idle|0|
+06:08:18.288 vstest.console|27592|Recuperar contraseña · Pruebas
+06:08:27.773 OneDrive|19884|Microsoft OneDrive
+06:08:27.881 vstest.console|27592|Recuperar contraseña · Pruebas
+06:08:32.050 OneDrive|19884|Microsoft OneDrive
+06:08:32.660 vstest.console|27592|Eventos en revisión · Pruebas
+06:08:33.325 OneDrive|19884|Microsoft OneDrive
+06:08:33.995 vstest.console|27592|Eventos en revisión · Pruebas
+06:08:35.418 OneDrive|19884|Microsoft OneDrive
+06:08:36.075 vstest.console|27592|Eventos en revisión · Pruebas
+06:08:36.624 vstest.console|27592|Reportes · Pruebas
+06:08:37.168 vstest.console|27592|Verificar correo · Pruebas
+06:08:37.715 OneDrive|19884|Microsoft OneDrive
+06:08:37.823 vstest.console|27592|Recuperar contraseña · Pruebas
+06:08:38.260 OneDrive|19884|Microsoft OneDrive
+06:08:43.597 vstest.console|27592|Administrar evento · Pruebas
+06:08:44.159 vstest.console|27592|Agregar sector · Pruebas
+06:08:44.285 vstest.console|27592|Eventos del local · Pruebas
+06:08:44.410 vstest.console|27592|Registrar evento · Pruebas
+06:08:44.882 vstest.console|27592|Agregar sector · Pruebas
+06:08:45.320 OneDrive|19884|Microsoft OneDrive
+06:08:45.428 vstest.console|27592|Auditoría · Pruebas
+06:08:46.368 vstest.console|27592|Bienvenida · Pruebas
+06:08:46.700 vstest.console|27592|Iniciar sesión · Pruebas
+06:08:46.808 vstest.console|27592|Cambiar contraseña · Pruebas
+06:08:47.141 vstest.console|27592|Iniciar sesión · Pruebas
+06:08:47.251 vstest.console|27592|Armar paquete · Pruebas
+06:08:47.813 OneDrive|19884|Microsoft OneDrive
+06:08:47.923 vstest.console|27592|Compra confirmada · Pruebas
+06:08:48.251 OneDrive|19884|Microsoft OneDrive
+06:08:48.376 vstest.console|27592|Control de ingreso · Pruebas
+06:08:48.702 vstest.console|27592|Crear cuenta · Pruebas
+06:08:49.159 vstest.console|27592|Iniciar sesión · Pruebas
+06:08:49.290 vstest.console|27592|Eventos disponibles · Pruebas
+06:08:51.117 OneDrive|19884|Microsoft OneDrive
+06:08:51.224 vstest.console|27592|Eventos del local · Pruebas
+06:08:51.554 vstest.console|27592|Registrar evento · Pruebas
+06:08:51.663 vstest.console|27592|Mis locales · Pruebas
+06:08:51.772 vstest.console|27592|Mis entradas · Pruebas
+06:08:51.897 vstest.console|14876|Verificar correo · Pruebas
+06:08:52.132 vstest.console|27592|Mis entradas · Pruebas
+06:08:52.366 vstest.console|27592|Iniciar sesión · Pruebas
+06:08:52.818 OneDrive|19884|Microsoft OneDrive
+06:08:52.927 vstest.console|27592|Listas de espera · Pruebas
+06:08:53.039 OneDrive|19884|Microsoft OneDrive
+06:08:53.149 vstest.console|27592|Administración de plataforma · Pruebas
+06:08:53.590 OneDrive|19884|Microsoft OneDrive
+06:08:53.810 vstest.console|27592|Organizador · Pruebas
+06:08:53.921 vstest.console|27592|Mis locales · Pruebas
+06:08:54.360 vstest.console|27592|Eventos del local · Pruebas
+06:08:54.470 vstest.console|27592|Mis locales · Pruebas
+06:08:54.585 vstest.console|27592|Pago seguro · Pruebas
+06:08:54.956 OneDrive|19884|Microsoft OneDrive
+06:08:55.081 vstest.console|27592|Registrar local · Pruebas
+06:08:55.206 OneDrive|19884|Microsoft OneDrive
+06:08:55.333 vstest.console|27592|Reportes · Pruebas
+06:08:56.961 vstest.console|27592|Administración de plataforma · Pruebas
+06:08:57.071 vstest.console|14876|Cambiar contraseña · Pruebas
+06:08:57.181 vstest.console|27592|Eventos en revisión · Pruebas
+06:08:57.293 vstest.console|14876|Recuperar contraseña · Pruebas
+06:08:57.527 vstest.console|27592|Solicitudes de Organizador · Pruebas
+06:08:57.638 vstest.console|14876|Recuperar contraseña · Pruebas
+06:08:57.747 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:08:58.292 vstest.console|14876|Recuperar contraseña · Pruebas
+06:08:58.398 vstest.console|27592|Mi suscripción · Pruebas
+06:08:58.841 vstest.console|14876|Recuperar contraseña · Pruebas
+06:09:00.089 OneDrive|19884|Microsoft OneDrive
+06:09:00.197 vstest.console|14876|Recuperar contraseña · Pruebas
+06:09:02.716 OneDrive|19884|Microsoft OneDrive
+06:09:04.356 vstest.console|3892|Reportes · Pruebas
+06:09:04.577 OneDrive|19884|Microsoft OneDrive
+06:09:04.908 vstest.console|27592|Bienvenida · Pruebas
+06:09:05.360 vstest.console|27592|Crear cuenta · Pruebas
+06:09:06.507 vstest.console|14876|Crear cuenta · Pruebas
+06:09:08.593 vstest.console|27592|Mis entradas · Pruebas
+06:09:08.704 vstest.console|14876|Crear cuenta · Pruebas
+06:09:09.171 vstest.console|27592|Mis entradas · Pruebas
+06:09:09.738 OneDrive|19884|Microsoft OneDrive
+06:09:09.863 vstest.console|27592|Mis entradas · Pruebas
+06:09:10.470 OneDrive|19884|Microsoft OneDrive
+06:09:10.597 vstest.console|27592|Mis entradas · Pruebas
+06:09:10.721 OneDrive|19884|Microsoft OneDrive
+06:09:11.291 vstest.console|27592|Compra confirmada · Pruebas
+06:09:11.728 OneDrive|19884|Microsoft OneDrive
+06:09:12.386 vstest.console|27592|Compra confirmada · Pruebas
+06:09:13.065 vstest.console|27592|
+06:09:13.882 OneDrive|19884|Microsoft OneDrive
+06:09:14.434 vstest.console|27592|Control de ingreso · Pruebas
+06:09:14.875 OneDrive|19884|Microsoft OneDrive
+06:09:14.985 vstest.console|27592|Eventos del local · Pruebas
+06:09:15.422 OneDrive|19884|Microsoft OneDrive
+06:09:15.531 vstest.console|27592|Control de ingreso · Pruebas
+06:09:16.270 OneDrive|19884|Microsoft OneDrive
+06:09:16.395 vstest.console|27592|Eventos en revisión · Pruebas
+06:09:16.878 vstest.console|27592|Pago seguro · Pruebas
+06:09:17.489 OneDrive|19884|Microsoft OneDrive
+06:09:17.599 vstest.console|27592|Mis locales · Pruebas
+06:09:18.099 OneDrive|19884|Microsoft OneDrive
+06:09:18.221 vstest.console|27592|Mis entradas · Pruebas
+06:09:18.679 OneDrive|19884|Microsoft OneDrive
+06:09:18.789 vstest.console|27592|Armar paquete · Pruebas
+06:09:19.444 OneDrive|19884|Microsoft OneDrive
+06:09:19.552 vstest.console|27592|Control de ingreso · Pruebas
+06:09:23.309 OneDrive|19884|Microsoft OneDrive
+06:09:23.968 vstest.console|27592|Eventos disponibles · Pruebas
+06:09:24.081 vstest.console|27592|Armar paquete · Pruebas
+06:09:25.216 vstest.console|27592|Pago · Pruebas
+06:09:27.458 vstest.console|27592|Eventos disponibles · Pruebas
+06:09:27.583 vstest.console|27592|Crear cuenta · Pruebas
+06:09:28.132 vstest.console|27592|Iniciar sesión · Pruebas
+06:09:28.242 vstest.console|27592|Crear cuenta · Pruebas
+06:09:28.789 OneDrive|19884|Microsoft OneDrive
+06:09:30.214 vstest.console|14852|
+06:09:30.911 vstest.console|14852|Mi cuenta · Pruebas
+06:09:31.034 OneDrive|19884|Microsoft OneDrive
+06:09:32.168 vstest.console|27056|
+06:09:32.824 vstest.console|27056|Mi cuenta · Pruebas
+06:09:32.934 vstest.console|27056|Eventos disponibles · Pruebas
+06:09:33.268 OneDrive|19884|Microsoft OneDrive
+06:09:34.400 vstest.console|13280|
+06:09:35.064 vstest.console|13280|Mi cuenta · Pruebas
+06:09:35.174 vstest.console|13280|Mis entradas · Pruebas
+06:09:35.551 OneDrive|19884|Microsoft OneDrive
+06:09:36.654 vstest.console|3792|
+06:09:37.321 vstest.console|3792|Mi suscripción · Pruebas
+06:09:37.763 OneDrive|19884|Microsoft OneDrive
+06:09:38.799 vstest.console|14576|
+06:09:39.521 vstest.console|14576|Cambiar contraseña · Pruebas
+06:09:39.852 vstest.console|18688|Crear cuenta · Pruebas
+06:09:40.184 Idle|0|
+06:09:40.293 vstest.console|27592|Crear cuenta · Pruebas
+06:09:42.590 vstest.console|18688|Verificar correo · Pruebas
+06:09:43.245 vstest.console|18688|Mi cuenta · Pruebas
+06:09:43.356 vstest.console|27592|Crear cuenta · Pruebas
+06:09:47.609 vstest.console|18688|Recuperar contraseña · Pruebas
+06:09:52.804 vstest.console|27592|Crear cuenta · Pruebas
+06:09:56.355 vstest.console|18688|Crear cuenta · Pruebas
+06:09:59.601 vstest.console|27592|Crear cuenta · Pruebas
+06:10:00.261 vstest.console|18688|Auditoría · Pruebas
+06:10:00.371 vstest.console|27592|Crear cuenta · Pruebas
+06:10:01.241 OneDrive|19884|Microsoft OneDrive
+06:10:01.349 vstest.console|27592|Mi cuenta · Pruebas
+06:10:01.459 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:02.008 vstest.console|27592|Ficha del evento · Pruebas
+06:10:02.450 vstest.console|27592|Armar paquete · Pruebas
+06:10:02.562 vstest.console|27592|Mi suscripción · Pruebas
+06:10:02.686 vstest.console|27592|Mi cuenta · Pruebas
+06:10:02.794 OneDrive|19884|Microsoft OneDrive
+06:10:03.343 vstest.console|27592|Registrar evento · Pruebas
+06:10:04.111 OneDrive|19884|Microsoft OneDrive
+06:10:04.235 vstest.console|27592|Armar paquete · Pruebas
+06:10:04.672 OneDrive|19884|Microsoft OneDrive
+06:10:04.780 vstest.console|27592|Mi cuenta · Pruebas
+06:10:04.891 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:05.765 OneDrive|19884|Microsoft OneDrive
+06:10:05.876 vstest.console|27592|Pago seguro · Pruebas
+06:10:12.487 OneDrive|19884|Microsoft OneDrive
+06:10:13.066 vstest.console|27592|Administrar evento · Pruebas
+06:10:13.816 OneDrive|19884|Microsoft OneDrive
+06:10:13.941 vstest.console|27592|Mis entradas · Pruebas
+06:10:14.407 OneDrive|19884|Microsoft OneDrive
+06:10:14.515 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:14.625 vstest.console|27592|Armar paquete · Pruebas
+06:10:15.972 vstest.console|27592|Mi cuenta · Pruebas
+06:10:16.098 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:17.539 OneDrive|19884|Microsoft OneDrive
+06:10:17.757 vstest.console|27592|Mi cuenta · Pruebas
+06:10:17.867 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:19.403 OneDrive|19884|Microsoft OneDrive
+06:10:19.951 vstest.console|27592|Eventos del local · Pruebas
+06:10:20.060 vstest.console|27592|Registrar evento · Pruebas
+06:10:22.758 OneDrive|19884|Microsoft OneDrive
+06:10:23.417 vstest.console|27592|Eventos del local · Pruebas
+06:10:23.527 vstest.console|27592|Registrar evento · Pruebas
+06:10:25.548 OneDrive|19884|Microsoft OneDrive
+06:10:26.146 vstest.console|27592|Eventos del local · Pruebas
+06:10:26.270 vstest.console|27592|Registrar evento · Pruebas
+06:10:28.490 OneDrive|19884|Microsoft OneDrive
+06:10:29.072 vstest.console|27592|Eventos del local · Pruebas
+06:10:29.182 vstest.console|27592|Registrar evento · Pruebas
+06:10:31.530 OneDrive|19884|Microsoft OneDrive
+06:10:32.129 vstest.console|27592|Eventos del local · Pruebas
+06:10:32.254 vstest.console|27592|Registrar evento · Pruebas
+06:10:34.578 OneDrive|19884|Microsoft OneDrive
+06:10:35.145 vstest.console|27592|Eventos del local · Pruebas
+06:10:35.256 vstest.console|27592|Registrar evento · Pruebas
+06:10:37.514 OneDrive|19884|Microsoft OneDrive
+06:10:38.097 vstest.console|27592|Eventos del local · Pruebas
+06:10:38.223 vstest.console|27592|Registrar evento · Pruebas
+06:10:40.267 OneDrive|19884|Microsoft OneDrive
+06:10:40.894 vstest.console|27592|Registrar evento · Pruebas
+06:10:43.234 vstest.console|27592|Eventos del local · Pruebas
+06:10:43.344 OneDrive|19884|Microsoft OneDrive
+06:10:43.943 vstest.console|27592|Registrar evento · Pruebas
+06:10:45.660 OneDrive|19884|Microsoft OneDrive
+06:10:46.322 vstest.console|27592|Administrar evento · Pruebas
+06:10:47.427 OneDrive|19884|Microsoft OneDrive
+06:10:47.552 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:48.021 OneDrive|19884|Microsoft OneDrive
+06:10:48.570 vstest.console|27592|Administrar evento · Pruebas
+06:10:49.666 OneDrive|19884|Microsoft OneDrive
+06:10:49.776 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:50.978 vstest.console|27592|Ficha del evento · Pruebas
+06:10:51.309 vstest.console|27592|Bienvenida · Pruebas
+06:10:51.860 vstest.console|27592|EventAura
+06:10:52.079 OneDrive|19884|Microsoft OneDrive
+06:10:52.189 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:52.801 vstest.console|27592|Ficha del evento · Pruebas
+06:10:53.377 OneDrive|19884|Microsoft OneDrive
+06:10:53.502 vstest.console|27592|Armar paquete · Pruebas
+06:10:55.204 OneDrive|19884|Microsoft OneDrive
+06:10:55.328 vstest.console|27592|Armar paquete · Pruebas
+06:10:56.359 OneDrive|19884|Microsoft OneDrive
+06:10:56.470 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:57.066 vstest.console|27592|Ficha del evento · Pruebas
+06:10:57.888 vstest.console|27592|Armar paquete · Pruebas
+06:10:57.997 OneDrive|19884|Microsoft OneDrive
+06:10:58.658 vstest.console|27592|Eventos disponibles · Pruebas
+06:10:59.908 OneDrive|19884|Microsoft OneDrive
+06:11:00.804 vstest.console|27592|Eventos disponibles · Pruebas
+06:11:02.124 OneDrive|19884|Microsoft OneDrive
+06:11:02.781 vstest.console|27592|Administrar evento · Pruebas
+06:11:03.503 vstest.console|27592|Elegí una portada
+06:11:03.753 vstest.console|27592|Administrar evento · Pruebas
+06:11:09.309 OneDrive|19884|Microsoft OneDrive
+06:11:09.860 vstest.console|27592|Administrar evento · Pruebas
+06:11:10.364 OneDrive|19884|Microsoft OneDrive
+06:11:10.914 vstest.console|27592|Agregar sector · Pruebas
+06:11:11.379 OneDrive|19884|Microsoft OneDrive
+06:11:11.503 vstest.console|27592|Pruebas · Pruebas
+06:11:11.973 vstest.console|27592|WindowsFormsParkingWindow
+06:11:12.098 vstest.console|27592|Pruebas · Pruebas
+06:11:12.597 OneDrive|19884|Microsoft OneDrive
+06:11:12.722 vstest.console|27592|Reportes · Pruebas
+06:11:13.925 OneDrive|19884|Microsoft OneDrive
+06:11:14.050 vstest.console|27592|Auditoría · Pruebas
+06:11:15.021 OneDrive|19884|Microsoft OneDrive
+06:11:15.131 vstest.console|27592|Auditoría · Pruebas
+06:11:15.899 vstest.console|27592|Bienvenida · Pruebas
+06:11:16.447 vstest.console|27592|Iniciar sesión · Pruebas
+06:11:17.217 vstest.console|27592|Eventos disponibles · Pruebas
+06:11:18.966 OneDrive|19884|Microsoft OneDrive
+06:11:19.077 vstest.console|27592|Bienvenida · Pruebas
+06:11:19.621 vstest.console|27592|Iniciar sesión · Pruebas
+06:11:20.283 vstest.console|27592|Mi cuenta · Pruebas
+06:11:20.407 vstest.console|27592|Eventos disponibles · Pruebas
+06:11:22.059 vstest.console|27592|Iniciar sesión · Pruebas
+06:11:22.168 OneDrive|19884|Microsoft OneDrive
+06:11:22.717 vstest.console|27592|Registrar local · Pruebas
+06:11:22.826 OneDrive|19884|Microsoft OneDrive
+06:11:23.977 vstest.console|27592|Administración de plataforma · Pruebas
+06:11:24.416 vstest.console|27592|Mi cuenta · Pruebas
+06:11:24.527 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:11:25.074 OneDrive|19884|Microsoft OneDrive
+06:11:25.183 vstest.console|27592|Mi cuenta · Pruebas
+06:11:25.294 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:11:31.323 vstest.console|27592|Elegí la documentación
+06:11:31.652 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:11:32.415 OneDrive|19884|Microsoft OneDrive
+06:11:32.964 vstest.console|27592|Administrar evento · Pruebas
+06:11:33.075 vstest.console|27592|Agregar sector · Pruebas
+06:11:34.610 OneDrive|19884|Microsoft OneDrive
+06:11:35.266 vstest.console|27592|Reportes · Pruebas
+06:11:35.502 OneDrive|19884|Microsoft OneDrive
+06:11:36.192 vstest.console|27592|Iniciar sesión · Pruebas
+06:11:39.193 vstest.console|27592|Mi cuenta · Pruebas
+06:11:46.709 OneDrive|19884|Microsoft OneDrive
+06:11:47.385 vstest.console|27592|Iniciar sesión · Pruebas
+06:11:50.354 vstest.console|27592|Mi cuenta · Pruebas
+06:11:57.981 vstest.console|27592|Eventos disponibles · Pruebas
+06:11:58.091 OneDrive|19884|Microsoft OneDrive
+06:11:58.642 vstest.console|27592|Administrar evento · Pruebas
+06:12:00.142 OneDrive|19884|Microsoft OneDrive
+06:12:00.724 vstest.console|27592|Mis locales · Pruebas
+06:12:01.347 vstest.console|27592|Eventos del local · Pruebas
+06:12:01.723 vstest.console|27592|Registrar evento · Pruebas
+06:12:03.502 vstest.console|27592|Eventos del local · Pruebas
+06:12:03.736 OneDrive|19884|Microsoft OneDrive
+06:12:04.362 vstest.console|27592|Agregar sector · Pruebas
+06:12:07.142 OneDrive|19884|Microsoft OneDrive
+06:12:07.705 vstest.console|27592|Registrar evento · Pruebas
+06:12:11.045 vstest.console|27592|Eventos del local · Pruebas
+06:12:11.265 OneDrive|19884|Microsoft OneDrive
+06:12:11.920 vstest.console|27592|Eventos del local · Pruebas
+06:12:12.031 vstest.console|27592|Registrar evento · Pruebas
+06:12:14.560 vstest.console|27592|Eventos del local · Pruebas
+06:12:14.779 vstest.console|27592|Registrar evento · Pruebas
+06:12:15.106 OneDrive|19884|Microsoft OneDrive
+06:12:15.656 vstest.console|27592|Eventos del local · Pruebas
+06:12:15.770 vstest.console|27592|Administrar evento · Pruebas
+06:12:16.971 OneDrive|19884|Microsoft OneDrive
+06:12:17.537 vstest.console|27592|Eventos del local · Pruebas
+06:12:17.649 vstest.console|27592|Administrar evento · Pruebas
+06:12:19.294 vstest.console|27592|Iniciar sesión · Pruebas
+06:12:20.058 vstest.console|27592|Crear cuenta · Pruebas
+06:12:21.039 vstest.console|27592|Recuperar contraseña · Pruebas
+06:12:21.804 OneDrive|19884|Microsoft OneDrive
+06:12:21.914 vstest.console|27592|Armar paquete · Pruebas
+06:12:22.135 OneDrive|19884|Microsoft OneDrive
+06:12:22.249 vstest.console|27592|Eventos disponibles · Pruebas
+06:12:22.805 OneDrive|19884|Microsoft OneDrive
+06:12:22.915 vstest.console|27592|Eventos disponibles · Pruebas
+06:12:23.568 vstest.console|27592|Armar paquete · Pruebas
+06:12:24.028 vstest.console|27592|Crear cuenta · Pruebas
+06:12:24.180 OneDrive|19884|Microsoft OneDrive
+06:12:24.364 vstest.console|27592|Crear cuenta · Pruebas
+06:12:25.516 vstest.console|27592|Eventos del local · Pruebas
+06:12:25.629 OneDrive|19884|Microsoft OneDrive
+06:12:25.753 vstest.console|27592|Eliminar evento · Pruebas
+06:12:25.879 OneDrive|19884|Microsoft OneDrive
+06:12:26.004 vstest.console|27592|Armar paquete · Pruebas
+06:12:26.130 OneDrive|19884|Microsoft OneDrive
+06:12:26.352 vstest.console|27592|Armar paquete · Pruebas
+06:12:26.571 OneDrive|19884|Microsoft OneDrive
+06:12:26.680 vstest.console|27592|Armar paquete · Pruebas
+06:12:26.900 OneDrive|19884|Microsoft OneDrive
+06:12:27.026 vstest.console|27592|Armar paquete · Pruebas
+06:12:27.243 vstest.console|27592|Pago seguro · Pruebas
+06:12:27.353 OneDrive|19884|Microsoft OneDrive
+06:12:27.482 vstest.console|27592|Armar paquete · Pruebas
+06:12:27.607 vstest.console|27592|Seguro de entrada · Pruebas
+06:12:27.735 vstest.console|27592|Armar paquete · Pruebas
+06:12:27.877 vstest.console|27592|Crear cuenta · Pruebas
+06:12:28.996 vstest.console|27592|Mi cuenta · Pruebas
+06:12:29.109 vstest.console|27592|Administración de plataforma · Pruebas
+06:12:29.218 OneDrive|19884|Microsoft OneDrive
+06:12:29.329 vstest.console|27592|Cerrar la compra · Pruebas
+06:12:29.439 vstest.console|27592|Armar paquete · Pruebas
+06:12:29.676 OneDrive|19884|Microsoft OneDrive
+06:12:29.925 vstest.console|27592|Pago seguro · Pruebas
+06:12:30.052 OneDrive|19884|Microsoft OneDrive
+06:12:30.866 vstest.console|27592|Cambiar contraseña · Pruebas
+06:12:31.086 OneDrive|19884|Microsoft OneDrive
+06:12:31.555 vstest.console|27592|Armar paquete · Pruebas
+06:12:31.997 OneDrive|19884|Microsoft OneDrive
+06:12:32.216 vstest.console|27592|Iniciar sesión · Pruebas
+06:12:32.876 OneDrive|19884|Microsoft OneDrive
+06:12:33.004 vstest.console|27592|Armar paquete · Pruebas
+06:12:33.128 OneDrive|19884|Microsoft OneDrive
+06:12:37.956 vstest.console|27592|Iniciar sesión · Pruebas
+06:12:39.106 OneDrive|19884|Microsoft OneDrive
+06:12:39.659 vstest.console|27592|Iniciar sesión · Pruebas
+06:12:40.778 OneDrive|19884|Microsoft OneDrive
+06:12:41.329 vstest.console|27592|Iniciar sesión · Pruebas
+06:12:42.464 OneDrive|19884|Microsoft OneDrive
+06:12:54.250 vstest.console|27592|Cambiar contraseña · Pruebas
+06:12:54.685 OneDrive|19884|Microsoft OneDrive
+06:12:57.832 vstest.console|27592|Crear cuenta · Pruebas
+06:12:58.865 vstest.console|27592|EventAura · Verificar correo · Pruebas
+06:12:58.976 OneDrive|19884|Microsoft OneDrive
+06:13:00.513 vstest.console|27592|Mi cuenta · Pruebas
+06:13:00.622 vstest.console|27592|Verificar correo · Pruebas
+06:13:01.190 OneDrive|19884|Microsoft OneDrive
+06:13:05.374 vstest.console|27592|Cambiar contraseña · Pruebas
+06:13:05.486 vstest.console|27592|Recuperar contraseña · Pruebas
+06:13:08.087 OneDrive|19884|Microsoft OneDrive
+06:13:08.198 vstest.console|27592|Recuperar contraseña · Pruebas
+06:13:10.717 OneDrive|19884|Microsoft OneDrive
+06:13:14.386 vstest.console|27592|Crear cuenta · Pruebas
+06:13:17.618 OneDrive|19884|Microsoft OneDrive
+06:13:18.281 vstest.console|27592|Auditoría · Pruebas
+06:13:18.507 vstest.console|27592|
+06:13:18.627 OneDrive|19884|Microsoft OneDrive
+06:13:19.445 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:13:19.993 OneDrive|19884|Microsoft OneDrive
+06:13:20.102 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:13:20.648 OneDrive|19884|Microsoft OneDrive
+06:13:20.756 vstest.console|27592|Solicitar perfil de Organizador · Pruebas
+06:13:20.867 OneDrive|19884|Microsoft OneDrive
+06:13:21.960 vstest.console|27592|Mi cuenta · Pruebas
+06:13:22.071 vstest.console|27592|Armar paquete · Pruebas
+06:13:23.276 OneDrive|19884|Microsoft OneDrive
+06:13:23.387 vstest.console|27592|Armar paquete · Pruebas
+06:13:24.260 OneDrive|19884|Microsoft OneDrive
+06:13:24.367 vstest.console|27592|Armar paquete · Pruebas
+06:13:24.478 vstest.console|27592|Pago · Pruebas
+06:13:25.025 vstest.console|27592|Compra confirmada · Pruebas
+06:13:25.244 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:25.354 OneDrive|19884|Microsoft OneDrive
+06:13:25.462 vstest.console|27592|Mi cuenta · Pruebas
+06:13:25.571 vstest.console|27592|Armar paquete · Pruebas
+06:13:26.117 vstest.console|27592|Pago · Pruebas
+06:13:26.337 vstest.console|27592|Armar paquete · Pruebas
+06:13:26.447 OneDrive|19884|Microsoft OneDrive
+06:13:26.557 vstest.console|27592|Armar paquete · Pruebas
+06:13:26.999 vstest.console|27592|Pago · Pruebas
+06:13:27.220 OneDrive|19884|Microsoft OneDrive
+06:13:27.328 vstest.console|27592|Mi cuenta · Pruebas
+06:13:27.439 vstest.console|27592|Armar paquete · Pruebas
+06:13:27.800 vstest.console|27592|Pago · Pruebas
+06:13:28.050 vstest.console|27592|Armar paquete · Pruebas
+06:13:28.716 OneDrive|19884|Microsoft OneDrive
+06:13:28.826 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:29.268 vstest.console|27592|Ficha del evento · Pruebas
+06:13:29.716 vstest.console|27592|Armar paquete · Pruebas
+06:13:29.936 OneDrive|19884|Microsoft OneDrive
+06:13:30.045 vstest.console|27592|
+06:13:30.811 vstest.console|27592|WindowsFormsParkingWindow
+06:13:30.923 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:31.285 vstest.console|27592|Mis entradas · Pruebas
+06:13:31.410 vstest.console|27592|Mi suscripción · Pruebas
+06:13:31.535 vstest.console|27592|Iniciar sesión · Pruebas
+06:13:32.021 vstest.console|27592|Crear cuenta · Pruebas
+06:13:32.350 OneDrive|19884|Microsoft OneDrive
+06:13:33.378 vstest.console|27592|Recuperar contraseña · Pruebas
+06:13:33.502 OneDrive|19884|Microsoft OneDrive
+06:13:33.627 vstest.console|27592|Mi suscripción · Pruebas
+06:13:34.253 OneDrive|19884|Microsoft OneDrive
+06:13:34.377 vstest.console|27592|Verificar correo · Pruebas
+06:13:34.877 vstest.console|27592|Mi cuenta · Pruebas
+06:13:35.004 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:35.571 vstest.console|27592|Ficha del evento · Pruebas
+06:13:36.227 OneDrive|19884|Microsoft OneDrive
+06:13:49.121 vstest.console|27592|Recuperar contraseña · Pruebas
+06:13:49.578 OneDrive|19884|Microsoft OneDrive
+06:13:49.688 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:50.241 vstest.console|27592|Ficha del evento · Pruebas
+06:13:50.490 OneDrive|19884|Microsoft OneDrive
+06:13:50.601 vstest.console|27592|Mi cuenta · Pruebas
+06:13:50.711 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:51.152 vstest.console|27592|Armar paquete · Pruebas
+06:13:51.371 OneDrive|19884|Microsoft OneDrive
+06:13:51.482 vstest.console|27592|Mi cuenta · Pruebas
+06:13:51.594 OneDrive|19884|Microsoft OneDrive
+06:13:51.924 vstest.console|27592|Administración de plataforma · Pruebas
+06:13:52.047 vstest.console|27592|Crear administrador · Pruebas
+06:13:52.644 vstest.console|27592|Mi cuenta · Pruebas
+06:13:52.771 vstest.console|27592|Cambiar contraseña · Pruebas
+06:13:53.145 vstest.console|27592|Mi suscripción · Pruebas
+06:13:53.366 OneDrive|19884|Microsoft OneDrive
+06:13:53.476 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:53.916 OneDrive|19884|Microsoft OneDrive
+06:13:54.025 vstest.console|27592|Eventos disponibles · Pruebas
+06:13:54.136 OneDrive|19884|Microsoft OneDrive

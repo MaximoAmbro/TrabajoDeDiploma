@@ -1,0 +1,74 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-499: El cierre de sesión queda en Auditoría con quién salió [70 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <0>. SQL: el cierre de sesión queda con el usuario y su correo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP499_CierreDeSesionQuedaRegistrado() en C:\EA\vr7\Pruebas\PruebasAuditoriaCambios.cs:línea 32
+
+  Con error CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo [33 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Estado: Publicado -> Estado: Suspendido>, pero es < -> >. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP500_ModificacionGuardaAnteriorYNuevo() en C:\EA\vr7\Pruebas\PruebasAuditoriaCambios.cs:línea 59
+
+  Con error CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [21 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Estado: Publicado>, pero es <(null)>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP501_ConsultaFiltraPorUsuarioFechaYAccion() en C:\EA\vr7\Pruebas\PruebasAuditoriaCambios.cs:línea 99
+
+  Correctas CP-509: La devolución guarda en Auditoría las entradas y el reembolso, antes y después [617 ms]
+  Con error CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña [30 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <0>. SQL: el envío correcto queda registrado una vez, con destinatario y propósito.
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP498_EnvioDeCodigoQuedaEnAuditoria() en C:\EA\vr7\Pruebas\PruebasCorreoSmtp.cs:línea 222
+
+  Con error CP-510: Devolver en Mis entradas no deja asomar la grilla nativa del respaldo [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <lblAyuda {X=24,Y=452,Width=852,Height=48}, btnDevolver {X=828,Y=508,Width=240,Height=36}, dgvEntradas {X=32,Y=304,Width=1036,Height=132}, lblDetalle {X=24,Y=276,Width=852,Height=24}, dgvCompras {X=32,Y=140,Width=1036,Height=120}>. Después de devolver, ningún control nativo del respaldo debe verse junto a la vista web.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP510_DevolverNoDejaAsomarElRespaldo>b__123_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4288
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP510_DevolverNoDejaAsomarElRespaldo() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4255
+
+  Con error CP-511: En el armador, las tarjetas de servicio no quedan debajo de «Tu paquete» [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <Merchandisingtest Merchandising 14 552>529; VIPtest VIP 15 552>529>. A {Width=1200, Height=790} (Normal), ninguna tarjeta de servicio debe llegar al panel «Tu paquete».
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP511_ServiciosNoQuedanDebajoDelResumen>b__124_0() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4341
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr7\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP511_ServiciosNoQuedanDebajoDelResumen() en C:\EA\vr7\Pruebas\PruebasInteraccionPantallas.cs:línea 4298
+
+  Correctas CP-503: El Administrador hace un resguardo verificado que registra las filas de cada tabla [107 ms]
+  Correctas CP-504: Restaurar un resguardo devuelve las filas del momento en que se hizo [1 s]
+  Correctas CP-505: Un resguardo dañado se rechaza con un aviso claro y sin dejar copias [149 ms]
+  Correctas CP-506: La retención conserva solo los resguardos más nuevos [228 ms]
+  Con error CP-507: El script de resguardo respalda, verifica y detecta diferencias de filas [1 s]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'VerificaciÃ³n: correcta (20 tablas, 94 filas iguales al resguardo).
+' no contiene la cadena 'Verificación: correcta'. .
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP507_ScriptRespaldaYVerifica() en C:\EA\vr7\Pruebas\PruebasResguardo.cs:línea 177
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En línea: 1 Carácter: 971
++ ... ).FullName; & $vs .\Pruebas\bin\Debug\net48\Pruebas.dll /Tests:CP498, ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 12
+     Correcto: 5
+     Incorrecto: 7
+ Tiempo total: 8,1545 Segundos

@@ -1,0 +1,16 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-396: Auditoría muestra un título con la jerarquía del sistema [1 s]
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [15 s]
+  Correctas CP-508: Auditoría filtra por usuario con teclado real y muestra antes y después [668 ms]
+  Correctas CP-420: Tab entra al gráfico en Reportes [1 s]
+  Correctas CP-420: Tab entra a la tabla de Auditoría [1 s]
+  Correctas CP-420: Tab entra al estado vacío de Auditoría [1 s]
+  Correctas CP-175: El administrador abre el registro de auditoría desde su pantalla [160 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 7
+     Correcto: 7
+ Tiempo total: 21,4442 Segundos

@@ -13,6 +13,9 @@ namespace Visual
         private readonly Componentes.EtiquetaRotulo etiquetaDesde = new Componentes.EtiquetaRotulo { Text = "Desde", AutoSize = true };
         private readonly Componentes.EtiquetaRotulo etiquetaHasta = new Componentes.EtiquetaRotulo { Text = "Hasta", AutoSize = true };
         private readonly Componentes.EtiquetaRotulo etiquetaAccion = new Componentes.EtiquetaRotulo { Text = "Acción", AutoSize = true };
+        // T-218: filtro por usuario (parte del correo o del nombre).
+        private readonly Componentes.EtiquetaRotulo etiquetaUsuario = new Componentes.EtiquetaRotulo { Text = "Usuario (correo o nombre)", AutoSize = true };
+        private readonly TextBox usuario = new TextBox { Name = "filtroUsuarioAuditoria", MaxLength = 150 };
         private bool vistaLista;
         private bool focoInicializado;
         private readonly Web.PanelWeb auditoriaWeb = new Web.PanelWeb { Name = "auditoriaWeb", EnfocarAlPreparar = false, Dock = DockStyle.None, Visible = false };
@@ -20,7 +23,9 @@ namespace Visual
         public frmAuditoria()
         {
             InitializeComponent();
-            Controls.AddRange(new Control[] { titulo, etiquetaDesde, etiquetaHasta, etiquetaAccion });
+            Controls.AddRange(new Control[] { titulo, etiquetaDesde, etiquetaHasta, etiquetaUsuario, etiquetaAccion, usuario });
+            desde.TabIndex = 0; hasta.TabIndex = 1; usuario.TabIndex = 2; accion.TabIndex = 3; buscar.TabIndex = 4; tabla.TabIndex = 5;
+            usuario.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Cargar(); } };
             Controls.Add(auditoriaWeb);
             Controls.Add(avisoWeb);
             auditoriaWeb.VistaLista += ActualizarVistaAuditoria;
@@ -34,7 +39,10 @@ namespace Visual
             auditoriaWeb.Escape += () => { Message m = default(Message); ProcessCmdKey(ref m, Keys.Escape); };
             desde.Value = DateTime.Today.AddDays(-30);
             hasta.Value = DateTime.Today;
-            accion.Items.AddRange(new object[] { "Todas", "Inicio de sesión", "Cambio de contraseña", "Compra iniciada", "Compra confirmada", "Devolución", "Control de ingreso", "Gestión de eventos: crear", "Gestión de eventos: publicar", "Gestión de eventos: eliminar", "Gestión de eventos: suspender", "Gestión de eventos: preventa", "Gestión de eventos: sector" });
+            accion.Items.AddRange(new object[] { "Todas", "Inicio de sesión", "Cambio de contraseña", "Compra iniciada", "Compra confirmada", "Devolución", "Control de ingreso", "Gestión de eventos: crear", "Gestión de eventos: publicar", "Gestión de eventos: eliminar", "Gestión de eventos: suspender", "Gestión de eventos: preventa", "Gestión de eventos: sector",
+                "Cierre de sesión", "Envío de correo", "Gestión de eventos: categoría", "Gestión de eventos: enviar a revisión",
+                "Gestión de eventos: aprobar primer evento", "Gestión de eventos: rechazar primer evento", "Gestión de eventos: eliminar sector",
+                "Gestión de eventos: portada", "Resguardo de la base", "Verificación de resguardo" });
             accion.SelectedIndex = 0;
             buscar.Click += (s, e) => Cargar();
             Shown += (s, e) =>
@@ -42,6 +50,7 @@ namespace Visual
                 Tema.EstiloSelector(desde);
                 Tema.EstiloSelector(hasta);
                 Tema.EstiloSelector(accion, seleccionNeutra: true);
+                Tema.EstiloSelector(usuario);
                 vistaLista = true;
                 AjustarGeometria();
                 Cargar();
@@ -58,17 +67,28 @@ namespace Visual
 
         private void Cargar()
         {
-            var filas = GestorAuditoria.Instance.Consultar(desde.Value.Date, hasta.Value.Date.AddDays(1), accion.SelectedIndex <= 0 ? null : Convert.ToString(accion.SelectedItem));
+            // Período invertido: aviso claro en castellano, sin llegar al error de Negocio.
+            if (hasta.Value.Date < desde.Value.Date)
+            {
+                Avisos.Informativo(this, "«Hasta» no puede ser anterior a «Desde». Elegí otro período.");
+                return;
+            }
+            var filas = GestorAuditoria.Instance.Consultar(desde.Value.Date, hasta.Value.Date.AddDays(1),
+                accion.SelectedIndex <= 0 ? null : Convert.ToString(accion.SelectedItem), usuario.Text);
             foreach (var fila in filas)
                 fila.Fecha = DateTime.SpecifyKind(fila.Fecha, DateTimeKind.Utc).ToLocalTime();
-            tabla.DataSource = filas;
+            // T-218: la grilla conserva sus ocho columnas; el valor anterior y el nuevo se consultan por Negocio.
+            tabla.DataSource = filas.Select(f => new { f.Id, f.UsuarioId, f.UsuarioMail, f.Accion, f.Entidad, f.EntidadId, f.Fecha, f.Resultado }).ToList();
             Tema.EstiloTablaDeConsulta(tabla);
             FormatearColumnas();
             tabla.Visible = filas.Count > 0;
             estadoVacio.Visible = filas.Count == 0;
             auditoriaWeb.Actualizar(new { vista = "auditoria", tituloNativo = true, filas = filas.Select(f => new
-                { fecha = f.Fecha.ToString("dd/MM/yyyy HH:mm"), correo = f.UsuarioMail, accion = f.Accion,
-                  entidad = f.Entidad, resultado = f.Resultado }).ToArray() });
+                { fecha = f.Fecha.ToString("dd/MM/yyyy HH:mm"), correo = f.UsuarioMail, nombre = f.UsuarioNombre, accion = f.Accion,
+                  entidad = f.EntidadNombre != null ? f.Entidad + ": " + f.EntidadNombre : f.Entidad,
+                  cambio = f.ValorAnterior == null && f.ValorNuevo == null ? null
+                      : (f.ValorAnterior ?? "—") + " → " + (f.ValorNuevo ?? "—"),
+                  resultado = f.Resultado }).ToArray() });
             ActualizarVistaAuditoria();
         }
 
@@ -133,10 +153,13 @@ namespace Visual
             hasta.SetBounds(desde.Right + separacion, arriba, anchoFecha, Px(Tema.AltoCampo));
             buscar.Location = new Point(ClientSize.Width - buscar.Width - margen, arriba);
             int izquierda = hasta.Right + separacion;
-            accion.SetBounds(izquierda, arriba, Math.Max(1, buscar.Left - izquierda - separacion), Px(Tema.AltoCampo));
+            int libre = Math.Max(2, buscar.Left - izquierda - 2 * separacion);
+            usuario.SetBounds(izquierda, arriba, libre / 2, Px(Tema.AltoCampo));
+            accion.SetBounds(usuario.Right + separacion, arriba, Math.Max(1, buscar.Left - usuario.Right - 2 * separacion), Px(Tema.AltoCampo));
             ColocarRotulo(etiquetaDesde, desde);
             ColocarRotulo(etiquetaHasta, hasta);
             ColocarRotulo(etiquetaAccion, accion);
+            ColocarRotulo(etiquetaUsuario, usuario);
             int inicio = buscar.Bottom + Px(Tema.Espacio.XL);
             tabla.SetBounds(margen, inicio, Math.Max(1, ClientSize.Width - 2 * margen),
                 Math.Max(1, ClientSize.Height - inicio - margen));
