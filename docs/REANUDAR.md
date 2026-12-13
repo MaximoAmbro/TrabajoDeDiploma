@@ -2,6 +2,11 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 13/12 15:00 — **`muestra-7` creado** sobre `c7b5a89` por la B3. **Para presentar se usa `muestra-7`** (`muestra-6`, respaldo).
+
+- 565/565 ×2 en clon limpio; rojos de T-220, T-219 (guarda), T-221 y T-216 (falla forzada sin arrastre) correctos; tramo opcional del guion contrastado con SQL. Detalle: `docs/verificaciones/b3/B3-MEJORAS.md`.
+- Barrido a tamaño mínimo de los cuatro perfiles: solo P3 (T-223, T-224, T-225). `main`, `JC` y `JC-pulido` sin tocar.
+
 ## 13/12 tarde — `JC-mejoras` para `muestra-7` (autor, después de la B3 sobre `8eb91f7`)
 
 - Hecho con rojo → verde: T-220 nombres legibles en Auditoría (CP-512), T-216 CP-148 cierra sus ventanas si falla

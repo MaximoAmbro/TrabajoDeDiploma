@@ -1,0 +1,74 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña [106 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <0>. SQL: el envío correcto queda registrado una vez, con destinatario y propósito.
+  Seguimiento de la pila:
+     en Pruebas.PruebasCorreoSmtp.CP498_EnvioDeCodigoQuedaEnAuditoria() en C:\EA\vr8\Pruebas\PruebasCorreoSmtp.cs:línea 222
+
+  Con error CP-512: Auditoría muestra envíos y códigos con nombres legibles, sin nombres internos [2 s]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Resguardo de la base | Falló: error de la base de datos
+Código emitido: TelefonoOrg | Correcto
+Envío de correo | No se pudo enviar: Recuperacion (correo real · servidor de correo sin respuesta)
+Código de recuperación emitido | Correcto
+Código emitido: Recuperacion | Correcto
+Envío de correo | Enviado: Recuperacion (simulado)
+Envío de correo | No se pudo enviar: Verificacion (correo real · servidor de correo sin respuesta)
+Envío de correo | Enviado: Recuperacion (simulado)' no contiene la cadena 'Enviado: Recuperación de contraseña (simulado)'. La pantalla debe decir «Enviado: Recuperación de contraseña (simulado)»..
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP512_AuditoriaSinNombresInternos>b__33_0() en C:\EA\vr8\Pruebas\PruebasInteraccionPantallas.cs:línea 924
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr8\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr8\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP512_AuditoriaSinNombresInternos() en C:\EA\vr8\Pruebas\PruebasInteraccionPantallas.cs:línea 887
+
+  Con error CP-514: Auditoría se ve entera a 1200×790, al mínimo y maximizada, con estado vacío y período inválido [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <fecha en dos renglones: 13/12/2026 14:27>. A 1200x790 ({Width=1200, Height=790}).
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP514_AuditoriaEnTresTamanos>b__34_0() en C:\EA\vr8\Pruebas\PruebasInteraccionPantallas.cs:línea 983
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\vr8\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\vr8\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP514_AuditoriaEnTresTamanos() en C:\EA\vr8\Pruebas\PruebasInteraccionPantallas.cs:línea 939
+
+  Con error CP-513: Resguardo.ps1 rechaza por defecto una base que no termina en _Pruebas [10 s]
+  Mensaje de error:
+   Error de StringAssert.Contains. La cadena 'Excepción al llamar a "Open" con los argumentos "0": "Cannot open database "BddEventAura_SinGuardaCp513" requested by 
+the login. The login failed.
+Login failed for user 'DESKTOP-RQ1O253\<usuario>'."
+En C:\EA\vr8\tools\Resguardo.ps1: 38 Carácter: 5
++     $c.Open(); $c
++     ~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : SqlException
+ 
+' no contiene la cadena 'Por seguridad, este script solo trabaja con bases terminadas en _Pruebas'. El rechazo lo explica la guarda, antes de tocar nada: Excepción al llamar a "Open" con los argumentos "0": "Cannot open database "BddEventAura_SinGuardaCp513" requested by 
+the login. The login failed.
+Login failed for user 'DESKTOP-RQ1O253\<usuario>'."
+En C:\EA\vr8\tools\Resguardo.ps1: 38 Carácter: 5
++     $c.Open(); $c
++     ~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : SqlException
+ 
+.
+  Seguimiento de la pila:
+     en Pruebas.PruebasResguardo.CP513_ScriptExigeBaseDePruebas() en C:\EA\vr8\Pruebas\PruebasResguardo.cs:línea 207
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En línea: 1 Carácter: 1180
++ ... vstest.txt; & $vs "$r\Pruebas\bin\Debug\net48\Pruebas.dll" /Tests:CP4 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 4
+     Incorrecto: 4
+ Tiempo total: 19,5322 Segundos
