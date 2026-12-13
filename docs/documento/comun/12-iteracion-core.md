@@ -230,7 +230,7 @@ Los diagramas de clases muestran la visibilidad de cada operación (`+` pública
 
 ![Clases de datos: repositorios y conexión](../../diagramas/clases-7-datos.png)
 
-Tabla: Relaciones del diagrama de clases de la iteración {apaisada}
+Tabla: Relaciones del diagrama de clases de la iteración
 
 | Origen | Destino | Relación | Multiplicidad | Navegabilidad | Dónde se ve en el código |
 |---|---|---|---|---|---|

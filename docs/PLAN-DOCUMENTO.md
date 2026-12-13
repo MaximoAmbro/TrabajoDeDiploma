@@ -603,3 +603,13 @@ Pendiente: `muestra-6` (no existe), rama `JC-mejoras` (no existe) y la carpeta d
 | Capturas de `muestra-5`; falta la primera página del PDF de reportes | Abierto, depende del escritorio de la terminal de código |
 
 Se releyeron las hojas de página de IS completas y las de TD propias; las páginas comunes de TD salen de la misma fuente que las de IS.
+
+## 13/12, tarde: saltos de hoja
+
+- Corregido: `armar.py` achica la figura que no entra en el hueco (hasta un mínimo legible) o adelanta el texto que la
+  sigue; las tablas chicas con filas altas pueden partirse; los párrafos que empiezan con un rótulo ya no se atan a la
+  hoja siguiente. Tres tablas angostas pasaron a vertical.
+- Queda (sin solución sin perder legibilidad): hojas parcialmente en blanco antes de diagramas de hoja entera y de las
+  hojas apaisadas (matriz de riesgos, registro de interesados).
+- Cuidado: una tabla demasiado ancha hace que Edge achique todo el documento. Comprobar con un histograma que el texto
+  siga a 11 pt y las tablas a 9 pt.

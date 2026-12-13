@@ -31,7 +31,7 @@ Uso: `GestorCompras.Instance.Iniciar(p, c)` en `FrmCompraCliente`. Limitación c
 
 **Dónde se aplica.**
 
-Tabla: Estrategias existentes {apaisada}
+Tabla: Estrategias existentes
 
 | Estrategia | Interfaz | Variantes | Quién elige |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Los 16 repositorios de `Datos/` encapsulan el SQL de cada entidad y heredan de `
 
 ## Patrón estructural en el código actual
 
-La consigna de la guía pide patrones de los tres tipos. En el código hay uno creacional (Singleton) y uno de comportamiento (Strategy). **No se documenta un patrón estructural**, y se explica el candidato descartado:
+La consigna de la guía pide patrones de los tres tipos. En el código hay uno creacional (Singleton) y uno de comportamiento (Strategy). **No se declara implementado ningún patrón estructural**, y se explica el candidato descartado:
 
 `PanelWeb` envuelve a `PanelWebMotor` (el control WebView2), expone los mismos métodos principales (`Cargar`, `Actualizar`, `CapturarAsync`), lo crea recién al cargar y vuelve al formulario original si falla. Se parece a un Proxy virtual o a una Fachada, pero no cumple el patrón con rigor: no hay una interfaz común declarada entre los dos, la clase envuelta es una sola y `PanelWeb` llega al motor por reflexión (`Type.GetType`, `GetMethod().Invoke`). Declararlo como patrón sería afirmar más de lo que el código muestra.
 

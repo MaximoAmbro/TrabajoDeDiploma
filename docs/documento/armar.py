@@ -101,7 +101,7 @@ th { background: #e6e6e6; }
 tr { break-inside: avoid; }
 thead { display: table-header-group; }
 table.chica { break-inside: avoid; }
-p:has(> strong:only-child), p:has(+ ul), p:has(+ ol), p:has(+ table) { break-after: avoid; }
+p.rot, p:has(+ ul), p:has(+ ol), p:has(+ table) { break-after: avoid; }
 thead tr, tr:first-child + tr { break-after: avoid; }
 code { font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Sin estos cortes un nombre largo ensancha la página y Edge achica TODA la impresión (0,82). */
@@ -244,6 +244,10 @@ def preprocesar(md, base, estado):
                 sys.exit(f"Falta la imagen {m.group(2)} (desde {base.name})")
             estado["figuras"].append((f"Figura {estado['f']}. {m.group(1)}", fid))
             clase = ' class="apaisada"' if m.group(3) else ""
+            if m.group(3):
+                estado["apaisadas"].add(fid)
+            if "diagramas" in m.group(2):
+                estado["diagramas"].add(fid)
             salida.append(f'<figure{clase} id="{fid}"><img src="{ruta.as_uri()}">'
                           f'<div class="figcap">Figura {estado["f"]}. {html.escape(m.group(1))}'
                           f'<span class="marca">ZQ{fid}ZQ</span></div></figure>')
@@ -256,7 +260,8 @@ def posprocesar(texto):
     # Una tabla marcada {apaisada} va con su título en una hoja apaisada.
     texto = re.sub(r'(<p class="cap capa".*?</p>\s*<table>.*?</table>)', r'<div class="apaisada">\1</div>', texto, flags=re.S)
     # Los identificadores cortos (RF-05, R-03*, CA-10...) no se parten en dos renglones.
-    texto = re.sub(r'<table>(.*?)</table>', lambda m: ('<table class="chica">' if m.group(1).count('<tr>') <= 8 else '<table>') + m.group(1) + '</table>', texto, flags=re.S)
+    texto = re.sub(r'<table>(.*?)</table>', lambda m: ('<table class="chica">' if m.group(1).count('<tr>') <= 8 and len(re.sub(r"<[^>]+>", "", m.group(1))) < 700 else '<table>') + m.group(1) + '</table>', texto, flags=re.S)
+    texto = re.sub(r"<p>(<strong>[^<]{1,90}</strong>)</p>", r'<p class="rot">\1</p>', texto)  # rótulo suelto: va con lo que sigue
     return re.sub(r"<td>([A-Z]{1,3}-\d+\*?|M-0\d)</td>", r'<td class="id">\1</td>', texto)
 
 
@@ -323,6 +328,54 @@ def ubicar(pdf):
     return paginas
 
 
+def ajustar_figuras(pdf, estado, paginas, altos, fallidas, cuerpo, flotadas):
+    """Achica (hasta un mínimo legible) la figura que saltó de hoja y dejó la anterior con un hueco."""
+    doc, nuevos = fitz.open(pdf), {}
+    for _, fid in estado["figuras"]:
+        n = paginas.get(fid)
+        if not n or n < 3 or fid in altos or fid in fallidas or fid in estado["apaisadas"]:
+            continue
+        hoja, previa = doc[n - 1], doc[n - 2]
+        marca = hoja.search_for(f"ZQ{fid}ZQ")
+        imagenes = [fitz.Rect(i["bbox"]) for i in hoja.get_image_info()]
+        if not marca or not imagenes or hoja.rect.width > previa.rect.width:
+            continue
+        imagen = max((r for r in imagenes if r.y0 < marca[0].y0), key=lambda r: r.y1, default=None)
+        if imagen is None:
+            continue
+        tope = min(b[1] for b in hoja.get_text("blocks"))
+        bloque = marca[0].y1 - min(tope, imagen.y0)
+        limite = previa.rect.height - 43
+        usado = [b[3] for b in previa.get_text("blocks")] + [i["bbox"][3] for i in previa.get_image_info()]
+        hueco = limite - max(usado, default=limite)
+        if hueco < 0.22 * (limite - 113):
+            continue
+        alto = imagen.height - max(bloque + 30 - hueco, 0)
+        minimo = 0.84 if fid in estado["diagramas"] else 0.62
+        if minimo * imagen.height <= alto < imagen.height:
+            nuevos[fid] = (int(alto), n)
+            break  # de a una: cada ajuste corre las hojas que siguen
+        if fid not in flotadas:
+            flotadas.add(fid)
+            if flotar(cuerpo, fid):
+                nuevos["flotada"] = fid
+                break
+    doc.close()
+    return nuevos
+
+
+def flotar(cuerpo, fid):
+    """Figura que no entra en el hueco: el texto que la sigue (hasta el próximo título) sube delante de ella."""
+    patron = rf'(<figure[^>]* id="{fid}">.*?</figure>)((?:(?!<h[1-6]|<figure|<div class="apaisada").)+)'
+    for k, parte in enumerate(cuerpo):
+        nueva, n = re.subn(patron, lambda m: m.group(2) + "\n" + m.group(1) if m.group(2).strip() else m.group(0),
+                           parte, count=1, flags=re.S)
+        if n and nueva != parte:
+            cuerpo[k] = nueva
+            return True
+    return False
+
+
 def estampar(pdf, final, cfg, estado, paginas):
     doc = fitz.open(pdf)
     total = len(doc)
@@ -370,7 +423,8 @@ def main():
     clave = sys.argv[1] if len(sys.argv) > 1 else "is"
     cfg = PDFS[clave]
     estado = {"h": 0, "cap": 0, "pref": "", "sub": [0, 0], "t": 0, "f": 0,
-              "titulos": [], "tablas": [], "figuras": []}
+              "titulos": [], "tablas": [], "figuras": [],
+              "apaisadas": set(), "diagramas": set()}
     cuerpo = []
     MATERIA[0] = cfg["materia"]
     for cap in cfg["capitulos"]:
@@ -392,14 +446,26 @@ def main():
     if True:
         pdf = str(tmp / "borrador.pdf")
         paginas = {}
-        for vuelta in range(4):
-            documento = (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style>'
+        altos, fallidas, probando, flotadas = {}, set(), {}, set()
+        for vuelta in range(60):
+            estilo = CSS + "".join(f"#{f} img {{ max-height: {a}pt; }}\n" for f, a in altos.items())
+            documento = (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{estilo}</style>'
                          f"</head><body>{portada(cfg)}{indice(estado, paginas)}{''.join(cuerpo)}</body></html>")
             imprimir(documento, pdf, tmp)
             nuevas = ubicar(pdf)
-            if nuevas == paginas:
-                break
-            paginas = nuevas
+            for fid, (_, antes) in probando.items():
+                if nuevas.get(fid, antes) >= antes:  # no sirvió: vuelve a su tamaño
+                    altos.pop(fid)
+                    fallidas.add(fid)
+            estable = nuevas == paginas and not probando
+            paginas, probando = nuevas, {}
+            if estable or vuelta > 1:
+                probando = ajustar_figuras(pdf, estado, paginas, altos, fallidas, cuerpo, flotadas)
+                movio = probando.pop("flotada", None)
+                altos.update({f: a for f, (a, _) in probando.items()})
+                if estable and not probando and not movio:
+                    break
+        print("figuras achicadas:", len(altos), "- texto adelantado:", len(flotadas))
         faltan = [i for _, _, i in estado["titulos"] if i not in paginas]
         if faltan:
             sys.exit(f"No ubiqué {len(faltan)} títulos en el PDF")

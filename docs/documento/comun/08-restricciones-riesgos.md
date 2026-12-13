@@ -20,15 +20,13 @@ Tabla: Restricciones del proyecto
 **Método.** Los riesgos se identificaron en las revisiones de cada versión verificada y en el registro de defectos.
 Cada uno se califica con dos escalas de 1 a 3:
 - **probabilidad (P):** baja, media o alta;
-- **impacto (I):** bajo, medio o alto.
+- **impacto (I):** bajo, medio o alto. La evidencia de los riesgos que se materializaron está en la sección D.2 del Anexo D.
 
 La **exposición** es P × I. La **línea base** son los riesgos con exposición de 4 o más. Para cada riesgo se definen:
 - **prevención:** baja la probabilidad;
 - **minimización:** baja el impacto;
 - **contingencia:** qué se hace si ocurre;
 - **indicador de monitoreo:** qué se mira y cuándo se dispara.
-
-La evidencia de los riesgos que se materializaron está en la sección D.2 del Anexo D.
 
 Tabla: Matriz de riesgos (línea base marcada con *) {apaisada}
 

@@ -2,7 +2,7 @@
 
 La cantidad sale de `docs/04-casos-prueba.md`, que anota en cada caso el requerimiento que comprueba.
 
-Tabla: Trazabilidad de todos los requerimientos funcionales {apaisada}
+Tabla: Trazabilidad de todos los requerimientos funcionales
 
 | RF | Casos de uso | Clases de Negocio | Tablas | Casos de prueba que lo citan |
 |---|---|---|---|---|
