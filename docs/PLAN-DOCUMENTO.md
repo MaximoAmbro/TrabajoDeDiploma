@@ -589,3 +589,17 @@ Pendiente: `muestra-6` (no existe), rama `JC-mejoras` (no existe) y la carpeta d
 - Los PDF en `docs/documento/salida` son anteriores a estos cambios hasta la próxima generación.
 
 **Lo que falta:** `muestra-7` (auditoría, resguardo y Decorator, de la terminal de código); capturas nuevas de `muestra-6`; primera página del PDF de reportes; datos de JC (sección A de `PREGUNTAS-PARA-JC.md`). La carpeta de referencia indicada no está en el equipo, así que no se contrastó contra ella.
+
+## 13/12, 07:40: relectura de los PDF sobre `muestra-6` (IS 119 páginas, TD 123)
+
+| Defecto | Estado |
+|---|---|
+| Objetivos y métricas con el estado al 10/12 y «cumple en `muestra-5`» | Corregido |
+| Conclusiones decían que las 53 reglas tienen prueba; son 51 | Corregido |
+| Glosario sin orden alfabético; falta `muestra-6` en la hoja de seguimiento | Corregido |
+| Frases que no correspondían a su lugar (anexo de riesgos, anexo de patrones de TD) | Corregido |
+| Nota interna de desarrollo en el diagrama de auditoría | Corregido |
+| La tabla «punto de la consigna» de IS y algunas tablas largas siguen en la página siguiente con espacio en blanco | Abierto, estético |
+| Capturas de `muestra-5`; falta la primera página del PDF de reportes | Abierto, depende del escritorio de la terminal de código |
+
+Se releyeron las hojas de página de IS completas y las de TD propias; las páginas comunes de TD salen de la misma fuente que las de IS.
