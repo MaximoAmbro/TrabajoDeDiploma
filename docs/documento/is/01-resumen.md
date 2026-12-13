@@ -23,7 +23,7 @@ modelo de datos. Los anexos cubren Arquitectura, Seguridad, Métricas, Riesgos, 
 Reporte e Instructivo, más la verificación del propio documento y la trazabilidad.
 
 **Cómo se verificó.**
-- **Batería automática:** [[CIFRA: batería sobre `muestra-6`]] El autor midió 546 de 546 en dos corridas seguidas sobre `8a1e0e1` (12/12); falta la verificación independiente.. Incluye pruebas de interfaz con entrada real de teclado y mouse, comparadas con la base.
+- **Batería automática:** 546 de 546 casos en dos corridas seguidas sobre un clon limpio de `8a1e0e1`, etiquetado `muestra-6` tras la verificación independiente del 13/12. Incluye pruebas de interfaz con entrada real de teclado y mouse, comparadas con la base.
 - **Cobertura de reglas:** 51 de las 53 reglas vigentes (96,2 %) tienen al menos un caso.
 - **Prueba de mutación:** la batería detecta 73 de 77 defectos sembrados.
 - **Recorrido independiente:** cada versión `muestra-N` la recorre una sesión distinta de la que la implementó.
