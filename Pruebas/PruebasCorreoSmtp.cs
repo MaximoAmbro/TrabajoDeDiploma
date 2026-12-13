@@ -198,7 +198,7 @@ namespace Pruebas
         }
 
         // Servidor SMTP mínimo para una sola conexión: anuncia AUTH, acepta todo y guarda el diálogo y el mensaje.
-        // CP-498 — RNF-02, T-209: cada intento de envío de un código queda en Auditoría (Decorator EnviadorConRegistro),
+        // CP-498 — RF-16, RN-45, T-209: cada intento de envío de un código queda en Auditoría (Decorator EnviadorConRegistro),
         // con el destinatario y el propósito, sin el código ni la contraseña; el fallo también queda y el error llega igual.
         [TestMethod("CP-498: Cada envío de código, bien o mal, queda en Auditoría sin el código ni la contraseña")]
         public void CP498_EnvioDeCodigoQuedaEnAuditoria()

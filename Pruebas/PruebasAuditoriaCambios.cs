@@ -20,7 +20,7 @@ namespace Pruebas
 
         private static long UltimoId() => Fake.Escalar<long>("SELECT ISNULL(MAX(ID), 0) FROM Auditoria");
 
-        // CP-499 — RNF-02, T-218: el cierre de sesión queda en Auditoría con la persona que salió; cerrar sin sesión no registra nada.
+        // CP-499 — RF-16, RN-45, T-218: el cierre de sesión queda en Auditoría con la persona que salió; cerrar sin sesión no registra nada.
         [TestMethod("CP-499: El cierre de sesión queda en Auditoría con quién salió")]
         public void CP499_CierreDeSesionQuedaRegistrado()
         {
@@ -37,7 +37,7 @@ namespace Pruebas
                 "Cerrar sin sesión abierta no agrega un registro.");
         }
 
-        // CP-500 — RNF-02, RN-06, RN-11, RN-39, T-218: cada modificación de un evento guarda el valor anterior y el nuevo.
+        // CP-500 — RF-16, RN-45, RN-06, RN-11, RN-39, T-218: cada modificación de un evento guarda el valor anterior y el nuevo.
         [TestMethod("CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo")]
         public void CP500_ModificacionGuardaAnteriorYNuevo()
         {
@@ -65,7 +65,7 @@ namespace Pruebas
                 "Cada cambio queda a nombre de quien lo hizo.");
         }
 
-        // CP-501 — RNF-02, RN-45, T-218: el administrador consulta por usuario, fecha y acción, con nombres legibles;
+        // CP-501 — RF-16, RN-45, T-218: el administrador consulta por usuario, fecha y acción, con nombres legibles;
         // el filtro de usuario no interpreta comodines y nadie más puede consultar.
         [TestMethod("CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles")]
         public void CP501_ConsultaFiltraPorUsuarioFechaYAccion()
@@ -109,7 +109,7 @@ namespace Pruebas
                 "Un «%» se busca literal: no trae todos los registros.");
         }
 
-        // CP-502 — RNF-04, T-218: la migración 18 se puede correr de nuevo sobre una base que ya la tiene, sin errores ni cambios.
+        // CP-502 — RF-16, RNF-05, T-218: la migración 18 se puede correr de nuevo sobre una base que ya la tiene, sin errores ni cambios.
         [TestMethod("CP-502: La migración de valores de Auditoría es idempotente")]
         public void CP502_MigracionIdempotente()
         {
