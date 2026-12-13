@@ -28,7 +28,7 @@ La **exposición** es P × I. La **línea base** son los riesgos con exposición
 - **contingencia:** qué se hace si ocurre;
 - **indicador de monitoreo:** qué se mira y cuándo se dispara.
 
-El Anexo D cuenta qué riesgos se materializaron y cómo se resolvieron.
+La evidencia de los riesgos que se materializaron está en la sección D.2 del Anexo D.
 
 Tabla: Matriz de riesgos (línea base marcada con *) {apaisada}
 

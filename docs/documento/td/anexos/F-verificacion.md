@@ -13,4 +13,4 @@ Tabla: Verificación de la iteración 2
 | Lo no implementado se marca | Sí | Anexos A y B con la marca «PENDIENTE CÓDIGO» |
 
 
-Lectura del PDF de Diploma página por página el 12/12/2026: los defectos de paginado, epígrafes y marcadores que se encontraron se corrigieron en la fuente.
+Lectura del PDF de Diploma página por página el 13/12/2026: los defectos de paginado, epígrafes y marcadores que se encontraron se corrigieron en la fuente.

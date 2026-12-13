@@ -37,8 +37,5 @@ note right of GestorAuditoria
   la recuperación, que no tiene
   sesión, desde la cuenta del
   código.
-  Hasta la fase 8a era público
-  y recibía el autor como
-  argumento.
 end note
 @enduml
