@@ -137,6 +137,19 @@ blockquote { margin: 6pt 0 6pt 12pt; padding-left: 8pt; border-left: 2pt solid #
 """
 
 
+# Las fuentes comunes citan los anexos con las letras de Ingeniería de Software; en Diploma se traducen.
+ANEXOS_TD = {"F": "C", "G": "D", "H": "E", "I": "F", "J": "G"}
+
+
+def anexos_de_diploma(texto):
+    def cambiar(m):
+        letra = m.group(2)
+        if letra in ANEXOS_TD:
+            return f"{m.group(1)} {ANEXOS_TD[letra]}"
+        return f"{m.group(1)} {letra} de la entrega de Ingeniería de Software"
+    return re.sub(r"(?m)(?<!# )\b([Aa]nexo) ([A-J])\b", cambiar, texto)
+
+
 def leer_tramo(ruta, desde, hasta, niveles):
     texto = (RAIZ / ruta).resolve().read_text(encoding="utf-8")
     i = texto.find(desde) if desde else 0
@@ -144,9 +157,14 @@ def leer_tramo(ruta, desde, hasta, niveles):
         sys.exit(f"@@incluir: no encuentro «{desde}» en {ruta}")
     j = texto.find(hasta, i + len(desde)) if hasta else -1
     tramo = texto[i: j if j >= 0 else len(texto)]
+    if "Trabajo de Diploma" == MATERIA[0] and ruta.startswith(("is/", "comun/", "cierre/", "../is/", "../comun/")):
+        tramo = anexos_de_diploma(tramo)
     if niveles:
         tramo = re.sub(r"(?m)^(#+) ", lambda m: "#" * (len(m.group(1)) + niveles) + " ", tramo)
     return tramo
+
+
+MATERIA = [""]
 
 
 def preprocesar(md, base, estado):
@@ -354,9 +372,13 @@ def main():
     estado = {"h": 0, "cap": 0, "pref": "", "sub": [0, 0], "t": 0, "f": 0,
               "titulos": [], "tablas": [], "figuras": []}
     cuerpo = []
+    MATERIA[0] = cfg["materia"]
     for cap in cfg["capitulos"]:
         ruta = RAIZ / cap
-        md = preprocesar(ruta.read_text(encoding="utf-8"), ruta.parent, estado)
+        texto = ruta.read_text(encoding="utf-8")
+        if clave == "td" and cap.startswith(("comun/", "cierre/")):
+            texto = anexos_de_diploma(texto)
+        md = preprocesar(texto, ruta.parent, estado)
         md = re.sub(r"\[\[(.*?)\]\]", lambda m: f'<span class="dato">[[{m.group(1)}]]</span>', md)
         cuerpo.append(posprocesar(markdown.markdown(md, extensions=["tables", "sane_lists", "fenced_code"])))
     salida = RAIZ / "salida"
