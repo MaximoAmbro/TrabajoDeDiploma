@@ -2,6 +2,14 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 13/12 tarde — `JC-mejoras` para `muestra-7` (autor, después de la B3 sobre `8eb91f7`)
+
+- Hecho con rojo → verde: T-220 nombres legibles en Auditoría (CP-512), T-216 CP-148 cierra sus ventanas si falla
+  (falla forzada), guarda de `tools\Resguardo.ps1` (CP-513), T-221 revisión de Auditoría en tres tamaños (CP-514, CP-515),
+  T-222 tramo opcional «Auditoría y Resguardo» en el guion y la guía (CP-516).
+- Las baterías esperan el escritorio: a las 13:47 otra sesión tomó `ESCRITORIO.lock` («DOC», capturas en `C:\EA\vbar`).
+  Si a las 15:20 sigue tomado, no se publica nada como listo para la B3.
+
 ## 13/12 08:40 — B3 sobre `JC-mejoras`: **sin `muestra-7`. Para la demostración se usa `muestra-6`.**
 
 - 560/560 ×2 y los 7 rojos de las mejoras correctos; en pantalla, todo bien salvo **T-220** (P2): «Recuperacion» sin tilde y «EnvioCorreoException» en Auditoría.
