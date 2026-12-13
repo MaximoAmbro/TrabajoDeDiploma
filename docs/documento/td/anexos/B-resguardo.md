@@ -1,6 +1,6 @@
 # Anexo B — Resguardo y restauración
 
-[[PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es diseño. Es un diseño propuesto, no implementado]]
+[[PENDIENTE CÓDIGO: el sistema no trae hoy ninguna herramienta de resguardo ni de restauración. Todo este anexo es un diseño propuesto, no implementado]]
 
 ## Política de resguardo
 
