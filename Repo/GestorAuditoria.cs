@@ -13,8 +13,16 @@ namespace Negocio
 
         internal void Registrar(string accion, string entidad = null, int? entidadId = null, string resultado = "Correcto", int? usuarioId = null, string usuarioMail = null)
         {
+            RegistrarCambio(accion, entidad, entidadId, null, null, resultado, usuarioId, usuarioMail);
+        }
+
+        // T-218: una modificación guarda el valor que había y el que quedó, en castellano y sin datos sensibles.
+        internal void RegistrarCambio(string accion, string entidad, int? entidadId, string anterior, string nuevo,
+            string resultado = "Correcto", int? usuarioId = null, string usuarioMail = null)
+        {
             var sesion = GestorSesion.Instance.UsuarioActual;
-            Datos.RepositorioAuditoria.Instance.Registrar(usuarioId ?? sesion?.Id, Limitar(usuarioMail ?? sesion?.Mail, 150), Limitar(accion, 80), Limitar(entidad, 80), entidadId, Limitar(resultado, 200));
+            Datos.RepositorioAuditoria.Instance.Registrar(usuarioId ?? sesion?.Id, Limitar(usuarioMail ?? sesion?.Mail, 150), Limitar(accion, 80),
+                Limitar(entidad, 80), entidadId, Limitar(resultado, 200), Limitar(anterior, 400), Limitar(nuevo, 400));
         }
 
         private static string Limitar(string valor, int maximo)
@@ -22,11 +30,11 @@ namespace Negocio
             return valor == null || valor.Length <= maximo ? valor : valor.Substring(0, maximo);
         }
 
-        public List<RegistroAuditoria> Consultar(DateTime desde, DateTime hasta, string accion)
+        public List<RegistroAuditoria> Consultar(DateTime desde, DateTime hasta, string accion, string usuario = null)
         {
             GestorSesion.Instance.RequerirAdministradorParaAuditoria();
             if (hasta <= desde) throw new ArgumentException("El fin del período debe ser posterior al inicio.");
-            return RepositorioAuditoria.Instance.Consultar(desde, hasta, accion)
+            return RepositorioAuditoria.Instance.Consultar(desde, hasta, accion, usuario)
                 .Select(registro => new RegistroAuditoria
                 {
                     Id = registro.Id,
@@ -36,7 +44,11 @@ namespace Negocio
                     Entidad = registro.Entidad,
                     EntidadId = registro.EntidadId,
                     Fecha = registro.Fecha,
-                    Resultado = ResultadoLegible(registro.Resultado)
+                    Resultado = ResultadoLegible(registro.Resultado),
+                    ValorAnterior = registro.ValorAnterior,
+                    ValorNuevo = registro.ValorNuevo,
+                    UsuarioNombre = registro.UsuarioNombre,
+                    EntidadNombre = registro.EntidadNombre
                 })
                 .ToList();
         }

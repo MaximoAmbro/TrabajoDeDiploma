@@ -13,5 +13,9 @@ namespace Negocio
         public int? EntidadId { get; set; }
         public DateTime Fecha { get; set; }
         public string Resultado { get; set; }
+        public string ValorAnterior { get; set; }
+        public string ValorNuevo { get; set; }
+        public string UsuarioNombre { get; set; }
+        public string EntidadNombre { get; set; }
     }
 }

@@ -61,7 +61,8 @@ namespace Visual
             var filas = GestorAuditoria.Instance.Consultar(desde.Value.Date, hasta.Value.Date.AddDays(1), accion.SelectedIndex <= 0 ? null : Convert.ToString(accion.SelectedItem));
             foreach (var fila in filas)
                 fila.Fecha = DateTime.SpecifyKind(fila.Fecha, DateTimeKind.Utc).ToLocalTime();
-            tabla.DataSource = filas;
+            // T-218: la grilla conserva sus ocho columnas; el valor anterior y el nuevo se consultan por Negocio.
+            tabla.DataSource = filas.Select(f => new { f.Id, f.UsuarioId, f.UsuarioMail, f.Accion, f.Entidad, f.EntidadId, f.Fecha, f.Resultado }).ToList();
             Tema.EstiloTablaDeConsulta(tabla);
             FormatearColumnas();
             tabla.Visible = filas.Count > 0;

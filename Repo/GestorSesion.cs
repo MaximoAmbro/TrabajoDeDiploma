@@ -93,9 +93,14 @@ namespace Negocio
 
         public void Cerrar()
         {
+            var saliente = UsuarioActual;
             UsuarioActual = null;
             IniciadaEl = null;
             UltimaActividadEl = null;
+            // T-218: el cierre de sesión queda en Auditoría. Si no se puede registrar, la sesión se cierra igual.
+            if (saliente == null) return;
+            try { GestorAuditoria.Instance.Registrar("Cierre de sesión", "Usuario", saliente.Id, "Correcto", saliente.Id, saliente.Mail); }
+            catch (System.Exception) { }
         }
     }
 }

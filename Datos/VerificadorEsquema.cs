@@ -31,7 +31,9 @@ namespace Datos
             "15-motivo-rechazo-evento.sql",
             "16-fk-local-propietario.sql",
             // Migración de presentación: se consulta desde la ficha sin bloquear el inicio.
-            "17-descripcion-eventos.sql"
+            "17-descripcion-eventos.sql",
+            // T-218: tampoco bloquea; sin las columnas, Auditoría registra sin valor anterior y nuevo.
+            "18-auditoria-valores.sql"
         });
 
         public static RequisitoEsquemaFaltante PrimerFaltante()

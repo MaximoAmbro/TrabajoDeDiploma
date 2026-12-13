@@ -1,0 +1,35 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-499: El cierre de sesión queda en Auditoría con quién salió [75 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <0>. SQL: el cierre de sesión queda con el usuario y su correo.
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP499_CierreDeSesionQuedaRegistrado() en <repo>\Pruebas\PruebasAuditoriaCambios.cs:línea 32
+
+  Con error CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo [34 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Categoría: Concierto -> Categoría: Deportivo>, pero es < -> >. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP500_ModificacionGuardaAnteriorYNuevo() en <repo>\Pruebas\PruebasAuditoriaCambios.cs:línea 55
+
+  Con error CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [22 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Estado: Publicado>, pero es <(null)>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP501_ConsultaFiltraPorUsuarioFechaYAccion() en <repo>\Pruebas\PruebasAuditoriaCambios.cs:línea 99
+
+  Correctas CP-502: La migración de valores de Auditoría es idempotente [20 ms]
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 4
+     Correcto: 1
+     Incorrecto: 3
+ Tiempo total: 0,8949 Segundos

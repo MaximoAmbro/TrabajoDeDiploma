@@ -67,7 +67,7 @@ namespace Negocio
             e.Sectores = new List<Sector>();
             e.Estado = EstadoBorrador;
             int id = RepositorioEventos.Instance.Insertar(e);
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: crear", "Evento", id);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: crear", "Evento", id, null, "Estado: " + EstadoLegible(EstadoBorrador) + " · «" + e.Nombre + "»");
             return id;
         }
 
@@ -103,7 +103,8 @@ namespace Negocio
                 ? EstadoPublicado : EstadoEnRevision;
             if (!RepositorioEventos.Instance.ActualizarEstadoSiEs(idEvento, EstadoBorrador, nuevoEstado))
                 throw new ReglaNegocioException("RN-06", "El evento cambió mientras intentabas publicarlo. Actualizá la pantalla y volvé a intentarlo.");
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: " + (nuevoEstado == EstadoEnRevision ? "enviar a revisión" : "publicar"), "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: " + (nuevoEstado == EstadoEnRevision ? "enviar a revisión" : "publicar"), "Evento", idEvento,
+                "Estado: " + EstadoLegible(EstadoBorrador), "Estado: " + EstadoLegible(nuevoEstado));
         }
 
         public List<Evento> PendientesDeRevision()
@@ -120,7 +121,8 @@ namespace Negocio
                 throw new ReglaNegocioException("RN-54", "El evento ya no está pendiente de revisión.");
             if (!RepositorioEventos.Instance.AprobarPrimerEvento(idEvento))
                 throw new ReglaNegocioException("RN-54", "El evento cambió mientras se revisaba. Actualizá la lista.");
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: aprobar primer evento", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: aprobar primer evento", "Evento", idEvento,
+                "Estado: " + EstadoLegible(EstadoEnRevision), "Estado: " + EstadoLegible(EstadoPublicado));
         }
 
         public void RechazarPrimerEvento(int idEvento, string motivo)
@@ -136,7 +138,8 @@ namespace Negocio
                 throw new ReglaNegocioException("RN-54", "El evento ya no está pendiente de revisión.");
             if (!RepositorioEventos.Instance.RechazarPrimerEvento(idEvento, motivo))
                 throw new ReglaNegocioException("RN-54", "El evento cambió mientras se revisaba. Actualizá la lista.");
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: rechazar primer evento", "Evento", idEvento, motivo);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: rechazar primer evento", "Evento", idEvento,
+                "Estado: " + EstadoLegible(EstadoEnRevision), "Estado: " + EstadoLegible(EstadoBorrador) + " · Motivo: " + motivo, motivo);
         }
 
         // RN-11: un evento con entradas vendidas no se borra. Lanza la excepción sin tocar nada;
@@ -150,11 +153,13 @@ namespace Negocio
                 throw new ReglaNegocioException("RN-11",
                     "El evento tiene entradas vendidas: no se puede eliminar, solo suspender.");
             }
+            Evento eliminado = RepositorioEventos.Instance.ObtenerPorId(idEvento);
             if (!RepositorioEventos.Instance.Eliminar(idEvento))
             {
                 throw new InvalidOperationException("No se encontró ningún evento con ese ID.");
             }
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: eliminar", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: eliminar", "Evento", idEvento,
+                eliminado == null ? null : "«" + eliminado.Nombre + "» · Estado: " + EstadoLegible(eliminado.Estado), "Eliminado");
         }
 
         // RN-11: alternativa a Eliminar. Vale tenga o no entradas vendidas.
@@ -162,11 +167,13 @@ namespace Negocio
         {
             GestorSesion.Instance.RequerirOrganizador();
             RequerirEventoPropio(idEvento);
+            string estadoAnterior = RepositorioEventos.Instance.ObtenerPorId(idEvento)?.Estado;
             if (!RepositorioEventos.Instance.ActualizarEstado(idEvento, EstadoSuspendido))
             {
                 throw new InvalidOperationException("No se encontró ningún evento con ese ID.");
             }
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: suspender", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: suspender", "Evento", idEvento,
+                "Estado: " + EstadoLegible(estadoAnterior), "Estado: " + EstadoLegible(EstadoSuspendido));
         }
 
         // RN-10: todos los sectores vendieron su capacidad. Ahí se habilita la lista de espera.
@@ -193,10 +200,12 @@ namespace Negocio
             {
                 throw new InvalidOperationException("No se encontró ningún evento con ese ID.");
             }
+            DateTime? preventaAnterior = evento.FinPreventa;
             evento.FinPreventa = finPreventa;
             ValidarPreventa(evento);
             RepositorioEventos.Instance.ActualizarPreventa(idEvento, finPreventa);
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: preventa", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: preventa", "Evento", idEvento,
+                PreventaLegible(preventaAnterior), PreventaLegible(finPreventa));
         }
 
         public void CambiarCategoria(int idEvento, string categoria)
@@ -204,9 +213,11 @@ namespace Negocio
             GestorSesion.Instance.RequerirOrganizador();
             RequerirEventoPropio(idEvento);
             ValidarCategoria(categoria);
+            string categoriaAnterior = RepositorioEventos.Instance.ObtenerPorId(idEvento)?.Categoria;
             if (!RepositorioEventos.Instance.ActualizarCategoria(idEvento, categoria))
                 throw new InvalidOperationException("No se encontró el evento para guardar su categoría.");
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: categoría", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: categoría", "Evento", idEvento,
+                "Categoría: " + (string.IsNullOrWhiteSpace(categoriaAnterior) ? "sin categoría" : categoriaAnterior), "Categoría: " + categoria);
         }
 
         public void CambiarImagenPortada(int idEvento, byte[] imagen)
@@ -217,7 +228,7 @@ namespace Negocio
                 throw new ArgumentException("La portada preparada supera el límite de 512 KB.");
             if (!RepositorioEventos.Instance.ActualizarImagenPortada(idEvento, imagen))
                 throw new InvalidOperationException("No se encontró el evento para guardar su portada.");
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: portada", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: portada", "Evento", idEvento, null, imagen == null ? "Sin portada" : "Portada nueva");
         }
 
         // RN-07
@@ -308,7 +319,7 @@ namespace Negocio
             s.IdEvento = idEvento;
             // Cargar un sector nunca publica: la transición es explícita por RN-06.
             s.Id = RepositorioSectores.Instance.Insertar(s);
-            GestorAuditoria.Instance.Registrar("Gestión de eventos: sector", "Evento", idEvento);
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: sector", "Evento", idEvento, null, SectorLegible(s));
         }
 
         public void EliminarSector(int idSector)
@@ -341,7 +352,22 @@ namespace Negocio
             {
                 throw new InvalidOperationException("No se encontró ningún sector con ese ID.");
             }
+            GestorAuditoria.Instance.RegistrarCambio("Gestión de eventos: eliminar sector", "Evento", sector.IdEvento, SectorLegible(sector), "Eliminado");
         }
+
+        // T-218: valores de Auditoría en castellano, como los ve el organizador.
+        internal static string EstadoLegible(string estado)
+        {
+            if (estado == EstadoEnRevision) return "En revisión";
+            return string.IsNullOrWhiteSpace(estado) ? "desconocido" : estado;
+        }
+
+        private static string PreventaLegible(DateTime? fin) =>
+            fin == null ? "Sin preventa" : "Preventa hasta " + fin.Value.ToString("dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.GetCultureInfo("es-AR"));
+
+        private static string SectorLegible(Sector s) =>
+            "Sector " + s.Nombre + " · capacidad " + s.Capacidad.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("es-AR")) +
+            " · $ " + s.Precio.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("es-AR"));
 
         // RN-38: la suma de capacidades de los sectores no supera la capacidad del local.
         // Si en el futuro se modifica la capacidad de un sector, pasar como ocupada la suma sin ese sector.
