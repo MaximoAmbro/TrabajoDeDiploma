@@ -878,6 +878,51 @@ namespace Pruebas
             });
         }
 
+        // CP-508 — RF-16, RN-45, T-218: en la pantalla de Auditoría, el administrador escribe parte de un correo con el
+        // teclado y Enter; la tabla muestra solo esa persona, por su nombre, con el evento por su nombre y el
+        // «antes → después», y la cantidad coincide con SQL.
+        [TestMethod("CP-508: Auditoría filtra por usuario con teclado real y muestra antes y después")]
+        public void CP508_AuditoriaFiltraPorUsuarioYMuestraCambio()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                var organizador = Fake.Organizador();
+                var evento = Fake.EventoPublicadoPara(organizador, 1000m, 50);
+                Fake.ComoOrganizador(organizador);
+                GestorEventos.Instance.Suspender(evento.Id);
+                Fake.ComoAdministrador();
+                string parte = organizador.Mail.Substring(0, organizador.Mail.IndexOf('@'));
+                int enSql = Fake.Escalar<int>(
+                    "SELECT COUNT(*) FROM (SELECT TOP (500) a.ID FROM Auditoria a LEFT JOIN Usuario u ON u.ID = a.UsuarioID " +
+                    "WHERE a.Fecha >= @D AND (a.UsuarioMail LIKE '%' + @P + '%' OR CONCAT(u.Nombre, ' ', u.Apellido) LIKE '%' + @P + '%')) x",
+                    "@D", DateTime.Today.AddDays(-30).ToUniversalTime(), "@P", parte);
+                using (var ventana = new Visual.frmAuditoria())
+                {
+                    InterfazGrupoA.Mostrar(ventana);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(ventana, "auditoriaWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "No cargó la auditoría.");
+                    ActivarVentana(ventana);
+                    var campo = InterfazGrupoA.ControlDe<TextBox>(ventana, "filtroUsuarioAuditoria");
+                    Assert.IsTrue(campo.Visible && campo.Width > 80, "El filtro de usuario se ve.");
+                    ClicReal(campo.PointToScreen(new Point(campo.Width / 2, campo.Height / 2)));
+                    Esperar(() => campo.Focused, "El clic tiene que dejar el foco en el filtro de usuario.");
+                    foreach (char c in parte.ToUpperInvariant()) EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => Ejecutar(panel, "document.querySelectorAll('#app tbody tr').length").Trim('"') == enSql.ToString(),
+                        "La tabla tiene que mostrar las " + enSql + " filas de SQL.");
+                    string encabezados = Ejecutar(panel, "[...document.querySelectorAll('#app thead th')].map(t => t.textContent).join('|')").Trim('"');
+                    Assert.AreEqual("Fecha y hora|Usuario|Acción|Qué se modificó|Antes → después|Resultado", encabezados);
+                    string fila = Ejecutar(panel, "(() => { const f = [...document.querySelectorAll('#app tbody tr')].find(r => r.cells[3].textContent.includes(" +
+                        Newtonsoft.Json.JsonConvert.SerializeObject(evento.Nombre) + ") && r.cells[2].textContent === 'Gestión de eventos: suspender'); " +
+                        "return f ? [...f.cells].map(c => c.innerText.replace(/\\n/g, ' / ')).join('|') : ''; })()").Trim('"');
+                    string nombre = Fake.Escalar<string>("SELECT CONCAT(Nombre, ' ', Apellido) FROM Usuario WHERE ID = @U", "@U", organizador.Id);
+                    StringAssert.Contains(fila, nombre + " / " + organizador.Mail, "La persona por su nombre y, debajo, su correo.");
+                    StringAssert.Contains(fila, "Evento: " + evento.Nombre, "El evento por su nombre.");
+                    StringAssert.Contains(fila, "Estado: Publicado → Estado: Suspendido", "El antes y el después.");
+                }
+            });
+        }
+
         internal static void Esperar(Func<bool> condicion, string mensaje)
         {
             var reloj = Stopwatch.StartNew();

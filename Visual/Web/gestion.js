@@ -128,9 +128,13 @@ function dibujarAuditoria(m) {
   const tabla = nodo("table", "tabla"); tabla.tabIndex = 0;
   tabla.setAttribute("aria-label", "Movimientos de auditoría");
   const head = document.createElement("thead"); const hr = document.createElement("tr");
-  ["Fecha y hora", "Correo", "Acción", "Qué se modificó", "Resultado"].forEach(x => hr.append(nodo("th", "", x))); head.append(hr); tabla.append(head);
+  ["Fecha y hora", "Usuario", "Acción", "Qué se modificó", "Antes → después", "Resultado"].forEach(x => hr.append(nodo("th", "", x))); head.append(hr); tabla.append(head);
   const body = document.createElement("tbody"); (m.filas || []).forEach(f => { const tr = document.createElement("tr");
-    [f.fecha, f.correo, f.accion, f.entidad, f.resultado].forEach(x => tr.append(nodo("td", "", x || "—"))); body.append(tr); }); tabla.append(body);
+    tr.append(nodo("td", "", f.fecha || "—"));
+    const quien = nodo("td", "", f.nombre || f.correo || "—");   // T-218: la persona por su nombre y, debajo, su correo
+    if (f.nombre && f.correo) quien.append(nodo("span", "secundario celda-detalle", f.correo));
+    tr.append(quien);
+    [f.accion, f.entidad, f.cambio, f.resultado].forEach(x => tr.append(nodo("td", "", x || "—"))); body.append(tr); }); tabla.append(body);
   if (!m.filas || !m.filas.length) {
     const vacio = estadoVacio("No hay movimientos con estos filtros.", null, null);
     vacio.tabIndex = 0;
