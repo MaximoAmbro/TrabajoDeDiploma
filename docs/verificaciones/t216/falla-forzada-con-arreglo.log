@@ -1,0 +1,39 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-148: Cerrar la confirmación vuelve al listado sin mostrar un armado vacío [46 s]
+  Mensaje de error:
+   El pago no llegó a la Confirmación en 45 s después del clic en «Pagar».
+  Seguimiento de la pila:
+     en Pruebas.CapturasUltimasUI.<>c__DisplayClass1_0.<RetornoCompra>b__0() en <repo>\Pruebas\CapturasUltimasUI.cs:línea 82
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.CapturasUltimasUI.RetornoCompra(String salida) en <repo>\Pruebas\CapturasUltimasUI.cs:línea 14
+   en Pruebas.PruebasFinCompra.CP148_Retorno() en <repo>\Pruebas\CapturasUltimasUI.cs:línea 131
+
+  Correctas CP-157: Manejador global presenta aviso no modal sin detalle técnico [21 ms]
+  Correctas CP-81: Preventa se lista y rechaza al cliente sin plan con fecha y hora [296 ms]
+  Correctas CP-81: Suscriptor puede abrir la compra en preventa [181 ms]
+  Correctas CP-81: Sin preventa compran clientes con y sin suscripción [410 ms]
+  Correctas CP-79: Suscriptor tiene seguro sin cargo y no recibe pregunta al comprar [228 ms]
+  Correctas CP-79: Sin suscripción el seguro de dos entradas cuesta diez mil [130 ms]
+  Correctas CP-357: Teclado y geometría de las 26 ventanas reales [16 s]
+  Correctas CP-446: El mapa de sectores sincroniza teclado, resumen y armado [1 s]
+  Correctas CP-114: Correo existente e inexistente muestran el mismo rechazo [1 s]
+  Correctas CP-114: El quinto fallo bloquea internamente sin enumerar cuentas [1 s]
+  Correctas CP-114: Una cuenta bloqueada no revela su existencia [1 s]
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 12
+     Correcto: 11
+     Incorrecto: 1
+ Tiempo total: 1,2002 Minutos

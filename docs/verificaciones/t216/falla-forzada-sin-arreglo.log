@@ -1,0 +1,170 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-148: Cerrar la confirmación vuelve al listado sin mostrar un armado vacío [2 m]
+  Mensaje de error:
+   Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+  Seguimiento de la pila:
+     en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 123
+   en Pruebas.CapturasUltimasUI.RetornoCompra(String salida) en <repo>\Pruebas\CapturasUltimasUI.cs:línea 14
+   en Pruebas.PruebasFinCompra.CP148_Retorno() en <repo>\Pruebas\CapturasUltimasUI.cs:línea 131
+
+  Con error CP-157: Manejador global presenta aviso no modal sin detalle técnico [29 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasEjecucionSinDialogos.CP157_AvisoNoModal:
+System.InvalidOperationException: La secuencia no contiene elementos
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   en Pruebas.PruebasEjecucionSinDialogos.<>c.<CP157_AvisoNoModal>b__1_0() en <repo>\Pruebas\PruebasEjecucionSinDialogos.cs:línea 47
+   en Pruebas.PruebasSeguridad.<>c__DisplayClass0_0.<EnStaSinCambiarDatos>b__0() en <repo>\Pruebas\PruebasSeguridad.cs:línea 16
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.PruebasSeguridad.EnStaSinCambiarDatos(Action accion) en <repo>\Pruebas\PruebasSeguridad.cs:línea 22
+   en Pruebas.PruebasEjecucionSinDialogos.CP157_AvisoNoModal() en <repo>\Pruebas\PruebasEjecucionSinDialogos.cs:línea 43
+
+  Con error CP-81: Preventa se lista y rechaza al cliente sin plan con fecha y hora [312 ms]
+  Mensaje de error:
+   Error de Assert.IsFalse. Un cliente rechazado no debe quedar en una pantalla de compra visible.
+  Seguimiento de la pila:
+     en Pruebas.PruebasGrupoAPreventa.<>c__DisplayClass0_0.<CP81_AccesoDesdeListado>b__0() en <repo>\Pruebas\PruebasGrupoAPreventa.cs:línea 48
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasGrupoAPreventa.CP81_AccesoDesdeListado(String escenario) en <repo>\Pruebas\PruebasGrupoAPreventa.cs:línea 22
+
+  Con error CP-81: Suscriptor puede abrir la compra en preventa [218 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasGrupoAPreventa.CP81_AccesoDesdeListado:
+System.InvalidOperationException: La secuencia contiene más de un elemento coincidente
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   en Pruebas.PruebasGrupoAPreventa.<>c__DisplayClass0_0.<CP81_AccesoDesdeListado>b__0() en <repo>\Pruebas\PruebasGrupoAPreventa.cs:línea 53
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasGrupoAPreventa.CP81_AccesoDesdeListado(String escenario) en <repo>\Pruebas\PruebasGrupoAPreventa.cs:línea 22
+
+  Con error CP-81: Sin preventa compran clientes con y sin suscripción [233 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasGrupoAPreventa.CP81_AccesoDesdeListado:
+System.InvalidOperationException: La secuencia contiene más de un elemento coincidente
+  Seguimiento de la pila:
+      en System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   en Pruebas.PruebasGrupoAPreventa.<>c__DisplayClass0_0.<CP81_AccesoDesdeListado>b__0() en <repo>\Pruebas\PruebasGrupoAPreventa.cs:línea 53
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasGrupoAPreventa.CP81_AccesoDesdeListado(String escenario) en <repo>\Pruebas\PruebasGrupoAPreventa.cs:línea 22
+
+  Con error CP-79: Suscriptor tiene seguro sin cargo y no recibe pregunta al comprar [2 m]
+  Mensaje de error:
+   Error de Assert.IsTrue. La interfaz no terminó en 120 segundos.
+  Seguimiento de la pila:
+     en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 123
+   en Pruebas.PruebasGrupoASuscripcion.CP79_SeguroEnResumen(Boolean suscripto) en <repo>\Pruebas\PruebasGrupoASuscripcion.cs:línea 136
+
+  Correctas CP-79: Sin suscripción el seguro de dos entradas cuesta diez mil [93 ms]
+  Con error CP-357: Teclado y geometría de las 26 ventanas reales [989 ms]
+  Mensaje de error:
+   Excepción método de prueba Pruebas.PruebasInteraccionPantallas.CP357_InteraccionRealDeLasPantallas:
+System.InvalidCastException: No se puede convertir el objeto COM del tipo 'System.__ComObject' al tipo de interfaz 'Microsoft.Web.WebView2.Core.Raw.ICoreWebView2Controller'. Ocurrió un error de operación debido a que la llamada QueryInterface en el componente COM para la interfaz con IID '{4D00C0D1-9434-4EB6-8078-8697A560334F}' generó el siguiente error: Interfaz no compatible (Excepción de HRESULT: 0x80004002 (E_NOINTERFACE)).
+  Seguimiento de la pila:
+      en System.StubHelpers.StubHelpers.GetCOMIPFromRCW(Object objSrc, IntPtr pCPCMD, IntPtr& ppTarget, Boolean& pfNeedsRelease)
+   en Microsoft.Web.WebView2.Core.Raw.ICoreWebView2Controller.get_CoreWebView2()
+   en Microsoft.Web.WebView2.Core.CoreWebView2Controller.get_CoreWebView2()
+   en Microsoft.Web.WebView2.WinForms.WebView2.get_CoreWebView2()
+   en Microsoft.Web.WebView2.WinForms.WebView2.UnsubscribeHandlersAndCloseController(Boolean browserCrashed)
+   en Microsoft.Web.WebView2.WinForms.WebView2.Dispose(Boolean disposing)
+   en System.ComponentModel.Component.Dispose()
+   en System.Windows.Forms.Control.Dispose(Boolean disposing)
+   en System.Windows.Forms.ContainerControl.Dispose(Boolean disposing)
+   en System.ComponentModel.Component.Dispose()
+   en Visual.Web.PanelWeb.Dispose(Boolean disposing) en <repo>\Visual\Web\PanelWeb.cs:línea 184
+   en System.ComponentModel.Component.Dispose()
+   en System.Windows.Forms.Control.Dispose(Boolean disposing)
+   en System.Windows.Forms.Form.Dispose(Boolean disposing)
+   en Visual.frmPago.Dispose(Boolean disposing) en <repo>\Visual\Cliente\frmPago.Designer.cs:línea 20
+   en System.ComponentModel.Component.Dispose()
+   en System.Windows.Forms.Form.Dispose(Boolean disposing)
+   en Visual.FrmCompraCliente.Dispose(Boolean disposing) en <repo>\Visual\Cliente\FrmCompraCliente.Designer.cs:línea 10
+   en System.ComponentModel.Component.Dispose()
+   en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass138_0.<CP357_InteraccionRealDeLasPantallas>b__3() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 4817
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP357_InteraccionRealDeLasPantallas() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 4674
+
+  Mensajes de salida estándar:
+ frmAdministrarEvento | foco DOM: OK (BUTTON#portada; 11 controles tabulables) | Enter: btnAgregarSector; Esc: btnVolver | ventana: OK (96 DPI; Sizable)
+ 
+ 
+ Seguimiento de depuración:
+ System.InvalidCastException: No se puede convertir el objeto COM del tipo 'System.__ComObject' al tipo de interfaz 'Microsoft.Web.WebView2.Core.Raw.ICoreWebView2Controller'. Ocurrió un error de operación debido a que la llamada QueryInterface en el componente COM para la interfaz con IID '{4D00C0D1-9434-4EB6-8078-8697A560334F}' generó el siguiente error: Interfaz no compatible (Excepción de HRESULT: 0x80004002 (E_NOINTERFACE)).
+    en System.StubHelpers.StubHelpers.GetCOMIPFromRCW(Object objSrc, IntPtr pCPCMD, IntPtr& ppTarget, Boolean& pfNeedsRelease)
+    en Microsoft.Web.WebView2.Core.Raw.ICoreWebView2Controller.get_CoreWebView2()
+    en Microsoft.Web.WebView2.Core.CoreWebView2Controller.get_CoreWebView2()
+    en Microsoft.Web.WebView2.WinForms.WebView2.get_CoreWebView2()
+    en Visual.Web.PanelWebMotor.IntentarReciclar() en <repo>\Visual\Web\PanelWebMotor.cs:línea 333
+
+
+  Con error CP-446: El mapa de sectores sincroniza teclado, resumen y armado [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <14>, pero es <(null)>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP446_MapaDeSectoresDesdeFicha>b__57_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 1762
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP446_MapaDeSectoresDesdeFicha() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:línea 1724
+
+  Con error CP-114: Correo existente e inexistente muestran el mismo rechazo [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <3>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasRevisionSeguridad.<>c__DisplayClass1_0.<CP114_RechazoUniforme>b__0() en <repo>\Pruebas\PruebasRevisionSeguridad.cs:línea 81
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasRevisionSeguridad.CP114_RechazoUniforme(Int32 fallos) en <repo>\Pruebas\PruebasRevisionSeguridad.cs:línea 62
+
+  Con error CP-114: El quinto fallo bloquea internamente sin enumerar cuentas [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <3>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasRevisionSeguridad.<>c__DisplayClass1_0.<CP114_RechazoUniforme>b__0() en <repo>\Pruebas\PruebasRevisionSeguridad.cs:línea 81
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasRevisionSeguridad.CP114_RechazoUniforme(Int32 fallos) en <repo>\Pruebas\PruebasRevisionSeguridad.cs:línea 62
+
+  Con error CP-114: Una cuenta bloqueada no revela su existencia [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <1>, pero es <3>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasRevisionSeguridad.<>c__DisplayClass1_0.<CP114_RechazoUniforme>b__0() en <repo>\Pruebas\PruebasRevisionSeguridad.cs:línea 81
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasRevisionSeguridad.CP114_RechazoUniforme(Int32 fallos) en <repo>\Pruebas\PruebasRevisionSeguridad.cs:línea 62
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 12
+     Correcto: 1
+     Incorrecto: 11
+ Tiempo total: 4,1355 Minutos

@@ -16,7 +16,7 @@ namespace Pruebas {
     string ticket=null;byte[] anterior=null;bool existia=false;bool protegido=false;
     using(var form=new Visual.FrmCompraCliente{IDUsuario=cliente.Id,IDEvento=evento.Id,NombreUsuario="Cliente"})
     using(var reloj=new Timer{Interval=50}){
-     int etapa=0;int compraId=0;Exception error=null;
+     int etapa=0;int compraId=0;Exception error=null;DateTime pagadoEn=DateTime.MaxValue;
      reloj.Tick+=(s,e)=>{
       try{
        var pago=Application.OpenForms.OfType<Visual.frmPago>().FirstOrDefault();
@@ -42,11 +42,17 @@ namespace Pruebas {
           PruebasInteraccionPantallas.ClicWebReal(web,campo.Item1);
           foreach(char c in campo.Item2)PruebasInteraccionPantallas.EnviarTeclaReal((short)c,unicode:true);
          }
-         PruebasInteraccionPantallas.ClicWebReal(web,"#pagar");
+         // T-216: EVENTAURA_FORZAR_FALLA_CP148=1 omite el clic en «Pagar» para verificar que una falla no deja ventanas abiertas.
+         if(Environment.GetEnvironmentVariable("EVENTAURA_FORZAR_FALLA_CP148")!="1")PruebasInteraccionPantallas.ClicWebReal(web,"#pagar");
+         pagadoEn=DateTime.UtcNow;
         }finally{reloj.Start();}
         return;
        }
        var conf=Application.OpenForms.OfType<Visual.frmConfirmacion>().FirstOrDefault();
+       // T-216: si el pago no llega a la Confirmación en un plazo, la prueba falla y cierra sus ventanas (camino del catch)
+       // en lugar de quedar abierta hasta el límite de EnSta, que deja el hilo vivo y contamina las pruebas siguientes.
+       if(etapa==1&&(conf==null||!conf.Visible)&&DateTime.UtcNow-pagadoEn>TimeSpan.FromSeconds(45))
+        throw new AssertFailedException("El pago no llegó a la Confirmación en 45 s después del clic en «Pagar».");
        if(etapa==1&&conf!=null&&conf.Visible)
        {
         etapa=2;
