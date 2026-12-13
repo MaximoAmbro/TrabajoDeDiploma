@@ -129,6 +129,39 @@ namespace Pruebas
                 "SQL: queda una entrada confirmada, como dice el después.");
         }
 
+        // CP-516 — RF-16, RN-45, T-218: cifras del tramo opcional «Auditoría y Resguardo» del guion. Aprobar el primer evento de
+        // un organizador deja una fila con el evento por su nombre, la administradora por su nombre y «En revisión → Publicado»;
+        // la semilla del guion tiene 20 tablas, a Ana Administradora y el evento en revisión que aprueba el guion.
+        [TestMethod("CP-516: El tramo «Auditoría y Resguardo» del guion se sostiene con SQL")]
+        public void CP516_TramoAuditoriaYResguardo()
+        {
+            var organizador = Fake.Organizador();
+            var evento = Fake.EventoPublicadoPara(organizador, 1000m, 50);
+            Fake.CambiarEstadoDeEvento(evento.Id, GestorEventos.EstadoEnRevision);
+            Fake.ComoAdministrador();
+            long desde = UltimoId();
+            GestorEventos.Instance.AprobarPrimerEvento(evento.Id);
+            var filas = GestorAuditoria.Instance.Consultar(DateTime.Today.AddDays(-1), DateTime.Today.AddDays(1), "Gestión de eventos: aprobar primer evento")
+                .Where(r => r.Id > desde).ToList();
+            Assert.AreEqual(1, filas.Count, "Una fila por la aprobación.");
+            Assert.AreEqual(1, Fake.Escalar<int>("SELECT COUNT(*) FROM Auditoria WHERE ID > @D AND Accion = 'Gestión de eventos: aprobar primer evento' AND EntidadID = @E", "@D", desde, "@E", evento.Id));
+            Assert.AreEqual("Estado: En revisión", filas[0].ValorAnterior);
+            Assert.AreEqual("Estado: Publicado", filas[0].ValorNuevo);
+            Assert.AreEqual(Fake.Escalar<string>("SELECT Nombre FROM Eventos WHERE ID = @E", "@E", evento.Id), filas[0].EntidadNombre);
+            Assert.AreEqual(Fake.Escalar<string>("SELECT CONCAT(Nombre, ' ', Apellido) FROM Usuario WHERE ID = @U", "@U", filas[0].UsuarioId), filas[0].UsuarioNombre);
+
+            string cadena = BaseDePrueba.PrepararBaseGuion();
+            using (var c = new Microsoft.Data.SqlClient.SqlConnection(cadena))
+            {
+                c.Open();
+                Func<string, object> uno = sql => { using (var k = new Microsoft.Data.SqlClient.SqlCommand(sql, c)) return k.ExecuteScalar(); };
+                Assert.AreEqual(20, Convert.ToInt32(uno("SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped = 0")), "El guion dice «20 tablas».");
+                Assert.AreEqual("Ana Administradora", Convert.ToString(uno("SELECT CONCAT(Nombre, ' ', Apellido) FROM Usuario WHERE Mail = 'admin@eventaura.com'")));
+                Assert.AreEqual(1, Convert.ToInt32(uno("SELECT COUNT(*) FROM Eventos WHERE Nombre = 'Ciclo de cantautoras del río' AND Estado = 'EnRevision'")));
+                Assert.AreEqual(0, Convert.ToInt32(uno("SELECT COUNT(*) FROM Auditoria")), "La semilla arranca sin movimientos: todo lo que se ve lo hizo la demostración.");
+            }
+        }
+
         // CP-502 — RF-16, RNF-05, T-218: la migración 18 se puede correr de nuevo sobre una base que ya la tiene, sin errores ni cambios.
         [TestMethod("CP-502: La migración de valores de Auditoría es idempotente")]
         public void CP502_MigracionIdempotente()

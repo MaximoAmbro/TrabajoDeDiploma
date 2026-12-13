@@ -1,0 +1,16 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-499: El cierre de sesión queda en Auditoría con quién salió [67 ms]
+  Correctas CP-500: Modificar un evento guarda en Auditoría el valor anterior y el nuevo [34 ms]
+  Correctas CP-501: La consulta de Auditoría filtra por usuario, fecha y acción con nombres legibles [28 ms]
+  Correctas CP-509: La devolución guarda en Auditoría las entradas y el reembolso, antes y después [592 ms]
+  Correctas CP-516: El tramo «Auditoría y Resguardo» del guion se sostiene con SQL [642 ms]
+  Correctas CP-502: La migración de valores de Auditoría es idempotente [27 ms]
+  Correctas CP-497: La semilla de demostración sostiene las cifras del guion de la presentación [571 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 7
+     Correcto: 7
+ Tiempo total: 2,5909 Segundos

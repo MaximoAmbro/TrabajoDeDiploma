@@ -1,0 +1,21 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-516: El tramo «Auditoría y Resguardo» del guion se sostiene con SQL [107 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Estado: En revisión>, pero es <Estado: EnRevision>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasAuditoriaCambios.CP516_TramoAuditoriaYResguardo() en <repo>\Pruebas\PruebasAuditoriaCambios.cs:línea 148
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 0,9390 Segundos
