@@ -34,6 +34,8 @@ entity Auditoria {
   EntidadID : INT
   * Fecha : DATETIME2
   * Resultado : VARCHAR(200)
+  ValorAnterior : NVARCHAR(400)
+  ValorNuevo : NVARCHAR(400)
 }
 entity SolicitudesOrganizador {
   * ID : INT <<PK>>

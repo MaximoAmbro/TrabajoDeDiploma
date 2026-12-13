@@ -6,6 +6,7 @@ skinparam ranksep 70
 ' Diagrama de clases, vista 6b: quién escribe la auditoría y de dónde sale el autor (RN-45).
 ' Fuente: llamadas a GestorAuditoria.Instance.Registrar en Repo/*.cs (GestorUsuarios,
 ' GestorCodigosCorreo, GestorCompras, GestorEventos y GestorIngresos) y Repo/GestorAuditoria.cs.
+' T-218: RegistrarCambio guarda valor anterior y nuevo; T-209: EnviadorConRegistro (vista 8e).
 ' Registrar es internal desde la fase 8a (commit a48eb43); antes era público y recibía el autor.
 
 class GestorUsuarios
@@ -15,11 +16,13 @@ class GestorEventos
 class GestorIngresos
 class GestorAuditoria <<Singleton>> {
   ~ Registrar(accion, entidad, …)
-  + Consultar(desde, hasta, accion)
+  ~ RegistrarCambio(…, anterior, nuevo)
+  + Consultar(desde, hasta, accion, usuario)
 }
 class GestorSesion <<Singleton>> {
   + UsuarioActual : SesionAutenticada
   + RequerirAdministradorParaAuditoria()
+  + Cerrar() : registra el cierre
 }
 
 GestorUsuarios ..> GestorAuditoria : Registrar
