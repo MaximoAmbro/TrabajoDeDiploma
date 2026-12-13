@@ -88,8 +88,6 @@ Tabla: Guion de la publicación y la revisión
 
 ![Rechazo con motivo](../../capturas/final/revision-motivo.png)
 
-[[PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas de estas pantallas, se reemplazan]]
-
 ## Análisis de requisitos: modelo de casos de uso
 
 ![Casos de uso del Organizador](../../diagramas/casos-uso-organizador.png)

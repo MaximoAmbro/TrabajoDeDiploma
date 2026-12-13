@@ -91,8 +91,6 @@ Tabla: Guion del armador de paquetes
 
 ![Aviso de tope de entradas por evento](../../capturas/final/n7-tope.png)
 
-[[PENDIENTE CÓDIGO: muestra-6. Si cambian las capturas 42, 43, 45 o 49, se reemplazan las de esta sección]]
-
 ## Análisis de requisitos: modelo de casos de uso
 
 ### Diagrama de casos de uso y justificación de las relaciones

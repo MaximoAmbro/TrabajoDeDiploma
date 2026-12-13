@@ -55,7 +55,7 @@ Tabla: Particiones y valores límite de RN-55
 
 ## Batería automática
 
-La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12). La última medida del autor fue 546 de 546, dos corridas seguidas, sobre `8a1e0e1` (12/12), sin verificación independiente. [[CIFRA: batería]] La cifra final se cierra con `muestra-6` y dos corridas seguidas sobre un clon limpio.
+La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12). La medida final es 546 de 546 en dos corridas seguidas sobre un clon limpio de `8a1e0e1`, etiquetado `muestra-6` tras la verificación independiente del 13/12; la misma verificación recorrió el guion de demostración de punta a punta, en pantalla y contra la base.
 
 **Severidad.** P0 impide un recorrido principal (no se entrega con uno abierto); P1 impide o confunde una tarea; P2 se ve mal o incomoda y hay otro camino; P3 es un detalle. Una prueba que falla no siempre señala un defecto del producto: se clasifica por causa (defecto del producto, prueba frágil o datos de prueba) y ninguna se resolvió quitando la comprobación.
 
@@ -63,7 +63,7 @@ La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el
 
 **Una corrida cuenta solo si se hace sobre un clon limpio** del commit que se entrega: el 29/11 la misma batería que pasaba en la carpeta de trabajo dio once fallas en una copia nueva.
 
-**Defecto intermitente declarado.** CP-357 falló de forma intermitente en el catálogo (T-202, P2) con otra terminal usando el escritorio. El ticket se cerró el 11/12: el arnés leía el foco antes de que WebView2 lo moviera; la prueba exige lo mismo que antes. El mismo 11/12 el autor corrigió T-204 (CP-475, arnés: la prueba mueve el puntero con una ventana propia al frente), T-205 (alta con el correo caído: el reintento retoma el alta sin verificar) y T-206 (lista nativa que asomaba tras «Aprobar y publicar»); falta la verificación independiente. [[CIFRA: verificación de T-204, T-205 y T-206 sobre `muestra-6`]]
+**Defecto intermitente declarado.** CP-357 falló de forma intermitente en el catálogo (T-202, P2) con otra terminal usando el escritorio. El ticket se cerró el 11/12: el arnés leía el foco antes de que WebView2 lo moviera; la prueba exige lo mismo que antes. El mismo 11/12 el autor corrigió T-204 (CP-475, arnés: la prueba mueve el puntero con una ventana propia al frente), T-205 (alta con el correo caído: el reintento retoma el alta sin verificar) y T-206 (lista nativa que asomaba tras «Aprobar y publicar»); la verificación independiente del 12/12 comprobó en pantalla T-205 (con un servidor de correo falso caído y el reintento), y las correcciones de T-204 y T-206 quedan cubiertas por las dos corridas completas del 13/12 (CP-475 y CP-493). En la misma jornada del 12/12 se detectaron y corrigieron T-213 (arnés, CP-148 dependía de la ventana al frente) y T-214 (el guion decía 34 eventos y la base de demostración tiene 52; CP-497 fija las cifras del guion).
 
 ## Usabilidad
 

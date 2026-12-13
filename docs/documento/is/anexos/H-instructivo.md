@@ -2,7 +2,7 @@
 
 Para quién: un cliente con la cuenta creada y el correo verificado. Duración esperada: menos de 5 minutos (objetivo OE-1).
 
-[[PENDIENTE CÓDIGO: muestra-6. las figuras son las de `muestra-5`; si cambian en `muestra-6`, se reemplazan]]
+Las figuras se tomaron sobre `muestra-5` (08/12). En `muestra-6` el recorrido es el mismo; la base de demostración trae 52 eventos, por lo que la cantidad que muestra el catálogo difiere.
 
 ## Antes de empezar
 

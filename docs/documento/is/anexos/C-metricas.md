@@ -18,4 +18,4 @@ Tabla: Origen de las métricas
 | Mutación | prueba dirigida del 16/11 | `docs/INFORME-MUTACION-SEGURIDAD.md` |
 
 
-[[CIFRA: batería]] Las cifras de la batería final se cierran con la etiqueta `muestra-6`.
+Cifras finales (`muestra-6`, 13/12): 546 de 546 en dos corridas seguidas sobre un clon limpio de `8a1e0e1`, etiquetado `muestra-6` tras la verificación independiente del 13/12.

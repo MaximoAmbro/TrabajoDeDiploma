@@ -18,7 +18,7 @@ Tabla: Hitos del proyecto con sus fechas y su evidencia
 | H-06 Iteración 2: seguridad y tres perfiles | 11/11 a 17/11/2026 | RF-14 a RF-22: verificación del correo, recuperación, auditoría, inactividad, control de ingreso, organizador y revisión del primer evento | `3ad6010`, `ff489ce` |
 | H-07 Iteración 3: interfaz y vistas web | 14/11 a 08/12/2026 | Rediseño de las pantallas, mapa de sectores, portadas, vistas web locales | `fed7918`, `02989e3` y siguientes |
 | H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12 y 08/12/2026 | `muestra-1` a `muestra-5`: código congelado, batería doble y recorrido independiente | Etiquetas del repositorio |
-| H-09 Versión final del código | [[PENDIENTE CÓDIGO: `muestra-6`]] | Corrección de T-182 y batería final | Etiqueta `muestra-6` |
+| H-09 Versión final del código | 13/12 | Corrección de T-182 y batería final | Etiqueta `muestra-6` |
 | H-10 Documento final | 13/12/2026 | Este documento | Rama de documentación |
 | H-11 Entrega y exposición de Ingeniería de Software | 15/12/2026, 8:00 | PDF y exposición | — |
 
@@ -83,11 +83,11 @@ Tabla: Métricas de seguimiento con sus valores reales
 
 | Métrica | Definición | Umbral | 19/10 (it. 1) | 17/11 (it. 2) | 01/12 | 08/12 | 10/12 |
 |---|---|---|---|---|---|---|---|
-| Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 546 (autor, 12/12) [[CIFRA: batería]] |
+| Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 546 (`muestra-6`, 13/12) |
 | Resultado de la batería | Correctas sobre ejecutadas, dos corridas seguidas | 100 % | 100 % | 100 % | 100 % | 100 % ×2 | 100 % ×2 |
 | Cobertura de reglas | Reglas vigentes con al menos un caso | ≥ 95 % (OE-6) | — | — | — | 96,2 % | 96,2 % |
-| Defectos registrados | Tickets T-xxx registrados desde el 24/11 | — | — | — | — | — | 193 registrados, 132 cerrados [[CIFRA: tickets sobre `muestra-6`]] |
-| Defectos bloqueantes abiertos | Tickets P0 o P1 sin cerrar | 0 para congelar | — | — | 0 | 0 | 0 en el candidato `4b8c092` (T-182 corregido en `323c1dd`; falta la verificación independiente) [[CIFRA: batería]] |
+| Defectos registrados | Tickets T-xxx registrados desde el 24/11 | — | — | — | — | — | 206 registrados, 138 marcados como cerrados (13/12) |
+| Defectos bloqueantes abiertos | Tickets P0 o P1 sin cerrar | 0 para congelar | — | — | 0 | 0 | 0 en `muestra-6` (13/12) |
 | Pruebas de mutación | Mutantes que la batería detecta | ≥ 90 % | — | 73 de 77 (94,8 %), sobre `65225e7` del 16/11 | — | — | — |
 | Líneas de código | C# sin archivos generados, más HTML de las vistas web | — | — | — | — | — | 19.330 de producto; 15.250 de pruebas; 5.027 de vistas web |
 

@@ -50,4 +50,4 @@ El nombre es `EVAU_RPT01_AAAAMMDD-inicio_AAAAMMDD-fin.pdf`, en la carpeta de doc
 
 ![Pantalla de reportes del Organizador con RPT-01](../../../capturas/final/reportes.png)
 
-[[PENDIENTE CÓDIGO: primera página del PDF generado, sobre `muestra-6`]]
+La figura muestra la pantalla desde la que se exporta; el PDF resultante se abre durante la demostración.
