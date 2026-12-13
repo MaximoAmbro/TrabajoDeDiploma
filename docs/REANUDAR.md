@@ -2,6 +2,13 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 13/12 mañana — **`muestra-6` creado** sobre `8a1e0e1` por la Sesión B3. Es la versión de la demostración.
+
+- Baterías en clon limpio `C:\EA\vb9`: **546/546 y 546/546** seguidas. Guion completo en pantalla con SQL. Detalle: `docs/verificaciones/b3/LEEME.md`.
+- Publicados `muestra-6` y `JC-pulido`; `JC` = `8a1e0e1` (fast-forward); `main` sin tocar.
+- Abiertos solo P3: T-215, T-216, T-217. La pantalla queda libre para el autor (`docs/verificaciones/b3/B3-TERMINO.txt`).
+- Lo que sigue: mejoras en `JC-mejoras`; la B3 las verifica cuando exista `docs/verificaciones/b3/LISTO-PARA-B3-MEJORAS.txt`.
+
 ## 12/12 mediodía — T-213 y T-214 cerrados por el autor. `JC-pulido` CONGELADA en `8a1e0e1` (código). **Ahora corresponde la B3.**
 
 - Baterías del autor sobre `8a1e0e1` en `C:\EA\vb6`: **546/546 y 546/546** seguidas. Detalle y lista de cambios: `docs/verificaciones/b3/LISTO-PARA-B3.txt`.
