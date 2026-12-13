@@ -1,0 +1,30 @@
+LISTO PARA B3 — JC-mejoras, segunda entrega (13/12/2026, 14:10)
+
+Commit: el último de origin/JC-mejoras. Código probado = 10896fe (después, solo este archivo y los logs).
+Baterías: clon limpio C:\EA\vb11, base BddEventAura_Pruebas, escritorio libre y con candado propio:
+  batería 1 565/565 (13:59), batería 2 565/565 (14:08). Logs: docs/verificaciones/mejoras/vb11-*.log.
+  560 de la entrega anterior + CP-512 a CP-516.
+
+Cambios desde 8eb91f7 (tu verificación; 9ef633c es tu informe):
+  T-220 (P2, bloqueaba muestra-7) 65377bc. Auditoría guarda y muestra «Enviado: Recuperación de contraseña (simulado)»,
+        «No se pudo enviar: Verificación de correo (correo real · servidor de correo sin respuesta)»,
+        «Código emitido: Código por SMS», «Falló: error de la base de datos». Los registros viejos se traducen al
+        mostrarlos (como T-207). Ver: Administrador → Auditoría → Acción «Envío de correo». CP-512 (pantalla real,
+        barrido de nombres internos). CP-498 y otras dos pruebas comparan el texto nuevo en SQL.
+  T-216 (P3) 065c3ad. CP-148 falla en 45 s y cierra sus ventanas si el pago no avanza. Falla forzada con
+        EVENTAURA_FORZAR_FALLA_CP148=1: sin el arreglo arrastra 10 casos, con él los 11 siguientes pasan
+        (docs/verificaciones/t216/).
+  T-219, tu observación, 38bc10b. tools\Resguardo.ps1 exige una base *_Pruebas; -Demostracion habilita *_Demostracion
+        y -Produccion la base real (docs/RESGUARDO-Y-RESTAURACION.md). CP-513. Ver: correrlo con -Base BddEventAura
+        sin modificador → lo rechaza y lo explica.
+  T-221 (P3, revisión del autor) 6dc47e0. Auditoría al tamaño mínimo: el correo se parte solo tras la «@», la fecha va
+        en un renglón, el estado vacío sugiere qué probar, un período invertido avisa «“Hasta” no puede ser anterior a
+        “Desde”». RES-01 con voseo («Preparala»). CP-514 (1200×790, mínimo, maximizada), CP-515.
+        A 1200×790 y maximizada no había defectos.
+  T-222 6208d75. Tramo opcional «Auditoría y Resguardo» (1 a 2 min) en docs/GUION-PRESENTACION.md y
+        docs/GUIA-PRUEBA-MAXIMO.md; el guion de muestra-6 no cambia. Cifras: CP-516 + script sobre una base de
+        demostración recién rearmada (20 tablas, 4536 filas, verificación correcta).
+  Documentos: TICKETS, catálogo CP-512 a CP-516, matriz, CAMBIOS, REANUDAR.
+
+No hecho: T-210 y el resto del pulido visual de los cuatro perfiles.
+Nota: entre las 13:47 y las 13:50 otra sesión tuvo el candado (capturas en C:\EA\vbar); no la toqué y esperé.
