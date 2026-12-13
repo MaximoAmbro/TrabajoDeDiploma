@@ -8,3 +8,5 @@ Tabla: Trazabilidad de la iteración 2
 | RF-16 Registro de auditoría | Consultar el registro de auditoría | Clases de auditoría, DER 4 | `Repo/GestorAuditoria.cs`, `Datos/RepositorioAuditoria.cs`, `Visual/Propietario/frmAuditoria.cs` | CP-163, CP-175, CP-206, CP-385, CP-396 (anexo A) |
 | Resguardo y restauración (anexo B) | Diseño, sin caso de uso implementado | — | [[PENDIENTE CÓDIGO: sin archivos]] | [[PENDIENTE CÓDIGO: sin casos]] |
 | Patrón Decorator (anexo C) | Envío de códigos | Strategy de envío de códigos | [[PENDIENTE CÓDIGO: EnviadorConRegistro no existe]] | [[PENDIENTE CÓDIGO: sin casos]] |
+
+@@incluir comun/trazabilidad-rf.md :: ## Todos :: :: 0

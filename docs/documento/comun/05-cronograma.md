@@ -83,7 +83,7 @@ Tabla: Métricas de seguimiento con sus valores reales
 
 | Métrica | Definición | Umbral | 19/10 (it. 1) | 17/11 (it. 2) | 01/12 | 08/12 | 10/12 |
 |---|---|---|---|---|---|---|---|
-| Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 537 (`4b8c092`) [[CIFRA: batería]] |
+| Ejecuciones de la batería | Casos automatizados ejecutados en una corrida | Crece en cada iteración | 10 casos | 318 | 414 | 513 | 546 (autor, 12/12) [[CIFRA: batería]] |
 | Resultado de la batería | Correctas sobre ejecutadas, dos corridas seguidas | 100 % | 100 % | 100 % | 100 % | 100 % ×2 | 100 % ×2 |
 | Cobertura de reglas | Reglas vigentes con al menos un caso | ≥ 95 % (OE-6) | — | — | — | 96,2 % | 96,2 % |
 | Defectos registrados | Tickets T-xxx registrados desde el 24/11 | — | — | — | — | — | 193 registrados, 132 cerrados [[CIFRA: tickets sobre `muestra-6`]] |

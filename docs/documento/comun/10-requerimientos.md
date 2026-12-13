@@ -73,6 +73,36 @@ Tabla: Priorización y trazabilidad de los requerimientos funcionales
 (3,8 %) y *Won't* 8 (10,3 %). RF-09 nació como *Could* y pasó a *Won't*. De la ampliación medida (RF-14 a RF-22,
 13 puntos), 11 son *Must* y 2 son *Should*.
 
+## Catálogo de casos de uso
+
+Los identificadores CU que usan las tablas de este documento. El requerimiento core se especifica en detalle en la iteración que lo desarrolla.
+
+Tabla: Catálogo de casos de uso
+
+| ID | Caso de uso | Actor | Requerimientos |
+|---|---|---|---|
+| CU-01 | Comprar paquete | Cliente | RF-03 a RF-08, RF-18 |
+| CU-02 | Gestionar eventos | Organizador | RF-12, RF-19 |
+| CU-03 | Consultar el historial de compras | Cliente | RF-08 |
+| CU-04 | Registrarse | Visitante | RF-01, RF-14 |
+| CU-05 | Iniciar sesión | Todos | RF-02, RF-17, RF-22 |
+| CU-06 | Gestionar suscripción | Cliente | RF-13 |
+| CU-07 | Consultar listas de espera | Organizador | RF-10 |
+| CU-08 | Generar reportes | Organizador, Administrador | RF-11 |
+| CU-09 | Cambiar contraseña | Todos | RF-17 |
+| CU-10 | Registrar local | Organizador | RF-12 |
+| CU-11 | Gestionar sectores | Organizador | RF-12 |
+| CU-12 | Controlar ingreso | Organizador | RF-07 |
+| CU-13 | Devolver entrada | Cliente | RF-05 |
+| CU-14 | Verificar el correo | Cliente | RF-14 |
+| CU-15 | Recuperar contraseña | Visitante | RF-15 |
+| CU-16 | Solicitar ser Organizador | Cliente | RF-20 |
+| CU-17 | Publicar evento | Organizador | RF-21 |
+| CU-18 | Revisar solicitudes de Organizador | Administrador | RF-20 |
+| CU-19 | Revisar el primer evento | Administrador | RF-21 |
+| CU-20 | Consultar el registro de auditoría | Administrador | RF-16 |
+| CU-21 | Crear administrador | Administrador | RF-22 |
+
 ## Requerimientos no funcionales
 
 Tabla: Requerimientos no funcionales

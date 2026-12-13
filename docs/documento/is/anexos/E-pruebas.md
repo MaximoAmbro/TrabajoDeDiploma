@@ -55,7 +55,7 @@ Tabla: Particiones y valores límite de RN-55
 
 ## Batería automática
 
-La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12). La última medida fue 537 de 537 sobre el candidato `4b8c092` (10/12). [[CIFRA: batería]] La cifra final se cierra con `muestra-6` y dos corridas seguidas sobre un clon limpio.
+La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12). La última medida del autor fue 546 de 546, dos corridas seguidas, sobre `8a1e0e1` (12/12), sin verificación independiente. [[CIFRA: batería]] La cifra final se cierra con `muestra-6` y dos corridas seguidas sobre un clon limpio.
 
 **Severidad.** P0 impide un recorrido principal (no se entrega con uno abierto); P1 impide o confunde una tarea; P2 se ve mal o incomoda y hay otro camino; P3 es un detalle. Una prueba que falla no siempre señala un defecto del producto: se clasifica por causa (defecto del producto, prueba frágil o datos de prueba) y ninguna se resolvió quitando la comprobación.
 
