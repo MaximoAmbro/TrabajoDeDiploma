@@ -7,6 +7,27 @@ página está en `docs/LISTA-PARA-MAXIMO.md` y el de cada cifra en `docs/CIERRE-
 describe lo que se ve en una pantalla (un botón, un título, una captura), espera la interfaz final.
 Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
+## Revisión externa del 14/12: qué se corrigió y qué se descartó
+
+**Corregido (verificado en el repositorio):**
+- Objetivos (cap. 2): OE-2, OE-3, OE-5 y OE-6 citaban `muestra-7` y 565; ahora `muestra-8` y 570/570.
+- Log de las 570: el anexo E de IS cita `docs/verificaciones/b3/final/` (las dos corridas dicen «Pruebas totales: 570»).
+- Diploma repetía el reporte de Ingeniería de Software: su anexo D documenta RPT-02 (CP-87, CP-88).
+- Reportes sin gráficos: era cierto y no estaba dicho; aclaración A-10 y límite en el anexo D de Diploma.
+- PDF sin marcadores: `armar.py` los genera desde los títulos.
+
+**Descartado o sin cambio, y por qué:**
+- Grupos y permisos (T02): cierto y ya declarado (A-9). No se inventa un desvío acordado ni una minuta: eso lo decide el equipo con la cátedra.
+- Estimación 368 h contra 3.020 h: ya se muestran los dos métodos y por qué difieren; las horas reales son dato del equipo.
+- Minutas y SUS simulados: simulados por diseño, rotulados (A-1).
+- Patrón propio para Diploma: no hay en el código otro patrón GoF verificable que documentar (el esqueleto de los reportes está en el gestor, no es Template Method). Diploma destaca Decorator.
+- Secuencias sin capa de datos: la parte de reserva muestra `RepositorioCompras` y SQL Server.
+- Trazabilidad de la iteración 2: existe (anexo G de Diploma, primera tabla, y capítulo 13).
+- «Suspendido» sin salida: es lo que hace el código; declarado en las conclusiones.
+- Dos numeraciones: el encabezado y el pie con número siguen el formato del documento.
+- Jerga interna (`muestra-N`, CP, tickets): se deja; el resumen explica la verificación y «Cómo leer» define las etiquetas.
+- «[[ ]]» de la página de convenciones: es la explicación del marcador.
+
 ## Estado al 10/12: documento nuevo en `docs/documento/` (manda sobre todo lo de abajo)
 
 Claude Code, terminal de documentación, rama `JC-docs`. **Cambio de rumbo (JC, 10/12):** no se parchea la versión 2.4.

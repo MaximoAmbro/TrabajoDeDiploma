@@ -416,6 +416,11 @@ def estampar(pdf, final, cfg, estado, paginas):
         pagina.draw_line((izq, y - 4), (der, y - 4), width=0.6)
         w = FUENTES["ar"].text_length(str(numero), 9)
         pagina.insert_text(((izq + der) / 2 - w / 2, alto - 20), str(numero), fontname="ar", fontsize=9)
+    indice_pdf, previo = [], 0
+    for nivel, titulo, hid in estado["titulos"]:
+        previo = max(1, min(nivel, previo + 1))  # set_toc no admite saltos de nivel
+        indice_pdf.append([previo, titulo, paginas[hid]])
+    doc.set_toc(indice_pdf)
     doc.set_metadata({"title": f"EventAura — {cfg['documento']}", "author": "Ambrosino, Máximo; Riggio, Juan Cruz"})
     doc.save(final, garbage=3, deflate=True)
 
