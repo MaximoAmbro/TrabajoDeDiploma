@@ -16,7 +16,7 @@
 | Estrategia (Strategy) | Patrón que permite cambiar un comportamiento por otra implementación de una interfaz |
 | Gestor | Clase de la capa de negocio que aplica reglas; es Singleton |
 | ICONIX | Método de análisis con diagrama de robustez (frontera, control, entidad) entre casos de uso y secuencias |
-| Muestra | Etiqueta de git de una versión verificada (`muestra-1` a `muestra-9`) |
+| Muestra | Etiqueta de git de una versión verificada (`muestra-1` a `muestra-10`) |
 | Nivel de fidelidad | Bronce, Plata u Oro según las compras confirmadas en una ventana móvil de 12 meses |
 | OE | Objetivo específico medible (OE-1…) |
 | Paquete | Lo que el cliente arma antes de confirmar; no se persiste |

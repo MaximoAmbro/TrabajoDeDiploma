@@ -7,12 +7,12 @@ Tabla: Trazabilidad de todos los requerimientos funcionales
 | RF | Casos de uso | Clases de Negocio | Tablas | Casos de prueba que lo citan |
 |---|---|---|---|---|
 | RF-01 | CU-04 | `GestorUsuarios` | Usuario, Cliente | 21 casos: CP-14, CP-15, CP-26… |
-| RF-02 | CU-05 | `GestorUsuarios`, `GestorSesion` | Usuario | 25 casos: CP-27, CP-28, CP-29… |
+| RF-02 | CU-05 | `GestorUsuarios`, `GestorSesion` | Usuario | 26 casos: CP-27, CP-28, CP-29… |
 | RF-03 | CU-01 | `GestorEventos` | Eventos, Locales | 19 casos: CP-16, CP-17, CP-18… |
 | RF-04 | CU-01 | `GestorPaquetes` | Sectores | 19 casos: CP-20, CP-31, CP-40… |
 | RF-05 | CU-01, CU-13 | `GestorPaquetes`, `GestorCompras` | Compras, CompraServicios, Seguros | 29 casos: CP-11, CP-13, CP-19… |
 | RF-06 | CU-01 | `GestorCompras`, `PasarelaSimulada` | Pagos | 23 casos: CP-32, CP-33, CP-34… |
-| RF-07 | CU-01, CU-12 | `GeneradorQR`, `GestorIngresos` | Entradas | 35 casos: CP-32, CP-33, CP-65… |
+| RF-07 | CU-01, CU-12 | `GeneradorQR`, `GestorIngresos` | Entradas | 36 casos: CP-32, CP-33, CP-65… |
 | RF-08 | CU-01, CU-03 | `GestorFidelizacion` | Usuario, Compras | 8 casos: CP-11, CP-42, CP-91… |
 | RF-09 | — | — | — | — (no construido) |
 | RF-10 | CU-07 | `GestorListaEspera` | ListaEspera | 15 casos: CP-24, CP-37, CP-83… |

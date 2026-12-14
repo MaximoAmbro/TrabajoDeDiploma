@@ -107,4 +107,4 @@ Tabla: Origen de las métricas
 | Mutación | prueba dirigida del 16/11 | `docs/INFORME-MUTACION-SEGURIDAD.md` |
 
 
-Cifras finales (13/12): 570 de 570 en dos corridas seguidas sobre un clon limpio de la versión `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`), tras la verificación independiente del 13/12.
+Cifras finales (14/12): 572 de 572 en dos corridas seguidas sobre un clon limpio de la versión `muestra-10` (código `d97b1bf`), tras la verificación independiente del 14/12.

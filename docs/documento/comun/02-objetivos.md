@@ -7,7 +7,7 @@ precio conocido de antemano, la entrada y los servicios que la acompañan. La ti
 clientes y controlar a los organizadores que publican en ella, sin vender más lugares que los disponibles ni guardar
 datos que la expongan.
 
-El objetivo se considera alcanzado si, al **13/12/2026** (código que se entrega), se cumplen los seis objetivos
+El objetivo se considera alcanzado si, al **13/12/2026** (plazo de los objetivos; la versión entregada, `muestra-10`, los mantiene), se cumplen los seis objetivos
 específicos de la tabla siguiente, medidos con los instrumentos que ahí se indican.
 
 ## Objetivos específicos
@@ -25,7 +25,7 @@ Tabla: Objetivos específicos, indicadores y estado al 13/12/2026
 | OE-3 | Evitar la sobreventa y el acaparamiento de entradas | **0 ventas por encima de la capacidad** de un sector y **0 clientes con más de 6 entradas** por evento, incluso con operaciones simultáneas | 13/12/2026 | CP-31, CP-33 y CP-448 (dos transacciones a la vez) | RF-04, RF-05 | Cumple en `muestra-8` |
 | OE-4 | Lograr una interfaz que un cliente sin experiencia use sin ayuda | **SUS ≥ 68** (promedio de referencia del método) y ningún perfil con calificación «inaceptable» | 08/12/2026 | Cuestionario SUS del estudio (Anexo E). Perfiles del caso | RNF-01, RNF-02 | **Cumple** en la validación del caso: SUS 78,8 |
 | OE-5 | Proteger los datos de clientes y organizadores | **0 números completos de tarjeta** y **0 contraseñas legibles** en la base; **100 %** de los inicios de sesión y de las operaciones sensibles registrados en la auditoría | 13/12/2026 | Consulta a la base y casos de prueba de seguridad (Anexo B) | RF-06, RF-14 a RF-17 | Cumple en `muestra-8`, con el cierre de sesión incluido |
-| OE-6 | Entregar un producto cuyas reglas estén demostradas | **≥ 95 %** de las reglas vigentes con al menos un caso automatizado, y la batería **100 % correcta en dos corridas seguidas** sobre el código que se entrega | 13/12/2026 | Matriz de trazabilidad y corrida doble de la batería | Todos | **Cumplido (13/12):** 51 de 53 reglas (96,2 %); 570/570 dos veces sobre `muestra-8` |
+| OE-6 | Entregar un producto cuyas reglas estén demostradas | **≥ 95 %** de las reglas vigentes con al menos un caso automatizado, y la batería **100 % correcta en dos corridas seguidas** sobre el código que se entrega | 13/12/2026 | Matriz de trazabilidad y corrida doble de la batería | Todos | **Cumplido (13/12):** 51 de 53 reglas (96,2 %); 570/570 dos veces sobre `muestra-8`; 572/572 sobre `muestra-10` (14/12) |
 
 **Por qué estos umbrales.**
 

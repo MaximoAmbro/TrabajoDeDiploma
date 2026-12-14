@@ -39,7 +39,7 @@ Tabla: Caminos básicos de ValidarTopeEntradasParaEvento
 | 3 | ambos verdaderos | 4 activas, cantidad 3 | lanza RN-55 con «hasta 6 … ya tenés 4» |
 
 
-Los tres caminos se ejecutan dentro de la batería: 570 de 570 sobre `muestra-8`, sin correcciones pendientes en este método. El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. El camino 1 lo cubre CP-50 (cero entradas) y el camino 2, cualquier compra dentro del tope, por ejemplo CP-11.
+Los tres caminos se ejecutan dentro de la batería: 572 de 572 sobre `muestra-10`, sin correcciones pendientes en este método. El camino 3 es el que cubre CP-447, con selector real de entradas y comparación con la base. El camino 1 lo cubre CP-50 (cero entradas) y el camino 2, cualquier compra dentro del tope, por ejemplo CP-11.
 
 ## Prueba de unidad: caja negra
 
@@ -57,7 +57,7 @@ Tabla: Particiones y valores límite de RN-55
 
 ## Batería automática
 
-La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12, 546 en `muestra-6`, 565 en `muestra-7`). La medida final es 570 de 570 en dos corridas seguidas sobre un clon limpio de la versión `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`), tras la verificación independiente del 13/12; los registros de las dos corridas están en `docs/verificaciones/b3/final/`.
+La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12, 546 en `muestra-6`, 565 en `muestra-7`). La medida final es 572 de 572 en dos corridas seguidas sobre un clon limpio de la versión `muestra-10` (código `d97b1bf`), tras la verificación independiente del 14/12; los registros de las dos corridas están en `docs/verificaciones/b3/lunes/`. Antes, `muestra-8` había dado 570 de 570.
 
 **Severidad.** P0 impide un recorrido principal (no se entrega con uno abierto); P1 impide o confunde una tarea; P2 se ve mal o incomoda y hay otro camino; P3 es un detalle. Una prueba que falla no siempre señala un defecto del producto: se clasifica por causa (defecto del producto, prueba frágil o datos de prueba) y, como regla del proyecto desde el 09/12, ninguna se resuelve quitando la comprobación.
 

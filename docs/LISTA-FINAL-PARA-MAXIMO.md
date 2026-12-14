@@ -51,7 +51,6 @@ Hace falta Windows con Microsoft Edge, Python 3 y los paquetes `markdown` y `pym
 
 ## 4. Lo que no está cumplido y el documento declara
 
-- Usuarios, grupos y permisos configurables (Requerimientos 2023): no existen; hay tres perfiles fijos (A-9).
-- Orden de Tab en «Iniciar sesión» (T-229, A-8).
+- Usuarios, grupos y permisos configurables (Requerimientos 2023): no existen; hay tres perfiles fijos (A-8).
 - Auditoría sin filtro por entidad ni exportación a PDF; resguardo solo completo y por script.
-- Gráficos solo en la vista en pantalla de RPT-01; los demás reportes y los PDF exportados son tablas (A-10).
+- Gráficos solo en la vista en pantalla de RPT-01; los demás reportes y los PDF exportados son tablas (A-9).

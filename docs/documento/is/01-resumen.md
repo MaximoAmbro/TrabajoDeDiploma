@@ -23,12 +23,10 @@ modelo de datos. Los anexos cubren Arquitectura, Seguridad, Métricas, Riesgos, 
 Reporte e Instructivo, más la trazabilidad.
 
 **Cómo se verificó.**
-- **Batería automática:** 570 de 570 casos en dos corridas seguidas sobre un clon limpio de la versión `muestra-8`, tras la verificación independiente del 13/12. La mayoría son de integración contra SQL Server; las de pantalla abren los formularios reales y las críticas usan teclado y mouse reales, con comparación contra la base.
+- **Batería automática:** 572 de 572 casos en dos corridas seguidas sobre un clon limpio de la versión `muestra-10`, tras la verificación independiente del 14/12. La mayoría son de integración contra SQL Server; las de pantalla abren los formularios reales y las críticas usan teclado y mouse reales, con comparación contra la base.
 - **Cobertura de reglas:** 51 de las 53 reglas vigentes (96,2 %) tienen al menos un caso.
 - **Prueba de mutación:** la batería detecta 73 de 77 defectos sembrados.
 - **Verificación independiente** de cada versión.
-
-La versión de la demostración es `muestra-9`, con el código idéntico al de `muestra-8`.
 
 **Resultados frente a los objetivos.**
 - En la validación del caso, el flujo de compra lleva **2 min 35 s** en promedio (máximo 4 min 27 s; el objetivo era menos de 5 min), estimado sobre las acciones medidas en la aplicación.

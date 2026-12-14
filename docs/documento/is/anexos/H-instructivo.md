@@ -2,7 +2,7 @@
 
 Para quién: un cliente con la cuenta creada y el correo verificado. Duración esperada: menos de 5 minutos (objetivo OE-1).
 
-Las figuras son de la versión entregada, `muestra-8`; la base de demostración trae 52 eventos.
+Las figuras son de `muestra-8` (en la versión entregada, `muestra-10`, cambian las esquinas y la sombra de los botones); la base de demostración trae 52 eventos.
 
 ## Antes de empezar
 
@@ -27,7 +27,7 @@ Las figuras son de la versión entregada, `muestra-8`; la base de demostración 
 
 ![Pago simulado](../../../capturas/final/pago-cargado.png)
 
-5. **Descargá tus entradas.** Con el pago aprobado cada entrada tiene su QR y se genera el ticket en PDF.
+5. **Descargá tus entradas.** Con el pago aprobado cada entrada tiene su QR y se genera el ticket en PDF. Para volver a verlas, entrá a «Mis entradas»; si tenés varios pedidos, tocá la tarjeta del que quieras (o llegá con Tab y apretá Enter) y aparecen sus entradas con sus QR.
 
 ![Compra confirmada](../../../capturas/final/confirmada.png)
 

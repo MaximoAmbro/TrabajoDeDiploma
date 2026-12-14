@@ -18,7 +18,7 @@ Tabla: Trazabilidad del requerimiento core
 
 ## Reglas de negocio → casos de prueba
 
-La matriz completa de las 53 reglas con sus casos de prueba la genera `python tools/GenerarMatrizTrazabilidad.py` y queda en `docs/MATRIZ-TRAZABILIDAD.md`. Cobertura sobre `muestra-8`: 51 de las 53 reglas vigentes tienen al menos un caso (96,2 %); RN-07 y RN-33 no tienen caso automático.
+La matriz completa de las 53 reglas con sus casos de prueba la genera `python tools/GenerarMatrizTrazabilidad.py` y queda en `docs/MATRIZ-TRAZABILIDAD.md`. Cobertura sobre `muestra-10`: 51 de las 53 reglas vigentes tienen al menos un caso (96,2 %); RN-07 y RN-33 no tienen caso automático.
 
 @@incluir comun/trazabilidad-rf.md :: ## Todos :: :: 0
 

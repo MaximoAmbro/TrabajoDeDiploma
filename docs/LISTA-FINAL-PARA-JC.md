@@ -1,5 +1,7 @@
 # Lista final para JC (13/12, documento sobre `muestra-8`)
 
+> **Desde el 14/12 la lista vigente es `docs/LISTA-FINAL-PARA-MAXIMO.md`.** Los PDF citan `muestra-10` (572 casos); lo de abajo quedó como registro del 13/12.
+
 Los dos PDF están en `docs/documento/salida/`. Se pueden entregar una vez completados estos datos.
 
 ## 1. Datos que faltan

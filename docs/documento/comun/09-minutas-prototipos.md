@@ -64,10 +64,10 @@ Tabla: Decisiones del equipo registradas en el repositorio
 ## Prototipos de interfaz gráfica
 
 Los prototipos de la versión 2.4 eran bocetos de un sitio web. Hoy se reemplazan por las **pantallas de la aplicación
-construida**, de la versión entregada, `muestra-8`. La tabla vincula cada pantalla con los requerimientos
+construida**, de la aplicación entregada. La tabla vincula cada pantalla con los requerimientos
 que satisface. El guion detallado del core (las pantallas numeradas paso a paso) está en la iteración.
 
-Las capturas se volvieron a tomar sobre el código de `muestra-8` (13/12); las que no cambiaron ningún píxel conservan el
+La versión entregada es `muestra-10`; las capturas se tomaron sobre el código de `muestra-8` (13/12), y `muestra-10` cambia las esquinas y la sombra de los botones web, sin cambiar medidas. En «Mis entradas», con varios pedidos, se elige uno con un clic en cualquier parte de su tarjeta, o con Tab y Enter, y se ven sus entradas con sus QR (CP-521). Las capturas que no cambiaron en `muestra-8` conservan el
 archivo anterior. La base de demostración actual tiene 52 eventos.
 
 Tabla: Pantallas del sistema por requerimiento

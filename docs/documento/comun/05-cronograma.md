@@ -17,8 +17,8 @@ Tabla: Hitos del proyecto con sus fechas y su evidencia
 | H-05 Iteración 1: núcleo de compra | 08/10 a 19/10/2026 | Secciones 1 a 10: esquema y semilla, usuarios, eventos, armado de paquetes, fidelización, reserva y pago, ticket con QR, suscripción, seguro, lista de espera, reportes; diez casos de prueba | Historial del repositorio |
 | H-06 Iteración 2: seguridad y tres perfiles | 11/11 a 17/11/2026 | RF-14 a RF-22: verificación del correo, recuperación, auditoría, inactividad, control de ingreso, organizador y revisión del primer evento | Historial del repositorio |
 | H-07 Iteración 3: interfaz y vistas web | 14/11 a 08/12/2026 | Rediseño de las pantallas, mapa de sectores, portadas, vistas web locales | Historial del repositorio |
-| H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12, 08/12, 13/12 y 14/12/2026 | `muestra-1` a `muestra-9`: código congelado, batería completa y verificación independiente | Etiquetas del repositorio |
-| H-09 Versión final del código | 13/12 | Últimas correcciones de pantalla y batería final | Etiqueta `muestra-8` |
+| H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12, 08/12, 13/12 y 14/12/2026 | `muestra-1` a `muestra-10`: código congelado, batería completa y verificación independiente | Etiquetas del repositorio |
+| H-09 Versión final del código | 14/12 | Correcciones de «Mis entradas» y del inicio de sesión, y batería final | Etiqueta `muestra-10` |
 | H-10 Documento final | 14/12/2026 | Este documento | Rama de documentación |
 | H-11 Entrega y exposición de Ingeniería de Software | 15/12/2026, 8:00 | PDF y exposición | — |
 
@@ -103,7 +103,8 @@ Tabla: Evolución de la batería por versión
 | `muestra-5` | 08/12 | 513 | 100 % en dos corridas |
 | `muestra-6` | 13/12 | 546 | 100 % en dos corridas |
 | `muestra-7` | 13/12 | 565 | 100 % en dos corridas |
-| `muestra-8` (versión final del código) | 13/12 | **570** | 100 % en dos corridas |
-| `muestra-9` (demostración; mismo código) | 14/12 | 570 | 100 % en una corrida |
+| `muestra-8` | 13/12 | 570 | 100 % en dos corridas |
+| `muestra-9` (mismo código que `muestra-8`) | 14/12 | 570 | 100 % en una corrida |
+| `muestra-10` (versión entregada) | 14/12 | **572** | 100 % en dos corridas |
 
-Los registros de las dos corridas de 570 están en `docs/verificaciones/b3/final/`. `muestra-9` es la versión de la demostración: tiene el mismo código que `muestra-8` y otra corrida completa de 570 (`docs/verificaciones/b3/final2/`).
+Los registros de las dos corridas de 572 están en `docs/verificaciones/b3/lunes/`; los de las de 570, en `docs/verificaciones/b3/final/`.
