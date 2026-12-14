@@ -1,0 +1,10 @@
+﻿Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Correctas CP-522: En Iniciar sesi├│n, Tab pasa de Mail a Contrase├▒a y Enter inicia sesi├│n [4 s]
+
+La serie de pruebas se ejecut├│ correctamente.
+Pruebas totales: 1
+     Correcto: 1
+ Tiempo total: 4,7894 Segundos

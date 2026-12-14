@@ -1,0 +1,35 @@
+LISTO PARA B3 (AJUSTES) — rama JC-ajustes, 14/12/2026, 05:15. Base: tag muestra-9 (d341f65), sin moverlo.
+
+Código verificado: d97b1bf (lo que sigue son solo documentos). Último commit de la rama: el de este archivo.
+Sin force-push; main, JC, JC-final, JC-docs y todos los tags intactos.
+
+CIFRAS
+- Baterías en clon limpio de GitHub (C:\EA\bat-aj, d97b1bf), PC libre, C: con 83 GB libres:
+  572/572 y 572/572 (docs/verificaciones/ajustes/bateria1.log, bateria2.log). 368 métodos (67 con DataRow) por reflexión.
+- Rojos rompiendo cada arreglo en ese clon: romper-t239.log (CP-521), romper-t229-orden.log y romper-t229-alto.log (CP-522).
+
+QUÉ CAMBIÓ Y CÓMO VERLO
+1. T-239 (P2 de JC) f40b64e — Visual/Web/gestion.js: el clic que elige un pedido en «Compras recientes» va en toda la
+   tarjeta (antes, solo en el nombre del evento). Ver: cliente con 2 pedidos, Mis entradas, clic en el renglón
+   «Pedido … · fecha» del otro pedido: cambian las entradas y los QR. Teclado: Tab hasta el pedido y Enter.
+   Prueba: CP-521 (clic real en el renglón y en los importes, Tab + Enter reales, códigos visibles = SQL).
+2. T-229 15e91fc + 0c06043 — Visual/Web/acceso.html y sistema.css: «¿La olvidaste?» va en el HTML después del campo y
+   se ve en el mismo lugar; el renglón del rótulo conserva 24 px. Ver: Iniciar sesión, clic en Mail, escribir, Tab: el
+   foco va a Contraseña. Prueba: CP-522 (posición del enlace, alto del renglón, Tab reales, Enter y SQL de Auditoría).
+3. T-240 d97b1bf — Visual/Web/sistema.css: radio 3→4 px (controles) y 4→6 px (tarjetas), sombra --relieve en los
+   botones, más marcada con hover y ninguna al apretar o deshabilitado. Sin cambios de medidas. Ver: cualquier botón web.
+   Evidencia: docs/verificaciones/ajustes/t240-capturas.txt (50 capturas antes y después, dos pasadas).
+
+QUÉ SE DESCARTÓ Y POR QUÉ
+- Espaciados y alineaciones: mueven controles (la regla era descartarlo).
+- T-210 (resumen del armador a 1200×790): pide cambiar la altura del panel, que mueve controles.
+- Tema.cs (Windows Forms): no se tocó; sus botones siguen rectos.
+- La pasada de capturas «al mínimo»: la herramienta pidió 900×600, pero la aplicación quedó en 1198×788. Esa pasada
+  vale como segunda corrida al tamaño normal, no como mínimo. El mínimo lo cubren las pruebas de la batería (CP-519 y otras).
+- Un primer arreglo de T-229 corría el formulario 2-3 px: lo detectaron las capturas y lo corrige 0c06043, con prueba.
+
+PARA REVISAR
+- Una ruta temporal con el usuario de Windows quedó en el historial (f40b64e, cp521-rojo.log); se quitó en 126704c.
+- Documentos nuevos: docs/EMPEZAR-ACA.md y docs/ESTADO-FINAL-LUNES.md. LO-DESTACADO distingue muestra-9 (570) de
+  JC-ajustes (572). Los guiones siguen escritos para muestra-9.
+- Si se etiqueta, hay que actualizar README y los guiones con el tag nuevo y 572 pruebas.

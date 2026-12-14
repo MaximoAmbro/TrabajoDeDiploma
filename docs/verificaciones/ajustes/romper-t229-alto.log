@@ -1,0 +1,26 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error CP-522: En Iniciar sesión, Tab pasa de Mail a Contraseña y Enter inicia sesión [760 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <true>, pero es <false>. El renglón de «Contraseña» tiene que medir lo mismo que el enlace, para que el campo no suba: renglón 18, enlace 24.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP522_TabDeMailAContrasena>b__36_0() en C:\EA\bat-aj\Pruebas\PruebasInteraccionPantallas.cs:línea 1013
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\bat-aj\Pruebas\InterfazGrupoA.cs:línea 108
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\bat-aj\Pruebas\InterfazGrupoA.cs:línea 125
+   en Pruebas.PruebasInteraccionPantallas.CP522_TabDeMailAContrasena() en C:\EA\bat-aj\Pruebas\PruebasInteraccionPantallas.cs:línea 995
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 1,4029 Segundos

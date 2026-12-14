@@ -27,7 +27,9 @@
     --n6: 600 11px/1.55 var(--familia);    --n6-ls: 0.1em;
 
     /* Formas */
-    --alto-control: 40px; --radio-control: 3px; --radio-tarjeta: 4px;
+    --alto-control: 40px; --radio-control: 4px; --radio-tarjeta: 6px;
+    /* Relieve (T-240): sombra suave de los botones; no cambia ninguna medida. */
+    --relieve: 0 1px 2px rgba(31, 31, 36, 0.10); --relieve-encima: 0 2px 6px rgba(31, 31, 36, 0.16);
     --ancho-lateral: 240px; --alto-barra: 56px; --ancho-panel: 440px;
     --ancho-columna: 480px; --ancho-columna-amplia: 608px; --ancho-resumen: 320px;
     /* Selección (PRINCIPIOS-DISENO.md §2): lo elegido se marca en neutro; el violeta queda para la acción. */
@@ -75,6 +77,11 @@ button, input, select { font: inherit; color: inherit; letter-spacing: inherit; 
 .al-final { align-self: flex-end; }
 .fila { display: flex; align-items: center; gap: var(--e4); }
 .fila-extremos { display: flex; align-items: center; justify-content: space-between; gap: var(--e4); }
+/* T-229: enlace que va en el código después del campo (orden de Tab) y se ve arriba a la derecha, en el renglón del rótulo. */
+.campo-con-enlace { position: relative; }
+.campo-con-enlace > .enlace-campo { position: absolute; top: 0; right: 0; }
+/* El renglón del rótulo conserva el alto que le daba el enlace (24 px), así el campo no se corre. */
+.campo-con-enlace > .fila-extremos { min-height: var(--e5); }
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: var(--e3); color: #fff; }
@@ -258,3 +265,10 @@ input::-ms-reveal, input::-ms-clear { display: none !important; }
     .aviso:not(.oculto) { animation: none; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Relieve de los botones (T-240) ----------
+   Solo sombra y estado: no cambia alto, ancho, relleno ni borde, así ningún control se mueve. */
+.boton-primario, .boton-secundario, .accion { box-shadow: var(--relieve); }
+.boton-primario:hover:not(:disabled), .boton-secundario:hover:not(:disabled), .accion:hover:not(:disabled) { box-shadow: var(--relieve-encima); }
+.boton:active:not(:disabled), .accion:active:not(:disabled) { box-shadow: none; }
+.boton:disabled, .boton[aria-disabled="true"], .accion:disabled { box-shadow: none; }
