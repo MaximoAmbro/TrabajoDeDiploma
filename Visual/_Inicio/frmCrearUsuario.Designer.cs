@@ -74,7 +74,7 @@ namespace Visual
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(184, 20);
             this.label4.TabIndex = 21;
-            this.label4.Text = "Confirmar Contraseña";
+            this.label4.Text = "Confirmar contraseña";
             // 
             // TxtPassword
             // 

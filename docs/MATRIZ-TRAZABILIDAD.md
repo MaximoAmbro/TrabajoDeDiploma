@@ -18,7 +18,7 @@
 | Con al menos un caso | 51 |
 | **Sin ningún caso** | **2**: RN-07, RN-33 |
 | Con un solo caso | 5: RN-13, RN-23, RN-24, RN-26, RN-47 |
-| Casos en el catálogo | 367 |
+| Casos en el catálogo | 371 |
 | Casos del código sin fila en el catálogo | 0 |
 
 ## Matriz
@@ -53,7 +53,7 @@
 | RN-26 | La suscripción no se renueva automáticamente. | CP-121 | PruebasReglasD5 | — | un caso |
 | RN-27 | DADA DE BAJA | — | — | — | dada de baja |
 | RN-28 | El seguro se contrata solo durante la compra; no admite incorporación posterior. | CP-122, CP-147 | PruebasReglasD5, PruebasSeguroUnico | — | 2 casos |
-| RN-29 | El seguro habilita devolución hasta 48 horas antes del evento | CP-59, CP-101, CP-111, CP-133, CP-365, CP-509, CP-510 | PruebasAuditoriaCambios, PruebasGuardasMutacion, PruebasIngresos, PruebasInteraccionPantallas, PruebasRechazosNegocio, PruebasReembolsoConIngreso | — | 7 casos |
+| RN-29 | El seguro habilita devolución hasta 48 horas antes del evento | CP-59, CP-101, CP-111, CP-133, CP-365, CP-509, CP-510, CP-518 | PruebasAuditoriaCambios, PruebasGuardasMutacion, PruebasIngresos, PruebasInteraccionPantallas, PruebasRechazosNegocio, PruebasReembolsoConIngreso | — | 8 casos |
 | RN-30 | No se almacena el número completo de tarjeta: solo los últimos 4 dígitos y el token. | CP-32, CP-369 | PruebasCompra, PruebasInteraccionPantallas | — | 2 casos |
 | RN-31 | Toda operación de pago se registra con su estado resultante. | CP-32, CP-33 | PruebasCompra | — | 2 casos |
 | RN-32 | Un pago rechazado libera de inmediato el cupo reservado por RN-15. | CP-33, CP-406, CP-464 | PruebasCompra, PruebasInteraccionPantallas, PruebasT45Detalles | — | 3 casos |

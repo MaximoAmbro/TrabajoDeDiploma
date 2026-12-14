@@ -44,14 +44,17 @@ namespace Negocio
                     Entidad = registro.Entidad,
                     EntidadId = registro.EntidadId,
                     Fecha = registro.Fecha,
-                    Resultado = ResultadoLegible(registro.Resultado),
-                    ValorAnterior = registro.ValorAnterior,
-                    ValorNuevo = registro.ValorNuevo,
+                    Resultado = ImporteSinCorte(ResultadoLegible(registro.Resultado)),
+                    ValorAnterior = ImporteSinCorte(registro.ValorAnterior),
+                    ValorNuevo = ImporteSinCorte(registro.ValorNuevo),
                     UsuarioNombre = registro.UsuarioNombre,
                     EntidadNombre = registro.EntidadNombre
                 })
                 .ToList();
         }
+
+        // T-225: al mostrarlo, el «$» va unido a su importe por un espacio que no corta (vale para lo ya guardado).
+        private static string ImporteSinCorte(string texto) => texto?.Replace("$ ", "$\u00A0");
 
         // T-207: el control de ingreso guarda el motivo con el nombre interno (MotivoIngreso). Se muestra en castellano, con
         // espacios y tildes; vale también para los registros ya guardados.

@@ -1,0 +1,70 @@
+﻿Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-517: Crear administrador muestra el ├¡cono de los ojos de contrase├▒a en todos los tama├▒os [749 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <Confirmar contrase├▒a>, pero es <Confirmar Contrase├▒a>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP517_OjosDeAdministradorConIcono>b__33_0() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 893
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP517_OjosDeAdministradorConIcono() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 887
+
+  Con error CP-520: Los r├│tulos de contrase├▒a van con may├║scula solo al principio [15 ms]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <frmCrearUsuario: ┬½Confirmar Contrase├▒a┬╗; frmCambiarContrase├▒a: ┬½Confirmar Contrase├▒a┬╗; frmCambiarContrase├▒a: ┬½Nueva Contrase├▒a┬╗; frmCambiarContrase├▒a: ┬½Confirmar Contrase├▒a┬╗; frmCambiarContrase├▒a: ┬½Nueva Contrase├▒a┬╗>. 
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP520_RotulosDeContrasenaEnMinuscula>b__34_0() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 936
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP520_RotulosDeContrasenaEnMinuscula() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 926
+
+  Con error CP-518: Auditor├¡a no separa el ┬½$┬╗ del importe en el antes ÔåÆ despu├®s [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <>, pero es <espacio que corta: $ 11.000,00>. A 1200x790 ({Width=1200, Height=790}).
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c.<CP518_AuditoriaPesosSinCorte>b__38_0() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1128
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP518_AuditoriaPesosSinCorte() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1094
+
+  Con error CP-519: Reportes al m├¡nimo no deja marcos sueltos junto a Hasta y Categor├¡a [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <178>. Marcos de campo sueltos en {Width=984, Height=641}, por ejemplo en {X=479,Y=152}, {X=480,Y=152}, {X=717,Y=152}, {X=718,Y=152}, {X=955,Y=152}.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass39_0.<CP519_ReportesAlMinimoSinMarcosSueltos>b__0() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1193
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP519_ReportesAlMinimoSinMarcosSueltos(Boolean global) en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1142
+
+  Con error CP-519: Reportes globales al m├¡nimo no deja marcos sueltos junto a Hasta y Categor├¡a [1 s]
+  Mensaje de error:
+   Error de Assert.AreEqual. Se esperaba <0>, pero es <178>. Marcos de campo sueltos en {Width=680, Height=465}, por ejemplo en {X=327,Y=28}, {X=328,Y=28}, {X=489,Y=28}, {X=490,Y=28}, {X=651,Y=28}.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.<>c__DisplayClass39_0.<CP519_ReportesAlMinimoSinMarcosSueltos>b__0() en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1193
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en C:\EA\jfr\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP519_ReportesAlMinimoSinMarcosSueltos(Boolean global) en C:\EA\jfr\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1142
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En <temporal> 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 5
+     Incorrecto: 5
+ Tiempo total: 7,0874 Segundos

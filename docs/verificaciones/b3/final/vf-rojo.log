@@ -1,0 +1,7 @@
+﻿  Correctas CP-517: Crear administrador muestra el ícono de los ojos de contraseña en todos los tamaños [866 ms]
+  Con error CP-520: Los rótulos de contraseña van con mayúscula solo al principio [26 ms]
+   Error de Assert.AreEqual. Se esperaba <>, pero es <frmCambiarContraseña: «Nueva Contraseña»; frmCambiarContraseña: «Nueva Contraseña»>. 
+  Correctas CP-518: Auditoría no separa el «$» del importe en el antes → después [2 s]
+  Correctas CP-519: Reportes al mínimo no deja marcos sueltos junto a Hasta y Categoría [1 s]
+  Correctas CP-519: Reportes globales al mínimo no deja marcos sueltos junto a Hasta y Categoría [1 s]
+restaurado; git status: 

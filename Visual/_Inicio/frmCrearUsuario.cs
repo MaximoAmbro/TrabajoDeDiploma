@@ -122,7 +122,7 @@ namespace Visual
             var ojo = new Button
             {
                 Name = campo.Name + "Ojo",
-                Text = "◉",
+                Text = string.Empty,
                 AccessibleName = "Mostrar contraseña",
                 AccessibleDescription = "Muestra u oculta la contraseña de " + campo.AccessibleName,
                 AccessibleRole = AccessibleRole.PushButton,
@@ -133,6 +133,11 @@ namespace Visual
                 ForeColor = Tema.TextoSecundario,
                 UseVisualStyleBackColor = false
             };
+            // T-224: el tema le pone a todo botón un relleno lateral que no deja lugar a un texto en 36 px; el ícono se dibuja
+            // centrado (ojo para mostrar, ojo tachado para ocultar), con la fuente de íconos del sistema.
+            ojo.Paint += (s, e) => TextRenderer.DrawText(e.Graphics, campo.UseSystemPasswordChar ? "\uE7B3" : "\uED1A",
+                Tema.IconosLateral, ojo.ClientRectangle, Tema.Texto,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
             ojo.FlatAppearance.BorderColor = Tema.BordeControl;
             ojo.FlatAppearance.BorderSize = 1;
             ojo.Click += (s, e) =>
@@ -142,6 +147,7 @@ namespace Visual
                 ojo.AccessibleName = mostrar ? "Ocultar contraseña" : "Mostrar contraseña";
                 ojo.AccessibleDescription = ojo.AccessibleName + " del campo " + campo.Name;
                 ojo.AccessibleDefaultActionDescription = ojo.AccessibleName;
+                ojo.Invalidate();
             };
             return ojo;
         }

@@ -1,0 +1,22 @@
+﻿Versión 17.14.0 (x64) de VSTest
+
+Iniciando la detección de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Correctas CP-421: El título Reportes globales cabe entero en el shell [1 s]
+  Correctas CP-401: Crear administrador usa ojos de contraseña accesibles [87 ms]
+  Correctas CP-517: Crear administrador muestra el ícono de los ojos de contraseña en todos los tamaños [255 ms]
+  Correctas CP-520: Los rótulos de contraseña van con mayúscula solo al principio [15 ms]
+  Correctas CP-512: Auditoría muestra envíos y códigos con nombres legibles, sin nombres internos [1 s]
+  Correctas CP-514: Auditoría se ve entera a 1200×790, al mínimo y maximizada, con estado vacío y período inválido [3 s]
+  Correctas CP-518: Auditoría no separa el «$» del importe en el antes → después [2 s]
+  Correctas CP-519: Reportes al mínimo no deja marcos sueltos junto a Hasta y Categoría [1 s]
+  Correctas CP-519: Reportes globales al mínimo no deja marcos sueltos junto a Hasta y Categoría [1 s]
+  Correctas CP-508: Auditoría filtra por usuario con teclado real y muestra antes y después [767 ms]
+  Correctas CP-420: Tab entra al gráfico en Reportes [1 s]
+  Correctas CP-420: Tab entra a la tabla de Auditoría [1 s]
+  Correctas CP-420: Tab entra al estado vacío de Auditoría [1 s]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 13
+     Correcto: 13
+ Tiempo total: 18,4625 Segundos
