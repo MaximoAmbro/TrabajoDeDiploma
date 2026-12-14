@@ -1,0 +1,90 @@
+﻿== rechazo demo sin bandera
+powershell : Por seguridad, este script solo trabaja con bases terminadas en _Pruebas. Para 
+«BddEventAura_Demostracion» agregá 
+En línea: 1 Carácter: 744
++ ... bject $log; powershell -ExecutionPolicy Bypass -File $R -Accion Respa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Por seguridad, ...racion» agregá :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+-Demostracion (base *_Demostracion) o -Produccion (base real), según corresponda.
+En C:\EA\vadm\tools\Resguardo.ps1: 50 Carácter: 5
++     throw "Por seguridad, este script solo trabaja con bases terminad ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Por seguridad, ...ún corresponda.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Por seguridad, este script solo trabaja con bases terminadas en _Pruebas. Para «BddEvent 
+   Aura_Demostracion» agregá -Demostracion (base *_Demostracion) o -Produccion (base real), según corresponda.
+ 
+exit=1
+== rechazo base real
+powershell : Por seguridad, este script solo trabaja con bases terminadas en _Pruebas. Para «BddEventAura» agregá 
+-Demostracion 
+En línea: 1 Carácter: 980
++ ... og -Append; powershell -ExecutionPolicy Bypass -File $R -Accion Respa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Por seguridad, ... -Demostracion :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(base *_Demostracion) o -Produccion (base real), según corresponda.
+En C:\EA\vadm\tools\Resguardo.ps1: 50 Carácter: 5
++     throw "Por seguridad, este script solo trabaja con bases terminad ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Por seguridad, ...ún corresponda.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Por seguridad, este script solo trabaja con bases terminadas en _Pruebas. Para «BddEvent 
+   Aura» agregá -Demostracion (base *_Demostracion) o -Produccion (base real), según corresponda.
+ 
+exit=1
+== rechazo nombre raro
+powershell : Nombre de base no válido: «x;DROP DATABASE y_Pruebas».
+En línea: 1 Carácter: 1205
++ ... og -Append; powershell -ExecutionPolicy Bypass -File $R -Accion Respa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Nombre de base ...ASE y_Pruebas».:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+En C:\EA\vadm\tools\Resguardo.ps1: 45 Carácter: 74
++ ... ^[A-Za-z0-9_]{1,100}$') { throw "Nombre de base no válido: «$n»." } }
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Nombre de base ...ASE y_Pruebas».:String) [], RuntimeException
+    + FullyQualifiedErrorId : Nombre de base no válido: «x;DROP DATABASE y_Pruebas».
+ 
+exit=1
+== preparar
+Carpeta lista: C:\EA\vadm-ui\resg (permiso para NT Service\MSSQL$SQLEXPRESS).
+exit=0
+== -Accion Respaldar -Base BddEventAura_Demostracion -Demostracion
+Resguardo: C:\EA\vadm-ui\resg\BddEventAura_Demostracion_20261214_071240_306.bak (20 tablas, 4599 filas). Verificado con CHECKSUM.
+exit=0
+== -Accion Restaurar -Base BddVadm_Pruebas -Archivo C:\EA\vadm-ui\resg\BddEventAura_Demostracion_20261214_071240_306.bak
+Restauración en BddVadm_Pruebas : correcta (20 tablas, 4599 filas iguales al resguardo).
+exit=0
+inicial U/E/En/A: 126/61/1989/43 nombre61=Peña ñandú — Acústico en otoño
+== -Accion Respaldar -Base BddVadm_Pruebas
+Resguardo: C:\EA\vadm-ui\resg\BddVadm_Pruebas_20261214_071250_657.bak (20 tablas, 4599 filas). Verificado con CHECKSUM.
+exit=0
+modificado: 126/61/1989/43 nombre61=Peña ñandú — Acústico en otoño
+== -Accion Restaurar -Base BddVadm_Pruebas -Archivo C:\EA\vadm-ui\resg\BddVadm_Pruebas_20261214_071250_657.bak
+La base BddVadm_Pruebas existe. Para pisarla con el resguardo, agregá -Reemplazar (con la aplicación cerrada).
+En C:\EA\vadm\tools\Resguardo.ps1: 81 Carácter: 46
++ ... emplazar) { throw "La base $destino existe. Para pisarla con el resgu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (La base BddVadm...ación cerrada).:String) [], RuntimeException
+    + FullyQualifiedErrorId : La base BddVadm_Pruebas existe. Para pisarla con el resguardo, agregá -Reemplazar (con l 
+   a aplicación cerrada).
+ 
+exit=1
+== sin -Reemplazar arriba; con -Reemplazar:
+== -Accion Restaurar -Base BddVadm_Pruebas -Archivo C:\EA\vadm-ui\resg\BddVadm_Pruebas_20261214_071250_657.bak -Reemplazar
+Restauración en BddVadm_Pruebas : correcta (20 tablas, 4599 filas iguales al resguardo).
+exit=0
+restaurado: 126/61/1989/43 nombre61=Peña ñandú — Acústico en otoño locales=20
+== -Accion Verificar -Base BddVadm_Pruebas -Archivo C:\EA\vadm-ui\resg\BddVadm_Pruebas_20261214_071250_657.bak
+Verificación: correcta (20 tablas, 4599 filas iguales al resguardo).
+exit=0
+copia verif queda: 0
+antes U/L/LE: 126/20/3 nombre61=Peña ñandú — Acústico en otoño
+modificado: 126/21/0 nombre61=MODIFICADO
+== -Accion Restaurar -Base BddVadm_Pruebas -Archivo C:\EA\vadm-ui\resg\BddVadm_Pruebas_20261214_071250_657.bak -Reemplazar
+Restauración en BddVadm_Pruebas : correcta (20 tablas, 4599 filas iguales al resguardo).
+exit=0
+restaurado: 126/20/3 nombre61=Peña ñandú — Acústico en otoño
