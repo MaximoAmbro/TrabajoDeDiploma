@@ -61,6 +61,8 @@ de reserva, tope de 6 entradas) están en la tabla `Parametros` (`BaseDatos/02-s
 - **570 ejecuciones de 366 métodos de prueba** (67 de ellos con `DataRow`), contados por reflexión sobre `Pruebas.dll`
   (`docs/verificaciones/final/conteos.log`). **570/570 en dos corridas seguidas** desde un clon limpio, del autor y de
   la B3: `docs/verificaciones/final/`, `docs/verificaciones/b3/`.
+  Esas cifras son de `muestra-9`. La rama `JC-ajustes` suma CP-521 y CP-522: **572 ejecuciones de 368 métodos**,
+  572/572 dos veces en clon limpio (`docs/verificaciones/ajustes/`), todavía sin verificación de la B3.
 - La mayoría son de **integración contra SQL Server** (usan los gestores y la base reales). Contadas con grep por
   método: **98 de 366** tienen una consulta SQL escrita para contrastar el resultado; otras comprueban por los gestores
   y algunas no tocan la base (por ejemplo CP-107, hashes). Las de pantalla abren los formularios reales: **70**
@@ -77,7 +79,8 @@ de reserva, tope de 6 entradas) están en la tabla `Parametros` (`BaseDatos/02-s
 - Teclado: orden de Tab, Enter y Esc verificados (CP-70, CP-354); los ojos de contraseña se alcanzan con Tab (CP-401);
   el foco arranca en el correo al iniciar sesión (CP-66).
 - Textos con tildes correctas (CP-441); la búsqueda encuentra «Raíces» escribiendo `RAICES` (CP-463).
-- Límite conocido: el orden de Tab en Iniciar sesión pasa por «¿La olvidaste?» antes de Contraseña (T-229, P3).
+- En `muestra-9`, el orden de Tab en Iniciar sesión pasa por «¿La olvidaste?» antes de Contraseña (T-229, P3). Está
+  arreglado en la rama `JC-ajustes` (CP-522); vale solo si la B3 la etiqueta y se presenta esa versión.
 
 ## 8. Catálogo de la demostración
 
