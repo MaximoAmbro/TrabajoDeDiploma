@@ -1,11 +1,11 @@
 ﻿
   Determinando los proyectos que se van a restaurar...
   Todos los proyectos están actualizados para la restauración.
-  Entidades -> D:\proyectos\TrabajoDeDiploma\Entidade\bin\Debug\netstandard2.0\Entidades.dll
-  Datos -> D:\proyectos\TrabajoDeDiploma\Datos\bin\Debug\netstandard2.0\Datos.dll
-  Repositorio -> D:\proyectos\TrabajoDeDiploma\Repo\bin\Debug\netstandard2.0\Repositorio.dll
-  Visual -> D:\proyectos\TrabajoDeDiploma\Visual\bin\Debug\Visual.exe
-  Pruebas -> D:\proyectos\TrabajoDeDiploma\Pruebas\bin\Debug\net48\Pruebas.dll
+  Entidades -> <repo>\Entidade\bin\Debug\netstandard2.0\Entidades.dll
+  Datos -> <repo>\Datos\bin\Debug\netstandard2.0\Datos.dll
+  Repositorio -> <repo>\Repo\bin\Debug\netstandard2.0\Repositorio.dll
+  Visual -> <repo>\Visual\bin\Debug\Visual.exe
+  Pruebas -> <repo>\Pruebas\bin\Debug\net48\Pruebas.dll
 Versión 17.14.0 (x64) de VSTest
 
 Iniciando la ejecución de pruebas, espere...

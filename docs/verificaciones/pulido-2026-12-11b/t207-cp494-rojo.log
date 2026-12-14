@@ -6,6 +6,6 @@ Iniciando la detección de pruebas, espere...
   Mensaje de error:
    Error de CollectionAssert.AreEqual. Se leyó: Rechazado: FueraDeHorario | Rechazado: NoConfirmado | Rechazado: OtroEvento | Rechazado: YaUsado(El elemento del índice 11 no coincide.)
   Seguimiento de la pila:
-     en Pruebas.PruebasTextosLegibles.CP494_AuditoriaMuestraRechazosLegibles() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasTextosLegibles.cs:línea 31
+     en Pruebas.PruebasTextosLegibles.CP494_AuditoriaMuestraRechazosLegibles() en <repo>\Pruebas\PruebasTextosLegibles.cs:línea 31
 
 

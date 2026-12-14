@@ -1,6 +1,6 @@
 Paula Plata; dos Campo de $25.000; hospedaje $45.000; descuento $2.500; cargo $7.125; total $99.625; sin seguro.
 Pedido EA-000012
-PDF D:\proyectos\TrabajoDeDiploma\Pruebas\Figuras-Instructivo-2026-11-16\150\Ticket_EA-000012_7.pdf
+PDF <repo>\Pruebas\Figuras-Instructivo-2026-11-16\150\Ticket_EA-000012_7.pdf
 Desglose:
 RESUMEN DEL PAQUETE
 

@@ -255,7 +255,7 @@ Quedan «a confirmar» solo porque todavía no se corrieron: el código ya está
 - **La cadena de conexión efectiva está verificada** (paso 2).
 
 1. **Copia aparte:** `git worktree add --detach D:\mutacion-eventaura HEAD`. Queda fuera de
-   `D:\proyectos\TrabajoDeDiploma`.
+   `<repo>`.
 2. **Configuración local:** copiar el `Pruebas/App.config` de JC a la copia. La copia nunca se
    commitea.
    - **Por qué es imprescindible:** el árbol de trabajo nace del commit, y en el commit la cadena

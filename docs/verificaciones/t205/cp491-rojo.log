@@ -7,9 +7,9 @@ Iniciando la detección de pruebas, espere...
    Excepción método de prueba Pruebas.PruebasCorreoSmtp.CP491_ReintentoDeAltaTrasEnvioFallido:
 Negocio.ReglaNegocioException: Ya existe una cuenta con ese correo.
   Seguimiento de la pila:
-      en Negocio.GestorUsuarios.Registrar(String mail, String pwd, String nombre, String apellido, String tipoUsuario) en D:\proyectos\TrabajoDeDiploma\Repo\GestorUsuarios.cs:línea 173
-   en Negocio.GestorUsuarios.RegistrarCliente(String mail, String pwd, String nombre, String apellido) en D:\proyectos\TrabajoDeDiploma\Repo\GestorUsuarios.cs:línea 117
-   en Pruebas.PruebasCorreoSmtp.CP491_ReintentoDeAltaTrasEnvioFallido() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasCorreoSmtp.cs:línea 164
+      en Negocio.GestorUsuarios.Registrar(String mail, String pwd, String nombre, String apellido, String tipoUsuario) en <repo>\Repo\GestorUsuarios.cs:línea 173
+   en Negocio.GestorUsuarios.RegistrarCliente(String mail, String pwd, String nombre, String apellido) en <repo>\Repo\GestorUsuarios.cs:línea 117
+   en Pruebas.PruebasCorreoSmtp.CP491_ReintentoDeAltaTrasEnvioFallido() en <repo>\Pruebas\PruebasCorreoSmtp.cs:línea 164
 
   Correctas CP-492: Con la cuenta verificada, el alta repetida avisa y no envía ni cambia nada [1 s]
 
