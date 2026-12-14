@@ -1,13 +1,15 @@
-# Guía para probar EventAura (`muestra-9`)
-> **Para presentar el 15/12 se usa `muestra-9`**, el tag final. Su código es el mismo que el de `muestra-8` (`0ff68df`: 570/570 ×2 en clon limpio, verificación independiente B3); solo cambian documentos.
+# Guía para probar EventAura (`muestra-10`)
+> **Se presenta con `muestra-10`; respaldo: `muestra-9`.** Código `d97b1bf`: 572/572 ×2 en clon limpio, verificación independiente B3 (14/12).
 
 Para JC y Máximo. Cada uno la prueba en su PC, por separado. Lleva unos 20 minutos la primera vez y 10 las siguientes.
 Clonar, compilar y armar la base desde GitHub, en una carpeta nueva, lleva segundos con los paquetes ya descargados;
 la primera compilación tarda unos minutos más porque los descarga (medido el 01/12: clonar 9 s, compilar 4 s, armar la base 1 s).
 
-**Qué es `muestra-9`:** la versión **definitiva** para probar, presentar y tomar las capturas. Tiene el código de
+**Qué es `muestra-10`:** la versión **definitiva** para probar y presentar. Es `muestra-9` más tres ajustes: T-239 (en Mis
+entradas, un clic en cualquier parte de la tarjeta de un pedido lo elige), T-229 (Tab va de Mail a Contraseña) y T-240
+(botones web con relieve suave, solo CSS). `muestra-9` tenía el código de
 `muestra-8`, que sumó los arreglos T-223 a T-226 (ojos de Crear administrador, Reportes al mínimo, «$» unido al importe en Auditoría, rótulos de
-contraseña): **570 de 570** pruebas en dos corridas seguidas, desde un clon limpio (13/12). Trae la cartelera de **52
+contraseña). **572 de 572** pruebas en dos corridas seguidas, desde un clon limpio (14/12). Trae la cartelera de **52
 eventos**, Auditoría con nombres y antes → después, y el resguardo verificado. **No tiene defectos P1 ni P2 conocidos.**
 Lo que ya se sabe está en `docs/verificaciones/b3/B3-MEJORAS.md` y en el punto 5: **no hace falta reportarlo**.
 
@@ -19,12 +21,12 @@ sobre un paquete de criptografía: son esperables y no frenan nada. Detalle de r
 ## 1. Clonar en una carpeta corta
 
 ```powershell
-git clone -b muestra-9 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-10 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
-git describe --tags             # tiene que decir muestra-9
+git describe --tags             # tiene que decir muestra-10
 ```
 
-- Git avisa «refs/tags/muestra-9 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
+- Git avisa «refs/tags/muestra-10 … is not a commit!» y «detached HEAD»: **es normal**, porque es una etiqueta.
 - La carpeta tiene que ser corta (`C:\EventAura`). Con una ruta larga no compila.
 - Es una copia aparte: no toca tu carpeta de trabajo ni tu `App.config`.
 
@@ -107,7 +109,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 | Min. | Pantalla | Qué hacés | Qué mirar |
 |---|---|---|---|
-| 0:00 | Bienvenida y acceso | **Iniciar sesión** y, **sin hacer clic**, escribí `plata@eventaura.com`; después **hacé clic en Contraseña** (con Tab se pasa antes por «¿La olvidaste?»), `Cliente123` y Enter | Lo que escribís aparece en «Mail». Entra sin pantalla negra. La contraseña no se ve; el ojo la muestra |
+| 0:00 | Bienvenida y acceso | **Iniciar sesión** y, **sin hacer clic**, escribí `plata@eventaura.com`; después Tab (o clic en Contraseña), `Cliente123` y Enter | Lo que escribís aparece en «Mail». Entra sin pantalla negra. La contraseña no se ve; el ojo la muestra |
 | 0:45 | Inicio | Leé las tarjetas | «Plata», 5 % de descuento, próximas entradas, lista de espera. Nada cortado |
 | 1:15 | Eventos disponibles | Buscá `Brisa`, **Buscar**, **Ver entradas** en «Brisa Norte en Rosario» | 52 eventos sin filtro, cada uno con su foto; con `Brisa`, uno. «Ver entradas» se ve entero |
 | 1:45 | Ficha del evento | Tocá **Campo** en el mapa, **Armar paquete** | El mapa marca el sector elegido y cuántas quedan |
@@ -139,7 +141,7 @@ La columna «Qué mirar» es lo que tiene que pasar. Si algo no pasa, anotalo co
 
 ### 4 bis. Parte opcional, al final: «Auditoría y Resguardo» (1 a 2 minutos)
 
-**Opcional.** Va al final, después de 9:40, solo si sobra tiempo; si no, se salta. Está incluida en `muestra-9`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
+**Opcional.** Va al final, después de 9:40, solo si sobra tiempo; si no, se salta. Está incluida en `muestra-10`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
 `powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Preparar` (crea `C:\EventAura-Resguardos`).
 Si tu SQL Server no es `.\SQLEXPRESS`, agregá `-Servidor '<instancia>'` a cada orden.
 

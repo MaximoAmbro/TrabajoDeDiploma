@@ -4,8 +4,8 @@
 orden, qué decir, qué no tocar y qué hacer si algo falla. Las respuestas a las preguntas del jurado están en
 `docs/PREGUNTAS-DE-DEFENSA.md`; leelas antes.
 
-**Versión para presentar: tag `muestra-9`** (el tag final; mismo código que `muestra-8`, `0ff68df`: 570 de 570
-pruebas en dos corridas seguidas y verificación independiente B3). Clonala como dice `docs/GUIA-PRUEBA-MAXIMO.md`,
+**Versión para presentar: tag `muestra-10`** (código `d97b1bf`: 572 de 572 pruebas en dos corridas seguidas y
+verificación independiente B3, 14/12; respaldo: `muestra-9`). Clonala como dice `docs/GUIA-PRUEBA-MAXIMO.md`,
 punto 1. Los pasos de la sección 3 se ensayaron en pantalla el 06/12 y el 08/12, y la B3 los repitió sobre `muestra-8`
 el 13/12 contrastando cada cifra con SQL. El total del armador ($ 111.625) se recalculó con SQL sobre la base de
 demostración el 14/12 (`docs/verificaciones/final/armador-sql.log`).
@@ -62,7 +62,7 @@ de armar la base, y el ingreso cierra 12 horas después del inicio. Si armás la
 | 1. El problema y la propuesta | 2 | Comprar una entrada y, aparte, el hotel, el traslado y el VIP. EventAura lo arma en una sola operación | Pantalla de bienvenida de la aplicación |
 | 2. Cómo está construido | 3 | Cuatro capas; Windows Forms con vistas web; SQL Server; las reglas en una tabla de parámetros | Diagrama de capas del documento |
 | 3. Demostración en vivo | 10 | Cliente, Organizador, Administrador (sección 3) | La aplicación |
-| 4. Cómo se aseguró la calidad | 3 | 570 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
+| 4. Cómo se aseguró la calidad | 3 | 572 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
 | 5. Límites y trabajo futuro | 2 | Lo que no está y por qué; butacas numeradas | `docs/TICKETS.md` |
 | Preguntas | — | | `docs/PREGUNTAS-DE-DEFENSA.md` |
 
@@ -83,7 +83,7 @@ administrador de la plataforma.»
   tabla de la base, no en el código.»
 
 **4. Calidad.**
-- «Hay 570 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
+- «Hay 572 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
   desde una copia limpia, y pasaron todas.»
 - «Cada regla de negocio está ligada a sus casos en una matriz. De 53 reglas, 51 tienen pruebas; las dos que no las
   tienen son de formato y de cálculo derivado, y lo decimos.»
@@ -154,7 +154,7 @@ que toca **Cerrar aviso**. Hacelo **después** de mostrar RPT-05: con cupo nuevo
 ### Parte opcional, al final: «Auditoría y Resguardo» (1 a 2 minutos)
 
 **Opcional.** Va al final, después de 9:15 y de lo anterior, solo si sobra tiempo; si no, se salta sin perder nada.
-Está incluida en `muestra-9`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
+Está incluida en `muestra-10`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
 `powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Preparar` (crea `C:\EventAura-Resguardos`).
 Si tu SQL Server no es `.\SQLEXPRESS`, agregá `-Servidor '<instancia>'` a cada orden.
 
@@ -199,7 +199,7 @@ su mensaje y el aviso de lugares disponibles.
 | El control de ingreso dice que el evento ya cerró | Armaste la base otro día. Mostrá la captura o el tramo del video |
 | Cualquier otra cosa | Las capturas de pantalla, en el orden de la demostración |
 
-**Capturas para el plan B: `docs/capturas/final/`**, tomadas de la aplicación real con el código de `muestra-9`
+**Capturas para el plan B: `docs/capturas/final/`**, tomadas de la aplicación real con el código de `muestra-9` (en `muestra-10` solo cambian el relieve de los botones y el renglón de Mis entradas: el plan B sirve igual)
 (13/12; detalle en `docs/capturas/final/registro.txt`). En el orden de la demostración:
 - Cliente: `bienvenida`, `acceso`, `cliente-inicio`, `catalogo`, `catalogo-filtrado`, `ficha-sector`, `armador`,
   `armador-paquete`, `armador-resumen`, `pago`, `confirmada`, `ticket-pdf`, `n7-tope`, `mis-entradas`;

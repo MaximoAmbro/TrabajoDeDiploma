@@ -2,7 +2,7 @@
 
 **Para Máximo, en la defensa.** Cada afirmación dice **dónde está en el código** y **qué caso de prueba la sostiene**
 (catálogo: `docs/04-casos-prueba.md`); donde no hay caso propio, lo dice. Si el profesor pide verlo, abrí el archivo o
-nombrá el caso. Versión: tag `muestra-9` (código `0ff68df`, igual que `muestra-8`). Lo que **no** existe está dicho en
+nombrá el caso. Versión: tag `muestra-10` (código `d97b1bf`; respaldo `muestra-9`, código `0ff68df`). Lo que **no** existe está dicho en
 la sección 4: no lo afirmes. Revisado el 14/12 contra el código después de T-235 a T-237 de la B3.
 
 ## 1. Seguridad
@@ -62,7 +62,7 @@ de reserva, tope de 6 entradas) están en la tabla `Parametros` (`BaseDatos/02-s
   (`docs/verificaciones/final/conteos.log`). **570/570 en dos corridas seguidas** desde un clon limpio, del autor y de
   la B3: `docs/verificaciones/final/`, `docs/verificaciones/b3/`.
   Esas cifras son de `muestra-9`. La rama `JC-ajustes` suma CP-521 y CP-522: **572 ejecuciones de 368 métodos**,
-  572/572 dos veces en clon limpio (`docs/verificaciones/ajustes/`), todavía sin verificación de la B3.
+  572/572 dos veces en clon limpio (`docs/verificaciones/ajustes/`), verificadas por la B3 (dos baterías más, 572/572, y 368 métodos por reflexión): son las cifras de `muestra-10`.
 - La mayoría son de **integración contra SQL Server** (usan los gestores y la base reales). Contadas con grep por
   método: **98 de 366** tienen una consulta SQL escrita para contrastar el resultado; otras comprueban por los gestores
   y algunas no tocan la base (por ejemplo CP-107, hashes). Las de pantalla abren los formularios reales: **70**
@@ -79,8 +79,8 @@ de reserva, tope de 6 entradas) están en la tabla `Parametros` (`BaseDatos/02-s
 - Teclado: orden de Tab, Enter y Esc verificados (CP-70, CP-354); los ojos de contraseña se alcanzan con Tab (CP-401);
   el foco arranca en el correo al iniciar sesión (CP-66).
 - Textos con tildes correctas (CP-441); la búsqueda encuentra «Raíces» escribiendo `RAICES` (CP-463).
-- En `muestra-9`, el orden de Tab en Iniciar sesión pasa por «¿La olvidaste?» antes de Contraseña (T-229, P3). Está
-  arreglado en la rama `JC-ajustes` (CP-522); vale solo si la B3 la etiqueta y se presenta esa versión.
+- En `muestra-9`, el orden de Tab en Iniciar sesión pasa por «¿La olvidaste?» antes de Contraseña (T-229, P3). En
+  `muestra-10` está arreglado: Tab va de Mail a Contraseña (CP-522).
 
 ## 8. Catálogo de la demostración
 

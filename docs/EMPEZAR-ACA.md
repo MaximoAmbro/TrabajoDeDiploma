@@ -4,14 +4,14 @@ Una página para arrancar. El detalle está en los documentos del punto 4.
 
 ## 1. Qué versión usar
 
-- **La que dice la primera línea de `README.md` del tag más nuevo.** Al escribir esto (14/12) es **`muestra-9`**.
+- **La que dice la primera línea de `README.md` del tag más nuevo.** Es **`muestra-10`** (la B3 la verificó y etiquetó el 14/12; respaldo `muestra-9`).
   Los arreglos de la rama `JC-ajustes` (T-239 Mis entradas, T-229 Tab en Iniciar sesión, T-240 relieve de los
   botones) solo valen si la verificación independiente (B3) los etiqueta con un tag nuevo; si no hay tag nuevo, usá
   `muestra-9`.
-- **Respaldo si algo falla:** el tag anterior. Para `muestra-9`, el respaldo es `muestra-8` (mismo código).
+- **Respaldo si algo falla:** el tag anterior. Para `muestra-10`, el respaldo es `muestra-9` (código anterior, 570/570).
 
 ```powershell
-git clone -b muestra-9 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
+git clone -b muestra-10 https://github.com/MaximoAmbro/TrabajoDeDiploma.git C:\EventAura
 cd C:\EventAura
 git describe --tags        # tiene que decir el tag que clonaste
 ```

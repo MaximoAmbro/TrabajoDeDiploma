@@ -1,0 +1,19 @@
+B3, 14/12/2026, aplicación real (tools\IniciarDemostracion.ps1, correo simulado) desde un clon limpio de b9866c7 (código d97b1bf).
+
+CUENTA NUEVA (interfaz, SendInput): Crear cuenta > Quiero comprar entradas > datos > código del correo simulado.
+- «Reenviar código» a los 27 s: llega un código nuevo a BandejaSimulada y el contador vuelve a empezar; con ese código, «Tu cuenta está lista».
+- Iniciar sesión (T-229): clic en Mail, escribir, Tab, contraseña, Enter -> «Mi cuenta». Tab fue directo a Contraseña.
+TRES PEDIDOS (interfaz): Brisa Norte en Rosario, Campo.
+  SQL: 662 = 2 entradas, $ 114.500,00, Confirmada · 663 = 1 entrada, $ 28.750,00 · 664 = 3 entradas, $ 86.250,00.
+MIS ENTRADAS (T-239), cada paso con clic real:
+- Abre en EA-000664 con 3 entradas (SQL: 3).
+- Clic en el renglón «1 entrada · $ 28.750,00» de 663 (no en el nombre): muestra EA-000663; Ver QR = EA-E2A927E3…E150 = SQL.
+- Clic en el renglón «Pedido EA-000662 …»: muestra EA-000662; Ver QR = EA-B0B28BD3…CA79 = SQL (uno de sus 2 códigos).
+- Teclado: Tab hasta la tarjeta de 663 y Enter: muestra EA-000663.
+- Observación (P3, ya estaba en muestra-9): al elegir un pedido la vista se redibuja y el foco vuelve al principio; con
+  teclado hay que recorrer los «Ver QR», Volver y el menú para llegar de nuevo a las tarjetas.
+GUION COMPLETO (guion automatizado de la B3, 16 fotos, base recién armada), contrastado con SQL:
+- Compra 661: $ 111.625,00, Confirmada, 2 entradas. Tope: «Llegaste al máximo de 4».
+- Ingreso: válido; repetido «ya ingresó»; otro evento «corresponde a otro evento».
+- Eventos en revisión: «Ciclo de cantautoras del río» Publicado; Auditoría «Estado: En revisión -> Estado: Publicado».
+- Auditoría filtro «plata»: 4 filas = SQL 4. RPT-01 exportado a PDF.
