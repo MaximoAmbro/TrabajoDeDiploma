@@ -1,4 +1,4 @@
-# Anexo G — Trazabilidad
+# Anexo F — Trazabilidad
 
 Tabla: Trazabilidad de la iteración 2
 
@@ -19,3 +19,7 @@ Tabla: Matriz de trazabilidad de RF-21, paso a paso
 | Rechazar con motivo y volver a publicar | `RechazarPrimerEvento`, `Publicar` | `Eventos.MotivoRechazo` | RN-54 | CA-15, CA-16 | CP-198, CP-199, CP-471 |
 
 @@incluir comun/trazabilidad-rf.md :: ## Todos :: :: 0
+
+## Comprobaciones de coherencia automatizadas
+
+Un script de lectura recorre los capítulos y anexos y comprueba que cada figura exista, que cada regla citada esté en `docs/02-reglas-negocio.md`, cada caso de prueba en `docs/04-casos-prueba.md` y cada identificador entre comillas inversas (clase, método, tabla, restricción) en el código o en el script de la base. Resultado el 13/12: sin hallazgos. Una segunda comprobación recorre los nombres de método de las secuencias y de los diagramas de clases 4 y 7: ninguno falta.

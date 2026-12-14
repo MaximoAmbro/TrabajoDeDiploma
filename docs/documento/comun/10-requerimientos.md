@@ -8,7 +8,7 @@
 - **Criterio de aceptación:** qué tiene que pasar para darlo por cumplido.
 
 Las reglas que hace cumplir cada requerimiento están en la tabla de priorización y trazabilidad. Los casos de prueba de
-cada uno, en el Anexo J. RF-14 a RF-22 se incorporaron en la iteración 2.
+cada uno, en el Anexo I. RF-14 a RF-22 se incorporaron en la iteración 2.
 
 Tabla: Requerimientos funcionales
 

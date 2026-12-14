@@ -66,7 +66,7 @@ PDFS = {
                                                    "bibliografia", "seguimiento"]]
                      + [f"is/anexos/{c}.md" for c in ["A-arquitectura", "B-seguridad", "C-metricas", "D-riesgos",
                                                       "E-pruebas", "F-patrones", "G-reporte", "H-instructivo",
-                                                      "I-verificacion", "J-trazabilidad"]],
+                                                      "J-trazabilidad"]],
     },
     "td": {
         "materia": "Trabajo de Diploma",
@@ -82,7 +82,7 @@ PDFS = {
                      + ["td/13-iteracion-2.md", "comun/13-seguridad-diferenciales.md", "td/consideraciones.md", "td/conclusiones.md"]
                      + [f"cierre/{c}.md" for c in ["glosario", "bibliografia", "seguimiento"]]
                      + [f"td/anexos/{c}.md" for c in ["A-auditoria", "B-resguardo", "C-patrones", "D-reporte",
-                                                      "E-instructivo", "F-verificacion", "G-trazabilidad"]],
+                                                      "E-instructivo", "G-trazabilidad"]],
     },
 }
 
@@ -139,7 +139,7 @@ blockquote { margin: 6pt 0 6pt 12pt; padding-left: 8pt; border-left: 2pt solid #
 
 
 # Las fuentes comunes citan los anexos con las letras de Ingeniería de Software; en Diploma se traducen.
-ANEXOS_TD = {"F": "C", "G": "D", "H": "E", "I": "F", "J": "G"}
+ANEXOS_TD = {"F": "C", "G": "D", "H": "E", "I": "F"}
 
 
 def anexos_de_diploma(texto):

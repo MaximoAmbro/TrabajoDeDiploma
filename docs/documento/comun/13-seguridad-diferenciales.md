@@ -30,7 +30,7 @@ Tabla: Qué distingue a EventAura y cómo se verificó
 | Resguardo que se prueba restaurando | Script con suma de control, verificación del archivo y restauración en una base aparte; por defecto solo toca bases de prueba | CP-503 a CP-507 y CP-513; se opera sin pantalla |
 | Correo real | Los códigos salen por SMTP; si el envío falla, la pantalla lo avisa y el código no se gasta | CP-476 a CP-478; el SMS es simulado |
 | Patrones usados en el código | Singleton en gestores y repositorios, Strategy en exportación, envío de códigos y verificación, Decorator en el registro de envíos | Anexo de Patrones; CP-498, CP-512 |
-| Pruebas | 570 de 570 en dos corridas seguidas, la mayoría de integración contra SQL Server; las de pantalla abren los formularios reales y las críticas usan clics y teclas reales | `muestra-8`; mutación: 73 de 77 sobre `65225e7` (16/11) |
+| Pruebas | 570 de 570 en dos corridas seguidas, la mayoría de integración contra SQL Server; las de pantalla abren los formularios reales y las críticas usan clics y teclas reales | `muestra-8`; mutación: 73 de 77 (16/11) |
 
 ## Dónde se gestiona {-}
 

@@ -14,7 +14,7 @@ Los dos PDF están en `docs/documento/salida/`. Se pueden entregar una vez compl
 | Valor hora y horas reales | 5.2, 5.3, conclusiones y anexo C de IS | confirmar el valor hora; horas reales | `comun/05-cronograma.md`, `cierre/conclusiones.md`, `is/anexos/C-metricas.md` |
 | Factores de la estimación por puntos de casos de uso | Anexo C de IS | confirmar los factores del entorno | `is/anexos/C-metricas.md` |
 | Resultado de la prueba al 150 % | 8.2 (R-09) | resultado | `comun/08-restricciones-riesgos.md` |
-| Uso de herramientas de IA | Aclaración A-7 | cómo se declara | `cierre/consideraciones.md` |
+| Declaración de herramientas | Aclaración A-7 | «DECLARACIÓN DE HERRAMIENTAS: …» | `cierre/consideraciones.md` |
 | Nombres, legajos y aporte de cada integrante; formato de la hoja | Hoja de seguimiento | nombres y legajos; confirmar con la cátedra | `cierre/seguimiento.md` |
 | Fecha de consulta de las fuentes en línea (solo si la piden) | Bibliografía | fecha de consulta | `cierre/bibliografia.md` |
 

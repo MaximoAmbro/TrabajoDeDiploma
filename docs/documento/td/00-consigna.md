@@ -26,6 +26,6 @@ Tabla: Punto de la consigna y sección donde se resuelve
 | Anexo Patrones | Anexo C |
 | Anexo Reporte | Anexo D |
 | Anexo Instructivo | Anexo E |
-| Verificación y trazabilidad | Anexos F y G |
+| Trazabilidad y comprobaciones de coherencia | Anexo F |
 | Consideraciones, aclaraciones, conclusiones, glosario, bibliografía, hoja de seguimiento | Antes de los anexos |
 

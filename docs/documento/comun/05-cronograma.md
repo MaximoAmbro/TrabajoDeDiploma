@@ -14,11 +14,11 @@ Tabla: Hitos del proyecto con sus fechas y su evidencia
 | H-02 Parcial 1 | [[DATO JC: fecha]] | [[DATO JC: contenido y devolución]] | — |
 | H-03 Inicio del repositorio | 03/08/2026 | Solución con las capas vacías | Primer commit |
 | H-04 Parcial 2 | 27/10/2026 | Diagramas de diseño y patrones propuestos | Entregable del parcial (ver la hoja de seguimiento) |
-| H-05 Iteración 1: núcleo de compra | 08/10 a 19/10/2026 | Secciones 1 a 10: esquema y semilla, usuarios, eventos, armado de paquetes, fidelización, reserva y pago, ticket con QR, suscripción, seguro, lista de espera, reportes; diez casos de prueba | Commits `9e223a0` a `b262597` |
-| H-06 Iteración 2: seguridad y tres perfiles | 11/11 a 17/11/2026 | RF-14 a RF-22: verificación del correo, recuperación, auditoría, inactividad, control de ingreso, organizador y revisión del primer evento | `3ad6010`, `ff489ce` |
-| H-07 Iteración 3: interfaz y vistas web | 14/11 a 08/12/2026 | Rediseño de las pantallas, mapa de sectores, portadas, vistas web locales | `fed7918`, `02989e3` y siguientes |
-| H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12, 08/12 y 13/12/2026 | `muestra-1` a `muestra-7`: código congelado, batería doble y recorrido independiente | Etiquetas del repositorio |
-| H-09 Versión final del código | 13/12 | Últimas correcciones de pantalla (T-223 a T-227) y batería final | Etiqueta `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`) |
+| H-05 Iteración 1: núcleo de compra | 08/10 a 19/10/2026 | Secciones 1 a 10: esquema y semilla, usuarios, eventos, armado de paquetes, fidelización, reserva y pago, ticket con QR, suscripción, seguro, lista de espera, reportes; diez casos de prueba | Historial del repositorio |
+| H-06 Iteración 2: seguridad y tres perfiles | 11/11 a 17/11/2026 | RF-14 a RF-22: verificación del correo, recuperación, auditoría, inactividad, control de ingreso, organizador y revisión del primer evento | Historial del repositorio |
+| H-07 Iteración 3: interfaz y vistas web | 14/11 a 08/12/2026 | Rediseño de las pantallas, mapa de sectores, portadas, vistas web locales | Historial del repositorio |
+| H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12, 08/12 y 13/12/2026 | `muestra-1` a `muestra-7`: código congelado, batería doble y verificación independiente | Etiquetas del repositorio |
+| H-09 Versión final del código | 13/12 | Últimas correcciones de pantalla y batería final | Etiqueta `muestra-8` |
 | H-10 Documento final | 13/12/2026 | Este documento | Rama de documentación |
 | H-11 Entrega y exposición de Ingeniería de Software | 15/12/2026, 8:00 | PDF y exposición | — |
 
@@ -88,7 +88,7 @@ Tabla: Métricas de seguimiento con sus valores reales
 | Cobertura de reglas | Reglas vigentes con al menos un caso | ≥ 95 % (OE-6) | — | — | — | 96,2 % | 96,2 % |
 | Defectos registrados | Tickets T-xxx registrados desde el 24/11 | — | — | — | — | — | 223 registrados, 138 marcados como cerrados, hechos o resueltos (13/12) |
 | Defectos bloqueantes abiertos | Tickets P0 o P1 sin cerrar | 0 para congelar | — | — | 0 | 0 | 0 en `muestra-8` (13/12) |
-| Pruebas de mutación | Mutantes que la batería detecta | ≥ 90 % | — | 73 de 77 (94,8 %), sobre `65225e7` del 16/11 | — | — | — |
+| Pruebas de mutación | Mutantes que la batería detecta | ≥ 90 % | — | 73 de 77 (94,8 %), el 16/11 | — | — | — |
 | Líneas de código | C# sin archivos generados, más HTML de las vistas web | — | — | — | — | — | 19.330 de producto; 15.250 de pruebas; 5.027 de vistas web (medido el 10/12) |
 
 Las columnas 01/12 y 08/12 corresponden a `muestra-2` y `muestra-5`. Las celdas con «—» no se midieron en esa fecha. Los valores intermedios de la batería están en el Anexo E.

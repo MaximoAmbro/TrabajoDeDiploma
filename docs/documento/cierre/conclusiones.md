@@ -7,7 +7,7 @@ EventAura entrega, como producto verificable, el armado personalizado de paquete
 **Cuánto costó.** Se construyeron 368 horas de las 400 estimadas con el requerimiento que quedó afuera, lo que da $11.224.000 contra $12.200.000 al valor hora de la Resolución 123 del Colegio de Ingenieros Especialistas de Santa Fe ($30.500, analista programador junior). [[DATO JC: confirmar el valor hora y las horas reales de cada integrante]]
 
 **Qué aprendimos.**
-- Que la batería sola no alcanza: defectos como T-182 los encontró un recorrido independiente sobre la aplicación real, y las pruebas de interfaz con entrada real nacieron de esos casos.
+- Que la batería sola no alcanza: hubo defectos que encontró una verificación independiente sobre la aplicación real, y las pruebas de interfaz con entrada real nacieron de esos casos.
 - Que una decisión de diseño visible vale más que una oculta: el alta avisa que el correo ya existe (claridad) y la recuperación no lo revela (privacidad), y las dos tienen su prueba.
 - Que el documento se contradice cuando se copia: por eso las reglas se incluyen desde un solo archivo.
 

@@ -26,7 +26,7 @@ Los archivos son relativos a `docs/documento/`.
 | confirmar (valor hora del resumen de IS) | Resumen ejecutivo | `is/01-resumen.md` | Igual que en 5.3 |
 | confirmar los factores del entorno | Anexo C de IS | `is/anexos/C-metricas.md` | Revisar la tabla ECF; si cambia un valor, recalcular UCP y horas |
 | resultado | 8.2 (R-09) | `comun/08-restricciones-riesgos.md` | Resultado de probar la compra con Windows al 150 % |
-| cómo se declara el uso de asistentes de IA | Aclaración A-7 | `cierre/consideraciones.md` | Declaración que pida o admita la cátedra |
+| «DECLARACIÓN DE HERRAMIENTAS: …» (marcador aparte, sin «DATO JC») | Aclaración A-7 | `cierre/consideraciones.md` | JC y Máximo deciden según la política de la UAI |
 | nombres y legajos de cada integrante | Hoja de seguimiento | `cierre/seguimiento.md` | Quién es Integrante 1 e Integrante 2 |
 | confirmar con la cátedra… y el aporte de cada integrante | Hoja de seguimiento | `cierre/seguimiento.md` | Formato pedido y aporte real de cada uno |
 | fecha de consulta de cada fuente en línea | Bibliografía | `cierre/bibliografia.md` | Solo si la cátedra la pide; si no, borrar la línea |

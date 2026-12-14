@@ -10,7 +10,7 @@ están en el índice.
 - Los nombres en `monoespaciado` son clases, métodos, tablas o archivos **reales** del código que se entrega.
 - `muestra-N` es una versión del código congelada y verificada.
 - «[[ ]]» marca un dato que falta completar.
-- Los datos **simulados** están rotulados como tales.
+- El escenario de negocio es el caso de la consigna (aclaración A-1); los hechos técnicos salen del repositorio.
 
 Tabla: Punto de la consigna → sección del documento
 
@@ -39,5 +39,5 @@ Tabla: Punto de la consigna → sección del documento
 | Anexo Riesgos | Anexo D (la matriz de riesgos también está en 8.2) |
 | Anexo Prueba del Software (unidad, caja blanca y caja negra) | Anexo E |
 | Anexos Patrones de Diseño, Reporte, Instructivo del requerimiento core | Anexos F, G y H |
-| Verificación (16 errores y 10 comprobaciones) y Trazabilidad de extremo a extremo | Anexos I y J |
+| Trazabilidad de extremo a extremo y comprobaciones de coherencia | Anexo I |
 | Consideraciones, aclaraciones, conclusiones, glosario y bibliografía | Capítulos finales |

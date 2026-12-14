@@ -12,14 +12,14 @@ Tabla: Criterios generales de aceptación
 
 | ID | Tipo | Criterio | Cómo se verifica |
 |---|---|---|---|
-| CG-01 | Funcionalidad | Los 21 requerimientos funcionales clasificados *Must*, *Should* o *Could* (todos menos RF-09) están construidos y cada uno tiene al menos un caso de prueba | Matriz de trazabilidad (Anexo J) |
+| CG-01 | Funcionalidad | Los 21 requerimientos funcionales clasificados *Must*, *Should* o *Could* (todos menos RF-09) están construidos y cada uno tiene al menos un caso de prueba | Matriz de trazabilidad (Anexo I) |
 | CG-02 | Corrección | La batería completa da **100 % correcto en dos corridas seguidas** sobre el código que se entrega | Corrida doble sobre `muestra-8`: 570/570 y 570/570 (13/12) |
 | CG-03 | Rendimiento de uso | El flujo de compra se completa en **menos de 5 minutos** (RNF-01) | Estudio de usabilidad (Anexo E) |
 | CG-04 | Tecnología | Corre en Windows 10 u 11 con .NET Framework 4.8 y SQL Server. Sin el componente WebView2, las pantallas web caen a su versión Windows Forms sin error | CP-359 (respaldo de WebView2) |
 | CG-05 | Presentación | Ningún formulario supera los **790 px de alto**, y la compra es usable con la escala de Windows al 125 % y al 150 % | CP-12, CP-25 |
 | CG-06 | Seguridad | Ninguna tabla guarda el número completo de tarjeta ni una contraseña legible. Cinco intentos fallidos bloquean la cuenta 15 minutos | CP-32, casos de RN-04 (Anexo B) |
 | CG-07 | Integridad | Cada estado de compra, de entrada y de evento que escribe el código lo admite una restricción `CHECK` de la base, que rechaza cualquier otro | CP-110 y siguientes |
-| CG-08 | Documentación | El documento y el código coinciden en clases, métodos, estados y restricciones, y pasa las 10 comprobaciones de coherencia | Anexo I |
+| CG-08 | Documentación | El documento y el código coinciden en clases, métodos, estados y restricciones, y los nombres se comprueban contra el código con un script | Anexo I |
 
 ## Criterios del requerimiento core: armado de paquetes personalizados (RF-05)
 

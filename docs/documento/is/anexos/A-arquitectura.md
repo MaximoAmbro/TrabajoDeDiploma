@@ -37,5 +37,5 @@ Tabla: Decisiones de arquitectura
 | Cuatro capas con dependencia en un solo sentido | Poder probar las reglas sin interfaz | La batería ejecuta Negocio y Datos contra una base propia |
 | Un gestor Singleton por área | Estado compartido de sesión y de caché de parámetros | 38 clases con `Instance` (anexo F) |
 | Vistas web con respaldo WinForms | Aspecto moderno sin perder la pantalla original | Dos implementaciones de cada pantalla migrada |
-| Reglas numéricas en `Parametros` | Cambiar una regla sin recompilar | Un parámetro, el tope de 5 códigos por hora, sigue fijo en el código (T-141) |
+| Reglas numéricas en `Parametros` | Cambiar una regla sin recompilar | Un parámetro, el tope de 5 códigos por hora, sigue fijo en el código |
 

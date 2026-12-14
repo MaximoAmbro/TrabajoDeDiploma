@@ -1,4 +1,4 @@
-# Anexo J — Trazabilidad
+# Anexo I — Trazabilidad
 
 ## Requerimiento → caso de uso → diagramas → código → pruebas
 
@@ -21,3 +21,7 @@ Tabla: Trazabilidad del requerimiento core
 La matriz completa de las 53 reglas con sus casos de prueba la genera `python tools/GenerarMatrizTrazabilidad.py` y queda en `docs/MATRIZ-TRAZABILIDAD.md`. Cobertura sobre `muestra-8`: 51 de las 53 reglas vigentes tienen al menos un caso (96,2 %); RN-07 y RN-33 no tienen caso automático.
 
 @@incluir comun/trazabilidad-rf.md :: ## Todos :: :: 0
+
+## Comprobaciones de coherencia automatizadas
+
+Un script de lectura recorre los capítulos y anexos y comprueba que cada figura exista, que cada regla citada esté en `docs/02-reglas-negocio.md`, cada caso de prueba en `docs/04-casos-prueba.md` y cada identificador entre comillas inversas (clase, método, tabla, restricción) en el código o en el script de la base. Resultado el 13/12: sin hallazgos. Una segunda comprobación recorre los nombres de método de las secuencias y de los diagramas de clases 4 y 7: ninguno falta.

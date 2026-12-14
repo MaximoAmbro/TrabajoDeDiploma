@@ -21,6 +21,8 @@ Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 - Segunda pasada (01:25): anexo B de IS con la matriz de permisos por rol y sus casos de rechazo; tabla de la batería por versión (cap. 5); el estudio de usabilidad rotulado como simulado en resumen y objetivos; matriz paso a paso de RF-21 (anexo G de Diploma); encabezado compacto sin marcadores (comisión, turno, año y legajos aparecen al completarlos) y una sola numeración, en el pie; hashes fuera de resumen y conclusiones.
 - Queda sin hacer: un patrón GoF distinto para Diploma (no hay otro en el código); sacar del cuerpo todas las etiquetas y números de ticket (solo se hizo en resumen y conclusiones).
 
+- Tercera pasada (01:40): fuera del armado el anexo de verificación (`is/anexos/I-verificacion.md`, `td/anexos/F-verificacion.md`, siguen en el repositorio); las comprobaciones automatizadas quedan en el anexo de Trazabilidad (I en IS, F en Diploma). Tickets fuera del cuerpo (quedan en la hoja de seguimiento y la trazabilidad). R-04 y R-05 como riesgos de proyecto. Caso de la consigna declarado una sola vez (A-1).
+
 **Descartado o sin cambio, y por qué:**
 - Grupos y permisos (T02): cierto y ya declarado (A-9). No se inventa un desvío acordado ni una minuta: eso lo decide el equipo con la cátedra.
 - Estimación 368 h contra 3.020 h: ya se muestran los dos métodos y por qué difieren; las horas reales son dato del equipo.

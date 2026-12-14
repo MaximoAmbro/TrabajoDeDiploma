@@ -55,7 +55,7 @@ Tabla: Mecanismos de seguridad de cuentas
 
 ## Qué cambió después de la auditoría del 01/12
 
-La auditoría que sigue marcó como corregido que «Reenviar código» del alta revelaba si un correo ya tenía cuenta. El 10/12 el equipo decidió invertir esa decisión **solo para el alta** (T-201), con la justificación de la sección anterior: el alta dice «Ya existe una cuenta con ese correo.» y la recuperación sigue sin revelarlo (T-200). La limitación de enumeración se declara junto a RNF-04.
+La auditoría que sigue marcó como corregido que «Reenviar código» del alta revelaba si un correo ya tenía cuenta. El 10/12 el equipo decidió invertir esa decisión **solo para el alta**, con la justificación de la sección anterior: el alta dice «Ya existe una cuenta con ese correo.» y la recuperación sigue sin revelarlo. La limitación de enumeración se declara junto a RNF-04.
 
 @@incluir ../borradores-documento/05-seguridad.md :: ### Auditoría de seguridad :: **Riesgo aceptado.** :: 1
 
@@ -68,8 +68,8 @@ Tabla: Tratamiento del correo existente en alta y recuperación
 
 | Flujo | Qué ve quien lo usa | Por qué | Pruebas |
 |---|---|---|---|
-| Alta de cuenta (RF-01, RN-01) | «Ya existe una cuenta con ese correo.» La base garantiza una sola cuenta por correo con `UQ_Usuario_Mail`, también con mayúsculas, espacios y dos altas simultáneas | **Claridad:** sin el aviso, quien se registra dos veces cree que creó otra cuenta. Es una decisión del equipo (T-201) | CP-485, CP-486, CP-487 |
-| Recuperación de contraseña (RF-15, RN-44) | La pantalla responde igual exista o no la cuenta. A una dirección sin cuenta le llega un aviso, sin código, y la base no guarda ningún código | **Privacidad:** la recuperación no revela qué correos tienen cuenta (T-200) | CP-488 |
+| Alta de cuenta (RF-01, RN-01) | «Ya existe una cuenta con ese correo.» La base garantiza una sola cuenta por correo con `UQ_Usuario_Mail`, también con mayúsculas, espacios y dos altas simultáneas | **Claridad:** sin el aviso, quien se registra dos veces cree que creó otra cuenta. Es una decisión del equipo | CP-485, CP-486, CP-487 |
+| Recuperación de contraseña (RF-15, RN-44) | La pantalla responde igual exista o no la cuenta. A una dirección sin cuenta le llega un aviso, sin código, y la base no guarda ningún código | **Privacidad:** la recuperación no revela qué correos tienen cuenta | CP-488 |
 
 
 El costo de la claridad en el alta es que ese formulario sí permite saber si un correo está registrado (enumeración). Se acepta porque el alta no entrega ningún dato de la cuenta y el inicio de sesión mantiene el bloqueo por intentos (RN-04). Se declara como limitación junto a RNF-04.
