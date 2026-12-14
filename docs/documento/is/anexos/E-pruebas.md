@@ -57,7 +57,7 @@ Tabla: Particiones y valores límite de RN-55
 
 ## Batería automática
 
-La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12, 546 en `muestra-6`, 565 en `muestra-7`). La medida final es 570 de 570 en dos corridas seguidas sobre un clon limpio del código `0ff68df`, etiquetado `muestra-8` tras la verificación independiente del 13/12; la verificación de `muestra-7` comprobó en pantalla y contra la base las pantallas de auditoría y resguardo, y la de `muestra-6` había recorrido el guion de demostración de punta a punta.
+La batería creció con cada iteración (10 casos el 19/10, 318 el 17/11, 414 el 01/12, 513 el 08/12, 546 en `muestra-6`, 565 en `muestra-7`). La medida final es 570 de 570 en dos corridas seguidas sobre un clon limpio de la versión `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`), tras la verificación independiente del 13/12; la verificación de `muestra-7` comprobó en pantalla y contra la base las pantallas de auditoría y resguardo, y la de `muestra-6` había recorrido el guion de demostración de punta a punta.
 
 **Severidad.** P0 impide un recorrido principal (no se entrega con uno abierto); P1 impide o confunde una tarea; P2 se ve mal o incomoda y hay otro camino; P3 es un detalle. Una prueba que falla no siempre señala un defecto del producto: se clasifica por causa (defecto del producto, prueba frágil o datos de prueba) y ninguna se resolvió quitando la comprobación.
 

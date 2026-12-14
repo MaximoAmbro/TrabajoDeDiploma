@@ -18,14 +18,14 @@ Tabla: Hitos del proyecto con sus fechas y su evidencia
 | H-06 Iteración 2: seguridad y tres perfiles | 11/11 a 17/11/2026 | RF-14 a RF-22: verificación del correo, recuperación, auditoría, inactividad, control de ingreso, organizador y revisión del primer evento | `3ad6010`, `ff489ce` |
 | H-07 Iteración 3: interfaz y vistas web | 14/11 a 08/12/2026 | Rediseño de las pantallas, mapa de sectores, portadas, vistas web locales | `fed7918`, `02989e3` y siguientes |
 | H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12, 08/12 y 13/12/2026 | `muestra-1` a `muestra-7`: código congelado, batería doble y recorrido independiente | Etiquetas del repositorio |
-| H-09 Versión final del código | 13/12 | Últimas correcciones de pantalla (T-223 a T-227) y batería final | Etiqueta `muestra-8` |
+| H-09 Versión final del código | 13/12 | Últimas correcciones de pantalla (T-223 a T-227) y batería final | Etiqueta `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`) |
 | H-10 Documento final | 13/12/2026 | Este documento | Rama de documentación |
 | H-11 Entrega y exposición de Ingeniería de Software | 15/12/2026, 8:00 | PDF y exposición | — |
 
 ## Estimación del esfuerzo
 
 La estimación se hizo con una escala relativa de puntos por requerimiento, **4 horas por punto**, en la priorización
-MoSCoW del capítulo de requerimientos. El Anexo C (Métricas) la contrasta con un conteo por **puntos de casos de uso** (151 puntos, 3.020 horas con el factor de Karner).
+MoSCoW del capítulo de requerimientos. El Anexo C (Métricas) la contrasta con un conteo por **puntos de casos de uso** (151 puntos, 3.020 horas con el factor de Karner). Las dos cifras se muestran porque miden cosas distintas: **368 horas** es la escala de construcción del equipo, sobre la que se calcula el costo; **3.020 horas** es lo que un proyecto industrial promedio destinaría al mismo tamaño funcional, y se toma como cota alta. Ninguna es un registro de horas trabajadas.
 Lo construido después de la estimación (RF-14 a RF-22 y el rediseño de la interfaz) **no se estimó: se midió** por el
 volumen de código y de pruebas que agregó, con la misma relación de líneas por punto que tienen los requerimientos
 estimados.

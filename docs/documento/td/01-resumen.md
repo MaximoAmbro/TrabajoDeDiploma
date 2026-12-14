@@ -6,4 +6,4 @@ En la segunda iteración, el Organizador publica un evento cuando él lo decide;
 
 Los anexos propios de esta entrega son **Auditoría** (bitácora con cierre de sesión, consulta por usuario y valores anteriores y nuevos), **Resguardo y restauración** (política, instructivo y script probados) y los anexos de patrones, reporte e instructivo.
 
-**Honestidad técnica.** El SMS y la pasarela de pago son simulados; el correo es real por SMTP en la demostración, con un modo simulado como plan B. Los límites de cada anexo se declaran. La versión entregada es `muestra-8`: 570 de 570 en dos corridas seguidas sobre un clon limpio del código `0ff68df`, etiquetado `muestra-8` tras la verificación independiente del 13/12.
+**Honestidad técnica.** El SMS y la pasarela de pago son simulados; el correo es real por SMTP en la demostración, con un modo simulado como plan B. Los límites de cada anexo se declaran. La versión entregada es `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`): 570 de 570 en dos corridas seguidas sobre un clon limpio tras la verificación independiente del 13/12.
