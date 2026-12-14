@@ -21,7 +21,7 @@
 
 - `JC-final` salió de `muestra-7`: T-223 (marcos sueltos en Reportes al mínimo), T-224 (ojos de Crear administrador),
   T-225 («$» sin corte en Auditoría), T-226 (rótulos de contraseña), T-227 (capturas rehechas, `revision.png` correcta).
-  Casos nuevos CP-517 a CP-520; 570 ejecuciones (551 métodos), todas en el catálogo.
+  Casos nuevos CP-517 a CP-520; 570 ejecuciones de 366 métodos (67 con `DataRow`), contadas por reflexión sobre `Pruebas.dll`; todas en el catálogo (T-235: la cifra «551» era incorrecta).
 - B3 verificó y creó `muestra-8` sobre `f0800eb` (sin cambios de código desde `0ff68df`). Abiertos: T-229 (P3, Tab en
   Iniciar sesión). Ver `docs/verificaciones/b3/LISTO-PARA-B3-FINAL.txt` y `docs/verificaciones/b3/B3-MEJORAS.md`.
 

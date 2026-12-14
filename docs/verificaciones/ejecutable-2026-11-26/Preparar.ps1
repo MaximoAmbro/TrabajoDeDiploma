@@ -2,7 +2,9 @@ param([string]$Nombre, [string[]]$Quitar = @())
 # Copia bin\Debug a verif\<Nombre>, le quita los archivos pedidos, apunta la configuración a
 # BddEventAura_Pruebas y compila el verificador dentro de la copia.
 $ErrorActionPreference = 'Stop'
-$raiz = 'D:\proyectos\TrabajoDeDiploma'
+# Evidencia historica (26/11). T-238: la ruta local se reemplazo por <repo>;
+# para volver a correrlo, pone la carpeta de tu clon.
+$raiz = '<repo>'
 $aqui = $PSScriptRoot
 $bin = Join-Path $aqui $Nombre
 if (Test-Path $bin) { Remove-Item $bin -Recurse -Force }
