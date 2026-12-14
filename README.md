@@ -12,6 +12,8 @@ compila si hace falta, abre la aplicación apuntada a esa base e imprime las cue
 **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
 
 **Para probar la aplicación en 10 minutos, por perfil:** [docs/GUIA-PRUEBA-MAXIMO.md](docs/GUIA-PRUEBA-MAXIMO.md).
+> **Se presenta con `muestra-9`; respaldo: `muestra-8`.**
+>
 > **Para presentar el 15/12 se usa `muestra-9`**, el tag final. Su código es el de `muestra-8` (`0ff68df`: 570/570 ×2 en clon limpio, verificación independiente B3); solo cambian documentos.
 
 **Versión vigente:** `muestra-9` (código `0ff68df`), la que se usa en la demostración. Verificación independiente:

@@ -1,0 +1,9 @@
+B3 TERMINO FINAL - 14/12/2026
+Veredicto: CIERRA. Se presenta con muestra-9; respaldo: muestra-8.
+muestra-9 = este commit de JC-final (documentos de B3 sobre a2aac5b). Codigo 0ff68df, el mismo de muestra-8.
+Diff contra muestra-8: solo documentos, logs y .trx; 0 .cs/.sql/.config/.html/.js/.css/.csproj; un .ps1 de evidencia
+historica en docs/verificaciones (ruta -> <repo>, T-238).
+Bateria completa en clon limpio (02ec247, mismo codigo): 570/570, docs/verificaciones/b3/final2/m9-bateria-02ec247.log.
+LO-DESTACADO: verificado contra codigo y pruebas; T-235 (551 metodos, falso: 366), T-236 y T-237 corregidos por el autor.
+Guia, guion y README: muestra-9, 570, sin contradicciones. Escaneo sin secretos ni datos personales.
+Abierto, no frena: T-229 (P3, orden de Tab en Iniciar sesion).
