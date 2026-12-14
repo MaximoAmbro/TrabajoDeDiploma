@@ -1,0 +1,24 @@
+LISTO PARA B3 (FINAL 2) — rama JC-final, 14/12/2026 madrugada. Solo documentos.
+
+Base: muestra-8 (f0800eb). Commits nuevos (sin force-push; main, tags, JC, JC-pulido y JC-mejoras sin tocar):
+  6a0d042  CP-517 cita RF-22 y CP-519 RF-11; matriz 570/570 sobre 0ff68df; TICKETS/CAMBIOS con tag y hashes reales
+  b059c73  T-231 a T-233: guion, grabación, guía, README y REANUDAR coherentes con muestra-9
+  1905ea5  T-234: ruta local -> <repo> en 20 archivos de texto (627 apariciones); T-231 a T-234 cerrados
+  bedda92  docs/LO-DESTACADO-EVENTAURA.md (guía para la defensa, con archivo y caso de prueba)
+  (este archivo va en el commit siguiente)
+
+Código de la aplicación: idéntico a 0ff68df (= muestra-8). Desde 0ff68df solo cambian documentos,
+tools/GenerarMatrizTrazabilidad.py (texto de la evidencia) y tools/Pantallas/Pasos.ps1 (T-227, ya en muestra-8).
+
+Qué revisar:
+ 1. Los cinco textos dicen muestra-9 y 570 pruebas; ninguno manda usar muestra-5/-6/-7; sin «513».
+ 2. Plan B con docs/capturas/final/ (GUION-PRESENTACION, sección 5).
+ 3. Sin la advertencia de «Hasta» (T-223); «Abrir carpeta»: no tocarlo, igual en guion, grabación y guía.
+ 4. «Auditoría y Resguardo» como parte opcional al final (guion, guía y grabación).
+ 5. Armador de guion y guía: Brisa Norte, 2 Campo + Hospedaje + Traslado = $ 111.625
+    (docs/verificaciones/final/armador-sql.log; jazz no tiene hospedaje ni traslado).
+ 6. T-234: queda la ruta en docs/verificaciones/ejecutable-2026-11-26/Preparar.ps1 (script, no se tocó).
+    Los .trx siguen siendo XML válido (<repo> escrito como &lt;repo&gt;).
+ 7. LO-DESTACADO: cada afirmación cita clase y CP; dice explícitamente que Composite y Observer no existen.
+
+Pendiente: la B3 crea muestra-9 (mismo código que muestra-8). Abierto: T-229 (P3).
