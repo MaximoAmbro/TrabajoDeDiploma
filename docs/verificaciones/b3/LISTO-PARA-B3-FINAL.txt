@@ -33,4 +33,4 @@ Documentación: TICKETS (T-223 a T-227), catálogo CP-517 a CP-520, matriz regen
 Sin cambios de reglas de negocio ni de esquema. Guion y guía sin cambios.
 Barrido del autor (hojas de B3 a muestra-7): nada más seguro de arreglar; anotado sin tocar: «Capacidad 3000» sin
 separador de miles en Mis locales y «Nombre evento» en Agregar evento (lo usan scripts y pruebas).
-No se tocaron main, JC, JC-pulido, los tags ni D:\proyectos\EA-docs. App.config siguen en skip-worktree.
+No se tocaron main, JC, JC-pulido, los tags ni <carpeta local de documentos>. App.config siguen en skip-worktree.

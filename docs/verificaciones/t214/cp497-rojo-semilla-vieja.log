@@ -6,6 +6,6 @@ Iniciando la detección de pruebas, espere...
   Mensaje de error:
    Error de Assert.AreEqual. Se esperaba <52>, pero es <34>. El guion dice 52 eventos en el catálogo.
   Seguimiento de la pila:
-     en Pruebas.PruebasGuionDemostracion.CP497_CifrasDelGuion() en D:\proyectos\TrabajoDeDiploma\Pruebas\PruebasGuionDemostracion.cs:línea 23
+     en Pruebas.PruebasGuionDemostracion.CP497_CifrasDelGuion() en <repo>\Pruebas\PruebasGuionDemostracion.cs:línea 23
 
 

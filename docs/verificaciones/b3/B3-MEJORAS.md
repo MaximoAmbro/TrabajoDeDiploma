@@ -1,3 +1,21 @@
+# B3 sobre `JC-final` (a2aac5b, código `0ff68df`): se crea `muestra-9`, 14/12/2026
+
+**Veredicto: se presenta con `muestra-9`; respaldo: `muestra-8`.** Solo documentos respecto de `muestra-8`.
+
+- Diff `muestra-8`..candidato: 0 archivos `.cs`, `.sql`, `.config`, `.html`, `.js`, `.css`, `.csproj`. Un solo `.ps1`, la
+  evidencia histórica `docs/verificaciones/ejecutable-2026-11-26/Preparar.ps1` (ruta local → `<repo>`, T-238); `tools/` sin cambios
+  de comportamiento (`GenerarMatrizTrazabilidad.py` cambia solo el texto de la matriz).
+- Batería completa en clon limpio de `02ec247` (mismo código): **570/570** (9,3 min), `final2/m9-bateria-02ec247.log`.
+- `docs/LO-DESTACADO-EVENTAURA.md` revisado afirmación por afirmación contra código y pruebas: archivos, parámetros
+  (5 intentos, 15 min, 10 min, tope 6, cargo 15 %), PBKDF2 310.000/sal 16, QR `EA-`+32 hex con índice único, patrones
+  (Singleton, Strategy, Decorator `EnviadorConRegistro`), sin SQL fuera de `Datos/`, y cada CP citado existe y prueba lo
+  dicho. Rechazado y corregido por el autor: T-235 «551 métodos» (son 366 métodos, 570 ejecuciones, por reflexión), T-236
+  «cada resultado contra SQL / todas con SendInput», T-237 (rojo→verde desde el 09/12, CP-367 y CP-497 bien citados).
+- Guía, guion, grabación y README dicen `muestra-9` y 570, sin contradicciones. Escaneo de `JC-final`: sin claves, tokens,
+  correos reales ni usuarios de Windows (T-234, T-238 cerrados).
+- Instalación limpia de `muestra-8` siguiendo la guía (simulado): compila, TOTAL 60, 52 futuros, 8 EA-HOY, «Problemas:
+  ninguno». No se repitieron el guion ni el alta/recuperación/reenvío simulados en esta tanda.
+
 # B3 sobre `JC-final` (9515199, código `0ff68df`): se crea `muestra-8`, 13/12/2026
 
 **Veredicto: se crea `muestra-8`. Para presentar el 15/12 se usa `muestra-8`;** `muestra-7` y `muestra-6` quedan de respaldo.

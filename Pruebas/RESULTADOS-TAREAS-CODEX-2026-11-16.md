@@ -84,7 +84,7 @@ La plantilla de una sola grilla no define cómo repartir alto entre la selecció
 - **A — dos grillas apiladas:** compras arriba, entradas del pedido debajo, ayuda y acciones al pie. Se conservan selección y detalle simultáneamente. Recomendada: mantiene el flujo existente y permite revisar pedido y devolución juntos. Menos filas visibles en cada grilla.
 - **B — pestañas Compras / Entradas del pedido:** una grilla por pestaña y más alto útil. Se conserva la selección al cambiar de pestaña. Hace falta una interacción extra y se pierde la comparación simultánea; la captura adicional B-detalle muestra la segunda pestaña.
 
-Capturas: [A 100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-100/Historial-A.png), [A 150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-150/Historial-A.png), [B 100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-100/Historial-B.png), [B 150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-150/Historial-B.png), [detalle B 150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-150/Historial-B-detalle.png).
+Capturas: [A 100 %](<repo>/TestResults/Cola16/propuestas-100/Historial-A.png), [A 150 %](<repo>/TestResults/Cola16/propuestas-150/Historial-A.png), [B 100 %](<repo>/TestResults/Cola16/propuestas-100/Historial-B.png), [B 150 %](<repo>/TestResults/Cola16/propuestas-150/Historial-B.png), [detalle B 150 %](<repo>/TestResults/Cola16/propuestas-150/Historial-B-detalle.png).
 
 ### Reportes
 
@@ -93,7 +93,7 @@ La plantilla de lista simple no reserva espacio para cinco tipos de reporte con 
 - **A — filtros superiores en dos filas:** selector y fechas arriba; filtro condicional y Generar debajo; grilla a todo el ancho; lectura y acciones al pie. Recomendada: conserva el ancho para nombres e importes y coincide con el patrón de listas aprobado. Menos alto de grilla.
 - **B — filtros en columna izquierda:** controles apilados y grilla a la derecha. Más filas visibles y una zona estable de filtros, a costa de columnas más estrechas y mayor truncamiento de nombres.
 
-Capturas: [A 100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-100/Reportes-A.png), [A 150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-150/Reportes-A.png), [B 100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-100/Reportes-B.png), [B 150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/propuestas-150/Reportes-B.png).
+Capturas: [A 100 %](<repo>/TestResults/Cola16/propuestas-100/Reportes-A.png), [A 150 %](<repo>/TestResults/Cola16/propuestas-150/Reportes-A.png), [B 100 %](<repo>/TestResults/Cola16/propuestas-100/Reportes-B.png), [B 150 %](<repo>/TestResults/Cola16/propuestas-150/Reportes-B.png).
 
 Las propuestas usan área cliente de 900×512 a 96 DPI y 1350×768 a 144 DPI. El marco externo depende del formulario/Windows. Son opciones para decidir; no una aprobación visual ni evidencia de adaptación terminada. Los demás filtros existentes conservan su comportamiento; el boceto principal muestra RPT-01.
 
@@ -107,26 +107,26 @@ El manifiesto TestResults/Cola16/manifest-capturas.json identifica método, cond
 
 | Pantalla rehecha | 96 DPI | 144 DPI |
 |---|---|---|
-| frmAdministrarEvento | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmAdministrarEvento.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmAdministrarEvento.png) |
-| frmAgregarEvento | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmAgregarEvento.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmAgregarEvento.png) |
-| frmAgregarSector | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmAgregarSector.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmAgregarSector.png) |
-| frmCambiarContraseña | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmCambiarContraseña.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmCambiarContraseña.png) |
-| FrmCompraCliente | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/FrmCompraCliente.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/FrmCompraCliente.png) |
-| frmConfirmacion | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmConfirmacion.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmConfirmacion.png) |
-| frmControlIngreso | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmControlIngreso.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmControlIngreso.png) |
-| frmCrearUsuario | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmCrearUsuario.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmCrearUsuario.png) |
-| frmEventosCliente | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmEventosCliente.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmEventosCliente.png) |
-| frmEventosLocal | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmEventosLocal.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmEventosLocal.png) |
-| frmHistorialCliente | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmHistorialCliente.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmHistorialCliente.png) |
-| frmInicio | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmInicio.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmInicio.png) |
-| frmListasEspera | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmListasEspera.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmListasEspera.png) |
-| frmMenuCliente | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmMenuCliente.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmMenuCliente.png) |
-| frmMenuPropietario | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmMenuPropietario.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmMenuPropietario.png) |
-| frmMisLocales | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmMisLocales.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmMisLocales.png) |
-| frmPago | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmPago.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmPago.png) |
-| frmRegistrarLocal | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmRegistrarLocal.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmRegistrarLocal.png) |
-| frmReportes | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmReportes.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmReportes.png) |
-| frmSuscripcion | [100 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-100/frmSuscripcion.png) | [150 %](D:/proyectos/TrabajoDeDiploma/TestResults/Cola16/capturas-150/frmSuscripcion.png) |
+| frmAdministrarEvento | [100 %](<repo>/TestResults/Cola16/capturas-100/frmAdministrarEvento.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmAdministrarEvento.png) |
+| frmAgregarEvento | [100 %](<repo>/TestResults/Cola16/capturas-100/frmAgregarEvento.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmAgregarEvento.png) |
+| frmAgregarSector | [100 %](<repo>/TestResults/Cola16/capturas-100/frmAgregarSector.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmAgregarSector.png) |
+| frmCambiarContraseña | [100 %](<repo>/TestResults/Cola16/capturas-100/frmCambiarContraseña.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmCambiarContraseña.png) |
+| FrmCompraCliente | [100 %](<repo>/TestResults/Cola16/capturas-100/FrmCompraCliente.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/FrmCompraCliente.png) |
+| frmConfirmacion | [100 %](<repo>/TestResults/Cola16/capturas-100/frmConfirmacion.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmConfirmacion.png) |
+| frmControlIngreso | [100 %](<repo>/TestResults/Cola16/capturas-100/frmControlIngreso.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmControlIngreso.png) |
+| frmCrearUsuario | [100 %](<repo>/TestResults/Cola16/capturas-100/frmCrearUsuario.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmCrearUsuario.png) |
+| frmEventosCliente | [100 %](<repo>/TestResults/Cola16/capturas-100/frmEventosCliente.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmEventosCliente.png) |
+| frmEventosLocal | [100 %](<repo>/TestResults/Cola16/capturas-100/frmEventosLocal.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmEventosLocal.png) |
+| frmHistorialCliente | [100 %](<repo>/TestResults/Cola16/capturas-100/frmHistorialCliente.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmHistorialCliente.png) |
+| frmInicio | [100 %](<repo>/TestResults/Cola16/capturas-100/frmInicio.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmInicio.png) |
+| frmListasEspera | [100 %](<repo>/TestResults/Cola16/capturas-100/frmListasEspera.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmListasEspera.png) |
+| frmMenuCliente | [100 %](<repo>/TestResults/Cola16/capturas-100/frmMenuCliente.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmMenuCliente.png) |
+| frmMenuPropietario | [100 %](<repo>/TestResults/Cola16/capturas-100/frmMenuPropietario.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmMenuPropietario.png) |
+| frmMisLocales | [100 %](<repo>/TestResults/Cola16/capturas-100/frmMisLocales.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmMisLocales.png) |
+| frmPago | [100 %](<repo>/TestResults/Cola16/capturas-100/frmPago.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmPago.png) |
+| frmRegistrarLocal | [100 %](<repo>/TestResults/Cola16/capturas-100/frmRegistrarLocal.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmRegistrarLocal.png) |
+| frmReportes | [100 %](<repo>/TestResults/Cola16/capturas-100/frmReportes.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmReportes.png) |
+| frmSuscripcion | [100 %](<repo>/TestResults/Cola16/capturas-100/frmSuscripcion.png) | [150 %](<repo>/TestResults/Cola16/capturas-150/frmSuscripcion.png) |
 
 ## Números finales y alcance
 

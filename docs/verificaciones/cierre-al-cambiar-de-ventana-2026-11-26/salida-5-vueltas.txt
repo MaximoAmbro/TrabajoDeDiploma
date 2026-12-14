@@ -1,4 +1,4 @@
-﻿20:48:19 Visual.exe pid 38548 (D:\proyectos\TrabajoDeDiploma\Visual\bin\Debug\Visual.exe)
+﻿20:48:19 Visual.exe pid 38548 (<repo>\Visual\bin\Debug\Visual.exe)
 20:50:09 vuelta 1: adelante en la otra app pid 38116 (cambió); tras Alt+Tab pid 38548 (Visual=True); sin cierre; pago cancelado
 20:51:39 vuelta 2: adelante en la otra app pid 38116 (cambió); tras Alt+Tab pid 38548 (Visual=True); sin cierre; pago cancelado
 20:53:09 vuelta 3: adelante en la otra app pid 38116 (cambió); tras Alt+Tab pid 38548 (Visual=True); sin cierre; pago cancelado

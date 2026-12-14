@@ -120,7 +120,7 @@ Lo que sigue explica qué hace la orden por dentro. Hace falta solo si la orden 
 
 ### Compilar
 
-En PowerShell, desde `D:\proyectos\TrabajoDeDiploma`:
+En PowerShell, desde `<repo>`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Proyecto.ps1 -Accion Compilar

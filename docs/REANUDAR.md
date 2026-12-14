@@ -1,16 +1,38 @@
 ﻿# Reanudar: dónde quedó el trabajo
 
+> **Versión para presentar: tag `muestra-9`** (el tag final, lo crea la B3; mismo código que `muestra-8`, `0ff68df`,
+> 570/570 ×2 del autor y de la B3; solo cambian documentos). **Si algo falla en vivo:** plan B con las capturas de
+> `docs/capturas/final/` (`docs/GUION-PRESENTACION.md`, sección 5). Si el tag `muestra-9` no estuviera, `muestra-8`
+> tiene el mismo código.
+
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
+
+## 14/12 madrugada — `JC-final`, documentos para `muestra-9` (sin cambios de código)
+
+- T-231 a T-234: guion, guion de grabación, guía, README y este archivo dicen `muestra-9` y 570 pruebas; plan B con
+  `docs/capturas/final/`; sin la advertencia de «Hasta» (T-223 la resolvió); una sola instrucción sobre «Abrir carpeta»
+  (no tocarlo); «Auditoría y Resguardo» como parte opcional al final; armador de guion y guía = Brisa Norte, 2 Campo +
+  Hospedaje + Traslado = $ 111.625, recalculado con SQL (`docs/verificaciones/final/armador-sql.log`). Rutas locales
+  reemplazadas por `<repo>` en archivos de texto versionados.
+- Nuevo `docs/LO-DESTACADO-EVENTAURA.md` (qué destacar y preguntas del profesor, con clase y caso de prueba).
+- Pendiente: la B3 crea `muestra-9`. Sigue abierto T-229 (P3).
+
+## 13/12 noche — `JC-final` → `muestra-8`
+
+- `JC-final` salió de `muestra-7`: T-223 (marcos sueltos en Reportes al mínimo), T-224 (ojos de Crear administrador),
+  T-225 («$» sin corte en Auditoría), T-226 (rótulos de contraseña), T-227 (capturas rehechas, `revision.png` correcta).
+  Casos nuevos CP-517 a CP-520; 570 ejecuciones de 366 métodos (67 con `DataRow`), contadas por reflexión sobre `Pruebas.dll`; todas en el catálogo (T-235: la cifra «551» era incorrecta).
+- B3 verificó y creó `muestra-8` sobre `f0800eb` (sin cambios de código desde `0ff68df`). Abiertos: T-229 (P3, Tab en
+  Iniciar sesión). Ver `docs/verificaciones/b3/LISTO-PARA-B3-FINAL.txt` y `docs/verificaciones/b3/B3-MEJORAS.md`.
 
 ## 13/12 tarde — `JC-mejoras` para `muestra-7` (autor, después de la B3 sobre `8eb91f7`)
 
 - Hecho con rojo → verde: T-220 nombres legibles en Auditoría (CP-512), T-216 CP-148 cierra sus ventanas si falla
   (falla forzada), guarda de `tools\Resguardo.ps1` (CP-513), T-221 revisión de Auditoría en tres tamaños (CP-514, CP-515),
   T-222 tramo opcional «Auditoría y Resguardo» en el guion y la guía (CP-516).
-- Las baterías esperan el escritorio: a las 13:47 otra sesión tomó `ESCRITORIO.lock` («DOC», capturas en `C:\EA\vbar`).
-  Si a las 15:20 sigue tomado, no se publica nada como listo para la B3.
+- Superado: las baterías corrieron a las 13:59 y 14:08 (565/565 ×2) y la B3 creó `muestra-7` sobre `c7b5a89`.
 
-## 13/12 08:40 — B3 sobre `JC-mejoras`: **sin `muestra-7`. Para la demostración se usa `muestra-6`.**
+## 13/12 08:40 — B3 sobre `JC-mejoras`: sin `muestra-7` en ese momento (superado: hoy se presenta `muestra-9`)
 
 - 560/560 ×2 y los 7 rojos de las mejoras correctos; en pantalla, todo bien salvo **T-220** (P2): «Recuperacion» sin tilde y «EnvioCorreoException» en Auditoría.
 - Detalle: `docs/verificaciones/b3/B3-MEJORAS.md`. Al cerrar T-220, avisar con un LISTO nuevo para que la B3 repita.
@@ -25,7 +47,7 @@
 - Mientras la B3 usaba el escritorio, las pruebas no gráficas del autor corrieron contra una base propia, `BddEventAura_Mejoras_Pruebas`, para no pisar `BddEventAura_Pruebas`. **Una vez, a las ~06:10, se corrieron por error clases con pruebas de pantalla (CP-175 y vecinas de `PruebasSeguridadCuenta` / `PruebasGrupoAPropietario`, menos de un minuto)**: si la batería de la B3 de esa hora falló por primer plano, puede ser por esto.
 - Falta: B4 (pulido visual, T-210) y las dos baterías de `JC-mejoras`, que esperan a `docs/verificaciones/b3/B3-TERMINO.txt`.
 
-## 13/12 mañana — **`muestra-6` creado** sobre `8a1e0e1` por la Sesión B3. Es la versión de la demostración.
+## 13/12 mañana — **`muestra-6` creado** sobre `8a1e0e1` por la Sesión B3 (superado: hoy se presenta `muestra-9`)
 
 - Baterías en clon limpio `C:\EA\vb9`: **546/546 y 546/546** seguidas. Guion completo en pantalla con SQL. Detalle: `docs/verificaciones/b3/LEEME.md`.
 - Publicados `muestra-6` y `JC-pulido`; `JC` = `8a1e0e1` (fast-forward); `main` sin tocar.
@@ -302,8 +324,8 @@ CP-357, CP-408 y CP-420 y revisar que sigan exigiendo el frente antes de enviar 
 ### Comandos para retomar
 
 ```powershell
-cd D:\proyectos\TrabajoDeDiploma; git status; git log --oneline -15
-# Clon limpio:            git clone D:\proyectos\TrabajoDeDiploma C:\EA\<nombre>
+cd <repo>; git status; git log --oneline -15
+# Clon limpio:            git clone <repo> C:\EA\<nombre>
 # Compilar en el clon:    powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Compilar
 # Batería en el clon:     powershell -ExecutionPolicy Bypass -File tools\Proyecto.ps1 -Accion Probar
 # Demostración:           powershell -ExecutionPolicy Bypass -File tools\IniciarDemostracion.ps1

@@ -1,0 +1,13 @@
+LISTO PARA B3 (FINAL 3) — rama JC-final, 14/12/2026. Solo documentos; código de la aplicación igual a 0ff68df.
+
+Commit: 7a79765 (sobre 5a6f0e7 de la B3; sin force-push; main y tags sin tocar)
+  T-235: 366 métodos (67 con DataRow) = 570 ejecuciones, por reflexión sobre Pruebas.dll de C:\EA\m9 (02ec247).
+         «551» era la cantidad de entradas de vstest --ListTests. Corregido en LO-DESTACADO, REANUDAR y
+         docs/verificaciones/final/conteos.log (tiene el recuento nuevo). Los «551» que quedan son duraciones [551 ms].
+  T-236: LO-DESTACADO: «la mayoría» de integración; por grep: 98/366 con SQL escrito, 70 con entrada real
+         (SendInput), 58 con PerformClick (método aproximado, explicado en conteos.log).
+  T-237: «desde el 09/12, cada arreglo…»; CP-367 solo para el reenvío, sin la frase del hash; CP-497 no controla fotos.
+         Revisión completa: quité además la contraseña de Gmail «solo en memoria» y la aprobación del Organizador
+         (sin caso); Singleton marcado «sin caso propio»; secretos = escaneo de la B3, sin caso automático.
+  T-238: docs/verificaciones/ejecutable-2026-11-26/Preparar.ps1: $raiz = '<repo>' con comentario (script de evidencia).
+TICKETS: T-235 a T-238 cerrados.

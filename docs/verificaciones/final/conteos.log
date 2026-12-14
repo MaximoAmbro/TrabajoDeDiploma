@@ -1,0 +1,17 @@
+[CORREGIDO 14/12, T-235] entradas que listo vstest --ListTests (0ff68df): 551 -- NO son metodos ni ejecuciones
+CP distintos en el ensamblado: 351 | sin fila en el catálogo: [] | filas del catálogo sin prueba automática: 20
+pruebas sin ID CP en el nombre: ['CP120_Componentes', 'CP05_ElDescuentoNoAlcanzaALosServicios', 'CP06_LaCompraDeHace13MesesQuedaFueraDeLaVentana', 'CP07_SeFacturaElPrecioCongelado', 'CP08_LaSeptimaSeCobraAl5YOroRigeDesdeLaOctava']
+batería vb12-2 correctas: 570
+con nombres de método CPxx_: CP distintos 368 | sin catálogo [] | catálogo sin método [112, 149, 479]
+
+--- 14/12/2026, T-235 y T-236: recuento verificable ---
+Reflexion sobre C:\EA\m9\Pruebas\bin\Debug\net48\Pruebas.dll (clon de 02ec247, mismo codigo que 0ff68df),
+metodos publicos con [TestMethod]/[DataTestMethod]; cada DataRow cuenta como una ejecucion:
+  clases con pruebas: 52
+  metodos: 366 (67 con DataRow, 0 con DynamicData)
+  ejecuciones: 570 (= bateria 570/570)
+La cifra 551 de arriba era la cantidad de entradas de vstest --ListTests, no de metodos. Coincide con la B3 (366).
+Grep por metodo en Pruebas/*.cs (bloque desde [TestMethod] hasta el siguiente; incluye ayudantes intermedios, es aproximado):
+  bloques de prueba 366 con entrada real 70 con SQL literal en el bloque 98 con PerformClick 58
+  entrada real = llamadas a ClicWebReal, EnviarTeclaReal, EscribirReal, ClicReal, PulsarBotonReal, etc. (SendInput)
+  usos totales de PerformClick: 108 en 24 archivos
