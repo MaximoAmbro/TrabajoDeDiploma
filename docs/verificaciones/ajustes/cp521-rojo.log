@@ -16,7 +16,7 @@ Iniciando la detecci├│n de pruebas, espere...
 
 
 vstest.console.exe : No se pudo ejecutar la serie de pruebas.
-En C:\Users\JUAN CRUZ\AppData\Local\Temp\claude\s\023179474436\scratchpad\unica-propia.ps1: 13 Carácter: 1
+En <temporal>\unica-propia.ps1: 13 Carácter: 1
 + & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
