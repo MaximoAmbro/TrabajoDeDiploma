@@ -1,0 +1,27 @@
+﻿Versi├│n 17.14.0 (x64) de VSTest
+
+Iniciando la detecci├│n de pruebas, espere...
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+  Con error CP-521: Mis entradas cambia de pedido con clic en la tarjeta y con teclado [22 s]
+  Mensaje de error:
+   Error de Assert.Fail. Clic en la tarjeta del primer pedido: tienen que verse sus 2 entradas (SQL ┬½EA-B8109C81324F40D69E6F7431371EFDF8|EA-FBCDA03111C145028D26AFB29DC558B1┬╗), se ve ┬½EA-A3B36BDD064D48F0A72031C87F51AEA4|EA-DC974B9883EE4A9BA8378A71DF2FAAE8|EA-F709DCC5E4204BDE85CC2BFBE0A1EF23┬╗.
+  Seguimiento de la pila:
+     en Pruebas.PruebasInteraccionPantallas.Esperar(Func`1 condicion, String mensaje) en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 1319
+   en Pruebas.PruebasInteraccionPantallas.<>c.<CP521_MisEntradasCambiaDePedido>b__35_0() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 971
+   en Pruebas.InterfazGrupoA.<>c__DisplayClass13_0.<EnSta>b__0() en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 108
+--- Fin del seguimiento de la pila de la ubicaci├│n anterior donde se produjo la excepci├│n ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en Pruebas.InterfazGrupoA.EnSta(Action accion) en <repo>\Pruebas\InterfazGrupoA.cs:l├¡nea 125
+   en Pruebas.PruebasInteraccionPantallas.CP521_MisEntradasCambiaDePedido() en <repo>\Pruebas\PruebasInteraccionPantallas.cs:l├¡nea 946
+
+
+vstest.console.exe : No se pudo ejecutar la serie de pruebas.
+En C:\Users\JUAN CRUZ\AppData\Local\Temp\claude\s\023179474436\scratchpad\unica-propia.ps1: 13 Carácter: 1
++ & $vstest .\Pruebas\bin\Debug\net48\Pruebas.dll "/Tests:$Pruebas" '/L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No se pudo ejecutar la serie de pruebas.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Pruebas totales: 1
+     Incorrecto: 1
+ Tiempo total: 28,7472 Segundos

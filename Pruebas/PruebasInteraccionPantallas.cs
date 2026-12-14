@@ -937,6 +937,55 @@ namespace Pruebas
             });
         }
 
+        // CP-521 — RF-07, RN-18, T-239: en Mis entradas, con dos pedidos (2 y 3 entradas), elegir el otro pedido de «Compras recientes»
+        // con un clic real en cualquier parte de su tarjeta, o con Tab y Enter reales, muestra las entradas y los QR de ese pedido.
+        // Se contrasta con SQL: los códigos visibles son exactamente los de Entradas.ID_Compra de ese pedido.
+        [TestMethod("CP-521: Mis entradas cambia de pedido con clic en la tarjeta y con teclado")]
+        public void CP521_MisEntradasCambiaDePedido()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var evento = Fake.EventoPublicado(1000m, 20);
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                var primera = Fake.CompraConfirmada(cliente, evento, 2, false);
+                var segunda = Fake.CompraConfirmada(cliente, evento, 3, false);
+                Fake.ComoCliente(cliente);
+                Func<int, string> codigosSql = id => Fake.Escalar<string>(
+                    "SELECT STRING_AGG(CodigoQR,'|') WITHIN GROUP (ORDER BY CodigoQR) FROM Entradas WHERE ID_Compra=@C", "@C", id);
+                Assert.AreEqual(2, codigosSql(primera.Id).Split('|').Length);
+                Assert.AreEqual(3, codigosSql(segunda.Id).Split('|').Length);
+                using (var historial = new Visual.frmHistorialCliente { IDUsuario = cliente.Id })
+                {
+                    InterfazGrupoA.Mostrar(historial);
+                    var panel = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(historial, "historialWeb");
+                    Esperar(() => panel.Preparado && panel.Visible, "Mis entradas debe cargar la vista web.");
+                    Esperar(() => { ActivarVentana(historial); return GetForegroundWindow() == historial.Handle; }, "Mis entradas debe estar en primer plano.");
+                    Func<string> visibles = () => Ejecutar(panel,
+                        "[...document.querySelectorAll('.qr-entrada .codigo')].map(e=>e.textContent).sort().join('|')").Trim('"');
+                    Func<int, string> tarjeta = id => "#app .grilla .tarjeta:nth-of-type(" + (id == segunda.Id ? 1 : 2) + ")";
+                    // Abre con el pedido más reciente (el de 3 entradas).
+                    Esperar(() => visibles() == codigosSql(segunda.Id), "Al abrir se ven las 3 entradas del último pedido: «" + visibles() + "».");
+                    // Mouse: clic real sobre el renglón «Pedido … · fecha · estado» de la otra tarjeta, no sobre el nombre del evento.
+                    ClicWebReal(panel, tarjeta(primera.Id) + " .secundario");
+                    Esperar(() => visibles() == codigosSql(primera.Id),
+                        "Clic en la tarjeta del primer pedido: tienen que verse sus 2 entradas (SQL «" + codigosSql(primera.Id) + "»), se ve «" + visibles() + "».");
+                    Assert.AreEqual(2, int.Parse(Ejecutar(panel, "document.querySelectorAll('.qr-entrada img').length")), "Cada entrada con su QR.");
+                    ClicWebReal(panel, tarjeta(segunda.Id) + " .importes-compra");
+                    Esperar(() => visibles() == codigosSql(segunda.Id), "Clic en la otra tarjeta vuelve a las 3 entradas: «" + visibles() + "».");
+                    // Teclado: el foco en el último pedido, Tab real hasta el otro pedido y Enter real.
+                    Ejecutar(panel, "document.querySelector('" + tarjeta(segunda.Id) + " .principal').focus();true");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Ejecutar(panel, "document.activeElement===document.querySelector('" + tarjeta(primera.Id) + " .principal')") == "true",
+                        "Tab pasa al otro pedido.");
+                    EnviarTeclaReal(0x0D);
+                    Esperar(() => visibles() == codigosSql(primera.Id), "Enter en el otro pedido muestra sus 2 entradas: «" + visibles() + "».");
+                    Assert.AreEqual("true", Ejecutar(panel, "document.querySelector('" + tarjeta(primera.Id) + "').classList.contains('activa')"),
+                        "La tarjeta elegida queda marcada.");
+                }
+            });
+        }
+
         // Píxeles oscuros dentro del botón (sin el borde de 2 px), tomados de la pantalla real.
         private static int PixelesDeIcono(Form form, Control ojo)
         {
