@@ -1,14 +1,24 @@
 ﻿# Reanudar: dónde quedó el trabajo
 
+> **Versión para presentar: tag `muestra-8`** (`f0800eb`; código de `0ff68df`, 570/570 ×2 del autor y de la B3).
+> **Si algo falla: usar `muestra-7`** (`c7b5a89`, 565/565 ×2). `muestra-6` (`8a1e0e1`) queda como respaldo anterior.
+
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
+
+## 13/12 noche — `JC-final` → `muestra-8`
+
+- `JC-final` salió de `muestra-7`: T-223 (marcos sueltos en Reportes al mínimo), T-224 (ojos de Crear administrador),
+  T-225 («$» sin corte en Auditoría), T-226 (rótulos de contraseña), T-227 (capturas rehechas, `revision.png` correcta).
+  Casos nuevos CP-517 a CP-520; 570 ejecuciones (551 métodos), todas en el catálogo.
+- B3 verificó y creó `muestra-8` sobre `f0800eb` (sin cambios de código desde `0ff68df`). Abiertos: T-229 (P3, Tab en
+  Iniciar sesión). Ver `docs/verificaciones/b3/LISTO-PARA-B3-FINAL.txt` y `docs/verificaciones/b3/B3-MEJORAS.md`.
 
 ## 13/12 tarde — `JC-mejoras` para `muestra-7` (autor, después de la B3 sobre `8eb91f7`)
 
 - Hecho con rojo → verde: T-220 nombres legibles en Auditoría (CP-512), T-216 CP-148 cierra sus ventanas si falla
   (falla forzada), guarda de `tools\Resguardo.ps1` (CP-513), T-221 revisión de Auditoría en tres tamaños (CP-514, CP-515),
   T-222 tramo opcional «Auditoría y Resguardo» en el guion y la guía (CP-516).
-- Las baterías esperan el escritorio: a las 13:47 otra sesión tomó `ESCRITORIO.lock` («DOC», capturas en `C:\EA\vbar`).
-  Si a las 15:20 sigue tomado, no se publica nada como listo para la B3.
+- Superado: las baterías corrieron a las 13:59 y 14:08 (565/565 ×2) y la B3 creó `muestra-7` sobre `c7b5a89`.
 
 ## 13/12 08:40 — B3 sobre `JC-mejoras`: **sin `muestra-7`. Para la demostración se usa `muestra-6`.**
 

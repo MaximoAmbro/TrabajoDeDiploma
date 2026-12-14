@@ -2,7 +2,7 @@
 
 **Generada** con `python tools/GenerarMatrizTrazabilidad.py`; no se edita a mano. Fuentes: `docs/02-reglas-negocio.md` (reglas), `docs/04-casos-prueba.md` (columna «Reglas» de cada caso), los comentarios `// CP-xx … RN-yy` de `Pruebas/*.cs` y la fila de resumen de `docs/TICKETS.md`.
 
-**Evidencia de ejecución común a todos los casos:** la batería completa, **513 de 513 en dos corridas seguidas** sobre `67145db` (08/12/2026, código de `muestra-5`), desde un clon limpio: `docs/VERIFICACION-MUESTRA-5-2026-12-08.md`. Un caso listado acá pasó en esas dos corridas.
+**Evidencia de ejecución común a todos los casos:** la batería completa, **570 de 570 en dos corridas seguidas** sobre `0ff68df` (13/12/2026, código de `muestra-8`), desde un clon limpio, por el autor (`docs/verificaciones/final/vb12-bateria1.log` y `vb12-bateria2.log`) y por la verificación B3 (`docs/verificaciones/b3/final/vf-bateria1.log` y `vf-bateria2.log`). Un caso listado acá pasó en esas dos corridas.
 
 **Límites de esta matriz:**
 

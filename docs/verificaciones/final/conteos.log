@@ -1,0 +1,5 @@
+pruebas en el ensamblado (0ff68df): 551
+CP distintos en el ensamblado: 351 | sin fila en el catálogo: [] | filas del catálogo sin prueba automática: 20
+pruebas sin ID CP en el nombre: ['CP120_Componentes', 'CP05_ElDescuentoNoAlcanzaALosServicios', 'CP06_LaCompraDeHace13MesesQuedaFueraDeLaVentana', 'CP07_SeFacturaElPrecioCongelado', 'CP08_LaSeptimaSeCobraAl5YOroRigeDesdeLaOctava']
+batería vb12-2 correctas: 570
+con nombres de método CPxx_: CP distintos 368 | sin catálogo [] | catálogo sin método [112, 149, 479]
