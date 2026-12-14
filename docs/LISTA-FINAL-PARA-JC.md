@@ -49,8 +49,8 @@ catálogo.
 
 1. En `docs/documento/armar.py`, completar `DATOS` (comisión, turno, año, legajos, fecha de entrega).
 2. Completar los demás marcadores en los archivos de la tabla. Para encontrarlos: `git grep -n "DATO JC" docs/documento`.
-3. Verificar que no exista `D:\proyectos\ESCRITORIO.lock`; crearlo con el texto `DOC`.
+3. Verificar que no exista un bloqueo de escritorio de otra sesión en la máquina; Edge no debe correr a la vez que las pruebas de interfaz.
 4. Desde la raíz del repositorio: `py -3 -X utf8 docs/documento/armar.py is` y `py -3 -X utf8 docs/documento/armar.py td`
    (usa Edge sin interfaz).
-5. Borrar el `ESCRITORIO.lock` propio y revisar la portada, el índice y las páginas tocadas.
+5. Revisar la portada, el índice y las páginas tocadas.
 6. Si la fecha de entrega de Diploma no es la de Ingeniería de Software, revisar H-11 y RS-01.

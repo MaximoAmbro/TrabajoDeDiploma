@@ -33,6 +33,7 @@ Tabla: Punto de la consigna → sección del documento
 | 12.1. Especificación del requerimiento core; 12.2. Guion de la interfaz | 12.2 y 12.3 |
 | 12.3.1. Casos de uso; 12.3.2. Modelo de dominio | 12.4 y 12.5 |
 | 12.4. Robustez y dominio actualizado; 12.5. Secuencias y clases; 12.6. Código y DER | 12.6, 12.7 y 12.8 |
+| Requerimientos 2023: seguridad; diferenciales del producto | Seguridad y diferenciales del producto; Anexo B |
 | 13. Hoja de seguimiento | Hoja de seguimiento, al final |
 | Anexos Arquitectura, Seguridad, Métricas | Anexos A, B y C |
 | Anexo Riesgos | Anexo D (la matriz de riesgos también está en 8.2) |

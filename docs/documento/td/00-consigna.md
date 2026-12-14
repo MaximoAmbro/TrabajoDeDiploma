@@ -20,6 +20,7 @@ Tabla: Punto de la consigna y sección donde se resuelve
 | 12. Iteraciones | 11 |
 | Iteración 1 (común) | 12 |
 | Iteración 2 (propia): procesos, especificación, guion, casos de uso, dominio, robustez, secuencias, clases, DER | 13.1 a 13.8 |
+| Requerimientos 2023: seguridad; diferenciales del producto | Seguridad y diferenciales del producto |
 | Anexo Auditoría | Anexo A |
 | Anexo Resguardo y restauración | Anexo B |
 | Anexo Patrones | Anexo C |

@@ -60,7 +60,8 @@ PDFS = {
                                               "04-interesados.md", "05-cronograma.md", "06-aceptacion.md",
                                               "07-supuestos.md", "08-restricciones-riesgos.md",
                                               "09-minutas-prototipos.md", "10-requerimientos.md",
-                                              "11-iteraciones.md", "12-iteracion-core.md"]]
+                                              "11-iteraciones.md", "12-iteracion-core.md",
+                                              "13-seguridad-diferenciales.md"]]
                      + [f"cierre/{c}.md" for c in ["consideraciones", "conclusiones", "glosario",
                                                    "bibliografia", "seguimiento"]]
                      + [f"is/anexos/{c}.md" for c in ["A-arquitectura", "B-seguridad", "C-metricas", "D-riesgos",
@@ -78,7 +79,7 @@ PDFS = {
                                               "07-supuestos.md", "08-restricciones-riesgos.md",
                                               "09-minutas-prototipos.md", "10-requerimientos.md",
                                               "11-iteraciones.md", "12-iteracion-core.md"]]
-                     + ["td/13-iteracion-2.md", "td/consideraciones.md", "td/conclusiones.md"]
+                     + ["td/13-iteracion-2.md", "comun/13-seguridad-diferenciales.md", "td/consideraciones.md", "td/conclusiones.md"]
                      + [f"cierre/{c}.md" for c in ["glosario", "bibliografia", "seguimiento"]]
                      + [f"td/anexos/{c}.md" for c in ["A-auditoria", "B-resguardo", "C-patrones", "D-reporte",
                                                       "E-instructivo", "F-verificacion", "G-trazabilidad"]],
