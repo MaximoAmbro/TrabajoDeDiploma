@@ -9,7 +9,7 @@ Los dos PDF están en `docs/documento/salida/`. Se pueden entregar una vez compl
 | Comisión, turno, año, legajos, fecha de entrega | Portada y encabezado | comisión, turno, año, legajo, fecha de entrega | `armar.py`, `DATOS` |
 | Período del análisis | 1.4 | período del análisis | `comun/01-identificacion.md` |
 | Fechas del Trabajo de Campo I | 5.1 (H-01) y 11 (iteración 0) | fechas | `comun/05-cronograma.md`, `comun/11-iteraciones.md` |
-| Parcial 1: fecha, contenido y devolución | 5.1 (H-02), 9.1.2, anexo I de IS | fecha; contenido y devolución; devolución del Parcial 1 | `comun/05-cronograma.md`, `comun/09-minutas-prototipos.md`, `is/anexos/I-verificacion.md` |
+| Parcial 1: fecha, contenido y devolución | 5.1 (H-02), 9.1.2 | fecha; contenido y devolución; devolución del Parcial 1 | `comun/05-cronograma.md`, `comun/09-minutas-prototipos.md` |
 | Fechas de M-01 y M-02, y si M-02 fue real | 9.1 | fecha; confirmar si fue real y su fecha | `comun/09-minutas-prototipos.md` |
 | Valor hora y horas reales | 5.2, 5.3, conclusiones y anexo C de IS | confirmar el valor hora; horas reales | `comun/05-cronograma.md`, `cierre/conclusiones.md`, `is/anexos/C-metricas.md` |
 | Factores de la estimación por puntos de casos de uso | Anexo C de IS | confirmar los factores del entorno | `is/anexos/C-metricas.md` |

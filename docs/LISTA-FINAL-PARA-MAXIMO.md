@@ -18,7 +18,7 @@ Los archivos son relativos a `docs/documento/`.
 | fecha; contenido y devolución | 5.1 (H-02) | `comun/05-cronograma.md` | Fecha del Parcial 1, qué se entregó y qué dijo el docente |
 | confirmar si fue real y su fecha | 9.1.2 (M-02) | `comun/09-minutas-prototipos.md` | Si la reunión ocurrió, su fecha; si no, decirlo (queda como simulada) |
 | fecha (M-01 y M-02) | 9.1 | `comun/09-minutas-prototipos.md` | Fecha de cada minuta |
-| devolución del Parcial 1 | 9.1 y verificación de IS | `comun/09-minutas-prototipos.md`, `is/anexos/I-verificacion.md` | Las observaciones recibidas |
+| devolución del Parcial 1 | 9.1 | `comun/09-minutas-prototipos.md` | Las observaciones recibidas |
 | confirmar el valor hora | 5.3 | `comun/05-cronograma.md` | Dejar $30.500 y borrar el marcador, o cambiarlo y rehacer los importes (horas × valor) en 5.3, conclusiones, resumen y anexo C |
 | confirmar el valor hora y las horas reales de cada integrante | Conclusiones | `cierre/conclusiones.md` | Solo horas que se puedan sostener; si no hay registro, decirlo |
 | confirmar el valor hora y, si se registran, las horas reales | Anexo C de IS | `is/anexos/C-metricas.md` | Igual que arriba |

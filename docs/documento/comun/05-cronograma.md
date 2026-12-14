@@ -105,4 +105,4 @@ Tabla: Evolución de la batería por versión
 | `muestra-7` | 13/12 | 565 | 100 % en dos corridas |
 | `muestra-8` (versión final del código) | 13/12 | **570** | 100 % en dos corridas |
 
-Los registros de las dos corridas de 570 están en `docs/verificaciones/b3/final/`.
+Los registros de las dos corridas de 570 están en `docs/verificaciones/b3/final/`. `muestra-9` es la versión de la demostración: tiene el mismo código que `muestra-8` y otra corrida completa de 570 (`docs/verificaciones/b3/final2/`).

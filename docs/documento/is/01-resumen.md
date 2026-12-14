@@ -28,6 +28,8 @@ Reporte e Instructivo, más la trazabilidad.
 - **Prueba de mutación:** la batería detecta 73 de 77 defectos sembrados.
 - **Verificación independiente** de cada versión.
 
+La versión de la demostración es `muestra-9`, con el código idéntico al de `muestra-8`.
+
 **Resultados frente a los objetivos.**
 - En la validación del caso, el flujo de compra lleva **2 min 35 s** en promedio (máximo 4 min 27 s; el objetivo era menos de 5 min), estimado sobre las acciones medidas en la aplicación.
 - El cuestionario de usabilidad del caso da **SUS 78,8** (objetivo ≥ 68).

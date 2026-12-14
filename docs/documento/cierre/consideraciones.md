@@ -5,7 +5,7 @@
 - El documento corresponde a la entrega de Ingeniería de Software y desarrolla una iteración completa: el armado personalizado de paquetes (RF-05). La segunda iteración, la publicación de eventos con revisión del primer evento, pertenece a la entrega de Trabajo de Diploma.
 - Todo nombre de clase, método, tabla, estado y regla de este documento sale del código y del script de la base entregados. Donde el documento anterior (versión 2.4) decía otra cosa, se corrigió el documento.
 - Las reglas de negocio no se copian: se incluyen desde `docs/02-reglas-negocio.md`, para que el documento y el repositorio no se contradigan.
-- Las cifras de la batería corresponden a la etiqueta `muestra-8` (13/12). Las capturas son de esa versión, salvo la del aviso de tope de entradas, de `muestra-5`.
+- Las cifras de la batería corresponden a la etiqueta `muestra-8` (13/12). La versión de la demostración es `muestra-9`, con el código idéntico al de `muestra-8`. Las capturas son de esa versión, salvo la del aviso de tope de entradas, de `muestra-5`.
 
 ## Aclaraciones: lo simulado, lo real y los límites
 
