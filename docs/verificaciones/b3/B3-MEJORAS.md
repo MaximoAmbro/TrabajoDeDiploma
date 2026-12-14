@@ -1,3 +1,28 @@
+# B3 sobre `JC-ajustes` (b9866c7, código `d97b1bf`): se crea `muestra-10`, 14/12/2026
+
+**Veredicto: se presenta con `muestra-10`; respaldo: `muestra-9`.**
+
+- **Qué cambió contra `muestra-9`:** `Visual/Web/gestion.js` (T-239: el clic que elige un pedido va en toda la tarjeta),
+  `Visual/Web/acceso.html` y `sistema.css` (T-229: «¿La olvidaste?» después del campo en el HTML, mismo lugar en pantalla,
+  renglón de 24 px; T-240: radio 4/6 px y sombra suave en botones, sin cambiar medidas), `Pruebas/` (CP-521, CP-522) y documentos.
+- **Baterías en clon limpio, PC libre:** 572/572 y 572/572 (`lunes/aj-bateria1.log`, `aj-bateria2.log`). 368 métodos, 572 ejecuciones por reflexión.
+- **Rojos, uno por arreglo roto:** T-239 -> CP-521; T-229 orden -> CP-522; T-229 alto -> CP-522; las demás pasan (`lunes/aj-rojo.log`).
+  T-240 no tiene prueba propia: se revisó con las capturas.
+- **Capturas:** 50 normales y 50 al mínimo (las mismas 13 achicadas) comparadas píxel a píxel con las de `muestra-9`
+  (`lunes/capturas-*.txt`). Sin cortes, solapamientos ni controles corridos: cambian bordes y sombras, fechas relativas y
+  carteles de confirmación capturados en otro momento (ya estaban en `muestra-9`). El borde de foco inicial de Bienvenida no
+  aparece en ninguna de las dos versiones hoy (se comprobó en `muestra-9`): no es del cambio.
+- **En pantalla con SQL:** cuenta nueva por la interfaz (correo simulado, reenvío), Tab de Mail a Contraseña, 3 pedidos y
+  Mis entradas cambiando de pedido con clic en la tarjeta y con teclado; guion completo otra vez (`lunes/mis-entradas-y-guion.txt`).
+- **Hallazgos:**
+  - **P2, privacidad:** `f40b64e` y `15e91fc` de `JC-ajustes` publicaron en un log una ruta con el usuario de Windows; `126704c`
+    la quitó del árbol, pero sigue en el historial de esa rama. Por eso `muestra-10` **no** va sobre `JC-ajustes`: va sobre un
+    commit de la B3 con **el mismo árbol, byte a byte**, que `b9866c7`, cuyo padre es `muestra-9` (rama `B3-muestra-10`).
+    Sugerencia para JC: borrar la rama `JC-ajustes` de GitHub cuando ya no haga falta.
+  - **P3, ya estaba:** en Mis entradas, al elegir un pedido el foco vuelve al principio de la vista.
+  - **P3:** rutas de su clon de prueba (sin usuario) en los logs del autor (`docs/verificaciones/ajustes/`), sin usuario.
+  - **Nota:** la B3 cerró por PID una copia de demostración (`%LOCALAPPDATA%\EventAura\Demostracion`) que no estaba segura de haber abierto.
+
 # B3 sobre `JC-final` (a2aac5b, código `0ff68df`): se crea `muestra-9`, 14/12/2026
 
 **Veredicto: se presenta con `muestra-9`; respaldo: `muestra-8`.** Solo documentos respecto de `muestra-8`.

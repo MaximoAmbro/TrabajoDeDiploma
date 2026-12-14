@@ -15,7 +15,8 @@ function dibujarHistorial(m) {
   (m.compras || []).forEach(c => {
     const t = nodo("article", "tarjeta" + (c.id === m.seleccionada ? " activa" : ""));
     const b = nodo("button", "principal", c.evento || "Evento"); b.type = "button";
-    b.addEventListener("click", () => enviar({ tipo: "compra", id: c.id }));
+    // T-239: toda la tarjeta elige el pedido (antes solo el nombre del evento); el botón sigue siendo el foco de teclado.
+    t.addEventListener("click", () => enviar({ tipo: "compra", id: c.id }));
     t.append(b, nodo("span", "secundario", "Pedido " + c.pedido + " · " + c.fecha + " · " + c.estado));
     const importes = nodo("div", "dato importes-compra");
     importes.append(nodo("span", "", cantidadEntradas(c.entradas) + " ·"), nodo("span", "", c.total));

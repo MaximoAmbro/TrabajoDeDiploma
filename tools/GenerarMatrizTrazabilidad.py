@@ -79,10 +79,11 @@ w('# Matriz de trazabilidad: regla → caso de prueba → evidencia\n')
 w('**Generada** con `python tools/GenerarMatrizTrazabilidad.py`; no se edita a mano. Fuentes: '
   '`docs/02-reglas-negocio.md` (reglas), `docs/04-casos-prueba.md` (columna «Reglas» de cada caso), los comentarios '
   '`// CP-xx … RN-yy` de `Pruebas/*.cs` y la fila de resumen de `docs/TICKETS.md`.\n')
-w('**Evidencia de ejecución común a todos los casos:** la batería completa, **570 de 570 en dos corridas seguidas** sobre '
-  '`0ff68df` (13/12/2026, código de `muestra-8`), desde un clon limpio, por el autor (`docs/verificaciones/final/vb12-bateria1.log` '
-  'y `vb12-bateria2.log`) y por la verificación B3 (`docs/verificaciones/b3/final/vf-bateria1.log` y `vf-bateria2.log`). '
-  'Un caso listado acá pasó en esas dos corridas.\n')
+w('**Evidencia de ejecución común a todos los casos:** la batería completa, **572 de 572 en dos corridas seguidas** sobre '
+  '`d97b1bf` (14/12/2026, rama `JC-ajustes`), desde un clon limpio de GitHub, por el autor '
+  '(`docs/verificaciones/ajustes/bateria1.log` y `bateria2.log`). La versión etiquetada anterior, `muestra-9` (código '
+  '`0ff68df`), dio 570 de 570 dos veces, del autor y de la B3 (`docs/verificaciones/final/`, `docs/verificaciones/b3/final/`). '
+  'Un caso listado acá pasó en esas corridas.\n')
 w('**Límites de esta matriz:**\n')
 w('- Liga por **mención**: un caso cuenta para una regla si su fila del catálogo o su comentario la nombra. No mide '
   'cuánto de la regla cubre el caso. Una regla con un solo caso puede tener ramas sin probar.')

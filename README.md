@@ -12,11 +12,11 @@ compila si hace falta, abre la aplicación apuntada a esa base e imprime las cue
 **Las cuentas que creaste en otra base no existen en la demostración; usá las cuentas de la tabla.**
 
 **Para probar la aplicación en 10 minutos, por perfil:** [docs/GUIA-PRUEBA-MAXIMO.md](docs/GUIA-PRUEBA-MAXIMO.md).
-> **Se presenta con `muestra-9`; respaldo: `muestra-8`.**
+> **Se presenta con `muestra-10`; respaldo: `muestra-9`.**
 >
-> **Para presentar el 15/12 se usa `muestra-9`**, el tag final. Su código es el de `muestra-8` (`0ff68df`: 570/570 ×2 en clon limpio, verificación independiente B3); solo cambian documentos.
+> **Para presentar el 15/12 se usa `muestra-10` (código `d97b1bf`: el de `muestra-9` más T-239, T-229 y T-240; 572/572 ×2 del autor y ×2 de la B3 en clon limpio).** Si algo falla, `muestra-9` (código `0ff68df`, 570/570).
 
-**Versión vigente:** `muestra-9` (código `0ff68df`), la que se usa en la demostración. Verificación independiente:
+**Versión vigente:** `muestra-10` (código `d97b1bf`), la que se usa en la demostración. Verificación independiente:
 [docs/verificaciones/b3/LEEME.md](docs/verificaciones/b3/LEEME.md); defectos conocidos con su prioridad:
 [docs/TICKETS.md](docs/TICKETS.md). Plan B con capturas de esta versión: `docs/capturas/final/`.
 
@@ -155,7 +155,7 @@ tarjetas y una tabla. Comprobado el 27/11 haciendo que la aplicación no encuent
 
 ## Cómo correr las pruebas
 
-El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **570 ejecuciones** (13/12/2026, código `0ff68df`, el de `muestra-8` y `muestra-9`: 570/570 en dos corridas seguidas). El
+El proyecto `Pruebas/` (MSTest, .NET Framework 4.8) suma **572 ejecuciones** de 368 métodos (14/12/2026, código `d97b1bf`, el de `muestra-10`: 572/572 en dos corridas seguidas del autor y dos de la B3). El
 detalle de cada caso está en [docs/04-casos-prueba.md](docs/04-casos-prueba.md).
 
 Son **pruebas de integración contra SQL Server**, no unitarias: usan los mismos gestores y la

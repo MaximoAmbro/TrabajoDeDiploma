@@ -7,6 +7,16 @@
 
 **Se actualiza al cerrar cada sesión.** Es lo primero que lee la sesión siguiente (`CLAUDE.md` lo indica).
 
+## 14/12 mañana — `JC-ajustes` (desde `muestra-9`), esperando la B3
+
+- **Se sigue presentando `muestra-9`** hasta que la B3 verifique `JC-ajustes` y cree un tag nuevo. Estado completo y
+  pendientes: `docs/ESTADO-FINAL-LUNES.md`; para la B3: `docs/verificaciones/b3/LISTO-PARA-B3-AJUSTES.txt`.
+- Hecho con rojo → verde: T-239 (P2 de JC, Mis entradas cambia de pedido con clic en la tarjeta y con teclado, CP-521),
+  T-229 (Tab de Mail a Contraseña, CP-522, con una corrección por 2 a 3 px de corrimiento que mostraron las capturas),
+  T-240 (radio y relieve de los botones web, solo CSS, 50 capturas antes y después). T-210 no se tocó (movería controles).
+- Baterías en clon limpio de GitHub (`C:\EA\bat-aj`, `d97b1bf`): **572/572 y 572/572**. Rojos rompiendo cada arreglo en
+  ese clon: `docs/verificaciones/ajustes/romper-*.log`.
+
 ## 14/12 madrugada — `JC-final`, documentos para `muestra-9` (sin cambios de código)
 
 - T-231 a T-234: guion, guion de grabación, guía, README y este archivo dicen `muestra-9` y 570 pruebas; plan B con

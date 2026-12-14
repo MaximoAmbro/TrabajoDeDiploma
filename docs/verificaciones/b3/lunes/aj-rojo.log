@@ -1,0 +1,12 @@
+B3, 14/12/2026, clon limpio <clon> en b9866c7 (código d97b1bf). Cada arreglo roto por separado, recompilado, vstest /Tests:CP521_,CP522_; restaurado después (git status vacío).
+===== M1 (T-239 roto: el clic vuelve a ir solo en el botón del evento, gestion.js)
+  Con error CP-521: Mis entradas cambia de pedido con clic en la tarjeta y con teclado [21 s]
+   Error de Assert.Fail. Clic en la tarjeta del primer pedido: tienen que verse sus 2 entradas (SQL «EA-C2E3…|EA-CCA9…»), se ve «EA-868D…|EA-C2FD…» (las del otro pedido)
+  Correctas CP-522
+===== M2 (T-229 orden roto: «¿La olvidaste?» vuelve antes del campo en acceso.html)
+  Correctas CP-521
+  Con error CP-522: Se esperaba <contrasena>, pero es <recuperar>. Tab desde Mail tiene que ir a Contraseña.
+===== M3 (T-229 alto roto: sin min-height en el renglón del rótulo, sistema.css)
+  Correctas CP-521
+  Con error CP-522: Se esperaba <true>, pero es <false>. El renglón de «Contraseña» tiene que medir lo mismo que el enlace: renglón 18, enlace 24.
+T-240 (sombra y radio, solo CSS) no tiene prueba propia: se verificó con las capturas.

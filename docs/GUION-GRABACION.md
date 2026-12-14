@@ -4,8 +4,8 @@
 sirve para que Máximo vea el recorrido completo antes de presentarlo. Cada paso dice con qué cuenta, qué clics y qué
 decir.
 
-**Grabalo desde el tag `muestra-9`** (el tag final; mismo código que `muestra-8`, `0ff68df`, 570 de 570 pruebas en
-dos corridas seguidas), evitando lo de la sección 4. Clonalo como dice `docs/GUIA-PRUEBA-MAXIMO.md`, punto 1.
+**Grabalo desde el tag `muestra-10`** (código `d97b1bf`, 572 de 572 pruebas en dos corridas seguidas; respaldo:
+`muestra-9`), evitando lo de la sección 4. Clonalo como dice `docs/GUIA-PRUEBA-MAXIMO.md`, punto 1.
 
 Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** con la base recién armada por `tools/IniciarDemostracion.ps1`. Cada clic de las tablas se hizo y cada
 número que se dice coincide con lo que mostró la pantalla y con SQL. Los tiempos del ensayo están en la sección 5.
