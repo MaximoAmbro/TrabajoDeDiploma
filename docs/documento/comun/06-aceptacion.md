@@ -2,7 +2,7 @@
 
 El cliente acepta el producto si se cumplen los criterios generales y los criterios del requerimiento core de la
 iteración. Cada criterio es **verificable**: tiene un número, un umbral o una condición observable, y uno o más casos de
-prueba automatizados que lo comprueban. Los casos comparan la pantalla con la base de datos y se corren sobre el código
+prueba automatizados que lo comprueban. Los casos se ejecutan contra la base de datos real, los de pantalla sobre los formularios reales, y se corren sobre el código
 que se entrega (Anexo E). Cada requerimiento funcional, además, tiene su propio criterio en el capítulo de
 requerimientos.
 

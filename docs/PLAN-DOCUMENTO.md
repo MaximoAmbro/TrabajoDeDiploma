@@ -16,6 +16,8 @@ Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 - Reportes sin gráficos: era cierto y no estaba dicho; aclaración A-10 y límite en el anexo D de Diploma.
 - PDF sin marcadores: `armar.py` los genera desde los títulos.
 
+- Tickets de B3 (T-236, T-237): el documento ya no dice que las pruebas, en general, usan entrada real comparada contra la base; la regla de no aflojar pruebas se fecha desde el 09/12.
+
 **Descartado o sin cambio, y por qué:**
 - Grupos y permisos (T02): cierto y ya declarado (A-9). No se inventa un desvío acordado ni una minuta: eso lo decide el equipo con la cátedra.
 - Estimación 368 h contra 3.020 h: ya se muestran los dos métodos y por qué difieren; las horas reales son dato del equipo.

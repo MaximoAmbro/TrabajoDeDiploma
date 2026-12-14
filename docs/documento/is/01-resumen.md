@@ -23,7 +23,7 @@ modelo de datos. Los anexos cubren Arquitectura, Seguridad, Métricas, Riesgos, 
 Reporte e Instructivo, más la verificación del propio documento y la trazabilidad.
 
 **Cómo se verificó.**
-- **Batería automática:** 570 de 570 casos en dos corridas seguidas sobre un clon limpio de la versión `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`), tras la verificación independiente del 13/12. Incluye pruebas de interfaz con entrada real de teclado y mouse, comparadas con la base.
+- **Batería automática:** 570 de 570 casos en dos corridas seguidas sobre un clon limpio de la versión `muestra-8`, commit `f0800eb` (código idéntico a `0ff68df`), tras la verificación independiente del 13/12. La mayoría son de integración contra SQL Server; las de pantalla abren los formularios reales y las críticas usan teclado y mouse reales, con comparación contra la base.
 - **Cobertura de reglas:** 51 de las 53 reglas vigentes (96,2 %) tienen al menos un caso.
 - **Prueba de mutación:** la batería detecta 73 de 77 defectos sembrados.
 - **Recorrido independiente:** cada versión `muestra-N` la recorre una sesión distinta de la que la implementó.
