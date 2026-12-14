@@ -24,7 +24,7 @@ Tabla: Requerimientos funcionales
 | RF-08 | Descuentos por nivel de fidelidad | C | Aplicar el descuento del nivel del cliente | El resumen muestra el nivel y el descuento (Plata 5 %, Oro 7,5 %), aplicado solo a las entradas |
 | RF-09 | Recomendaciones personalizadas | — | Sugerir eventos según el historial | *Won't have*: no se construye en esta versión |
 | RF-10 | Lista de espera | C | Anotarse en la lista de un evento agotado | Registra la inscripción una sola vez por evento y muestra la posición. Si el evento vuelve a tener entradas, avisa al iniciar sesión; el aviso no reserva el lugar |
-| RF-11 | Reportes de ventas | O, A | Consultar los cinco reportes de gestión | Muestra tablas y gráficos de barras filtrados por período, exportables a PDF. El organizador ve solo sus eventos |
+| RF-11 | Reportes de ventas | O, A | Consultar los cinco reportes de gestión | Muestra tablas filtradas por período (RPT-01 suma barras en pantalla), exportables a PDF. El organizador ve solo sus eventos |
 | RF-12 | Gestión de eventos | O | Crear, publicar, suspender y eliminar eventos con sus sectores, precios, servicios y preventa | No publica un evento sin un sector con capacidad. No elimina un evento con ventas: ofrece suspenderlo |
 | RF-13 | Suscripciones | C | Contratar un plan mensual o anual | No admite dos suscripciones activas. Da beneficios en especie (seguro sin cargo, preventa y prioridad en la lista de espera), sin descuento porcentual |
 | RF-14 | Verificación del correo | C | Confirmar el correo con un código de un solo uso | No permite comprar sin el correo verificado. El código vence, admite intentos limitados y no sirve dos veces |

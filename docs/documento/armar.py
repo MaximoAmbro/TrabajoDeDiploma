@@ -160,6 +160,9 @@ def leer_tramo(ruta, desde, hasta, niveles):
     tramo = texto[i: j if j >= 0 else len(texto)]
     if "Trabajo de Diploma" == MATERIA[0] and ruta.startswith(("is/", "comun/", "cierre/", "../is/", "../comun/")):
         tramo = anexos_de_diploma(tramo)
+    if ruta.endswith("02-reglas-negocio.md"):  # los hashes de commit son ruido en el documento
+        tramo = re.sub(r" *\*\(Nueva, [0-9/]+, `[0-9a-f]{7}`\.\)\*", "", tramo)
+        tramo = re.sub(r" \(`[0-9a-f]{7}`\)", "", tramo)
     if niveles:
         tramo = re.sub(r"(?m)^(#+) ", lambda m: "#" * (len(m.group(1)) + niveles) + " ", tramo)
     return tramo

@@ -77,8 +77,8 @@ resultado en la base. Los arreglos son de `64573ae` y están en `muestra-3` (`b5
 
 De prioridad 3, dos se resolvieron en la base: la cuenta de conexión ya no puede modificar ni borrar la tabla de
 auditoría, y se documentó el permiso mínimo de esa cuenta. Los otros doce (validaciones de CBU, CUIT, mail y largos;
-política de contraseñas; relectura de la sesión; inactividad en la capa de negocio; y el registro de errores) figuran en
-«Limitaciones conocidas». Ninguno se alcanza con un uso normal de la interfaz.
+política de contraseñas; relectura de la sesión; inactividad en la capa de negocio; y el registro de errores) quedan como limitaciones
+de esta versión. Ninguno se alcanza con un uso normal de la interfaz.
 
 **Riesgo aceptado.** El repositorio es público, y en commits anteriores y en la configuración de ejemplo figura el nombre
 de la instancia SQL de un integrante. No contiene contraseñas, porque la conexión usa autenticación de Windows. Se

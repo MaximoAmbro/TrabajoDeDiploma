@@ -24,4 +24,4 @@ Tabla: Columnas e indicadores de RPT-02
 
 **Verificación.** CP-87 (filtros) y CP-88 (cinco combinaciones con sus porcentajes y el filtro por evento).
 
-**Límite.** Los reportes son tablas con un párrafo de lectura: ninguno incluye gráficos.
+**Límite.** RPT-02 se muestra como tabla con su párrafo de lectura: los gráficos de barras existen solo en la vista en pantalla de RPT-01, y ningún PDF exportado los incluye.

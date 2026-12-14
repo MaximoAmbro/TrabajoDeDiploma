@@ -23,6 +23,8 @@ Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
 - Tercera pasada (01:40): fuera del armado el anexo de verificación (`is/anexos/I-verificacion.md`, `td/anexos/F-verificacion.md`, siguen en el repositorio); las comprobaciones automatizadas quedan en el anexo de Trazabilidad (I en IS, F en Diploma). Tickets fuera del cuerpo (quedan en la hoja de seguimiento y la trazabilidad). R-04 y R-05 como riesgos de proyecto. Caso de la consigna declarado una sola vez (A-1).
 
+- Relectura del 14/12: **error propio corregido**, el documento decía que ningún reporte tenía gráficos y RPT-01 dibuja barras en pantalla (A-10, anexo D de Diploma, anexo G de IS, RF-11). Además: hashes de commit fuera de las reglas copiadas (RN-35, RN-55), referencia rota a «Limitaciones conocidas» en el anexo B, fecha de H-10 y fila del correo en diferenciales.
+
 **Descartado o sin cambio, y por qué:**
 - Grupos y permisos (T02): cierto y ya declarado (A-9). No se inventa un desvío acordado ni una minuta: eso lo decide el equipo con la cátedra.
 - Estimación 368 h contra 3.020 h: ya se muestran los dos métodos y por qué difieren; las horas reales son dato del equipo.

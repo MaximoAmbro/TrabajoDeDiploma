@@ -50,4 +50,4 @@ El nombre es `EVAU_RPT01_AAAAMMDD-inicio_AAAAMMDD-fin.pdf`, en la carpeta de doc
 
 ![Pantalla de reportes del Organizador con RPT-01](../../../capturas/final/reportes.png)
 
-La figura muestra la pantalla desde la que se exporta; el PDF resultante se abre durante la demostración.
+La figura muestra la pantalla desde la que se exporta, con las barras por evento, por categoría y por fecha de evento (`Visual/Web/datos.js`). El PDF exportado lleva la tabla y la lectura, sin gráficos, y se abre durante la demostración.

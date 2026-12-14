@@ -19,7 +19,7 @@ Tabla: Hitos del proyecto con sus fechas y su evidencia
 | H-07 Iteración 3: interfaz y vistas web | 14/11 a 08/12/2026 | Rediseño de las pantallas, mapa de sectores, portadas, vistas web locales | Historial del repositorio |
 | H-08 Versiones verificadas | 27/11, 01/12, 03/12, 06/12, 08/12, 13/12 y 14/12/2026 | `muestra-1` a `muestra-9`: código congelado, batería completa y verificación independiente | Etiquetas del repositorio |
 | H-09 Versión final del código | 13/12 | Últimas correcciones de pantalla y batería final | Etiqueta `muestra-8` |
-| H-10 Documento final | 13/12/2026 | Este documento | Rama de documentación |
+| H-10 Documento final | 14/12/2026 | Este documento | Rama de documentación |
 | H-11 Entrega y exposición de Ingeniería de Software | 15/12/2026, 8:00 | PDF y exposición | — |
 
 ## Estimación del esfuerzo

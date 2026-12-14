@@ -2,7 +2,7 @@
 
 La documentación se entrega en un único PDF por entrega. Este PDF corresponde a **Trabajo de Diploma**. Los capítulos 1 a 11 y la iteración 1 (capítulo 12) son comunes con la entrega de Ingeniería de Software y salen de la misma fuente; el capítulo 13 y los anexos son propios.
 
-**Convenciones.** Los marcadores resaltados en amarillo señalan lo que falta: «DATO JC», datos que aporta el equipo. Las reglas de negocio se citan como RN-xx y los casos de prueba como CP-xxx.
+**Convenciones.** Los marcadores resaltados en amarillo señalan lo que falta: «DATO JC», datos que aporta el equipo, y la declaración de herramientas. Las reglas de negocio se citan como RN-xx y los casos de prueba como CP-xxx.
 
 Tabla: Punto de la consigna y sección donde se resuelve
 
