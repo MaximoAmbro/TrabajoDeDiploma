@@ -13,8 +13,9 @@ web las reciben por `Tema.VariablesWeb()`.
 - **Sin red.** Nada de CDN, fuentes externas ni imágenes en archivo. Todo es CSS, SVG en línea y `data:`. Si
   algo se carga de afuera, la pantalla queda en blanco el día de la defensa.
 - **Una aplicación de escritorio, no una página de marketing:**
-  - radio de 3 px en los controles y de 4 px en las tarjetas;
-  - sin sombras, salvo el anillo de foco;
+  - radio de 4 px en los controles y de 6 px en las tarjetas (T-240, 14/12; antes 3 y 4);
+  - sin sombras, salvo el anillo de foco y el relieve de los botones: 1 a 2 px de sombra suave, más marcada al pasar el
+    mouse y ninguna al apretar o si está deshabilitado (T-240, `--relieve` y `--relieve-encima`);
   - sin animaciones que se noten: solo transiciones de 120 ms en los estados.
 - **El negocio decide.** Lo que la página calcula o valida es una vista previa. El número y el error que valen
   son los que devuelve la aplicación.
@@ -139,9 +140,9 @@ Ningún elemento lleva `margin` propio. Así no hay elementos corridos 2 px de s
 
 | Elemento | Medida |
 |---|---|
-| Campo | 40 px de alto, borde de 1 px `--borde-control`, radio de 3 px, relleno horizontal de 12 px |
-| Botón | 40 px de alto, relleno horizontal de 24 px, radio de 3 px, N4 en 600 |
-| Tarjeta | Borde de 1 px `--borde`, radio de 4 px, relleno de 16 a 24 px |
+| Campo | 40 px de alto, borde de 1 px `--borde-control`, radio de 4 px, relleno horizontal de 12 px |
+| Botón | 40 px de alto, relleno horizontal de 24 px, radio de 4 px, N4 en 600, relieve `--relieve` |
+| Tarjeta | Borde de 1 px `--borde`, radio de 6 px, relleno de 16 a 24 px |
 | Anillo de foco | 2 px `--primario` con 2 px de separación (`outline`) |
 | Línea divisoria | 1 px `--borde` |
 
