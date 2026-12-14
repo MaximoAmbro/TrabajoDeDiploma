@@ -14,7 +14,7 @@ Tabla: Aclaraciones
 | N.º | Aclaración |
 |---|---|
 | A-1 | **Caso de la consigna.** La organización, los interesados, las minutas y los datos de validación de este documento corresponden al caso simulado definido por la consigna. |
-| A-2 | **Correo.** El correo se usa solo para enviar códigos (verificación y recuperación). En la demostración el envío es real, por SMTP, con una cuenta dedicada; el modo simulado (bandeja en archivos) es el plan B sin internet. Si el envío falla, la pantalla dice «No pudimos enviar el correo. Revisá tu conexión y reintentá.» y el código no se gasta. El correo no se usa para enviar el ticket ni avisos. |
+| A-2 | **Correo.** El correo se usa solo para enviar códigos (verificación y recuperación). El envío de códigos se puede configurar en modo real (SMTP, con una cuenta dedicada) o simulado (bandeja en archivos, sin internet); la demostración puede usar cualquiera de los dos. Si el envío falla, la pantalla dice «No pudimos enviar el correo. Revisá tu conexión y reintentá.» y el código no se gasta. El correo no se usa para enviar el ticket ni avisos. |
 | A-3 | **Mensajes de texto.** Siempre simulados: no hay proveedor de SMS. |
 | A-4 | **Auditoría.** Registra las operaciones principales, con inicio y cierre de sesión y el valor anterior y nuevo en los cambios de eventos y en las devoluciones. No filtra por entidad ni se exporta a PDF. |
 | A-5 | **Pago.** La pasarela es simulada: una tarjeta terminada en 0000 se rechaza y las demás se aprueban. Solo se guardan los últimos cuatro dígitos y un token; nunca el número completo ni el código de seguridad. |

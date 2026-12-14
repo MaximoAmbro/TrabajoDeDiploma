@@ -40,7 +40,7 @@ Tabla: Estrategias existentes
 | Verificación de identidad del organizador | `IVerificadorIdentidad` | `VerificadorIdentidadSimulado` y `VerificadorIdentidadExterno` | `SeleccionVerificadorIdentidad.Actual` |
 
 
-**Motivo.** Cambiar el formato o el canal sin tocar los gestores que los usan. En la demostración el correo es real (SMTP) y el modo simulado es el plan B sin internet; el SMS siempre es simulado.
+**Motivo.** Cambiar el formato o el canal sin tocar los gestores que los usan. El envío de códigos se puede configurar en modo real (SMTP, con una cuenta dedicada) o simulado (bandeja en archivos, sin internet); la demostración puede usar cualquiera de los dos. El SMS siempre es simulado.
 
 **Evidencia.** `GestorReportes.Exportar` llama `exp.Exportar(r, datos, ruta)` sin conocer la clase concreta; `ExportadorPDF` vive en `Visual` porque iText solo se referencia ahí y Negocio no depende de una librería de presentación.
 

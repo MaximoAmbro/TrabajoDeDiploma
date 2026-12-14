@@ -24,6 +24,7 @@ Tabla: Hoja de seguimiento
 | 13/12/2026 | Integrante 1 | Etiqueta `muestra-6`; batería de 546, dos corridas seguidas | `8a1e0e1` |
 | 13/12/2026 | Integrante 1 | Auditoría con valores anterior y nuevo, resguardo y restauración, patrón Decorator; etiqueta `muestra-7`, batería de 565 | `c7b5a89` |
 | 13/12/2026 | Integrante 1 | Correcciones de pantalla T-223 a T-227 y capturas nuevas; etiqueta `muestra-8`, batería de 570 | `f0800eb` (código idéntico a `0ff68df`) |
+| 14/12/2026 | Integrante 1 | Etiqueta `muestra-9`: versión de la demostración, mismo código que `muestra-8` | `d341f65` |
 
 
 [[DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante]]
