@@ -4,7 +4,32 @@
 
 Un usuario tiene un único perfil excluyente: Cliente, Organizador o Administrador de plataforma (RN-05). Las reglas de acceso se aplican en la capa de negocio y no solo en el menú: la gestión de locales, eventos y control de ingreso exige perfil Organizador (RN-48); un Organizador solo ve y modifica lo de sus propios locales (RN-49); las operaciones sobre datos privados de una cuenta solo las hace su dueño (RN-41); el Administrador accede a la administración y a los reportes globales (RN-34).
 
-Los Requerimientos del Proyecto 2023 piden además un módulo con usuarios, grupos y permisos configurables. Ese módulo está cubierto solo en parte:
+## Matriz de permisos por rol (RBAC)
+
+EventAura aplica **control de acceso basado en roles** con perfiles fijos. La comprobación la hace la **capa de negocio** (`GestorSesion`: `RequerirUsuario`, `RequerirOrganizador`, `RequerirOrganizadorDeLocal`, `RequerirAdministrador`) y no solo la interfaz. La tabla `Propietario` guarda los datos del Organizador; no es un cuarto rol.
+
+Tabla: Permisos por rol y operación, con el caso de prueba del rechazo
+
+| Operación | Cliente | Organizador | Administrador | Casos |
+|---|---|---|---|---|
+| Ver y operar compras, entradas, pagos y pólizas de una cuenta | Solo las propias | No se ofrece; solo cuenta propia | No se ofrece; solo cuenta propia | CP-91, CP-92, CP-127 a CP-129 |
+| Armar un paquete, comprar e inscribirse en lista de espera | Sí, a su nombre | No está en su menú | No está en su menú | CP-117, CP-137, CP-140 |
+| Solicitar ser Organizador | Sí | No | No | CP-184, CP-193 |
+| Gestionar locales, eventos, sectores y preventa | No | Solo los propios | No | CP-93, CP-141, CP-182 |
+| Registrar ingresos en la puerta | No | Solo de sus eventos | No | CP-123, CP-146 |
+| Ver la lista de espera de un evento | No | Solo de sus eventos | Todas | CP-126 |
+| Reportes | No | Solo los propios | Globales | CP-35, CP-143, CP-182 |
+| Aprobar o rechazar solicitudes de Organizador | No | No | Sí | CP-187, CP-190 |
+| Aprobar o rechazar el primer evento | No | No | Sí | CP-198 |
+| Consultar la auditoría | No | No | Sí | CP-174 |
+| Crear administradores | No | No | Sí | CP-94, CP-165 |
+| Resguardo y verificación de restauración | No | No | Sí | CP-503 |
+
+Sin sesión, las operaciones protegidas se rechazan (CP-94). En la compra, la regla de negocio exige que la cuenta sea la propia (RN-41); que solo el Cliente compre lo garantiza el menú, no una comprobación de perfil.
+
+## Requisitos de seguridad de los Requerimientos 2023
+
+Los Requerimientos piden además usuarios, grupos y permisos **configurables**. La administración configurable de grupos y permisos queda como limitación declarada y planificada; el estado de cada requisito es el siguiente:
 
 Tabla: Requisitos de seguridad de los Requerimientos 2023 y su estado
 

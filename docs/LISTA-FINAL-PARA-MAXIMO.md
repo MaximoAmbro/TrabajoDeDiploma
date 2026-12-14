@@ -31,6 +31,8 @@ Los archivos son relativos a `docs/documento/`.
 | confirmar con la cátedra… y el aporte de cada integrante | Hoja de seguimiento | `cierre/seguimiento.md` | Formato pedido y aporte real de cada uno |
 | fecha de consulta de cada fuente en línea | Bibliografía | `cierre/bibliografia.md` | Solo si la cátedra la pide; si no, borrar la línea |
 
+Comisión, turno, año y legajos no se ven en el encabezado mientras falten; al completarlos en `armar.py` aparecen solos.
+
 ## 2. Capturas pendientes
 
 Las capturas al 150 % (armador y resumen) se toman según `docs/PROCEDIMIENTO-150.md`. El documento no las inserta:

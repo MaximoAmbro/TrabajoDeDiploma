@@ -9,4 +9,13 @@ Tabla: Trazabilidad de la iteración 2
 | Resguardo y restauración (anexo B) | Operación por script, sin pantalla | — | `Repo/GestorResguardo.cs`, `Datos/RepositorioResguardo.cs`, `tools/Resguardo.ps1` | CP-503 a CP-507, CP-513, CP-515 |
 | Patrón Decorator (anexo C) | Envío de códigos | Decorator | `Repo/EnviadorConRegistro.cs`, `Repo/IEnviadorCodigos.cs` | CP-498, CP-512 |
 
+Tabla: Matriz de trazabilidad de RF-21, paso a paso
+
+| Paso | Método de `GestorEventos` | Dato | Reglas | Criterios | Casos |
+|---|---|---|---|---|---|
+| Publicar sin sectores con capacidad | `Publicar` | `Eventos.Estado` | RN-06 | CA-12 | CP-205 |
+| Primera publicación: pasa a revisión | `Publicar` | `Eventos.Estado`, `Propietario.PrimerEventoAprobado` | RN-54, RN-09 | CA-13 | CP-204 |
+| Listar y aprobar (solo Administrador) | `PendientesDeRevision`, `AprobarPrimerEvento` | `Eventos.Estado` | RN-53, RN-48 | CA-14, CA-17 | CP-198, CP-204 |
+| Rechazar con motivo y volver a publicar | `RechazarPrimerEvento`, `Publicar` | `Eventos.MotivoRechazo` | RN-54 | CA-15, CA-16 | CP-198, CP-199, CP-471 |
+
 @@incluir comun/trazabilidad-rf.md :: ## Todos :: :: 0

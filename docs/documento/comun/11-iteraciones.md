@@ -10,7 +10,7 @@ Tabla: Iteraciones, requerimiento core, objetivos, entregables y criterio de cie
 |---|---|---|---|---|---|---|
 | 0 | [[DATO JC: fechas]] | RF-05 (definido) | — | RF-01 a RF-13 (análisis) | Requerimientos, reglas, casos de uso, prototipos y factibilidad económica (documento 2.4) | Aprobación del Trabajo de Campo I |
 | **1** | 08/10 a 19/10/2026 | **RF-05, armado de paquetes personalizados** | OE-1, OE-2, OE-3 | RF-01 a RF-08, RF-10 a RF-13 | Base de datos, cuatro capas, compra completa con reserva, pago simulado y QR, fidelización, suscripción, seguro, lista de espera y reportes | Los diez casos de prueba de la lógica de fidelización, correctos (`b262597`) |
-| 2 | 11/11 a 17/11/2026 | RF-21, publicación con revisión del primer evento | OE-5 | RF-14 a RF-17, RF-20 a RF-22 | Tres perfiles, solicitud de organizador, revisión del primer evento, verificación del correo, recuperación, auditoría, inactividad, control de ingreso | Batería de 318 ejecuciones correcta (`57512c7`) |
+| 2 | 11/11 a 17/11/2026 | RF-21, publicación con revisión del primer evento | OE-5 | RF-14 a RF-17, RF-20 a RF-22 | Tres perfiles, solicitud de organizador, revisión del primer evento, verificación del correo, recuperación, auditoría, inactividad, control de ingreso | Al 17/11: batería de 318 ejecuciones correcta (`57512c7`) |
 | 3 | 14/11 a 08/12/2026 | — (mejora transversal) | OE-1, OE-4 | RF-18, RF-19, RNF-02, RNF-03 | Rediseño de las pantallas, vistas web, mapa de sectores y portadas; corrección de los defectos de los recorridos | `muestra-5`: 513/513 dos veces y recorrido independiente |
 | Cierre | 09/12 a 13/12/2026 | — | OE-6 | Defectos T-182 y siguientes | Versión final del código y este documento | `muestra-8` |
 

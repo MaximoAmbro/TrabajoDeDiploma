@@ -18,6 +18,9 @@ Codex todavía pasa el Pago a vista web y aplica la auditoría de pulido.
 
 - Tickets de B3 (T-236, T-237): el documento ya no dice que las pruebas, en general, usan entrada real comparada contra la base; la regla de no aflojar pruebas se fecha desde el 09/12.
 
+- Segunda pasada (01:25): anexo B de IS con la matriz de permisos por rol y sus casos de rechazo; tabla de la batería por versión (cap. 5); el estudio de usabilidad rotulado como simulado en resumen y objetivos; matriz paso a paso de RF-21 (anexo G de Diploma); encabezado compacto sin marcadores (comisión, turno, año y legajos aparecen al completarlos) y una sola numeración, en el pie; hashes fuera de resumen y conclusiones.
+- Queda sin hacer: un patrón GoF distinto para Diploma (no hay otro en el código); sacar del cuerpo todas las etiquetas y números de ticket (solo se hizo en resumen y conclusiones).
+
 **Descartado o sin cambio, y por qué:**
 - Grupos y permisos (T02): cierto y ya declarado (A-9). No se inventa un desvío acordado ni una minuta: eso lo decide el equipo con la cátedra.
 - Estimación 368 h contra 3.020 h: ya se muestran los dos métodos y por qué difieren; las horas reales son dato del equipo.

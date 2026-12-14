@@ -26,9 +26,9 @@ diagramas salen de `docs/diagramas/fuentes/`, y las capturas de `docs/capturas/f
 **Formato (Carpeta modelo):**
 - A4, Arial: 11 pt el cuerpo (el máximo es 12), 13 pt los subtítulos y 14 pt los títulos.
 - Márgenes: 3 cm izquierdo, 2 cm derecho, 4 cm superior y 1,5 cm inferior.
-- Encabezado en todas las hojas menos la portada, con universidad, facultad, materia, docente, comisión, turno, año,
-  documento, versión, alumnos con legajo, sección y página.
-- Número de página centrado en el pie.
+- Encabezado compacto en todas las hojas menos la portada: universidad, materia, docente, versión, alumnos y sección;
+  comisión, turno, año y legajos se agregan solos cuando se completan en `DATOS`.
+- Número de página, solo en el pie.
 - Índice con páginas, y figuras y tablas numeradas con su propio índice.
 
 Los datos que faltan van como «[[DATO JC: …]]» y se listan en `docs/PREGUNTAS-PARA-JC.md`.

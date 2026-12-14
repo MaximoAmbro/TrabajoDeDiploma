@@ -395,14 +395,16 @@ def estampar(pdf, final, cfg, estado, paginas):
         ancho, alto = pagina.rect.width, pagina.rect.height
         izq, der = (85, ancho - 57) if ancho < alto else (42, ancho - 42)
         seccion = next((t for p, t in reversed(secciones) if p <= numero), "Índice")
+        cursada = [f"{n}: {DATOS[k]}" for n, k in (("Comisión", "comision"), ("Turno", "turno"), ("Año", "anio"))
+                   if not DATOS[k].startswith("[[")]
+        cursada += [f"{a} (legajo {l})" for a, l in DATOS["alumnos"] if not l.startswith("[[")]
         renglones = [
-            (f"{DATOS['universidad']} — {DATOS['facultad']} — {DATOS['sede']}", f"Página {numero} de {total}", "arb"),
-            (f"Materia: {cfg['materia']} · Docente: {DATOS['docente']} · Comisión: {corto(DATOS['comision'])} · "
-             f"Turno: {corto(DATOS['turno'])} · Año: {corto(DATOS['anio'])}", "", "ar"),
-            (f"EventAura — {cfg['documento']} — versión {cfg['version']}", "", "ar"),
-            (f"Alumnos: {alumnos}", "", "ar"),
+            (f"UAI · {cfg['materia']} · Docente: {DATOS['docente']} · EventAura v{cfg['version']} · "
+             f"{' · '.join(a for a, _ in DATOS['alumnos'])}", "", "ar"),
             (f"Sección: {seccion}", "", "arb"),
         ]
+        if cursada:
+            renglones.insert(1, (" · ".join(cursada), "", "ar"))
         y = 34
         for texto, derecha, fuente in renglones:
             letra = FUENTES[fuente]

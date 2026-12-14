@@ -92,3 +92,17 @@ Tabla: Métricas de seguimiento con sus valores reales
 | Líneas de código | C# sin archivos generados, más HTML de las vistas web | — | — | — | — | — | 19.330 de producto; 15.250 de pruebas; 5.027 de vistas web (medido el 10/12) |
 
 Las columnas 01/12 y 08/12 corresponden a `muestra-2` y `muestra-5`. Las celdas con «—» no se midieron en esa fecha. Los valores intermedios de la batería están en el Anexo E.
+
+Tabla: Evolución de la batería por versión
+
+| Versión | Fecha | Casos | Resultado |
+|---|---|---|---|
+| Iteración 1 | 19/10 | 10 | 100 % |
+| Iteración 2 | 17/11 | 318 | 100 % |
+| `muestra-2` | 01/12 | 414 | 100 % en dos corridas |
+| `muestra-5` | 08/12 | 513 | 100 % en dos corridas |
+| `muestra-6` | 13/12 | 546 | 100 % en dos corridas |
+| `muestra-7` | 13/12 | 565 | 100 % en dos corridas |
+| `muestra-8` (versión final del código) | 13/12 | **570** | 100 % en dos corridas |
+
+Los registros de las dos corridas de 570 están en `docs/verificaciones/b3/final/`.
