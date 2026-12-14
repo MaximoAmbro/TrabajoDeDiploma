@@ -1009,6 +1009,12 @@ namespace Pruebas
                     Assert.AreEqual("true", Ejecutar(web, "(()=>{const l=document.querySelector('[data-destino=recuperar]').getBoundingClientRect();" +
                         "const c=document.getElementById('contrasena').getBoundingClientRect();return l.bottom<=c.top&&Math.abs(l.right-c.right)<=2})()"),
                         "«¿La olvidaste?» tiene que seguir arriba a la derecha del campo Contraseña.");
+                    // Y nada se corre: el renglón del rótulo conserva el alto del enlace, como cuando el enlace estaba adentro.
+                    Assert.AreEqual("true", Ejecutar(web, "(()=>{const f=document.querySelector('.campo-con-enlace .fila-extremos').getBoundingClientRect();" +
+                        "const l=document.querySelector('[data-destino=recuperar]').getBoundingClientRect();return Math.abs(f.height-l.height)<0.5&&Math.abs(f.top-l.top)<0.5})()"),
+                        "El renglón de «Contraseña» tiene que medir lo mismo que el enlace, para que el campo no suba: renglón " +
+                        Ejecutar(web, "document.querySelector('.campo-con-enlace .fila-extremos').getBoundingClientRect().height") + ", enlace " +
+                        Ejecutar(web, "document.querySelector('[data-destino=recuperar]').getBoundingClientRect().height") + ".");
                     ClicWebReal(web, "#mail");
                     foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
                     Esperar(() => Ejecutar(web, "document.getElementById('mail').value") == Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail),

@@ -78,6 +78,8 @@ button, input, select { font: inherit; color: inherit; letter-spacing: inherit; 
 /* T-229: enlace que va en el código después del campo (orden de Tab) y se ve arriba a la derecha, en el renglón del rótulo. */
 .campo-con-enlace { position: relative; }
 .campo-con-enlace > .enlace-campo { position: absolute; top: 0; right: 0; }
+/* El renglón del rótulo conserva el alto que le daba el enlace (24 px), así el campo no se corre. */
+.campo-con-enlace > .fila-extremos { min-height: var(--e5); }
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: var(--e3); color: #fff; }
