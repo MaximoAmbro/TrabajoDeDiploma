@@ -986,6 +986,52 @@ namespace Pruebas
             });
         }
 
+        // CP-522 — RF-02, RNF-03, T-229: en Iniciar sesión, Tab va de Mail a Contraseña; Mail, Tab, contraseña y Enter
+        // inicia sesión (no abre «Recuperar contraseña»). «¿La olvidaste?» sigue en su lugar, arriba a la derecha del campo,
+        // y se alcanza con Tab después de la contraseña.
+        [TestMethod("CP-522: En Iniciar sesión, Tab pasa de Mail a Contraseña y Enter inicia sesión")]
+        public void CP522_TabDeMailAContrasena()
+        {
+            InterfazGrupoA.EnSta(() =>
+            {
+                Fake.Limpiar();
+                var cliente = Fake.Cliente(Entidades.NivelFidelidad.Bronce);
+                GestorSesion.Instance.Cerrar();
+                using (var acceso = new Visual.frmInicio())
+                {
+                    InterfazGrupoA.Mostrar(acceso);
+                    ActivarVentana(acceso);
+                    var web = InterfazGrupoA.ControlDe<Visual.Web.PanelWeb>(acceso, "accesoWeb");
+                    Esperar(() => web.Preparado && web.Visible, "Debe cargar Acceso.");
+                    Esperar(() => { ActivarVentana(acceso); return GetForegroundWindow() == acceso.Handle; }, "Acceso debe estar en primer plano.");
+                    string Activo() => Ejecutar(web, "document.activeElement.id||document.activeElement.dataset.destino||document.activeElement.className").Trim('"');
+                    // El enlace queda arriba a la derecha del campo, como antes.
+                    Assert.AreEqual("true", Ejecutar(web, "(()=>{const l=document.querySelector('[data-destino=recuperar]').getBoundingClientRect();" +
+                        "const c=document.getElementById('contrasena').getBoundingClientRect();return l.bottom<=c.top&&Math.abs(l.right-c.right)<=2})()"),
+                        "«¿La olvidaste?» tiene que seguir arriba a la derecha del campo Contraseña.");
+                    ClicWebReal(web, "#mail");
+                    foreach (char c in cliente.Mail) EnviarTeclaReal((short)c, unicode: true);
+                    Esperar(() => Ejecutar(web, "document.getElementById('mail').value") == Newtonsoft.Json.JsonConvert.SerializeObject(cliente.Mail),
+                        "Mail tiene que recibir lo escrito.");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Activo() != "mail", "Tab tiene que sacar el foco de Mail.");
+                    Assert.AreEqual("contrasena", Activo(), "Tab desde Mail tiene que ir a Contraseña.");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Activo() != "contrasena", "Tab tiene que sacar el foco de Contraseña.");
+                    EnviarTeclaReal(0x09);
+                    Esperar(() => Activo() != "ojo-contrasena", "Tab tiene que sacar el foco del ojo.");
+                    Assert.AreEqual("recuperar", Activo(), "Después de la contraseña y el ojo, Tab llega a «¿La olvidaste?».");
+                    ClicWebReal(web, "#contrasena");
+                    foreach (char c in "Cliente123") EnviarTeclaReal((short)c, unicode: true);
+                    EnviarTeclaReal(0x0D);
+                    using (var menu = EsperarFormulario<Visual.frmMenuCliente>("Mail, contraseña y Enter tienen que iniciar sesión."))
+                        Assert.AreEqual(cliente.Id, Fake.Escalar<int>(
+                            "SELECT TOP 1 UsuarioID FROM Auditoria WHERE Accion='Inicio de sesión' AND Resultado='Correcto' ORDER BY ID DESC"),
+                            "SQL: el último inicio de sesión correcto es el del cliente.");
+                }
+            });
+        }
+
         // Píxeles oscuros dentro del botón (sin el borde de 2 px), tomados de la pantalla real.
         private static int PixelesDeIcono(Form form, Control ojo)
         {

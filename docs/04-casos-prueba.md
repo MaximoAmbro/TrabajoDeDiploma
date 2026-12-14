@@ -514,6 +514,7 @@ sección 0).
 | CP-519 | PruebasInteraccionPantallas | Reportes (Organizador) y Reportes globales (Administrador), de maximizado al mínimo | En la captura real de la franja de filtros no queda ningún píxel de marco fuera de un control; «Hasta» entra entero | RF-11 | RNF-03 | 13/12 |
 | CP-520 | PruebasInteraccionPantallas | Rótulos nativos de Crear administrador y de Cambiar/Recuperar contraseña | Ningún rótulo «X Contraseña» con mayúscula en el medio | — | RNF-03 | 13/12 |
 | CP-521 | PruebasInteraccionPantallas | Mis entradas con dos pedidos (2 y 3 entradas): clic real en el renglón del pedido y en sus importes, y Tab + Enter reales sobre el otro pedido (interfaz y base) | Cada vez se ven exactamente los códigos de `Entradas.ID_Compra` de ese pedido (SQL), con su QR, y la tarjeta queda marcada | RF-07 | RN-18 | T-239, 14/12 |
+| CP-522 | PruebasInteraccionPantallas | Iniciar sesión: mail escrito con teclas reales, Tab real; después contraseña y Enter (interfaz y base) | Tab va de Mail a Contraseña, y «¿La olvidaste?» se alcanza después del ojo, en el mismo lugar arriba a la derecha; Enter inicia sesión y SQL registra el inicio correcto del cliente | RF-02 | RNF-03 | T-229, 14/12 |
 
 **Notas de lectura:**
 - **Undécima revisión, 08/12 (`muestra-5`):** CP-450 y CP-455 a CP-470, que tenían prueba en el código y no fila acá. RF y reglas los asignó Claude Code a partir del comentario y del cuerpo de cada prueba. CP-469 no lleva el ID en el nombre visible de sus dos filas (mismo caso que T-152)

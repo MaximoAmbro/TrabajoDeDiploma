@@ -75,6 +75,9 @@ button, input, select { font: inherit; color: inherit; letter-spacing: inherit; 
 .al-final { align-self: flex-end; }
 .fila { display: flex; align-items: center; gap: var(--e4); }
 .fila-extremos { display: flex; align-items: center; justify-content: space-between; gap: var(--e4); }
+/* T-229: enlace que va en el código después del campo (orden de Tab) y se ve arriba a la derecha, en el renglón del rótulo. */
+.campo-con-enlace { position: relative; }
+.campo-con-enlace > .enlace-campo { position: absolute; top: 0; right: 0; }
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: var(--e3); color: #fff; }
