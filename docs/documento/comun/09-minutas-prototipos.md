@@ -66,11 +66,11 @@ Tabla: Decisiones del equipo registradas en el repositorio
 ## Prototipos de interfaz gráfica
 
 Los prototipos de la versión 2.4 eran bocetos de un sitio web. Hoy se reemplazan por las **pantallas de la aplicación
-construida**, capturadas sobre versiones verificadas (`muestra-5` y `muestra-6`). La tabla vincula cada pantalla con los requerimientos
+construida**, de la versión entregada, `muestra-8`. La tabla vincula cada pantalla con los requerimientos
 que satisface. El guion detallado del core (las pantallas numeradas paso a paso) está en la iteración.
 
-Las capturas son de `muestra-5` (08/12) y `muestra-6` (13/12); las pantallas que muestran no cambiaron de función en `muestra-7`, la
-versión entregada, y la de Auditoría es de `muestra-7`. La base de demostración actual tiene 52 eventos.
+Las capturas se volvieron a tomar sobre el código de `muestra-8` (13/12); las que no cambiaron ningún píxel conservan el
+archivo anterior. La base de demostración actual tiene 52 eventos.
 
 Tabla: Pantallas del sistema por requerimiento
 
@@ -100,6 +100,6 @@ Tabla: Pantallas del sistema por requerimiento
 
 ![Eventos de un local, vista del organizador (captura 35)](../../capturas/final/eventos-local.png)
 
-![Revisión del primer evento de un organizador (captura 48)](../img/revision-eventos.png)
+![Revisión del primer evento de un organizador (captura 48)](../../capturas/final/revision.png)
 
-![Registro de auditoría, vista del administrador, con datos de prueba](../../verificaciones/t221/despues-1200x790.png)
+![Registro de auditoría, vista del administrador](../../capturas/final/auditoria-devolucion-sin-corte.png)

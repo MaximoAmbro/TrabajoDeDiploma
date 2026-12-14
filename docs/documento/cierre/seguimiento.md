@@ -23,6 +23,7 @@ Tabla: Hoja de seguimiento
 | 11/12/2026 | Integrante 1 | **Corrección de patrones:** el Parcial 2 del 27/10 declaraba un Composite de permisos y un Strategy de fidelización sobre clases que no existen en el código. Esta versión documenta solo los patrones que existen (Singleton y Strategy de exportación, de envío de códigos y de verificación de identidad). No se afirma si el Parcial 2 llegó a entregarse | anexo F |
 | 13/12/2026 | Integrante 1 | Etiqueta `muestra-6`; batería de 546, dos corridas seguidas | `8a1e0e1` |
 | 13/12/2026 | Integrante 1 | Auditoría con valores anterior y nuevo, resguardo y restauración, patrón Decorator; etiqueta `muestra-7`, batería de 565 | `c7b5a89` |
+| 13/12/2026 | Integrante 1 | Correcciones de pantalla T-223 a T-227 y capturas nuevas; etiqueta `muestra-8`, batería de 570 | `0ff68df` |
 
 
 [[DATO JC: confirmar con la cátedra si la hoja de seguimiento se espera con una fila por clase o por entrega, y el aporte de cada integrante]]

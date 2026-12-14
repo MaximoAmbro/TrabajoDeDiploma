@@ -13,7 +13,7 @@ Tabla: Criterios generales de aceptación
 | ID | Tipo | Criterio | Cómo se verifica |
 |---|---|---|---|
 | CG-01 | Funcionalidad | Los 21 requerimientos funcionales clasificados *Must*, *Should* o *Could* (todos menos RF-09) están construidos y cada uno tiene al menos un caso de prueba | Matriz de trazabilidad (Anexo J) |
-| CG-02 | Corrección | La batería completa da **100 % correcto en dos corridas seguidas** sobre el código que se entrega | Corrida doble sobre `muestra-7`: 565/565 y 565/565 (13/12) |
+| CG-02 | Corrección | La batería completa da **100 % correcto en dos corridas seguidas** sobre el código que se entrega | Corrida doble sobre `muestra-8`: 570/570 y 570/570 (13/12) |
 | CG-03 | Rendimiento de uso | El flujo de compra se completa en **menos de 5 minutos** (RNF-01) | Estudio de usabilidad (Anexo E) |
 | CG-04 | Tecnología | Corre en Windows 10 u 11 con .NET Framework 4.8 y SQL Server. Sin el componente WebView2, las pantallas web caen a su versión Windows Forms sin error | CP-359 (respaldo de WebView2) |
 | CG-05 | Presentación | Ningún formulario supera los **790 px de alto**, y la compra es usable con la escala de Windows al 125 % y al 150 % | CP-12, CP-25 |

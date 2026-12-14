@@ -1,4 +1,4 @@
-# Lista final para JC (13/12, documento sobre `muestra-7`)
+# Lista final para JC (13/12, documento sobre `muestra-8`)
 
 Los dos PDF están en `docs/documento/salida/`. Se pueden entregar una vez completados estos datos.
 
@@ -24,22 +24,15 @@ Los dos PDF están en `docs/documento/salida/`. Se pueden entregar una vez compl
 `docs/PROCEDIMIENTO-150.md` y `docs/LISTA-CAPTURAS.md`. Hoy el documento no las inserta: alcanza con anotar el resultado
 en R-09.
 
-**Para rehacer (terminal de código o JC):**
+**Ya resuelto en `muestra-8`:** `revision.png` muestra Eventos en revisión y las capturas 01 a 50 se volvieron a tomar
+sobre su código (las que no cambiaron ningún píxel conservan el archivo anterior).
 
-| Archivo en `docs/capturas/final/` | Problema |
-|---|---|
-| `revision.png` (commit `cf0d939`) | Muestra «Crear administrador», no la revisión de eventos. El documento usa la toma de `muestra-5`, en `docs/documento/img/revision-eventos.png` |
-| `n1-catalogo-portadas.png` | Muestra 34 eventos; hoy hay 52. El documento ya no la usa |
+**Queda de `muestra-5`:** solo `n7-tope.png` (aviso de tope de entradas, figura de la iteración 1). Muestra lo que dice su
+pie, con otra fecha del mismo evento. Para rehacerla: terminal de código.
 
-**Son de `muestra-5` (08/12) y no de `muestra-7`, aunque lo que muestran coincide con su pie:** `alta-datos`,
-`armador-paquete`, `armador-seguro`, `armador-resumen`, `n7-tope`, `pago-cargado`, `administrar-evento` y
-`img/revision-eventos.png`. En `armador`, `n7-tope` y `revision-motivo` las fechas de los eventos difieren unos días entre
-tomas, porque la base de demostración usa fechas relativas.
+**Sin usar en el documento:** `n1-catalogo-portadas.png` sigue mostrando 34 eventos (hoy hay 52).
 
-**Son de `muestra-6` (13/12):** `catalogo`, `armador`, `confirmada`, `ticket-pdf`, `reportes`, `eventos-local`,
-`revision-motivo`. **De `muestra-7`:** la de Auditoría (`docs/verificaciones/t221/`), con datos de prueba.
-
-`docs/capturas/final/registro.txt` sigue anotando el commit de `muestra-5` para todas.
+El texto chico de las capturas se lee en pantalla con zoom; impreso queda al límite.
 
 ## 3. Lo que no está cumplido y el documento declara
 
@@ -47,6 +40,10 @@ tomas, porque la base de demostración usa fechas relativas.
   (anexo B de IS, tabla de estado). Es el punto más flojo y no se arregla con documentación.
 - Auditoría: no filtra por entidad, no exporta a PDF y no recompone el estado anterior con un botón.
 - Resguardo: solo completo, por script, sin pantalla.
+
+**Para la terminal de código (no afecta la entrega):** en `docs/04-casos-prueba.md`, CP-517 cita RF-11 (es de Crear
+administrador, RF-22) y CP-519 cita RF-10 (es de reportes, RF-11). El anexo de trazabilidad cuenta lo que cita el
+catálogo.
 
 ## 4. Completar la carátula y regenerar
 

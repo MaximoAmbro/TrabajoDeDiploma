@@ -33,7 +33,7 @@ La secuencia muestra cómo queda registrado un cambio, con la suspensión de un 
 
 `frmAuditoria` pide un período (desde y hasta), una acción y, si se quiere, una parte del correo o del nombre de la persona. `GestorAuditoria.Consultar` exige el rol Administrador (`GestorSesion.RequerirAdministradorParaAuditoria`), devuelve hasta 500 registros, el más nuevo primero, con el nombre de la persona y del evento, y muestra la columna «Antes → después». Los motivos y errores se presentan en castellano.
 
-![Registro de auditoría con usuario y antes → después (datos de prueba)](../../../verificaciones/t221/despues-1200x790.png)
+![Registro de auditoría con usuario y antes → después](../../../capturas/final/auditoria-devolucion-sin-corte.png)
 
 ## Control de cambios
 
@@ -48,6 +48,6 @@ Tabla: Trazabilidad de la auditoría
 | Requerimiento y regla | RF-16, RN-45 |
 | Clases | `GestorAuditoria`, `RepositorioAuditoria`, `RegistroAuditoria`, `frmAuditoria` |
 | Base de datos | Tabla `Auditoria`, índices `IX_Auditoria_Fecha_Accion` e `IX_Auditoria_UsuarioMail`, disparador `TR_Auditoria_SoloAltas`, script `18-auditoria-valores.sql` |
-| Casos de prueba | CP-163, CP-169, CP-174, CP-175, CP-206, CP-385, CP-396, CP-499 a CP-502, CP-508, CP-509, CP-514, CP-516 |
+| Casos de prueba | CP-163, CP-169, CP-174, CP-175, CP-206, CP-385, CP-396, CP-499 a CP-502, CP-508, CP-509, CP-514, CP-516, CP-518 |
 
 ![Clases de auditoría](../../../diagramas/clases-6b-auditoria.png)

@@ -43,13 +43,13 @@ con `muestra-5` y se declara. X-6 sigue abierta.
 
 | # | Qué | Por qué |
 |---|---|---|
-| C-2 | Las capturas de `docs/capturas/final/` son de `muestra-5` y `muestra-6` (detalle en `LISTA-FINAL-PARA-JC.md`); de las pantallas nuevas de `muestra-7` solo hay la de Auditoría, con datos de prueba | El documento lo declara. `registro.txt` de las capturas quedó con el commit anterior |
+| C-2 | Las capturas 01 a 50 son de `muestra-8`; solo `n7-tope.png` sigue siendo de `muestra-5` (detalle en `LISTA-FINAL-PARA-JC.md`) | El documento lo declara |
 | C-5 | `docs/capturas/final/revision.png` (commit `cf0d939`) muestra «Crear administrador», no la revisión de eventos | El documento usa la toma anterior, copiada en `docs/documento/img/` |
-| C-4 | La matriz `docs/MATRIZ-TRAZABILIDAD.md` dice 513 de `muestra-5` | El documento usa 565 sobre `muestra-7` |
+| C-4 | La matriz `docs/MATRIZ-TRAZABILIDAD.md` dice 513 de `muestra-5` | El documento usa 570 sobre `muestra-8` |
 
 X-1 y X-2 quedaron resueltas en `muestra-7`: Decorator (`EnviadorConRegistro`), auditoría con valores anterior y nuevo y resguardo.
 
-## E. Marcadores visibles en el documento (generado el 13/12, sobre `muestra-7`)
+## E. Marcadores visibles en el documento (generado el 13/12, sobre `muestra-8`)
 
 Además, en la portada y el encabezado (`armar.py`, `DATOS`): comisión, turno, año, legajos y fecha de entrega (D-1 a D-5).
 
