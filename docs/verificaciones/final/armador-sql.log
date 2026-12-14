@@ -1,0 +1,28 @@
+Armador del guion y de la guía: qué cifra corresponde a cada búsqueda (14/12/2026, solo lectura)
+Base: BddEventAura_Demostracion (armada por tools\IniciarDemostracion.ps1), SQL Server Express local.
+
+SELECT e.Nombre, s.Nombre, s.Precio FROM Eventos e JOIN Sectores s ON s.EventoID=e.ID
+ WHERE e.Nombre LIKE '%Brisa%' OR e.Nombre LIKE '%jazz%'
+  Brisa Norte en Rosario       VIP                          60000.00
+  Brisa Norte en Rosario       Platea                       40000.00
+  Brisa Norte en Rosario       Campo                        25000.00
+  Noches de jazz en el puerto  Mesas frente al escenario    26000.00
+  Noches de jazz en el puerto  General                      18500.00
+
+Servicios por evento (ServiciosEvento + Servicios)
+  Brisa Norte en Rosario       Hotel Ríos 1 noche (Hospedaje) 45000.00
+  Brisa Norte en Rosario       Traslado ida y vuelta (Traslado) 12000.00
+  Brisa Norte en Rosario       Remera oficial (Merchandising) 18000.00
+  Brisa Norte en Rosario       Meet & Greet (VIP)            80000.00
+  Noches de jazz en el puerto  Remera oficial (Merchandising) 18000.00
+
+Parametros: CARGO_SERVICIO 0.150 · DESCUENTO_PLATA 0.050 · DESCUENTO_ORO 0.075
+
+Brisa Norte, Paula (Plata), 2 × Campo + Hospedaje + Traslado:
+  entradas 2 × 25.000 = 50.000; descuento 5 % = 2.500 -> 47.500
+  servicios 45.000 + 12.000 = 57.000 (sin descuento ni cargo)
+  cargo 15 % de 47.500 = 7.125
+  total 47.500 + 57.000 + 7.125 = 111.625  -> coincide con el guion ($ 111.625)
+
+Jazz: no ofrece Hospedaje ni Traslado (solo la remera), así que «sumá un servicio» no daba una cifra única.
+Decisión: la guía usa el mismo armador que el guion (Brisa Norte, $ 111.625).

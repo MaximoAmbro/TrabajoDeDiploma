@@ -4,12 +4,14 @@
 sirve para que Máximo vea el recorrido completo antes de presentarlo. Cada paso dice con qué cuenta, qué clics y qué
 decir.
 
-Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** sobre `60e8b35` (el código candidato a
-`muestra-5`), con la base recién armada por `tools/IniciarDemostracion.ps1`. Cada clic de las tablas se hizo y cada
+**Grabalo desde el tag `muestra-9`** (el tag final; mismo código que `muestra-8`, `0ff68df`, 570 de 570 pruebas en
+dos corridas seguidas), evitando lo de la sección 4. Clonalo como dice `docs/GUIA-PRUEBA-MAXIMO.md`, punto 1.
+
+Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** con la base recién armada por `tools/IniciarDemostracion.ps1`. Cada clic de las tablas se hizo y cada
 número que se dice coincide con lo que mostró la pantalla y con SQL. Los tiempos del ensayo están en la sección 5.
 El 08/12 se volvieron a ensayar, sobre `67145db`, los pasos que cambiaron con T-175 a T-181: el tope de capacidad
-de Agregar sector, Publicar y la vuelta al inicio del Organizador.
-**Grabalo desde `muestra-5` cuando exista**, evitando lo de la sección 4.
+de Agregar sector, Publicar y la vuelta al inicio del Organizador. La B3 repitió el guion sobre `muestra-8` el 13/12,
+con SQL, y el total del armador ($ 111.625) se recalculó con SQL el 14/12 (`docs/verificaciones/final/armador-sql.log`).
 
 **Cubre lo que pidió JC:**
 - compra completa;
@@ -111,6 +113,10 @@ Si te equivocás, no cortes: hacé una pausa de 3 segundos y repetí el paso. Se
 | 9:30 | **Reportes globales**, RPT-01, **Generar** | «Cinco reportes, exportables a PDF. El organizador ve solo los de sus locales.» |
 | 9:50 | **Cerrar sesión** | «Eso es EventAura.» |
 
+**Parte opcional, al final (1 a 2 minutos, si el video tiene lugar):** «Auditoría y Resguardo», con los mismos pasos y
+frases de `docs/GUION-PRESENTACION.md` (sección 3, «Parte opcional, al final»). Se graba después de «Eso es
+EventAura» como un tramo aparte; si no entra, se omite sin perder nada del recorrido principal.
+
 ## 3. Después de grabar
 
 - Mirá el video completo una vez, con sonido.
@@ -131,10 +137,7 @@ confirmada (T-177), el inicio del Organizador al día (T-178), la preventa sin f
 de lugares disponibles, que queda en Inicio hasta cerrarlo (T-176), y RPT-05 con todo el historial (T-181).
 Quedan afuera:
 
-- **«Abrir carpeta»** en Compra confirmada: abre el Explorador, fuera de la ventana que se graba.
 - **Agrandar «Mi cuenta»**: no cambia de tamaño (T-133).
-- **Reportes globales achicado al mínimo**: se cortan «Hasta» y la casilla de RN-10 (T-186). Grabá con la ventana
-  como abre.
 
 ## 5. Tiempos del ensayo (06/12, sobre `60e8b35`)
 

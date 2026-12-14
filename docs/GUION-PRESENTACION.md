@@ -4,10 +4,11 @@
 orden, qué decir, qué no tocar y qué hacer si algo falla. Las respuestas a las preguntas del jurado están en
 `docs/PREGUNTAS-DE-DEFENSA.md`; leelas antes.
 
-Escrito por Claude Code el 06/12/2026 y **ensayado en pantalla el mismo día** sobre `60e8b35`, el código candidato a
-`muestra-5`, con la base recién armada. Cada paso de la sección 3 se hizo y lo que dice la columna «Qué decís» coincide
-con lo que mostró la pantalla. El 08/12 se volvieron a ensayar sobre `67145db` los pasos que cambiaron con T-175 a
-T-181. **Cuando exista `muestra-5`, usá esa.**
+**Versión para presentar: tag `muestra-9`** (el tag final; mismo código que `muestra-8`, `0ff68df`: 570 de 570
+pruebas en dos corridas seguidas y verificación independiente B3). Clonala como dice `docs/GUIA-PRUEBA-MAXIMO.md`,
+punto 1. Los pasos de la sección 3 se ensayaron en pantalla el 06/12 y el 08/12, y la B3 los repitió sobre `muestra-8`
+el 13/12 contrastando cada cifra con SQL. El total del armador ($ 111.625) se recalculó con SQL sobre la base de
+demostración el 14/12 (`docs/verificaciones/final/armador-sql.log`).
 
 > **No sabemos cuánto dura la exposición.** El guion está armado para **20 minutos más preguntas**. Si te dan 15,
 > sacá lo marcado «recortable». Si te dan 30, sumá lo de «Si sobra tiempo».
@@ -61,8 +62,8 @@ de armar la base, y el ingreso cierra 12 horas después del inicio. Si armás la
 | 1. El problema y la propuesta | 2 | Comprar una entrada y, aparte, el hotel, el traslado y el VIP. EventAura lo arma en una sola operación | Pantalla de bienvenida de la aplicación |
 | 2. Cómo está construido | 3 | Cuatro capas; Windows Forms con vistas web; SQL Server; las reglas en una tabla de parámetros | Diagrama de capas del documento |
 | 3. Demostración en vivo | 10 | Cliente, Organizador, Administrador (sección 3) | La aplicación |
-| 4. Cómo se aseguró la calidad | 3 | 513 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
-| 5. Límites y trabajo futuro | 2 | Lo que no está y por qué; butacas numeradas | `docs/NOTAS-MUESTRA-4.md` |
+| 4. Cómo se aseguró la calidad | 3 | 570 pruebas, dos corridas seguidas; trazabilidad; mutación; concurrencia | `docs/MATRIZ-TRAZABILIDAD.md`, resumen |
+| 5. Límites y trabajo futuro | 2 | Lo que no está y por qué; butacas numeradas | `docs/TICKETS.md` |
 | Preguntas | — | | `docs/PREGUNTAS-DE-DEFENSA.md` |
 
 ### Qué decir en las partes 1, 2, 4 y 5
@@ -82,7 +83,7 @@ administrador de la plataforma.»
   tabla de la base, no en el código.»
 
 **4. Calidad.**
-- «Hay 513 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
+- «Hay 570 pruebas automáticas contra SQL Server. Muchas abren las pantallas reales. Las corrimos dos veces seguidas
   desde una copia limpia, y pasaron todas.»
 - «Cada regla de negocio está ligada a sus casos en una matriz. De 53 reglas, 51 tienen pruebas; las dos que no las
   tienen son de formato y de cálculo derivado, y lo decimos.»
@@ -94,7 +95,7 @@ administrador de la plataforma.»
 - «El pago, los correos y los SMS son simulados.»
 - «Hoy se compra por sector, no por butaca: las butacas numeradas están diseñadas y estimadas, pero no construidas.»
 - «Los anexos de permisos y de idiomas no están hechos.»
-- «Los defectos conocidos están listados con su prioridad.» Mostrá `docs/NOTAS-MUESTRA-4.md` si preguntan.
+- «Los defectos conocidos están listados con su prioridad.» Mostrá `docs/TICKETS.md` si preguntan.
 
 ## 3. La demostración en vivo (10 minutos)
 
@@ -109,9 +110,9 @@ cambiar**: las vistas web tardan menos de un segundo, pero si tocás durante la 
 | 0:30 | **Inicio:** señalá el nivel y el descuento | «El nivel sale de sus compras de los últimos 12 meses: Plata tiene 5 % sobre las entradas.» |
 | 1:00 | **Eventos disponibles.** Mostrá un filtro de categoría; después escribí `Brisa`, **Buscar**, **Ver entradas** en «Brisa Norte en Rosario» | «Solo aparecen los eventos publicados y futuros: 52, en ocho categorías.» |
 | 1:45 | **Ficha:** tocá la zona **Campo** del mapa; **Armar paquete** | «El mapa es orientativo: muestra cada sector y cuántas entradas quedan.» |
-| 2:15 | Campo ya viene con **1**: tocá **+** para tener **2**. Bajá a **Servicios y seguro** y activá **Hospedaje** y **Traslado**. El total queda en **$ 111.625** | «El total cambia a la vista. El descuento es solo sobre las entradas; el cargo por servicio, 15 % de las entradas.» |
+| 2:15 | Campo ya viene con **1**: tocá **+** para tener **2**. Bajá a **Servicios y seguro** y activá **Hospedaje** y **Traslado**. El total queda en **$ 111.625** (2 × $ 25.000 − 5 % = $ 47.500; + $ 45.000 + $ 12.000; + 15 % de cargo sobre $ 47.500 = $ 7.125) | «El total cambia a la vista. El descuento es solo sobre las entradas; el cargo por servicio, 15 % de las entradas.» |
 | 3:00 | **Continuar al pago**, **Seguir sin seguro**. Tarjeta de prueba, **Pagar** | «Las entradas quedan reservadas 10 minutos. No guardamos la tarjeta: solo los últimos 4 dígitos y un token.» |
-| 3:45 | **Compra confirmada:** el pedido `EA-…` y «Tarjeta terminada en 1111». No toques «Abrir carpeta» (abre el Explorador encima) | «Cada entrada tiene su QR en un PDF, y también se ve en **Mis entradas**, con **Ver QR**.» |
+| 3:45 | **Compra confirmada:** el pedido `EA-…` y «Tarjeta terminada en 1111». **No toques «Abrir carpeta»**: abre el Explorador encima | «Cada entrada tiene su QR en un PDF, y también se ve en **Mis entradas**, con **Ver QR**.» |
 | 4:15 | **Volver a eventos**, de nuevo **Brisa Norte**, **Campo**, **Armar paquete** y tocá **+** hasta que se apague: frena en **4** | Señalá «Podés comprar hasta 6 entradas por evento; ya tenés 2» y «Llegaste al máximo de 4»: «Un cliente no puede tener más de 6 entradas por evento, contando las que ya compró.» |
 
 ### Organizador (2 minutos): **Cerrar sesión** y `organizador@eventaura.com`
@@ -150,10 +151,10 @@ Aparece Clásico Rosarino, agotado, con sus inscriptos en lista de espera.
 agregá un sector; al entrar un cliente anotado, Inicio muestra «Hay lugares disponibles en Clásico Rosarino…» hasta
 que toca **Cerrar aviso**. Hacelo **después** de mostrar RPT-05: con cupo nuevo, Clásico deja de figurar como agotado.
 
-### Tramo opcional «Auditoría y Resguardo» (1 a 2 minutos, solo con `JC-mejoras`)
+### Parte opcional, al final: «Auditoría y Resguardo» (1 a 2 minutos)
 
-No forma parte del guion de `muestra-6`: se agrega al final, después de 9:15, si sobra tiempo y la versión es la de
-`JC-mejoras`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
+**Opcional.** Va al final, después de 9:15 y de lo anterior, solo si sobra tiempo; si no, se salta sin perder nada.
+Está incluida en `muestra-9`. **Antes de la defensa, una sola vez**, en una terminal en la carpeta del repositorio:
 `powershell -ExecutionPolicy Bypass -File tools\Resguardo.ps1 -Accion Preparar` (crea `C:\EventAura-Resguardos`).
 Si tu SQL Server no es `.\SQLEXPRESS`, agregá `-Servidor '<instancia>'` a cada orden.
 
@@ -174,9 +175,7 @@ están anotados con su prioridad (`docs/TICKETS.md`).
 
 | No hagas esto | Por qué |
 |---|---|
-| Tocar «Abrir carpeta» en Compra confirmada | Abre el Explorador de Windows encima de la aplicación |
 | Maximizar o agrandar «Mi cuenta» | No cambia de tamaño (T-133) |
-| Achicar Reportes globales al mínimo | Se cortan el selector «Hasta» y la casilla de RN-10 (T-186) |
 | Abrir `Visual\bin\Debug\Visual.exe` con doble clic o desde Visual Studio | Esa copia apunta a la base de trabajo, no a la de demostración |
 | Equivocarte 5 veces con una contraseña | La cuenta se bloquea 15 minutos: seguí con otra cuenta |
 | Dejar la aplicación 15 minutos sin tocar | La sesión se cierra (ver la sección 5) |
@@ -200,12 +199,14 @@ su mensaje y el aviso de lugares disponibles.
 | El control de ingreso dice que el evento ya cerró | Armaste la base otro día. Mostrá la captura o el tramo del video |
 | Cualquier otra cosa | Las capturas de pantalla, en el orden de la demostración |
 
-**Capturas para el plan B**, todas desde la aplicación real:
-- `docs/capturas/instructivo/`: la compra del instructivo;
-- `docs/verificaciones/verificacion-60e8b35/`, del ensayo del 06/12, en el orden de la demostración: armador
-  (`g2`, `g3`), compra confirmada (`g4`), tope (`g6`), evento nuevo y publicado (`g7`, `g11`), control de ingreso
-  (`g13-…`), panel, auditoría y reporte del Administrador (`g16`, `g17`, `g19`), y Mis entradas con el QR (`a5-qr-1`);
-- `docs/verificaciones/auditoria-recorrido-2026-12-04/`: alta de cuenta y solicitud de Organizador.
+**Capturas para el plan B: `docs/capturas/final/`**, tomadas de la aplicación real con el código de `muestra-9`
+(13/12; detalle en `docs/capturas/final/registro.txt`). En el orden de la demostración:
+- Cliente: `bienvenida`, `acceso`, `cliente-inicio`, `catalogo`, `catalogo-filtrado`, `ficha-sector`, `armador`,
+  `armador-paquete`, `armador-resumen`, `pago`, `confirmada`, `ticket-pdf`, `n7-tope`, `mis-entradas`;
+- Organizador: `organizador-inicio`, `ingreso-valido`, `ingreso-repetido`, `ingreso-otro`;
+- Administrador: `admin-inicio`, `revision`, `auditoria`, `reportes-globales`;
+- si sobra tiempo: `catalogo-agotado`, `lista-espera-cliente`, `suscripcion-activa`, `solicitud`, `alta-datos`,
+  `alta-codigo`.
 
 **El error queda anotado** en `%LOCALAPPDATA%\EventAura\errores.log`. Después de la defensa, mandáselo a JC.
 
