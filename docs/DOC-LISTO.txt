@@ -1,0 +1,6 @@
+DOCUMENTACION LISTA (14/12/2026)
+Commit con los PDF y las fuentes: def4774 (rama JC-docs)
+IS: docs/documento/salida/EventAura_IngenieriaDeSoftware.pdf, 120 paginas
+TD: docs/documento/salida/EventAura_TrabajoDeDiploma.pdf, 118 paginas
+Version de la demostracion: muestra-10 (572/572 dos veces, docs/verificaciones/b3/lunes/)
+Pendiente de completar por el equipo: docs/LISTA-FINAL-PARA-MAXIMO.md
